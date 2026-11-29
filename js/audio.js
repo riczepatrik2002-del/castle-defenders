@@ -1,0 +1,91 @@
+// Várvédők – hangeffektek és zene. Nincs hangfájl: mindent a böngésző hangmotorja (WebAudio) állít elő.
+// A hang csak az első koppintás után indulhat (a telefonok így engedik).
+let AC=null,SFXG=null,MUSG=null,NOISE=null;
+function audioInit(){if(AC)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;AC=new A();
+ const master=AC.createGain();master.connect(AC.destination);SFXG=AC.createGain();MUSG=AC.createGain();SFXG.connect(master);MUSG.connect(master);
+ NOISE=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ applyVolumes()}catch(e){AC=null}}
+function applyVolumes(){if(!AC)return;SFXG.gain.value=(SAVE.settings.sfx/100)**1.5*.9;MUSG.gain.value=(SAVE.settings.music/100)**1.5*.55}
+// iPhone: a hangot csak egy valódi koppintás (felengedés vagy kattintás) indíthatja el, a lenyomás nem elég.
+// Ezért több eseményre is figyelünk, és az első alkalommal egy néma hangot is lejátszunk a hangmotor feloldásához.
+// A 'playback' hangmenet miatt a némító kapcsoló sem némítja el a játékot (mint egy videónál).
+let audioUnlocked=false;
+function unlockAudio(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+ audioInit();if(!AC)return;
+ if(AC.state!=='running')AC.resume().then(()=>{musicUpdate();if(typeof renderSettings==='function'&&screen==='settings')renderSettings()}).catch(()=>{});
+ if(!audioUnlocked){try{const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0);audioUnlocked=true}catch(e){}}
+ if(!navigator.audioSession)silentLoop();
+ musicUpdate()}
+for(const ev of['touchend','pointerup','click','keydown'])document.addEventListener(ev,unlockAudio,{capture:true});
+// Régebbi iOS-en a némító kapcsoló a hangmotort is némítja; egy néma, ismétlődő hangelem ezt feloldja.
+let silentEl=null;
+function silentLoop(){if(silentEl)return;try{const n=2205,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,22050,true);v.setUint32(28,44100,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ silentEl=new Audio(URL.createObjectURL(new Blob([buf],{type:'audio/wav'})));silentEl.loop=true;silentEl.setAttribute('playsinline','');const p=silentEl.play();if(p&&p.catch)p.catch(()=>{silentEl=null})}catch(e){silentEl=null}}
+const audioState=()=>!AC?'none':AC.state;
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){AC.suspend();if(silentEl)silentEl.pause()}else{AC.resume().catch(()=>{});if(silentEl)silentEl.play().catch(()=>{})}});
+
+function tone(f,dur,o={}){const{type='square',vol=.2,slide=0,at=0,attack=.005,dest=SFXG}=o,t=AC.currentTime+Math.max(0,at),os=AC.createOscillator(),g=AC.createGain();
+ os.type=type;os.frequency.setValueAtTime(f,t);if(slide)os.frequency.exponentialRampToValueAtTime(Math.max(20,f*slide),t+dur);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+attack);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+ os.connect(g);g.connect(dest);os.start(t);os.stop(t+dur+.03)}
+function noise(dur,o={}){const{vol=.3,freq=2000,q=1,type='lowpass',at=0,slide=0,dest=SFXG}=o,t=AC.currentTime+Math.max(0,at),s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+ s.buffer=NOISE;f.type=type;f.frequency.setValueAtTime(freq,t);if(slide)f.frequency.exponentialRampToValueAtTime(Math.max(40,freq*slide),t+dur);f.Q.value=q;
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0008,t+dur);s.connect(f);f.connect(g);g.connect(dest);s.start(t,Math.random()*.4);s.stop(t+dur+.03)}
+
+const SFX={
+ clash:()=>{noise(.06,{vol:.12,freq:4200,type:'bandpass',q:4,slide:.7});tone(1650,.07,{type:'triangle',vol:.05,slide:.8})},
+ archer:()=>noise(.07,{vol:.14,freq:3200,type:'bandpass',q:2,slide:.5}),
+ cannon:()=>{noise(.25,{vol:.32,freq:900,slide:.3});tone(110,.2,{type:'sine',vol:.25,slide:.5})},
+ boom:()=>{noise(.45,{vol:.38,freq:700,slide:.2});tone(70,.35,{type:'sine',vol:.3,slide:.5})},
+ mage:()=>tone(880,.18,{type:'sine',vol:.12,slide:1.6}),
+ lightning:()=>{noise(.18,{vol:.24,freq:5000,type:'highpass',q:.7});tone(1400,.1,{type:'sawtooth',vol:.05,slide:.3})},
+ ballista:()=>{tone(180,.12,{type:'triangle',vol:.25,slide:.6});noise(.08,{vol:.15,freq:1500})},
+ hit:()=>noise(.04,{vol:.07,freq:1800,type:'bandpass',q:3}),
+ pop:()=>tone(520,.12,{type:'triangle',vol:.12,slide:.4}),
+ coin:()=>{tone(1320,.07,{vol:.04});tone(1760,.11,{vol:.04,at:.06})},
+ build:()=>{noise(.07,{vol:.25,freq:600,type:'bandpass',q:4});noise(.07,{vol:.2,freq:480,type:'bandpass',q:4,at:.09})},
+ up:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.15,{type:'triangle',vol:.12,at:i*.06})),
+ sell:()=>[784,523].forEach((f,i)=>tone(f,.12,{type:'triangle',vol:.1,at:i*.07})),
+ hurt:()=>{tone(160,.3,{type:'sawtooth',vol:.16,slide:.5});noise(.2,{vol:.2,freq:400})},
+ horn:()=>{tone(220,.5,{type:'sawtooth',vol:.07,attack:.05});tone(330,.5,{type:'sawtooth',vol:.05,attack:.05,at:.05})},
+ boss:()=>[110,104,98].forEach((f,i)=>tone(f,.6,{type:'sawtooth',vol:.12,at:i*.35,attack:.05})),
+ win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.25,{vol:.07,at:i*.12})),
+ lose:()=>[392,349,311,262].forEach((f,i)=>tone(f,.4,{type:'triangle',vol:.12,at:i*.22})),
+ click:()=>tone(900,.03,{type:'sine',vol:.05}),
+ meteor:()=>noise(.7,{vol:.22,freq:3000,slide:.1}),
+ freeze:()=>[1568,2093,2637].forEach((f,i)=>tone(f,.4,{type:'sine',vol:.06,at:i*.05})),
+ boost:()=>{tone(294,.7,{type:'sawtooth',vol:.07,attack:.08});tone(440,.7,{type:'sawtooth',vol:.05,attack:.08,at:.15})},
+ lvup:()=>[659,784,988,1319].forEach((f,i)=>tone(f,.18,{vol:.06,at:i*.07})),
+ swing:()=>noise(.15,{vol:.12,freq:1200,type:'bandpass',slide:2})
+};
+// Ugyanaz a hang ennél sűrűbben nem szólhat (2× sebességnél sem lesz hangzavar)
+const SFX_GAP={clash:.08,archer:.07,mage:.07,hit:.06,pop:.06,coin:.09,cannon:.1,lightning:.09,ballista:.09,boom:.09,build:.05};
+const sfxLast={};
+function sfx(n){if(!AC||AC.state!=='running'||!(SAVE.settings.sfx>0))return;const t=AC.currentTime;if(sfxLast[n]&&t-sfxLast[n]<(SFX_GAP[n]||.03))return;sfxLast[n]=t;try{SFX[n]()}catch(e){}}
+
+// ---------- Zene: egyszerű, ismétlődő dallam világonként ----------
+const MUSIC={
+ menu:{bpm:84,root:57,scale:[0,2,3,5,7,8,10],prog:[0,5,3,4],wave:'triangle',drums:false},
+ forest:{bpm:112,root:55,scale:[0,2,4,5,7,9,11],prog:[0,4,5,3],wave:'square',drums:true},
+ desert:{bpm:104,root:52,scale:[0,1,4,5,7,8,10],prog:[0,1,0,6],wave:'sawtooth',drums:true},
+ snow:{bpm:96,root:59,scale:[0,2,3,5,7,8,10],prog:[0,3,5,4],wave:'triangle',drums:true}
+};
+const mus={name:null,step:0,next:0,timer:0};
+const hash=n=>((n*2654435761)>>>0)%9973;
+const mf=m=>440*2**((m-69)/12);
+function mtone(m,dur,o){tone(mf(m),dur,{...o,dest:MUSG})}
+function musicUpdate(){if(typeof screen==='undefined')return;const want=SAVE.settings.music>0?(screen==='game'&&typeof LV!=='undefined'&&LV?LV.world:'menu'):null;
+ if(want!==mus.name){mus.name=want;mus.step=0;if(AC)mus.next=AC.currentTime+.15}
+ if(!mus.timer)mus.timer=setInterval(musicTick,90)}
+function musicTick(){if(!AC||AC.state!=='running'||!mus.name)return;const th=MUSIC[mus.name],spb=60/th.bpm/2;
+ if(mus.next<AC.currentTime-.2)mus.next=AC.currentTime+.05;
+ while(mus.next<AC.currentTime+.35){musicStep(th,mus.step,mus.next-AC.currentTime,spb);mus.step++;mus.next+=spb}}
+function musicStep(th,s,at,spb){const bar=Math.floor(s/8)%th.prog.length,beat=s%8,deg=th.prog[bar];
+ const note=(d,oct)=>th.root+12*oct+th.scale[((d%7)+7)%7]+12*Math.floor(d/7);
+ if(beat%4===0)mtone(note(deg,-1),spb*3.6,{type:'triangle',vol:.16,at,attack:.01});
+ mtone(note(deg+[0,2,4,2,0,4,2,4][beat],0),spb*.9,{type:th.wave,vol:.035,at});
+ if(beat%2===0&&hash(s*7+bar)%5<3)mtone(note(deg+[0,2,4,5,7][hash(s*13+3)%5],1),spb*1.8,{type:'square',vol:.03,at,attack:.01});
+ if(th.drums){if(beat===0||beat===4){tone(120,.18,{type:'sine',vol:.25,slide:.35,at,dest:MUSG})}
+  if(beat===2||beat===6)noise(.12,{vol:.12,freq:1800,type:'bandpass',q:.8,at,dest:MUSG});
+  noise(.03,{vol:.04,freq:7000,type:'highpass',at,dest:MUSG})}}

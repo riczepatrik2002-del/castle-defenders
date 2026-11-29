@@ -1,0 +1,15 @@
+{
+  "name": "Várvédők – Tower Defense",
+  "short_name": "Várvédők",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12221a",
+  "theme_color": "#2b1d12",
+  "icons": [
+    {"src": "assets/icon-180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+    {"src": "assets/icon-1024.png", "sizes": "1024x1024", "type": "image/png"}
+  ]
+}
