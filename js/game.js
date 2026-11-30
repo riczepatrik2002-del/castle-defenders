@@ -34,9 +34,10 @@ function show(id){screen=id||'game';if(id)$('#ov').hidden=true;setTimeout(musicU
 function openMenu(){if(screen==='game'&&S){menuPaused=S.paused;S.paused=true;setPauseBtn()}renderMenu();show('menu');$('#m-play').focus()}
 function startGame(i){CUR=i;if(typeof ZM!=='undefined'){ZM.z=1;ZM.x=ZM.y=0;BGQ=1}loadLevel(i);mus.name=null;fit();reset();txt('#ttl',L.lvn(i+1,L.lv[LV.id]));show(null);introTowers();introPowers();tutStart()}
 function renderMenu(){const g=inGame(),ts=totalStars();
- $('#m-cont').hidden=!g;txt('#m-cont',L.cont);txt('#m-play',g?L.map:L.play);$('#m-play').className=g?'big':'primary big';txt('#m-set',L.set);txt('#m-lex',L.lex);txt('#m-tag',L.tag);
+ $('#m-cont').hidden=!g;$('#m-rst').hidden=!g;txt('#m-rst',L.rst);txt('#m-cont',L.cont);txt('#m-play',g?L.map:L.play);$('#m-play').className=g?'big':'primary big';txt('#m-set',L.set);txt('#m-lex',L.lex);txt('#m-tag',L.tag);
  $('#m-best').innerHTML=(ts?STAR.replace('F','#ffd54a')+` ${ts}/${LEVELS.length*3}`:'')+(SAVE.gems?` &nbsp; ${GEMICON} ${SAVE.gems}`:'')}
 $('#m-cont').addEventListener('click',()=>{show(null);S.paused=menuPaused;setPauseBtn()});
+$('#m-rst').addEventListener('click',()=>{show(null);S.paused=menuPaused;setPauseBtn();$('#rst').click()});
 $('#m-play').addEventListener('click',openMap);
 $('#m-set').addEventListener('click',()=>{renderSettings();show('settings');$('#s-back').focus()});
 $('#mnu').addEventListener('click',openMenu);
@@ -224,7 +225,7 @@ function renderPanel(){const s=S.sel;let h='';
  else if(s)h=`<div class="picks">${Object.entries(TD).filter(([k,d])=>CUR>=d.unlock).map(([k,d])=>`<button class="pick" data-act="b" data-k="${k}" data-cost="${M.price(d.cost)}"><span class="pimg">${towerImg(k)}</span><b>${L.tw[k][0]}</b><small>${L.tw[k][1]}</small><em><svg class="coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#e9b63b" stroke="#8a5f10" stroke-width="1.5"/><circle cx="10" cy="10" r="5" fill="none" stroke="#b07f15" stroke-width="1.3"/></svg>${M.price(d.cost)}</em></button>`).join('')}</div>`;
  else if(S.over)h=chanceHTML()+`<div class="acts"><button data-act="omap">${L.map}</button><button data-act="oretry">${L.retry}</button>${S.win&&LEVELS[CUR+1]?`<button class="primary" data-act="onext">${L.nextL}</button>`:''}</div>`;
  else if(S.running)h='';
- else h=`<p class="hint">${L.next(L.wv(S.wave+1),preview(S.wave+1)).split('<br>')[0]}</p>`;
+ else h='';
  if(S.paused&&!S.over&&!S.aim)h=(s?`<p class="phint">${L.pausedHint}</p>`:'')+(s?h:`<p class="hint">${L.pausedHint}</p>`);
  const c=$('#ctx');c.innerHTML=h;c.className=s&&!S.aim?'pop':'bar';c.hidden=!h||(!!TUT&&!s);placePop();last=''}
 // A választó buborék a kijelölt hely mellé kerül: jobb oldali helynél balra, bal oldalinál jobbra nyílik;
@@ -233,7 +234,7 @@ function placePop(){const c=$('#ctx'),s=S&&S.sel;c.style.left=c.style.top=c.styl
  // a hullám-előnézet sávja a barlangoktól távolabbi oldalra kerül, hogy ne takarja a kijáratot
  // a hullám-előnézet a pálya alatti sávba kerül, így soha nem takar el semmit a pályán
  if(!c.hidden&&c.classList.contains('bar')){const r=cv.getBoundingClientRect(),w=wrap.getBoundingClientRect();
-  c.style.top=(r.bottom-w.top+6)+'px';c.style.left='50%';c.style.right='';c.style.transform='translateX(-50%)';c.style.maxWidth=Math.min(r.width,w.width-16)+'px';return}
+  c.style.top=(r.top-w.top+8)+'px';c.style.bottom='';c.style.left='50%';c.style.right='';c.style.transform='translateX(-50%)';c.style.maxWidth=Math.min(r.width-120,w.width-16)+'px';return}
  c.style.right='';c.style.maxWidth='';c.style.transform='';c.classList.remove('side','wide');if(c.hidden||!c.classList.contains('pop')||!s)return;
  const x=s.t?s.t.x:s.x,y=s.t?s.t.y:s.y,r=cv.getBoundingClientRect(),w=wrap.getBoundingClientRect(),W=w.width,H=w.height,
   Z=ZM.z,sx=r.left-w.left+ZM.x+(x+.5)*T*Z,sy=r.top-w.top+ZM.y+(y+.55)*T*Z,gap=T*.62*Z,MG=6,tip=$('#ctx .tip')||c.appendChild(Object.assign(document.createElement('i'),{className:'tip'}));
@@ -245,7 +246,7 @@ function placePop(){const c=$('#ctx'),s=S&&S.sel;c.style.left=c.style.top=c.styl
  c.classList.add('wide');c.style.width=Math.min(W-2*MG,s.t?330:360)+'px';const pw=c.offsetWidth,ph=c.offsetHeight,X0=Math.max(MG,Math.min(W-pw-MG,sx-pw/2));
  const up=sy-gap-ph,down=sy+gap*.9;if(y>=ROWS/2&&up>=MG||down+ph>H-MG)put(X0,Math.max(MG,up),'b');else put(X0,down,'t')}
 let last='';
-function refresh(){const k=[S.gold,S.lives,S.wave,S.running,S.over,canEarly(),Math.ceil(S.autoT||0),S.paused].join();if(k==last)return;last=k;
+function refresh(){updWaves();const k=[S.gold,S.lives,S.wave,S.running,S.over,canEarly(),Math.ceil(S.autoT||0),S.paused].join();if(k==last)return;last=k;
  {const gEl=$('#gold'),old=+gEl.textContent;if(S.gold>old&&old>0){const c=$('#cg');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}}
  $('#gold').textContent=S.gold;$('#lives').textContent=S.lives;$('#wave').textContent=`${S.wave}/${MAXW}`;
  const go=$('#go'),early=canEarly();go.disabled=(S.running&&!early)||S.over||(!S.running&&S.wave>=MAXW);go.classList.toggle('pulse',early);go.innerHTML=early?ICO.play+L.wv(S.wave+1)+` <small>${S.autoT>0?Math.ceil(S.autoT)+L.secs+' · ':''}+${earlyBonus()}</small>`:S.running?L.wv(S.wave)+'…':ICO.play+L.wv(Math.min(MAXW,S.wave+1));go.title=early?L.earlyT:'';go.setAttribute('aria-label',S.running?L.wv(S.wave):L.start(Math.min(MAXW,S.wave+1)));
@@ -349,3 +350,35 @@ cv.addEventListener('pointerup',ptrEnd);cv.addEventListener('pointercancel',ptrE
 // böngészős nagyítás tiltása, hogy a gombok és a választó mindig gyári méretűek maradjanak
 for(const e of['gesturestart','gesturechange','gestureend'])document.addEventListener(e,ev=>ev.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+
+// ---------- Pályára tett kezelőfelület ----------
+// rejtett újrakezdés-gomb a meglévő logikához (a menüből hívjuk)
+// vezérlők a pálya jobb felső sarkában, varázslatok a bal alsóban
+function placeHud(){const r=cv.getBoundingClientRect(),w=wrap.getBoundingClientRect(),L0=r.left-w.left,T0=r.top-w.top,hr=$('#hudR'),sp=$('#spells');
+ sp.style.left=(L0+8)+'px';sp.style.top='';sp.style.bottom=(w.height-(T0+r.height)+8)+'px';placeWaves();
+ // a vezérlők a jobb szélen a pályához számolt helyen (LV.hudY), ahol nincs hívókör és építési hely
+ const x0=L0+r.width-52,top=T0+Math.max(8,Math.min(r.height-(hr.offsetHeight||150)-8,(LV.hudY||0)*T+(LV.hudY?0:8)));
+ hr.style.left=x0+'px';hr.style.top=top+'px'}
+// hívókörök minden barlangnál: a következő hullám fő szörnye, körülötte fogyó piros csík
+const WV={peek:0,key:''};
+function waveMain(w){const c={};makeWave(w).forEach(i=>c[i.k]=(c[i.k]||0)+ (ED[i.k].boss?50:ED[i.k].hp/40));return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]}
+function waveOn(){return S&&!S.over&&S.wave<MAXW&&(!S.running||canEarly())}
+function updWaves(){const box=$('#waves');if(!box||!S||!LV)return;const on=waveOn(),w=S.wave+1,key=LV.id+'|'+w+'|'+on;
+ if(key!==WV.key){WV.key=key;WV.peek=0;box.innerHTML=on?PATHS.map((p,i)=>`<button class="wvc" data-i="${i}" aria-label="${L.wv(w)}"><svg class="ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="none" stroke="#0008" stroke-width="5"/><circle class="rf" cx="28" cy="28" r="25" fill="none" stroke="#e0402c" stroke-width="5" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="0"/></svg><span class="face"><img src="assets/enemies/${waveMain(w)}.png" alt=""></span>${makeWave(w).some(i=>ED[i.k].boss)?'<i class="skull">!</i>':''}</button>`).join(''):'';placeHud()}
+ tickWaves()}
+function placeWaves(){const box=$('#waves');if(!box||!PATHS)return;const r=cv.getBoundingClientRect(),w=wrap.getBoundingClientRect();
+ box.querySelectorAll('.wvc').forEach(b=>{if(!PATHS[+b.dataset.i])return;const P=PATHS[+b.dataset.i].P;let p=P[0];const q=P[1]||p;
+  // a körtől kissé beljebb az út mentén, hogy elérhető legyen
+  let x=Math.max(.0,Math.min(COLS,p.x)),y=Math.max(0,Math.min(ROWS,p.y));const dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy)||1;x+=dx/l*.9;y+=dy/l*.9;
+  x=Math.max(.75,Math.min(COLS-.75,x));y=Math.max(.75,Math.min(ROWS-.75,y));
+  b.style.left=(r.left-w.left+ZM.x+x*T*ZM.z)+'px';b.style.top=(r.top-w.top+ZM.y+y*T*ZM.z)+'px'})}
+function tickWaves(){const box=$('#waves');if(!box)return;const f=S.running?1:(S.autoT>0?S.autoT/autoLen():1),early=canEarly();
+ box.querySelectorAll('.wvc').forEach(b=>{b.querySelector('.rf').style.strokeDashoffset=String(157.1*(1-f));b.classList.toggle('pulse',!S.running&&S.wave===0||early);b.classList.toggle('peek',WV.peek>0)})}
+$('#waves').addEventListener('click',e=>{const b=e.target.closest('.wvc');if(!b||S.paused||S.over)return;
+ if(WV.peek>0||S.wave===0&&TUT){WV.peek=0;hidePeek();$('#go').click();return}
+ WV.peek=3;showPeek(b)});
+function showPeek(b){const c=$('#ctx');if(S.sel){S.sel=null;renderPanel()}c.className='bar';c.innerHTML=`<p class="hint">${L.next(L.wv(S.wave+1),preview(S.wave+1)).split('<br>')[0]}</p><p class="hint" style="opacity:.8;font-size:11px">${L.tapAgain||'Tap again to call the wave'}</p>`;c.hidden=false;
+ const r=b.getBoundingClientRect(),w=wrap.getBoundingClientRect();c.style.transform='translateX(-50%)';c.style.maxWidth=(w.width-16)+'px';
+ const cx2=Math.max(110,Math.min(w.width-110,r.left-w.left+r.width/2));c.style.left=cx2+'px';const below=r.top-w.top<w.height/2;c.style.top=below?(r.bottom-w.top+6)+'px':'';c.style.bottom=below?'':(w.bottom-r.top+6)+'px';tickWaves()}
+function hidePeek(){const c=$('#ctx');if(c.className==='bar'&&!S.aim){c.hidden=true;c.style.bottom=''}}
+setInterval(()=>{if(!S||screen!=='game')return;if(WV.peek>0&&!S.paused){WV.peek-=.25;if(WV.peek<=0){WV.peek=0;hidePeek();tickWaves()}}tickWaves();placeWaves()},250);

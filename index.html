@@ -391,6 +391,27 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 .rankrow figcaption{font:800 10.5px/1.1 Nunito,sans-serif;color:#ffe7a0;text-align:center}
 .rankimg{width:84px;height:84px;object-fit:contain}
 #ctx.bar{pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ctx.bar .hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ctx.bar:has(button){pointer-events:auto}
+/* === Teljes képernyős csatakép: vezérlők és hívókörök a pályán === */
+#panel{display:none!important}
+.hudR{position:absolute;z-index:6;display:flex;flex-direction:column;gap:8px}
+.hudR button,.spells .sp{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center}
+.hudR button{background:radial-gradient(circle at 50% 35%,#6b4a2a,#2a1a0e);color:#ffe7a0;border:2px solid #c98f1c;box-shadow:0 0 0 2px #1c1108,0 4px 8px #000a;font:900 15px Cinzel,serif;opacity:.94}
+.hudR svg{width:20px;height:20px}
+.spells{flex-direction:column;gap:10px;transform:none!important;bottom:auto}
+.spells .sp svg{width:24px;height:24px}.spells .sp .cdn{font-size:15px}
+#waves{position:absolute;inset:0;pointer-events:none;z-index:6}
+.wvc{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;padding:0;border:0;border-radius:50%;background:none;pointer-events:auto;min-height:0;box-shadow:none}
+.wvc svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.wvc .face{position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#5a2a1a,#1c0d08);border:2px solid #c98f1c;box-shadow:0 0 0 2px #1c1108,0 4px 10px #000c;overflow:hidden;display:grid;place-items:center}
+.wvc .face img{width:120%;height:120%;object-fit:contain;margin-top:10%}
+.wvc .skull{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:#c0392b;border:2px solid #ffe7a0;color:#fff;font:900 11px Nunito,sans-serif;display:grid;place-items:center}
+.wvc.pulse .face{animation:wvp 1.1s ease-in-out infinite}
+@keyframes wvp{50%{box-shadow:0 0 0 2px #1c1108,0 0 0 7px #ff5a3a55,0 4px 10px #000c}}
+.wvc.peek .face{border-color:#ffe08a}
+#ctx.bar{top:auto}
+@media (prefers-reduced-motion:reduce){.wvc.pulse .face{animation:none}}
+.wvc.tut-hl{position:absolute!important;z-index:7}
+#wrap{place-items:center;padding-top:0}
 </style>
 </head>
 <body>
@@ -426,6 +447,8 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 <div id="wrap">
   <canvas id="cv" aria-label="Játéktábla"></canvas>
   <div id="spells" class="spells" hidden></div>
+  <div id="hudR" class="hudR"><button id="pause"></button><button id="spd">1×</button><button id="mnu"><svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+  <div id="waves"></div>
   <button id="undo" class="undo" hidden></button>
   <div id="ctx" hidden></div>
   <div id="tut" class="tut" hidden><b id="tut-k"></b><span id="tut-t"></span><button id="tut-skip"></button></div>
@@ -433,7 +456,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
   <div id="ov" hidden><div class="card"><button class="xbtn" data-close="ov" aria-label="Bezár"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><h2 id="ovt"></h2><div id="ovs" class="stars big3"></div><p id="ovp"></p><div id="ovg" class="ovg"></div><div class="two"><button id="ovmap" class="ghost"></button><button id="again" class="primary"></button></div><button id="ovnext" class="primary wide" hidden></button><div id="ovch"></div><p id="ovchp" class="rule"></p></div></div>
 </div>
 <div id="panel"><div class="in">
-  <div class="ctrl"><button id="go" class="primary">1. hullám indítása</button><button id="spd">1×</button><button id="pause"></button><button id="rst"><svg viewBox="0 0 20 20"><path d="M16.5 10a6.5 6.5 0 1 1-2-4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15.8 1.8v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="mnu"><svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+  <div class="ctrl"><button id="go" class="primary">1. hullám indítása</button><button id="rst" hidden></button></div>
 </div></div>
 <div id="cf" hidden><div class="card"><h2 id="cft"></h2><p id="cfp"></p><div class="two"><button id="cfno" class="ghost"></button><button id="cfyes" class="primary"></button></div></div></div>
 <section id="menu" class="screen">
@@ -441,7 +464,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
   <div class="mtop"><img class="memb" src="assets/emblem-t.svg" alt="">
   <h2 id="m-title" class="mtitle">Várvédők</h2>
   <p id="m-tag" class="mtag"></p></div>
-  <div class="mbtns"><button id="m-cont" class="primary big" hidden></button><button id="m-play" class="primary big"></button><button id="m-lex" class="big"></button><button id="m-set" class="big"></button></div>
+  <div class="mbtns"><button id="m-cont" class="primary big" hidden></button><button id="m-play" class="primary big"></button><button id="m-rst" class="big" hidden></button><button id="m-lex" class="big"></button><button id="m-set" class="big"></button></div>
   <p id="m-best" class="mbest"></p>
  </div>
 </section>

@@ -14,7 +14,7 @@ function tutTick(dt){if(!TUT)return;if(screen!=='game'||S.over||CUR!==0){if(S&&S
  document.querySelectorAll('.tut-hl').forEach(e=>e.classList.remove('tut-hl'));
  const hl=q=>{const e=$(q);if(e)e.classList.add('tut-hl')};
  if((TUT.step===1||TUT.step===2)&&picking)hl('.pick[data-k=archer]');
- if(TUT.step===3)hl('#go');
+ if(TUT.step===3)hl('.wvc');
  // továbblépés
  if(TUT.step===0&&picking)tutGo(1);
  else if(TUT.step===1&&S.towers.length>=1){TUT.from1=S.gold<M.price(TD.archer.cost);tutGo(TUT.from1?3:2)}
