@@ -231,10 +231,9 @@ function renderPanel(){const s=S.sel;let h='';
 // ha oldalt nincs hely, akkor alul lévő helynél fölfelé, fent lévőnél lefelé. Egy kis nyíl mutat a helyre.
 function placePop(){const c=$('#ctx'),s=S&&S.sel;c.style.left=c.style.top=c.style.bottom=c.style.width='';
  // a hullám-előnézet sávja a barlangoktól távolabbi oldalra kerül, hogy ne takarja a kijáratot
- if(!c.hidden&&c.classList.contains('bar')&&typeof PATHS!=='undefined'){const r=cv.getBoundingClientRect(),w=wrap.getBoundingClientRect(),caveR=PATHS.some(p=>p.P[0].y<1&&p.P[0].x>COLS/2),caveL=PATHS.some(p=>p.P[0].y<1&&p.P[0].x<=COLS/2);
-  c.style.top=(r.top-w.top+8)+'px';c.style.transform='none';c.style.maxWidth=(r.width*(caveR&&caveL?.9:.6))+'px';
-  if(caveR&&!caveL)c.style.left=(r.left-w.left+8)+'px';else if(caveL&&!caveR){c.style.left='';c.style.right=(w.right-r.right+8)+'px'}else{c.style.left='50%';c.style.transform='translateX(-50%)'}
-  if(caveR&&caveL)c.style.top=(r.top-w.top+r.height*.45)+'px';return}
+ // a hullám-előnézet a pálya alatti sávba kerül, így soha nem takar el semmit a pályán
+ if(!c.hidden&&c.classList.contains('bar')){const r=cv.getBoundingClientRect(),w=wrap.getBoundingClientRect();
+  c.style.top=(r.bottom-w.top+6)+'px';c.style.left='50%';c.style.right='';c.style.transform='translateX(-50%)';c.style.maxWidth=Math.min(r.width,w.width-16)+'px';return}
  c.style.right='';c.style.maxWidth='';c.style.transform='';c.classList.remove('side','wide');if(c.hidden||!c.classList.contains('pop')||!s)return;
  const x=s.t?s.t.x:s.x,y=s.t?s.t.y:s.y,r=cv.getBoundingClientRect(),w=wrap.getBoundingClientRect(),W=w.width,H=w.height,
   Z=ZM.z,sx=r.left-w.left+ZM.x+(x+.5)*T*Z,sy=r.top-w.top+ZM.y+(y+.55)*T*Z,gap=T*.62*Z,MG=6,tip=$('#ctx .tip')||c.appendChild(Object.assign(document.createElement('i'),{className:'tip'}));

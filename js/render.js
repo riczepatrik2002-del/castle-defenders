@@ -1,7 +1,7 @@
 // Várvédők – rajzolás (vászon, pálya, tornyok, ellenségek, effektek)
 const $=q=>document.querySelector(q);
 const cv=$('#cv'),cx=cv.getContext('2d'),wrap=$('#wrap');let T=40,DPR=1,bg=null;
-function fit(){if(typeof LV==="undefined"||!LV)return;const sp=document.getElementById('spells'),w=wrap.clientWidth-22,h=wrap.clientHeight-22-(sp&&!sp.hidden?66:0);T=Math.max(16,Math.floor(Math.min(w/COLS,h/ROWS)));DPR=Math.min(3,window.devicePixelRatio||1);cv.style.width=COLS*T+'px';cv.style.height=ROWS*T+'px';cv.width=COLS*T*DPR;cv.height=ROWS*T*DPR;bg=drawBg();if(sp){sp.style.bottom='auto';sp.style.top=Math.min(wrap.clientHeight-56,cv.offsetTop+ROWS*T+16)+'px'}if(typeof placePop==='function')placePop()}
+function fit(){if(typeof LV==="undefined"||!LV)return;const sp=document.getElementById('spells'),w=wrap.clientWidth-22,h=wrap.clientHeight-22-(sp&&!sp.hidden?66:0)-38;T=Math.max(16,Math.floor(Math.min(w/COLS,h/ROWS)));DPR=Math.min(3,window.devicePixelRatio||1);cv.style.width=COLS*T+'px';cv.style.height=ROWS*T+'px';cv.width=COLS*T*DPR;cv.height=ROWS*T*DPR;bg=drawBg();if(sp){sp.style.bottom='auto';sp.style.top=Math.min(wrap.clientHeight-56,cv.offsetTop+ROWS*T+50)+'px'}if(typeof placePop==='function')placePop()}
 const ro=new ResizeObserver(fit);ro.observe(wrap);
 
 function ell(g,x,y,rx,ry){g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()}
