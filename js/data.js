@@ -105,7 +105,7 @@ const SPELLS={meteor:{unlock:1,cd:60,col:'#d9532b'},freeze:{unlock:3,cd:75,col:'
 const HERO={unlock:2,hp:220,d:18,spd:2.5,col:'#7a2a8a',xp:[30,80,150,250]};
 // NEHÉZSÉG – ellenség életerő és kezdő arany szorzója
 // rw: drágakő-jutalom szorzója · rank: a térképen jelzett korona szintje
-const DIFF={easy:{hp:.75,gold:1.2,rw:.5,rank:1},normal:{hp:1,gold:1,rw:1,rank:2},hard:{hp:1.85,gold:.85,rw:2,rank:3}};
+const DIFF={easy:{hp:.75,gold:1.2,rw:.5,rank:1},normal:{hp:1.12,gold:1,rw:1,rank:2},hard:{hp:1.55,gold:.85,rw:2,rank:3}};
 const SPICON={
  meteor:'<svg viewBox="0 0 24 24"><path d="M3 3l9 9M7 2l7 7M2 7l7 7" stroke="#ffd08a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="5.5" fill="#fff"/><circle cx="14.5" cy="15" r="1.3" fill="#d9532b"/><circle cx="17.5" cy="18" r="1" fill="#d9532b"/></svg>',
  freeze:'<svg viewBox="0 0 24 24" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5" fill="none"/></svg>',
