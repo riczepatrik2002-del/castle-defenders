@@ -24,9 +24,9 @@ function loadLevel(i){
  const c=LV.castle;for(let x=c.x;x<c.x+c.w;x++)B[c.y][x]='c';
  LV.trees.forEach(([x,y])=>{if(!B[y][x])B[y][x]='t'});LV.rocks.forEach(([x,y])=>{if(!B[y][x])B[y][x]='r'});
  // Építési helyek: az út mellett, egymástól legalább egy mező távolságra, a legjobb lefedettségűek előre
- // a pályára tett gombok helye: varázslatok bal alul, vezérlők jobb szélen (ahol nincs hívókör) – ide nem kerül építési hely
+ // a pályára tett gombok helye: varázslatok bal alul, vezérlők mindig jobb alul (barlang sosincs lent) – ide nem kerül építési hely
  {const circ=PATHS.map(pa=>{const p=pa.P[0],q=pa.P[1]||p,l=Math.hypot(q.x-p.x,q.y-p.y)||1;return{x:Math.max(.75,Math.min(COLS-.75,Math.max(0,Math.min(COLS,p.x))+(q.x-p.x)/l*.9)),y:Math.max(.75,Math.min(ROWS-.75,Math.max(0,Math.min(ROWS,p.y))+(q.y-p.y)/l*.9))}});
-  const hh=4,c=[0,ROWS-hh,(ROWS-hh)/2];LV.hudY=c.find(t=>!circ.some(p=>p.x>COLS-2&&p.y>t-1&&p.y<t+hh+1))??0}
+  const hh=4,c=[0,ROWS-hh,(ROWS-hh)/2];LV.hudY=ROWS-hh}
  const hudCell=(x,y)=>(x===0&&y>=ROWS-5.5)||(x===COLS-1&&y+1>LV.hudY&&y<LV.hudY+4);
  SPOTS=[];{const cand=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){if(B[y][x]||hudCell(x,y))continue;{const C=LV.castle;if(y>=C.y-2&&x>=C.x&&x<C.x+C.w)continue}let n=0,near=9;for(const p of ROADPTS){const d=Math.hypot(p.x-x-.5,p.y-y-.5);if(d<=2.6)n++;if(d<near)near=d}if(near<=1.8&&n>=6)cand.push({x,y,n})}
   cand.sort((a,b)=>b.n-a.n||a.y-b.y||a.x-b.x);const max=LV.spots||Math.round(11+MAXW*.4);
