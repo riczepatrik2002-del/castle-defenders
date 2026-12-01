@@ -3,7 +3,7 @@ const STAR='<svg class="st" viewBox="0 0 20 20"><path d="M10 1.6l2.5 5.4 5.9.7-4
 const starsHTML=n=>[0,1,2].map(i=>STAR.replace('F',i<n?'#ffd54a':'#0000004d')).join('');
 const LOCK='<svg viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="9" rx="2" fill="#3d4042"/><path d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9" fill="none" stroke="#3d4042" stroke-width="2.2"/></svg>';
 
-function levelUnlocked(i){return i<LEVELS.length&&(i===0||levelSave(LEVELS[i-1].id).cleared)}
+function levelUnlocked(i){return i<LEVELS.length&&(i===0||levelSave(LEVELS[i-1].id).cleared||levelSave(LEVELS[i].id).cleared)}
 function totalStars(){return LEVELS.reduce((a,l)=>a+(levelSave(l.id).stars||0),0)}
 function currentNode(){for(let i=0;i<LEVELS.length;i++)if(levelUnlocked(i)&&!levelSave(LEVELS[i].id).cleared)return i;return -1}
 function starsFor(lives,max){return lives>=Math.ceil(max*.9)?3:lives>=Math.ceil(max*.5)?2:1}

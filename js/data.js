@@ -94,10 +94,10 @@ const TICON={
 // SKILL TREE – csillagokért vásárolható tartós fejlesztések
 //  br: ág (tow tornyok, eco gazdaság, spl varázslat és hős) · max: szintek száma · cost: csillag/szint
 const SKILLS=[
- {id:'t1',br:'tow',max:3,cost:1},{id:'t2',br:'tow',max:3,cost:1},{id:'t3',br:'tow',max:2,cost:2},{id:'t4',br:'tow',max:2,cost:2},
- {id:'e1',br:'eco',max:3,cost:1},{id:'e2',br:'eco',max:2,cost:2},{id:'e3',br:'eco',max:2,cost:1},{id:'e4',br:'eco',max:3,cost:1},
+ {id:'t1',br:'tow',max:3,cost:1},{id:'t2',br:'tow',max:3,cost:1},{id:'t3',br:'tow',max:2,cost:3},{id:'t4',br:'tow',max:2,cost:3},
+ {id:'e1',br:'eco',max:3,cost:1},{id:'e2',br:'eco',max:2,cost:3},{id:'e3',br:'eco',max:2,cost:1},{id:'e4',br:'eco',max:3,cost:1},
  {id:'a1',br:'army',max:3,cost:1},{id:'a2',br:'army',max:3,cost:1},{id:'a3',br:'army',max:3,cost:1},
- {id:'s1',br:'abl',max:5,cost:1},{id:'s3',br:'abl',max:5,cost:1},{id:'s5',br:'abl',max:2,cost:2}
+ {id:'s1',br:'abl',max:5,cost:1},{id:'s3',br:'abl',max:5,cost:1},{id:'s5',br:'abl',max:2,cost:3}
 ];
 // VARÁZSLATOK – unlock: ettől a pályától (0 = 1. pálya) · cd: töltési idő (mp)
 const SPELLS={meteor:{unlock:1,cd:60,col:'#d9532b'},freeze:{unlock:3,cd:75,col:'#4aa8d8'},boost:{unlock:5,cd:90,col:'#d9a52b'}};
@@ -117,9 +117,9 @@ const SPICON={
 // ugyanazon vagy könnyebb nehézségen megismételt pálya csak 50%-ot ad. Vereségnél kis vigaszjutalom.
 // FEJLŐDÉSI PLAFONOK – a pályán elérhető legmagasabb toronyszint (0-tól: 1 = 2. szint, 2 = 3. szint, 3 = ágak)
 // és a kovácsműhely szintplafonja a teljesített pályák száma szerint
-const TOWER_CAP=i=>i<2?1:i<5?2:3, TOWER_CAP_AT=[2,5];
-const FORGE_CAP=c=>c<4?1:c<7?2:3, FORGE_CAP_AT=[4,7];
-const GEMS={base:i=>20+5*i,star:5,repeat:.5,consol:w=>Math.floor(w/3)};
+const TOWER_CAP=i=>i<2?1:i<7?2:3, TOWER_CAP_AT=[2,7];
+const FORGE_CAP=c=>c<6?1:c<12?2:3, FORGE_CAP_AT=[6,12];
+const GEMS={base:i=>15+2*i,star:5,repeat:.5,consol:w=>Math.floor(w/3)};
 // KOVÁCSMŰHELY – drágakőért vásárolható tartós fejlesztések (cost: szintenkénti ár)
 // KOVÁCSMŰHELY – toronyonként 3 saját tulajdonság (f_<torony>_<0-2>), plusz a hős felszerelése
 // st: a tulajdonság fajtája (szöveg és hatás) · v: hatás szintenként
