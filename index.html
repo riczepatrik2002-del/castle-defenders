@@ -338,7 +338,7 @@ button:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 1px 0 
 .shimg{width:42px;height:42px;display:block;filter:drop-shadow(0 2px 2px #0007)}
 .skrow:has(.shimg){grid-template-columns:auto minmax(0,1fr) auto}
 /* === Kezdőképernyő festett háttérrel === */
-#menu{background:#1a1030 url(assets/ui/menu_bg.jpg) center 70%/cover no-repeat;place-items:stretch;padding:0}
+#menu{background:#1a1030 url(assets/ui/menu_main.jpg) center/cover no-repeat;place-items:stretch;padding:0}
 #menu::before{content:"";position:absolute;inset:0;background:linear-gradient(#1a0f2e99,#0000 30%,#0000 55%,#0d0818b3);pointer-events:none}
 #menu .mwrap{position:relative;max-width:420px;margin:0 auto;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:0;padding:max(4vh,18px) 18px calc(4vh + env(safe-area-inset-bottom))}
 .mtop{display:grid;justify-items:center}
