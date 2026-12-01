@@ -109,7 +109,7 @@ const SPELLS={meteor:{unlock:1,cd:60,col:'#d9532b'},freeze:{unlock:3,cd:75,col:'
 // Hős rangok: XP (pályák teljesítéséért), 10 rang, rangonként +6% élet és sebzés
 const HXP=[0,80,200,380,620,920,1280,1700,2200,2800],HAB={strike:2,aura:5,storm:8};
 const heroXpFor=(i,win,dk,rep)=>Math.round((40+10*i)*(win?1:.15)*({easy:.7,normal:1,hard:1.5}[dk]||1)*(rep?.5:1));
-const HERO={unlock:2,hp:220,d:18,spd:2.5,col:'#7a2a8a',xp:[30,80,150,250]};
+const HERO={unlock:2,hp:220,d:18,spd:2.5,col:'#7a2a8a',xp:[60,160,300,500]};
 // NEHÉZSÉG – ellenség életerő és kezdő arany szorzója
 // rw: drágakő-jutalom szorzója · rank: a térképen jelzett korona szintje
 const DIFF={easy:{hp:.75,gold:1.2,rw:.5,rank:1},normal:{hp:1.12,gold:1,rw:1,rank:2},hard:{hp:1.55,gold:.85,rw:2,rank:3}};

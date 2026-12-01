@@ -408,7 +408,7 @@ function bossTick(e,E,dt){e.ab=(e.ab??(E.abT||6)*.6)-dt;if(e.ab>0||e.under>0||e.
  else if(e.k==='colossus'){let best=null,bd=9;for(const t of S.towers){const d=Math.hypot(t.x+.5-e.x,t.y+.5-e.y);if(d<bd&&!(t.frz>0)){bd=d;best=t}}
   if(best&&bd<3.5){best.frz=3.5;puff(best.x+.5,best.y+.3,'#dff6ff',14,1.6,.07,.6);S.fx.push({x:best.x+.5,y:best.y-.3,txt:L.bossA.colossus,col:'#9fe0ff',t:0,life:1.4});sfx('freeze')}}
  else if(e.k==='treant'){if(e.hp<e.max){e.hp=Math.min(e.max,e.hp+e.max*.08);S.fx.push({ring:1,col:'#7dff9a',x:e.x,y:e.y,r:1,t:0,life:.6});S.fx.push({x:e.x,y:e.y-.6,txt:L.bossA.treant,col:'#7dff9a',t:0,life:1.2});for(let i=0;i<10;i++)puff(e.x,e.y,'#9dff7a',1,1.2,.05,.6,-.6)}}}
-function bossDeath(e){shake(.8,.5);for(let i=0;i<40;i++)puff(e.x,e.y,['#ffd65a','#ff8a2a','#fff3c4'][i%3],1,3.2,.09,.9);S.fx.push({ring:1,col:'#ffd65a',x:e.x,y:e.y,r:2.6,t:0,life:.7});S.fx.push({x:e.x,y:e.y-.8,txt:L.bossDown,col:'#ffd65a',t:0,life:2,big:1});sfx('win');buzz(80)}
+function bossDeath(e){for(let i=0;i<40;i++)puff(e.x,e.y,['#ffd65a','#ff8a2a','#fff3c4'][i%3],1,3.2,.09,.9);S.fx.push({ring:1,col:'#ffd65a',x:e.x,y:e.y,r:2.6,t:0,life:.7});S.fx.push({x:e.x,y:e.y-.8,txt:L.bossDown,col:'#ffd65a',t:0,life:2,big:1});sfx('win');buzz(80)}
 
 // képek előtöltése a háttérben, hogy a térkép és a hős menü azonnal megjelenjen
 setTimeout(()=>{for(const u of['assets/ui/worldmap.jpg','assets/ui/hero_bg.jpg','assets/units/hr'+heroRank()+'.png','assets/units/hr'+Math.min(9,heroRank()+1)+'.png'])new Image().src=u},1200);
