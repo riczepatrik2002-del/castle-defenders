@@ -14,11 +14,12 @@ function renderMap(){
  const cur=currentNode();
  const html=MAP_NODES.map((n,i)=>{
   const lv=LEVELS[i],ok=levelUnlocked(i),st=lv?levelSave(lv.id).stars||0:0;
-  const cls='node'+(ok?'':' locked')+(lv?'':' soon')+(i===cur?' cur':'');
+  const rk=lv?levelSave(lv.id).rank||0:0,md=ok&&lv?['md-p','md-b','md-s','md-g'][rk]:'';
+  const cls='node'+(ok?'':' locked')+(lv?'':' soon')+(i===cur?' cur':'')+(md?' md '+md:'');
   const label=lv?L.lvn(i+1,L.lv[lv.id]):L.csoon;
-  return `<button class="${cls}" data-i="${i}" style="left:${n.x/MAP_W*100}%;top:${n.y/MAP_H*100}%" aria-label="${label.replace(/"/g,'&quot;')}">${ok?i+1:LOCK}</button>`+
-   (lv&&ok?`<div class="nst" style="left:${n.x/MAP_W*100}%;top:${(n.y+36)/MAP_H*100}%">${starsHTML(st)}</div>`:'')+
-   (lv&&levelSave(lv.id).rank?`<div class="crown" style="left:${(n.x+32)/MAP_W*100}%;top:${(n.y-30)/MAP_H*100}%;--cc:${CROWN[levelSave(lv.id).rank]}" title="${L.diffs[['','easy','normal','hard'][levelSave(lv.id).rank]]}"></div>`:'');
+  return `<button class="${cls}" data-i="${i}" style="left:${n.x/MAP_W*100}%;top:${n.y/MAP_H*100}%" aria-label="${label.replace(/"/g,'&quot;')}"${rk?` title="${L.diffs[['','easy','normal','hard'][rk]]}"`:''}>${ok?i+1:LOCK}</button>`+
+   (lv&&ok&&(st||rk)?`<div class="nst" style="left:${n.x/MAP_W*100}%;top:${(n.y+(rk?44:36))/MAP_H*100}%">${starsHTML(st)}</div>`:'');
+
  }).join('');
  $('#mapin').innerHTML=mapSVG()+html;
  txt('#map-title',L.map);$('#map-back').setAttribute('aria-label',L.back);

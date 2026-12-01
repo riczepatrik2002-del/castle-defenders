@@ -416,7 +416,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 #mapscroll{overflow:auto;overscroll-behavior:contain}
 #mapin{width:175vw;max-width:none;margin:0}
 #mapscroll{touch-action:pan-x pan-y}
-.node{width:50px;height:50px;font-size:19px}.node svg{width:18px;height:18px}
+.node{width:50px;height:50px;font-size:19px;--d:50px}.node svg{width:18px;height:18px}
 /* győzelem / vereség animáció */
 #ov.win .card{animation:ovin .45s cubic-bezier(.2,1.4,.4,1)}#ov.lose .card{animation:ovlose .5s ease-out}
 #ov.win #ovt{animation:ovt 1s ease-out}#ov.lose #ovt{color:#ffb3a3}
@@ -502,6 +502,16 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 #menu .mstage .mbest{left:29.6%;width:41.4%;top:91.75%;height:3.65%;gap:4cqw;font:900 5cqw/1 Cinzel,serif;color:#fff0c4;text-shadow:0 .3cqw 0 #000b}
 #menu .mstage .mbest span{display:inline-flex;align-items:center;gap:1.6cqw}
 #menu .mstage .mbest svg,.mstage .mbest .gem{width:6.4cqw;height:6.4cqw}
+
+/* Térkép: festett érmek, a korona színe a teljesített nehézség (bronz=könnyű, ezüst=normál, arany=nehéz) */
+.node{--d:58px}
+.node.md{background:none!important;border:0!important;box-shadow:none!important;isolation:isolate;color:#3a2208;font:900 calc(var(--d)*.46)/1 Cinzel,serif;text-shadow:0 1px 0 #fff3c4aa,0 -1px 0 #7a4a1088;padding-bottom:calc(var(--d)*.04)}
+.node.md::before{content:"";position:absolute;z-index:-1;background:var(--mi) 0 0/100% 100% no-repeat;filter:drop-shadow(0 3px 4px #000a);pointer-events:none}
+.md-p::before{--mi:url(assets/ui/md_plain.png);inset:-1px}
+.md-b::before{--mi:url(assets/ui/md_bronze.png);left:calc(var(--d)*-.036);top:0;width:calc(var(--d)*1.084);height:calc(var(--d)*.988)}
+.md-s::before{--mi:url(assets/ui/md_silver.png);left:calc(var(--d)*-.084);top:0;width:calc(var(--d)*1.181);height:calc(var(--d)*1.06)}
+.md-g::before{--mi:url(assets/ui/md_gold.png);left:calc(var(--d)*-.102);top:calc(var(--d)*-.018);width:calc(var(--d)*1.217);height:calc(var(--d)*1.078)}
+.node.md.cur::after{inset:-7px}
 </style>
 </head>
 <body>
