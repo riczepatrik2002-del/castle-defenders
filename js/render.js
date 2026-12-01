@@ -191,7 +191,7 @@ function drawEnemySprite(e,d,g,U,now,X,Y,Y0,r,im){const k=e.k,box=r*(EBOX[k]||3.
  const rot=d.fly||still?0:Math.sin((e.d||0)*9)*.07,sy=d.fly?1+Math.sin(now/90+(e.d||0)*7)*.07:1+(still?0:Math.abs(Math.sin((e.d||0)*9))*.05-.025),
   bottom=d.fly?Y+box*.45:Y0+r*.9-(Y0-Y),flip=k==='wolf'||k==='thief'?(e.vx>.2?-1:1):1;
  const lb=e.sw>0&&e.block?Math.sin((1-e.sw/.3)*Math.PI):0,lx=lb?(e.block.x-e.x):0,ly=lb?(e.block.y-e.y):0,lL=Math.hypot(lx,ly)||1;
- g.save();g.translate(X+lx/lL*lb*T*.13,bottom+ly/lL*lb*T*.13);g.rotate(rot+lb*.18*(lx<0?-1:1));g.scale(flip,sy);
+ const hk=e.hf>0?e.hf/.12:0,rcx=hk&&e.rc?-(e.vx||0)*e.rc*T*hk:0,rcy=hk&&e.rc?-(e.vy||0)*e.rc*T*hk:0;g.save();g.translate(X+lx/lL*lb*T*.13+rcx,bottom+ly/lL*lb*T*.13+rcy);g.rotate(rot+lb*.18*(lx<0?-1:1));g.scale(flip*(1+.1*hk),sy*(1-.08*hk));
  g.drawImage(im,-box/2,-box,box,box);
  if(e.frz>0){g.globalAlpha*=.55;g.drawImage(im.ice,-box/2,-box,box,box)}
  if(e.hf>0){g.globalAlpha=Math.min(1,e.hf*7)*.8*(e._fa??1);g.drawImage(im.white,-box/2,-box,box,box)}
@@ -266,6 +266,7 @@ function draw(now){const zz0=typeof ZM!=='undefined'?ZM:{z:1,x:0,y:0},sk=S&&S.sh
  if(S.storm>0){const a=Math.min(1,S.storm)*.28;cx.fillStyle=`rgba(214,170,100,${a})`;cx.fillRect(0,0,COLS*T,ROWS*T);cx.strokeStyle=`rgba(255,230,180,${a*1.6})`;cx.lineWidth=1.5;for(let i=0;i<30;i++){const y=((i*37+now/4)%(ROWS*T)),x=((i*91+now/2)%(COLS*T+80))-40;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+40,y+6);cx.stroke()}}
  tutDraw(now);
  drawWeather(now);
+ if(S.flash>0){cx.fillStyle=`rgba(255,246,214,${Math.min(.55,S.flash*1.6)})`;cx.fillRect(0,0,COLS*T,ROWS*T)}
  for(const f of S.fx)if(f.meteor)drawMeteor(f);
  for(const f of S.fx){if(f.meteor)continue;const a=Math.max(0,1-f.t/f.life);cx.globalAlpha=a;
   if(f.bolt){cx.lineCap='round';cx.globalAlpha=a*.35;cx.strokeStyle=f.col||'#bfe9ff';cx.lineWidth=T*.22;cx.beginPath();f.bolt.forEach((p,i)=>i?cx.lineTo(p.x*T,p.y*T):cx.moveTo(p.x*T,p.y*T));cx.stroke();cx.globalAlpha=a;cx.strokeStyle=f.col||'#bfe9ff';cx.lineWidth=Math.max(2,T*.06)*a+1;cx.lineJoin='round';cx.beginPath();f.bolt.forEach((p,i)=>i?cx.lineTo(p.x*T,p.y*T):cx.moveTo(p.x*T,p.y*T));cx.stroke();cx.strokeStyle='#fff';cx.lineWidth=1;cx.stroke()}

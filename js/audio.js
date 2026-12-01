@@ -42,17 +42,24 @@ const SFX={
  lightning:()=>{noise(.18,{vol:.24,freq:5000,type:'highpass',q:.7});tone(1400,.1,{type:'sawtooth',vol:.05,slide:.3})},
  ballista:()=>{tone(180,.12,{type:'triangle',vol:.25,slide:.6});noise(.08,{vol:.15,freq:1500})},
  hit:()=>noise(.04,{vol:.07,freq:1800,type:'bandpass',q:3}),
- pop:()=>tone(520,.12,{type:'triangle',vol:.12,slide:.4}),
+ thud:()=>{noise(.05,{vol:.12,freq:700,type:'bandpass',q:2});tone(140+Math.random()*40,.06,{type:'sine',vol:.1,slide:.6})},
+ thunk:()=>{noise(.08,{vol:.2,freq:500,type:'bandpass',q:2});tone(95,.12,{type:'sine',vol:.18,slide:.5})},
+ zap:()=>{tone(1200+Math.random()*300,.09,{type:'sine',vol:.06,slide:1.8});noise(.06,{vol:.05,freq:6000,type:'highpass'})},
+ crit:()=>{tone(1900,.18,{type:'triangle',vol:.1,slide:.92});tone(2850,.12,{type:'sine',vol:.06,at:.02});noise(.12,{vol:.25,freq:1100,slide:.4})},
+ bossdie:()=>{noise(1.1,{vol:.4,freq:900,slide:.12});tone(90,1,{type:'sawtooth',vol:.14,slide:.35});[392,494,587,784].forEach((f,i)=>tone(f,.5,{type:'triangle',vol:.1,at:.55+i*.13}));tone(784,.9,{type:'triangle',vol:.08,at:1.1})},
+ rank:()=>{[523,659,784,1047,1319].forEach((f,i)=>tone(f,.22,{type:'triangle',vol:.1,at:i*.09}));tone(1047,.8,{type:'sine',vol:.08,at:.5});noise(.6,{vol:.06,freq:7000,type:'highpass',at:.45})},
+ drum:()=>{tone(70,.25,{type:'sine',vol:.35,slide:.6});noise(.15,{vol:.15,freq:300})},
+ pop:()=>tone(440+Math.random()*180,.12,{type:'triangle',vol:.12,slide:.4}),
  coin:()=>{tone(1320,.07,{vol:.04});tone(1760,.11,{vol:.04,at:.06})},
  build:()=>{noise(.07,{vol:.25,freq:600,type:'bandpass',q:4});noise(.07,{vol:.2,freq:480,type:'bandpass',q:4,at:.09})},
  up:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.15,{type:'triangle',vol:.12,at:i*.06})),
  sell:()=>[784,523].forEach((f,i)=>tone(f,.12,{type:'triangle',vol:.1,at:i*.07})),
  hurt:()=>{tone(160,.3,{type:'sawtooth',vol:.16,slide:.5});noise(.2,{vol:.2,freq:400})},
  horn:()=>{tone(220,.5,{type:'sawtooth',vol:.07,attack:.05});tone(330,.5,{type:'sawtooth',vol:.05,attack:.05,at:.05})},
- boss:()=>[110,104,98].forEach((f,i)=>tone(f,.6,{type:'sawtooth',vol:.12,at:i*.35,attack:.05})),
- win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.25,{vol:.07,at:i*.12})),
- lose:()=>[392,349,311,262].forEach((f,i)=>tone(f,.4,{type:'triangle',vol:.12,at:i*.22})),
- click:()=>tone(900,.03,{type:'sine',vol:.05}),
+ boss:()=>{[0,.18,.36,.9].forEach(a=>{tone(65,.3,{type:'sine',vol:.4,slide:.6,at:a});noise(.18,{vol:.18,freq:280,at:a})});[110,104,98].forEach((f,i)=>tone(f,.7,{type:'sawtooth',vol:.12,at:.4+i*.35,attack:.05}));tone(55,1.4,{type:'sawtooth',vol:.08,at:.4,attack:.2})},
+ win:()=>{[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.25,{vol:.07,at:i*.12}));[0,.36,.6].forEach(a=>tone(80,.2,{type:'sine',vol:.3,slide:.6,at:a}));[523,659,784].forEach(f=>tone(f,1,{type:'triangle',vol:.07,at:.75,attack:.02}))},
+ lose:()=>{[392,349,311,262].forEach((f,i)=>tone(f,.4,{type:'triangle',vol:.12,at:i*.22}));tone(65,1.2,{type:'sine',vol:.3,slide:.5,at:.9});noise(.8,{vol:.12,freq:400,slide:.3,at:.9})},
+ click:()=>{noise(.035,{vol:.12,freq:1400,type:'bandpass',q:3});tone(620,.05,{type:'triangle',vol:.05,slide:.7})},
  meteor:()=>noise(.7,{vol:.22,freq:3000,slide:.1}),
  freeze:()=>[1568,2093,2637].forEach((f,i)=>tone(f,.4,{type:'sine',vol:.06,at:i*.05})),
  boost:()=>{tone(294,.7,{type:'sawtooth',vol:.07,attack:.08});tone(440,.7,{type:'sawtooth',vol:.05,attack:.08,at:.15})},
@@ -60,7 +67,7 @@ const SFX={
  swing:()=>noise(.15,{vol:.12,freq:1200,type:'bandpass',slide:2})
 };
 // Ugyanaz a hang ennél sűrűbben nem szólhat (2× sebességnél sem lesz hangzavar)
-const SFX_GAP={clash:.08,archer:.07,mage:.07,hit:.06,pop:.06,coin:.09,cannon:.1,lightning:.09,ballista:.09,boom:.09,build:.05};
+const SFX_GAP={thud:.05,thunk:.08,zap:.06,crit:.1,drum:.1,clash:.08,archer:.07,mage:.07,hit:.06,pop:.06,coin:.09,cannon:.1,lightning:.09,ballista:.09,boom:.09,build:.05};
 const sfxLast={};
 function sfx(n){if(!AC||AC.state!=='running'||!(SAVE.settings.sfx>0))return;const t=AC.currentTime;if(sfxLast[n]&&t-sfxLast[n]<(SFX_GAP[n]||.03))return;sfxLast[n]=t;try{SFX[n]()}catch(e){}}
 
