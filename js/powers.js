@@ -31,7 +31,7 @@ const M={
  heroHp:()=>1+.15*SH('h_armor'),heroDmg:()=>1+.15*SH('h_sword'),heroSpd:()=>1+.15*SH('h_boots'),heroResp:()=>12-2*SH('h_boots'),
  loot:n=>n
 };
-const range=t=>stat(t).r*M.rng(t);
+const range=t=>stat(t).r*M.rng(t)*(S&&S.storm>0?.7:1);
 
 function renderSkills(){
  txt('#sk-title',L.skills);txt('#sk-pts',L.ptsL(freeStars()));txt('#sk-reset',L.resetSk);$('#sk-back').setAttribute('aria-label',L.back);
@@ -76,7 +76,7 @@ function updatePowers(dt){
  if(!S.ch){const n=M.charges();S.ch={meteor:n,freeze:n,boost:n}}
  for(const k in S.cd)if(S.cd[k]>0){S.cd[k]-=dt;if(S.cd[k]<=0){S.cd[k]=0;S.ch[k]=Math.min(M.charges(),S.ch[k]+1);if(S.ch[k]<M.charges())S.cd[k]=cdOf(k)}}
  if(S.boostT>0)S.boostT-=dt;
- for(const f of S.fx)if(f.meteor&&!f.hit&&f.t>=f.life*.85){f.hit=1;for(const e of S.enemies)if(!e.gone&&Math.hypot(e.x-f.x,e.y-f.y)<=1.3)hit(e,f.dmg,'spell');S.fx.push({ring:1,col:'#ff8a2a',x:f.x,y:f.y,r:1.3,t:0,life:.45});blastFx(f.x,f.y,1.3);puff(f.x,f.y,'#5a2f1e',8,2,.1,.6);sfx('boom')}
+ for(const f of S.fx)if(f.meteor&&!f.hit&&f.t>=f.life*.85){f.hit=1;for(const e of S.enemies)if(!e.gone&&Math.hypot(e.x-f.x,e.y-f.y)<=1.3)hit(e,f.dmg,'spell');S.fx.push({ring:1,col:'#ff8a2a',x:f.x,y:f.y,r:1.3,t:0,life:.45});shake(.45,.25);blastFx(f.x,f.y,1.3);puff(f.x,f.y,'#5a2f1e',8,2,.1,.6);sfx('boom')}
  if(S.hero)updateHero(dt)}
 
 // ---------- Hős ----------
