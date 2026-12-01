@@ -1,4 +1,5 @@
 // Várvédők – pályaválasztó térkép, csillagok, pályakártya
+const CROWNICON='<svg viewBox="0 0 24 18"><path d="M2 16h20l1-11-6 5-5-9-5 9-6-5z" fill="#ffd54a" stroke="#5a3b12" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="11" r="2" fill="#e0303c"/></svg>';
 const STAR='<svg class="st" viewBox="0 0 20 20"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.9L10 14.7l-5.2 2.9 1.2-5.9-4.4-4 5.9-.7z" fill="F" stroke="#5a3b12" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const starsHTML=n=>[0,1,2].map(i=>STAR.replace('F',i<n?'#ffd54a':'#0000004d')).join('');
 const LOCK='<svg viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="9" rx="2" fill="#3d4042"/><path d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9" fill="none" stroke="#3d4042" stroke-width="2.2"/></svg>';
@@ -24,6 +25,7 @@ function renderMap(){
  $('#mapin').innerHTML=mapSVG()+html;
  txt('#map-title',L.map);$('#map-back').setAttribute('aria-label',L.back);
  $('#map-sk').setAttribute('aria-label',L.skills);$('#map-sk').title=L.skills;const fs=freeStars();$('#map-sk').dataset.n=fs>0?fs:'';
+ {const gc=LEVELS.filter(l=>(levelSave(l.id).rank||0)>=3).length;$('#map-crowns').innerHTML=CROWNICON+`<span>${gc}/${LEVELS.length}</span>`;$('#map-crowns').title=L.crowns}
  $('#map-stars').innerHTML=STAR.replace('F','#ffd54a')+`<span>${totalStars()}/${LEVELS.length*3}</span>`;$('#map-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;
  txt('#mb-sk',L.skills);txt('#mb-sh',L.shop);txt('#mb-lex',L.lex);txt('#mb-hr',L.hro.title);
 }
@@ -52,8 +54,9 @@ $('#mapin').addEventListener('click',e=>{const b=e.target.closest('.node');if(b)
 $('#lvc-no').addEventListener('click',()=>{$('#lvc').hidden=true});
 $('#lvc-go').addEventListener('click',()=>{const i=lvcIndex;$('#lvc').hidden=true;if(i<0)return;
  if(inGame())ask(L.cfT,L.cfP,L.yes,()=>startGame(i));else startGame(i)});
-function renderDiff(){txt('#lvc-dl',L.diffL);$('#lvc-dseg').innerHTML=['easy','normal','hard'].map(k=>`<button data-d="${k}" aria-pressed="${diff()===k}">${L.diffs[k]}</button>`).join('');$('#lvc-rw').innerHTML=GEMICON+' '+L.rewardL(String(DIFF[diff()].rw).replace('.',L.dec))}
-$('#lvc-dseg').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;SAVE.settings.diff=b.dataset.d;persist();renderDiff()});
+const hardOpen=i=>{const lv=LEVELS[i];return !!lv&&(levelSave(lv.id).rank||0)>=2};
+function renderDiff(){const ho=hardOpen(lvcIndex);if(!ho&&diff()==='hard'){SAVE.settings.diff='normal';persist()}txt('#lvc-dl',L.diffL);$('#lvc-dseg').innerHTML=['easy','normal','hard'].map(k=>`<button data-d="${k}" aria-pressed="${diff()===k}" ${k==='hard'&&!ho?'disabled':''}>${k==='hard'&&!ho?'🔒 ':''}${L.diffs[k]}</button>`).join('');$('#lvc-hl').hidden=ho;txt('#lvc-hl',L.hardLock);$('#lvc-rw').innerHTML=GEMICON+' '+L.rewardL(String(DIFF[diff()].rw).replace('.',L.dec))}
+$('#lvc-dseg').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;SAVE.settings.diff=b.dataset.d;persist();renderDiff()});
 $('#map-sk').addEventListener('click',()=>openSkills('map'));
 $('#map-sh').addEventListener('click',()=>openShop('map'));
 $('#map-hr').addEventListener('click',()=>openHero('map'));

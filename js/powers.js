@@ -127,7 +127,7 @@ function introPowers(){
 function awardGems(win){const D=DIFF[diff()],ls=levelSave(LV.id);
  if(!win){const n=GEMS.consol(S.wave);SAVE.gems+=n;return{n,lose:true}}
  const base=GEMS.base(CUR),st=S.stars*GEMS.star,rep=(ls.rank||0)>=D.rank,n=Math.round((base+st)*D.rw*(rep?GEMS.repeat:1));
- SAVE.gems+=n;ls.rank=Math.max(ls.rank||0,D.rank);return{n,base,st,m:D.rw,rep}}
+ SAVE.gems+=n;S.crownB=0;if(D.rank===3&&(ls.rank||0)<3){S.crownB=20;SAVE.gems+=20;SAVE.heroXp=(SAVE.heroXp||0)+60}ls.rank=Math.max(ls.rank||0,D.rank);return{n,base,st,m:D.rw,rep}}
 const shopPrice=it=>it.cost[SH(it.id)];
 function shopName(it){return it.grp==='tow'?L.fst[it.st][0]:L.shopI[it.id][0]}
 function shopDesc(it){return it.grp==='tow'?L.fst[it.st][1](it.st==='chain'?it.v:Math.round(it.v*100)):L.shopI[it.id][1]}
