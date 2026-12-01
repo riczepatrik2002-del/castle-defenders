@@ -262,7 +262,9 @@ function refresh(){updWaves();const k=[S.gold,S.lives,S.wave,S.running,S.over,ca
  document.querySelectorAll('[data-cost]').forEach(b=>b.disabled=S.gold<+b.dataset.cost||S.over||S.paused);
  document.querySelectorAll('#ctx [data-act=sell],#ctx [data-act=mode]').forEach(b=>b.disabled=S.paused);if(S.paused)go.disabled=true;$('#ctx').classList.toggle('locked',!!S.paused)}
 
-function boardTap(ev){if(S.over)return;if(S.aim){if(S.paused)return;const rr=cv.getBoundingClientRect();return castAt((ev.clientX-rr.left-ZM.x)/(T*ZM.z),(ev.clientY-rr.top-ZM.y)/(T*ZM.z))}const r=cv.getBoundingClientRect(),x=Math.floor((ev.clientX-r.left-ZM.x)/(T*ZM.z)),y=Math.floor((ev.clientY-r.top-ZM.y)/(T*ZM.z));if(x<0||y<0||x>=COLS||y>=ROWS)return;
+function boardTap(ev){if(S.over)return;if(S.aim){if(S.paused)return;const rr=cv.getBoundingClientRect();return castAt((ev.clientX-rr.left-ZM.x)/(T*ZM.z),(ev.clientY-rr.top-ZM.y)/(T*ZM.z))}const r=cv.getBoundingClientRect(),x=Math.floor((ev.clientX-r.left-ZM.x)/(T*ZM.z)),fy=(ev.clientY-r.top-ZM.y)/(T*ZM.z);let y=Math.floor(fy);if(x<0||y<0||x>=COLS||y>=ROWS)return;
+ // egy hely/torony alatti mező felső harmadára koppintás is a helyet választja (kis ujjhiba-tűrés)
+ if(!spotAt(x,y)&&y>0&&fy-y<.33&&spotAt(x,y-1))y--;
  const t=S.towers.find(t=>t.x==x&&t.y==y)||(!spotAt(x,y)&&S.towers.find(t=>t.x==x&&t.y==y+1));
  if(t)S.sel=S.sel&&S.sel.t==t?null:{t};else if(spotAt(x,y)){S.sel=S.sel&&!S.sel.t&&S.sel.x==x&&S.sel.y==y?null:{x,y};if(S.sel){S.fx.push({ring:1,col:'#ffd65a',x:x+.5,y:y+.58,r:.6,t:0,life:.3});puff(x+.5,y+.55,'#ffe7a0',6,1,.04,.35,-.5)}}else S.sel=null;renderPanel()}
 $('#ctx').addEventListener('click',ev=>{const b=ev.target.closest('button[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,s=S.sel;

@@ -60,6 +60,8 @@ function drawBg(){const Q=DPR*BGQ,b=document.createElement('canvas');b.width=Mat
  else for(const pa of PATHS){const s=pa.P[0],side=s.x<0||s.x>COLS,ex=(s.x<0?0:s.x>COLS?COLS:s.x)*T,ey=(s.y<0?0:s.y)*T,w=side?.42:.62,h=side?.62:.42;
   g.fillStyle=W=='snow'?'#7f8c96':W=='desert'?'#9a6f42':'#3d3a36';ell(g,ex,ey,T*w,T*h);g.fillStyle='#1c1a1f';ell(g,ex,ey,T*w*.72,T*h*.72)}
  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const c=B[y][x],X=(x+.5)*T,Y=(y+.5)*T;
+  // közvetlenül egy építési hely alatt nagy fa helyett kis bokor, hogy ne olvadjon bele a toronyba
+  if(c=='t'&&spotAt(x,y-1)){const im=decoImg(W,'x',x,y);if(im){const box=T*.62;g.fillStyle='#00000026';ell(g,X+T*.03,Y+T*.32,T*.24,T*.08);g.drawImage(im,X-box/2,Y+T*.42-box,box,box);continue}}
   if((c=='t'||c=='r')&&decoImg(W,c,x,y)){const im=decoImg(W,c,x,y),big=c=='t',box=T*(big?1.35:1.05);g.fillStyle='#0000002e';ell(g,X+T*.04,Y+T*.36,T*(big?.42:.36),T*.12);g.drawImage(im,X-box/2,Y+T*.46-box,box,box);continue}
   if(c=='t'){g.fillStyle='#0003';ell(g,X,Y+T*.3,T*.36,T*.12);
    if(W=='desert'){g.fillStyle='#3f7a35';const k=(a,b,w,h)=>{g.beginPath();g.roundRect?g.roundRect(X+a*T,Y+b*T,w*T,h*T,w*T/2):g.rect(X+a*T,Y+b*T,w*T,h*T);g.fill()};k(-.09,-.36,.18,.66);k(-.3,-.16,.14,.3);k(.16,-.26,.14,.26);g.fillStyle='#5aa04c';k(-.05,-.32,.06,.5);g.fillStyle='#f28ab0';circ(g,X,Y-T*.37,T*.05)}
