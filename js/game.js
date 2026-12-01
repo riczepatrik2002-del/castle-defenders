@@ -34,8 +34,11 @@ function show(id){screen=id||'game';if(id)$('#ov').hidden=true;setTimeout(musicU
 function openMenu(){if(screen==='game'&&S){menuPaused=S.paused;S.paused=true;setPauseBtn()}renderMenu();show('menu');$('#m-play').focus()}
 function startGame(i){CUR=i;if(typeof ZM!=='undefined'){ZM.z=1;ZM.x=ZM.y=0;BGQ=1}loadLevel(i);mus.name=null;fit();reset();txt('#ttl',L.lvn(i+1,L.lv[LV.id]));show(null);introTowers();introPowers();tutStart()}
 function renderMenu(){const g=inGame(),ts=totalStars();
- $('#m-cont').hidden=!g;$('#m-rst').hidden=!g;txt('#m-rst',L.rst);txt('#m-cont',L.cont);txt('#m-play',g?L.map:L.play);$('#m-play').className=g?'big':'primary big';txt('#m-set',L.set);txt('#m-lex',L.lex);txt('#m-tag',L.tag);
- $('#m-best').innerHTML=(ts?STAR.replace('F','#ffd54a')+` ${ts}/${LEVELS.length*3}`:'')+(SAVE.gems?` &nbsp; ${GEMICON} ${SAVE.gems}`:'')}
+ $('#m-cont').hidden=!g;$('#m-rst').hidden=!g;txt('#m-rst',L.rst);txt('#m-cont',L.cont);txt('#m-play',g?L.map:L.play);$('#m-play').className=g?'ms ms1':'mb mb1 fit';txt('#m-set',L.set);txt('#m-lex',L.lex);txt('#m-tag',L.tag);
+ $('#m-best').innerHTML=`<span>${STAR.replace('F','#ffd54a')} ${ts}/${LEVELS.length*3}</span><span>${GEMICON} ${SAVE.gems}</span>`;requestAnimationFrame(fitMenu)}
+// a menü feliratait összenyomjuk, ha egy nyelven nem férnek ki
+function fitMenu(){const rg=document.createRange();for(const el of document.querySelectorAll('#menu .fit,#menu .ms')){if(el.hidden)continue;el.style.fontSize='';const cs=getComputedStyle(el),avail=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);let f=parseFloat(cs.fontSize),n=0;rg.selectNodeContents(el);while(rg.getBoundingClientRect().width>avail&&f>6&&n++<40){f*=.94;el.style.fontSize=f+'px'}}}
+addEventListener('resize',()=>{if(screen==='menu')fitMenu()});
 $('#m-cont').addEventListener('click',()=>{show(null);S.paused=menuPaused;setPauseBtn()});
 $('#m-rst').addEventListener('click',()=>{show(null);S.paused=menuPaused;setPauseBtn();$('#rst').click()});
 $('#m-play').addEventListener('click',openMap);
