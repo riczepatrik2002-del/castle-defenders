@@ -56,3 +56,18 @@ $('#lvc-dseg').addEventListener('click',e=>{const b=e.target.closest('[data-d]')
 $('#map-sk').addEventListener('click',()=>openSkills('map'));
 $('#map-sh').addEventListener('click',()=>openShop('map'));
 $('#map-back').addEventListener('click',()=>{renderMenu();show('menu')});
+
+// Térkép nagyítása két ujjal (és Ctrl+görgővel gépen): a csippentés közepe alatti pont marad a helyén
+(function(){const sc=$('#mapscroll'),m=$('#mapin');let g=null,MZ=1.75;
+ const minW=()=>sc.clientWidth,maxW=()=>sc.clientWidth*3.2;
+ function setW(w,fx,fy){const ow=m.clientWidth,oh=m.clientHeight,px=(sc.scrollLeft+fx)/ow,py=(sc.scrollTop+fy)/oh;w=Math.max(minW(),Math.min(maxW(),w));
+  m.style.width=w+'px';MZ=w/sc.clientWidth;sc.scrollLeft=px*m.clientWidth-fx;sc.scrollTop=py*m.clientHeight-fy}
+ const mid=t=>{const r=sc.getBoundingClientRect();return[(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top]},dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)||1;
+ sc.addEventListener('touchstart',e=>{if(e.touches.length===2){g={d:dist(e.touches),w:m.clientWidth}}},{passive:true});
+ sc.addEventListener('touchmove',e=>{if(g&&e.touches.length===2){e.preventDefault();const[fx,fy]=mid(e.touches);setW(g.w*dist(e.touches)/g.d,fx,fy)}},{passive:false});
+ sc.addEventListener('touchend',e=>{if(e.touches.length<2)g=null});
+ sc.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const r=sc.getBoundingClientRect();setW(m.clientWidth*(e.deltaY<0?1.1:1/1.1),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ addEventListener('resize',()=>{if(!sc.clientWidth)return;m.style.width=sc.clientWidth*MZ+'px'});
+ // első megnyitáskor a mentett nagyítás
+ new ResizeObserver(()=>{if(sc.clientWidth&&!m.style.width)m.style.width=sc.clientWidth*MZ+'px'}).observe(sc);
+})();
