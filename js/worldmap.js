@@ -17,8 +17,8 @@ function renderMap(){
   const cls='node'+(ok?'':' locked')+(lv?'':' soon')+(i===cur?' cur':'');
   const label=lv?L.lvn(i+1,L.lv[lv.id]):L.csoon;
   return `<button class="${cls}" data-i="${i}" style="left:${n.x/MAP_W*100}%;top:${n.y/MAP_H*100}%" aria-label="${label.replace(/"/g,'&quot;')}">${ok?i+1:LOCK}</button>`+
-   (lv&&ok?`<div class="nst" style="left:${n.x/MAP_W*100}%;top:${(n.y+52)/MAP_H*100}%">${starsHTML(st)}</div>`:'')+
-   (lv&&levelSave(lv.id).rank?`<div class="crown" style="left:${(n.x+50)/MAP_W*100}%;top:${(n.y-46)/MAP_H*100}%;--cc:${CROWN[levelSave(lv.id).rank]}" title="${L.diffs[['','easy','normal','hard'][levelSave(lv.id).rank]]}"></div>`:'');
+   (lv&&ok?`<div class="nst" style="left:${n.x/MAP_W*100}%;top:${(n.y+44)/MAP_H*100}%">${starsHTML(st)}</div>`:'')+
+   (lv&&levelSave(lv.id).rank?`<div class="crown" style="left:${(n.x+40)/MAP_W*100}%;top:${(n.y-38)/MAP_H*100}%;--cc:${CROWN[levelSave(lv.id).rank]}" title="${L.diffs[['','easy','normal','hard'][levelSave(lv.id).rank]]}"></div>`:'');
  }).join('');
  $('#mapin').innerHTML=mapSVG()+html;
  txt('#map-title',L.map);$('#map-back').setAttribute('aria-label',L.back);
