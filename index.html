@@ -412,8 +412,10 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 @media (prefers-reduced-motion:reduce){.wvc.pulse .face{animation:none}}
 .wvc.tut-hl{position:absolute!important;z-index:7}
 #wrap{place-items:center;padding-top:0}
-.node{width:40px;height:40px;font-size:16px;border-width:2px}.node svg{width:15px;height:15px}.node.cur::after{inset:-6px;border-width:2px}
-.nst svg{width:11px;height:11px}.crown{width:16px;height:12px}
+/* görgethető, felnagyított világtérkép */
+#mapscroll{overflow:auto;overscroll-behavior:contain}
+#mapin{width:max(100%,min(1000px,175vw));max-width:none;margin:0}
+.node{width:50px;height:50px;font-size:19px}.node svg{width:18px;height:18px}
 </style>
 </head>
 <body>
