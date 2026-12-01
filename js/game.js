@@ -411,4 +411,4 @@ function bossTick(e,E,dt){e.ab=(e.ab??(E.abT||6)*.6)-dt;if(e.ab>0||e.under>0||e.
 function bossDeath(e){for(let i=0;i<40;i++)puff(e.x,e.y,['#ffd65a','#ff8a2a','#fff3c4'][i%3],1,3.2,.09,.9);S.fx.push({ring:1,col:'#ffd65a',x:e.x,y:e.y,r:2.6,t:0,life:.7});S.fx.push({ring:1,col:'#fff3c4',x:e.x,y:e.y,r:4,t:0,life:1});S.fx.push({x:e.x,y:e.y-.8,txt:L.bossDown,col:'#ffd65a',t:0,life:2,big:1});sfx('bossdie');S.slowmo=1.1;S.flash=.35}
 
 // képek előtöltése a háttérben, hogy a térkép és a hős menü azonnal megjelenjen
-setTimeout(()=>{for(const u of['assets/ui/worldmap.jpg','assets/ui/hero_bg.jpg','assets/units/hr'+heroRank()+'.png','assets/units/hr'+Math.min(9,heroRank()+1)+'.png'])new Image().src=u},1200);
+setTimeout(()=>{for(const u of['assets/ui/worldmap.jpg','assets/ui/hero_bg.jpg','assets/ui/skills_bg.jpg','assets/ui/forge_bg.jpg','assets/ui/lex_bg.jpg','assets/units/hr'+heroRank()+'.png','assets/units/hr'+Math.min(9,heroRank()+1)+'.png'])new Image().src=u},1200);

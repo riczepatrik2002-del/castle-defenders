@@ -517,6 +517,22 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 #map-crowns svg{width:20px;height:16px}
 @media (max-width:440px){#map-title{display:none}#map-gems{margin-left:auto}.mapbar .chip{padding-left:9px;padding-right:9px}}
 .ovcr{display:block;margin-top:4px;font-weight:900;color:#a8740c}
+
+/* Egységes, díszes menük: festett háttér felül, alul sötétedő padló, rajta arany keretes sötét kártyák */
+#skills{background:#1a120a url(assets/ui/skills_bg.jpg) center top/cover no-repeat}
+#shop{background:#1a120a url(assets/ui/forge_bg.jpg) center top/cover no-repeat}
+#lex{background:#1a120a url(assets/ui/lex_bg.jpg) center top/cover no-repeat}
+#skills .mapscroll,#shop .mapscroll,#lex .mapscroll{background:linear-gradient(#0000 0,#0000 22vh,#120b0699 36vh,#120b06e0 62vh,#120b06f0)}
+#skills .skwrap,#shop .skwrap{padding-top:24vh}
+#lex .lexgrid{padding-top:24vh}
+#skills .skbr,#shop .skbr{background:#1f140bcc;border:2px solid #c98f1c;border-radius:16px;padding:12px 12px 6px;box-shadow:0 6px 18px #000a,inset 0 1px 0 #ffe08a44}
+#skills .skbr h3,#shop .skbr h3{color:#ffd65a;text-shadow:0 2px 0 #000a;border-bottom:1px solid #c98f1c66;padding-bottom:8px;margin-bottom:10px}
+#skills .skrow,#shop .skrow{background:#2a1a0ecc;border:1.5px solid #c98f1c88;border-radius:12px}
+#skills .skt b,#shop .skt b{color:#fff3c4}#skills .skt span,#shop .skt span{color:#ffe7a0;opacity:.85}
+#skills .pips u,#shop .pips u{background:#0009;border-color:#c98f1c66}
+#lex .lexi{box-shadow:0 6px 14px #000b,inset 0 0 0 2px #fff6;border-color:#c98f1c}
+#lex .lexi:not(.unk){background:linear-gradient(#f7ecd0,#e2cf9f)}
+#sk-reset{display:block;margin:4px auto 0}
 </style>
 </head>
 <body>
