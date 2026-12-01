@@ -163,11 +163,13 @@ function drawShot(o,now){const g=cx,X=o.x*T;let Y=o.y*T;
   trail('#b77dff',T*.14);glow(T*.32,'#ffffff','#b77dff');g.fillStyle='#fff';circ(g,X,Y,T*.06);const sp=now/80;g.fillStyle='#f3e6ff';for(let i=0;i<3;i++){const a2=sp+i*2.1;circ(g,X+Math.cos(a2)*T*.16,Y+Math.sin(a2)*T*.16,T*.03)}return}}
 
 // Hős rangja a kovácsműhelyben megvett felszerelés összesített szintje szerint (0 paraszt … 4 bajnok)
-const heroRank=()=>{const g=SH('h_sword')+SH('h_armor')+SH('h_boots');return g>=8?4:g>=5?3:g>=3?2:g>=1?1:0};
-const heroImgName=()=>'hero_'+heroRank();
+const heroRankOf=x=>{let r=0;for(let i=0;i<HXP.length;i++)if(x>=HXP[i])r=i;return r};
+const heroRank=()=>heroRankOf(SAVE.heroXp||0);
+const heroImgName=()=>'hr'+heroRank();
 // Hős, katonák és díszletek képei
 const USPR={},DSPR={};
-USPR.white={};for(const k of['hero','soldier','knight','berserker','hero_0','hero_1','hero_2','hero_3','hero_4']){const im=new Image();im.onload=()=>{im.ok=1;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#ff6a5a';g.fillRect(0,0,c.width,c.height);USPR.white[k]=c};im.src=`assets/units/${k}.png`;USPR[k]=im}
+USPR.white={};function loadU(k){if(USPR[k])return;const im=new Image();im.onload=()=>{im.ok=1;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#ff6a5a';g.fillRect(0,0,c.width,c.height);USPR.white[k]=c};im.src=`assets/units/${k}.png`;USPR[k]=im}
+for(const k of['soldier','knight','berserker'])loadU(k);loadU(heroImgName());
 {const names=['forest_tree','forest_bush','forest_rock','forest_stump','desert_cactus','desert_palm','desert_rock','desert_skull','snow_pine','snow_rock','snow_crystal','snow_bush'];let left=names.length;
  for(const k of names){const im=new Image();im.onload=im.onerror=()=>{im.ok=im.naturalWidth>0;if(--left===0&&typeof LV!=='undefined'&&LV&&cv.width){bg=drawBg()}};im.src=`assets/decor/${k}.png`;DSPR[k]=im}}
 // Talajtextúrák, vár és barlangok

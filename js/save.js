@@ -2,7 +2,7 @@
 // 1) a böngésző tárhelyén (azonnal), 2) biztonsági másolat, 3) felhőben, a Claude-fiókhoz kötve (cloud.js),
 // 4) mentési kód, amit kézzel ki lehet másolni és máshol betölteni.
 const SAVE_KEY='vv-save';
-const SAVE_DEFAULT={v:1,lang:'',settings:{sfx:80,music:60,vib:true,speed:1,diff:'normal',auto:true,autoT:15},levels:{},seen:{},skills:{},gems:0,shop:{}};
+const SAVE_DEFAULT={v:1,lang:'',settings:{sfx:80,music:60,vib:true,speed:1,diff:'normal',auto:true,autoT:15},levels:{},seen:{},skills:{},gems:0,shop:{},heroXp:0};
 const clone=o=>JSON.parse(JSON.stringify(o));
 
 // Hiányzó mezők pótlása (régebbi vagy kívülről jött mentésnél)
@@ -16,6 +16,8 @@ function normalizeSave(d){
   for(const k of['archer','cannon','mage','lightning','barracks','ballista']){const n=sh['m_'+k]||0;delete sh['m_'+k];if(n&&k!=='barracks')sh[`f_${k}_0`]=Math.max(sh[`f_${k}_0`]||0,n);else if(n)d.gems+=[25,45,90].slice(0,n).reduce((a,b)=>a+b,0)}
   for(const id in old){const n=sh[id]||0;d.gems+=old[id].slice(0,n).reduce((a,b)=>a+b,0);delete sh[id]}
   for(const id of['s2','s4'])delete d.skills[id];d.forge2=1}if(typeof d.lang!=='string')d.lang='';
+ // hős-XP bevezetése: a már teljesített pályákért járó XP jóváírása
+ if(typeof d.heroXp!=='number'){let x=0;LEVELS.forEach((l,i)=>{const ls=d.levels[l.id];if(ls&&ls.cleared){x+=heroXpFor(i,true,'normal',false);ls.xpd={normal:1}}});d.heroXp=x}
  return d}
 function loadSave(){
  let d=null;

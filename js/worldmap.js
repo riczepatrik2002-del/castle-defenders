@@ -24,7 +24,7 @@ function renderMap(){
  txt('#map-title',L.map);$('#map-back').setAttribute('aria-label',L.back);
  $('#map-sk').setAttribute('aria-label',L.skills);$('#map-sk').title=L.skills;const fs=freeStars();$('#map-sk').dataset.n=fs>0?fs:'';
  $('#map-stars').innerHTML=STAR.replace('F','#ffd54a')+`<span>${totalStars()}/${LEVELS.length*3}</span>`;$('#map-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;
- txt('#mb-sk',L.skills);txt('#mb-sh',L.shop);txt('#mb-lex',L.lex);
+ txt('#mb-sk',L.skills);txt('#mb-sh',L.shop);txt('#mb-lex',L.lex);txt('#mb-hr',L.hro.title);
 }
 function openMap(){
  renderMap();show('map');
@@ -55,6 +55,7 @@ function renderDiff(){txt('#lvc-dl',L.diffL);$('#lvc-dseg').innerHTML=['easy','n
 $('#lvc-dseg').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;SAVE.settings.diff=b.dataset.d;persist();renderDiff()});
 $('#map-sk').addEventListener('click',()=>openSkills('map'));
 $('#map-sh').addEventListener('click',()=>openShop('map'));
+$('#map-hr').addEventListener('click',()=>openHero('map'));
 $('#map-back').addEventListener('click',()=>{renderMenu();show('menu')});
 
 // Térkép nagyítása két ujjal (és Ctrl+görgővel gépen).

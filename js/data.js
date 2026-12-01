@@ -106,6 +106,9 @@ const SKILLS=[
 // VARÁZSLATOK – unlock: ettől a pályától (0 = 1. pálya) · cd: töltési idő (mp)
 const SPELLS={meteor:{unlock:1,cd:60,col:'#d9532b'},freeze:{unlock:3,cd:75,col:'#4aa8d8'},boost:{unlock:5,cd:90,col:'#d9a52b'}};
 // HŐS – a 3. pályától
+// Hős rangok: XP (pályák teljesítéséért), 10 rang, rangonként +6% élet és sebzés
+const HXP=[0,80,200,380,620,920,1280,1700,2200,2800],HAB={strike:2,aura:5,storm:8};
+const heroXpFor=(i,win,dk,rep)=>Math.round((40+10*i)*(win?1:.15)*({easy:.7,normal:1,hard:1.5}[dk]||1)*(rep?.5:1));
 const HERO={unlock:2,hp:220,d:18,spd:2.5,col:'#7a2a8a',xp:[30,80,150,250]};
 // NEHÉZSÉG – ellenség életerő és kezdő arany szorzója
 // rw: drágakő-jutalom szorzója · rank: a térképen jelzett korona szintje
@@ -136,7 +139,7 @@ const FORGE={
  ballista:[{st:'dmg',v:.08},{st:'rng',v:.06},{st:'pierce',v:.12}]};
 const SHOP=[
  ...Object.keys(FORGE).flatMap(k=>FORGE[k].map((f,i)=>({id:`f_${k}_${i}`,grp:'tow',tw:k,st:f.st,v:f.v,max:3,cost:[25,50,90]}))),
- {id:'h_sword',grp:'hero',max:3,cost:[30,60,110]},{id:'h_armor',grp:'hero',max:3,cost:[30,60,110]},{id:'h_boots',grp:'hero',max:2,cost:[40,80]}
+ {id:'h_sword',grp:'hero',max:3,cost:[30,60,110]},{id:'h_armor',grp:'hero',max:3,cost:[30,60,110]},{id:'h_boots',grp:'hero',max:2,cost:[40,80]},{id:'h_ring',grp:'hero',max:3,cost:[40,80,140]}
 ];
 const GEMICON='<svg class="gem" viewBox="0 0 20 20"><path d="M5 3h10l3.5 4.5L10 18 1.5 7.5z" fill="#4fd1e8" stroke="#1d5e6e" stroke-width="1.3" stroke-linejoin="round"/><path d="M1.5 7.5h17M7 3L6 7.5l4 10.5 4-10.5L13 3" fill="none" stroke="#1d5e6e" stroke-width="1" stroke-linejoin="round"/><path d="M6 4.2l-2.4 3.1" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>';
 const CROWN=['','#cd8a4f','#c9d1d9','#ffd54a'];

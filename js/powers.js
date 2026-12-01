@@ -10,7 +10,7 @@ const FL=(k,i)=>SH(`f_${k}_${i}`);
 const M={
  dmg:t=>(TD[t.k].dt==='phys'?1+.06*SK('t1'):1+.06*SK('t2'))*(t.k==='barracks'?(1+.1*FL('barracks',1))*(1+.05*SK('a2')):1+.08*FL(t.k,0)),
  rng:t=>(1+.06*SK('t3'))*(t&&FORGE[t.k][1].st==='rng'?1+.06*FL(t.k,1):1),
- rate:t=>(1+.05*SK('t4'))*(t&&t.k==='archer'?1+.06*FL('archer',2):1)*(S&&S.boostT>0?1.5:1),
+ rate:t=>(t&&heroAuraOn(t)?1+.15*M.heroRing():1)*(1+.05*SK('t4'))*(t&&t.k==='archer'?1+.06*FL('archer',2):1)*(S&&S.boostT>0?1.5:1),
  splash:()=>1+.1*FL('cannon',1),
  crit:()=>.05*FL('cannon',2),
  effect:()=>1+.1*FL('mage',2),
@@ -28,7 +28,7 @@ const M={
  cd:()=>1-.05*SK('s3'),
  charges:()=>1+SK('s5'),
  hero:()=>1,
- heroHp:()=>1+.15*SH('h_armor'),heroDmg:()=>1+.15*SH('h_sword'),heroSpd:()=>1+.15*SH('h_boots'),heroResp:()=>12-2*SH('h_boots'),
+ heroHp:()=>1+.15*SH('h_armor'),heroDmg:()=>1+.15*SH('h_sword'),heroSpd:()=>1+.15*SH('h_boots'),heroResp:()=>12-2*SH('h_boots'),heroRing:()=>1+.15*SH('h_ring'),heroRk:()=>1+.06*heroRank(),
  loot:n=>n
 };
 const range=t=>stat(t).r*M.rng(t)*(S&&S.storm>0?.7:1);
@@ -80,8 +80,9 @@ function updatePowers(dt){
  if(S.hero)updateHero(dt)}
 
 // ---------- Hős ----------
-function spawnHero(){const c=LV.castle,m=M.hero();S.hero={x:c.x+c.w/2,y:c.y-.4,tx:c.x+c.w/2,ty:c.y-.9,hp:HERO.hp*m*M.heroHp(),max:HERO.hp*m*M.heroHp(),lvl:1,xp:0,cd:0,ab:6,dead:false,resp:0,tg:null,arm:0,hero:true}}
-const heroMul=h=>(1+.2*(h.lvl-1))*M.hero();
+function spawnHero(){const c=LV.castle,m=M.hero();const hp=HERO.hp*m*M.heroRk()*M.heroHp();S.hero={hits:0,x:c.x+c.w/2,y:c.y-.4,tx:c.x+c.w/2,ty:c.y-.9,hp,max:hp,lvl:1,xp:0,cd:0,ab:6,dead:false,resp:0,tg:null,arm:0,hero:true}}
+const heroMul=h=>(1+.2*(h.lvl-1))*M.hero()*M.heroRk();
+const AURA_R=2.2,heroAuraOn=t=>{const h=S&&S.hero;return !!(h&&!h.dead&&heroRank()>=HAB.aura&&Math.hypot(t.x+.5-h.x,t.y+.5-h.y)<=AURA_R)};
 function heroXP(h,amount){if(h.lvl>=5)return;h.xp+=amount;if(h.xp>=HERO.xp[h.lvl-1]){h.lvl++;h.max=HERO.hp*heroMul(h)*M.heroHp();h.hp=h.max;sfx('lvup');S.fx.push({x:h.x,y:h.y-.5,txt:L.lvup,col:'#e9b6ff',t:0,life:1.4,big:1})}}
 function heroHit(h,e,amount){const before=e.gone;hit(e,amount,'phys');if(!before&&e.gone)heroXP(h,ED[e.k].rw)}
 function updateHero(dt){if(S.hero.sw>0)S.hero.sw-=dt;if(S.hero.hf>0)S.hero.hf-=dt;const h=S.hero;
@@ -90,15 +91,16 @@ function updateHero(dt){if(S.hero.sw>0)S.hero.sw-=dt;if(S.hero.hf>0)S.hero.hf-=d
  if(h.tg&&(!near(h.tg,1.1)||Math.hypot(h.tg.x-h.tx,h.tg.y-h.ty)>1.6))h.tg=null;
  if(!h.tg){let best=null,bd=1.1;for(const e of S.enemies){if(!near(e,1.1))continue;const d=Math.hypot(e.x-h.x,e.y-h.y);if(d<bd){bd=d;best=e}}h.tg=best}
  const goal=h.tg||{x:h.tx,y:h.ty},dx=goal.x-h.x,dy=goal.y-h.y,dist=Math.hypot(dx,dy);
- if(h.tg&&dist<.4){if(!h.tg.block||h.tg.block.dead||h.tg.block.tg!==h.tg)h.tg.block=h;h.cd-=dt;if(h.cd<=0){h.cd=1;h.sw=.3;meleeFx(h,h.tg);heroHit(h,h.tg,HERO.d*heroMul(h)*M.heroDmg()*(1+.1*SK('t1')))}}
+ if(h.tg&&dist<.4){if(!h.tg.block||h.tg.block.dead||h.tg.block.tg!==h.tg)h.tg.block=h;h.cd-=dt;if(h.cd<=0){h.cd=1;h.sw=.3;meleeFx(h,h.tg);let dm=HERO.d*heroMul(h)*M.heroDmg()*(1+.1*SK('t1'));if(heroRank()>=HAB.strike&&++h.hits%5===0){dm*=3*M.heroRing();S.fx.push({x:h.tg.x,y:h.tg.y-.55,txt:'⚔',col:'#ffe58a',t:0,life:.8,big:1});S.fx.push({ring:1,col:'#ffe58a',x:h.tg.x,y:h.tg.y,r:.5,t:0,life:.3});shake(.15,.08)}heroHit(h,h.tg,dm)}}
  else if(dist>.03){const st=Math.min(dist,HERO.spd*M.heroSpd()*dt);h.x+=dx/dist*st;h.y+=dy/dist*st}
  if(!h.tg&&h.hp<h.max)h.hp=Math.min(h.max,h.hp+6*dt);
- h.ab-=dt;if(h.ab<=0){const list=S.enemies.filter(e=>near(e,1.2));if(list.length){h.ab=10;h.spin=.4;sfx('swing');for(const e of list)heroHit(h,e,40*heroMul(h)*M.heroDmg());S.fx.push({ring:1,col:'#e9b6ff',x:h.x,y:h.y,r:1.2,t:0,life:.4})}else h.ab=.5}
+ h.ab-=dt;if(h.ab<=0){const st=heroRank()>=HAB.storm,rr=st?1.8:1.2,list=S.enemies.filter(e=>near(e,rr));if(list.length){h.ab=st?8:10;h.spin=st?.7:.4;h.storm=st;sfx('swing');for(const e of list)heroHit(h,e,(st?75*M.heroRing():40)*heroMul(h)*M.heroDmg());S.fx.push({ring:1,col:st?'#ffe58a':'#e9b6ff',x:h.x,y:h.y,r:rr,t:0,life:st?.6:.4});if(st)S.fx.push({ring:1,col:'#fff3c4',x:h.x,y:h.y,r:rr*.6,t:0,life:.45})}else h.ab=.5}
  if(h.spin>0)h.spin-=dt}
 function drawHero(now){const h=S.hero;if(!h||h.dead)return;const X=h.x*T,Y=h.y*T,r=T*.2,g=cx;
- {const hk=heroImgName();USPR.cur=USPR[hk]&&USPR[hk].ok?USPR[hk]:USPR.hero;USPR.curW=USPR.white[hk]||USPR.white.hero}
+ {const hk=heroImgName();loadU(hk);USPR.cur=USPR[hk];USPR.curW=USPR.white[hk]}
  if(USPR.cur&&USPR.cur.ok){const dx=h.x-(h._lx??h.x),dy=h.y-(h._ly??h.y);h._lx=h.x;h._ly=h.y;if(Math.abs(dx)>.002)h._f=dx<0?-1:1;const im=USPR.cur,box=T*.95,mv=Math.hypot(dx,dy)>.001?Math.abs(Math.sin(now/110))*T*.04:0;g.fillStyle='#0005';ell(g,X,Y+r*.95,r*1.2,r*.38);
-  if(h.spin>0){g.strokeStyle='#ffe58acc';g.lineWidth=T*.05;g.beginPath();g.arc(X,Y-r*.6,T*.45,now/60,now/60+4);g.stroke()}
+  if(heroRank()>=HAB.aura){g.save();const ap=.5+.15*Math.sin(now/400);g.beginPath();g.ellipse(X,Y+r*.9,AURA_R*T,AURA_R*T*.62,0,0,7);g.globalAlpha=ap*.25;g.fillStyle='#ffd65a';g.fill();g.globalAlpha=ap;g.strokeStyle='#ffe58a';g.lineWidth=Math.max(2,T*.06);g.setLineDash([T*.22,T*.14]);g.lineDashOffset=-now/50;g.stroke();g.restore()}
+  if(h.spin>0){g.strokeStyle=h.storm?'#fff3c4':'#ffe58acc';g.lineWidth=T*(h.storm?.08:.05);g.beginPath();g.arc(X,Y-r*.6,T*(h.storm?.8:.45),now/50,now/50+4.5);g.stroke();if(h.storm){g.beginPath();g.arc(X,Y-r*.6,T*.55,-now/45,-now/45+3.5);g.stroke()}}
   const ls=h.sw>0?Math.sin((1-h.sw/.3)*Math.PI):0,tx=h.tg&&!h.tg.gone?h.tg.x-h.x:0,ty=h.tg&&!h.tg.gone?h.tg.y-h.y:0,tl=Math.hypot(tx,ty)||1;g.save();g.translate(X+tx/tl*ls*T*.16,Y+r*1.05-mv+ty/tl*ls*T*.16);if(h._f<0)g.scale(-1,1);g.rotate(ls*.4);g.drawImage(im,-box/2,-box,box,box);if(h.hf>0&&USPR.curW){g.globalAlpha=Math.min(1,h.hf*6)*.7;g.drawImage(USPR.curW,-box/2,-box,box,box);g.globalAlpha=1}g.restore();
   g.font=`900 ${Math.round(T*.22)}px Nunito,sans-serif`;g.textAlign='center';g.fillStyle='#ffd65a';g.strokeStyle='#000a';g.lineWidth=3;g.strokeText(h.lvl,X+T*.3,Y+r*1.3);g.fillText(h.lvl,X+T*.3,Y+r*1.3);
   const w=T*.5,hh=Math.max(3,T*.07),hy=Y+r*1.05-box*.95;g.fillStyle='#000a';g.fillRect(X-w/2,hy,w,hh);g.fillStyle='#d98cff';g.fillRect(X-w/2,hy,w*h.hp/h.max,hh);return}
@@ -137,8 +139,40 @@ function renderShop(){
  const row=it=>{const r=SH(it.id),full=r>=it.max,lock=!full&&it.grp==='tow'&&r>=fc,c=full?0:shopPrice(it),can=!full&&!lock&&SAVE.gems>=c;
   return `<div class="skrow"><div class="skt"><b>${shopName(it)}</b><span>${shopDesc(it)}</span><i class="pips">${Array.from({length:it.max},(_,i)=>`<u class="${i<r?'on':''}"></u>`).join('')}</i></div>
   <button class="${can?'primary':''}" data-sh="${it.id}" ${can?'':'disabled'}>${full?L.maxed:lock?'🔒 '+L.capAt(nextAt+1):c+' '+GEMICON}</button></div>`};
- $('#shgrid').innerHTML=Object.keys(FORGE).map(k=>`<section class="skbr fgt"><h3><img class="fgimg" src="assets/towers/${k}_3.png" alt="">${L.tw[k][0]}</h3>${SHOP.filter(i=>i.tw===k).map(row).join('')}</section>`).join('')
-  +`<section class="skbr"><h3>${L.shopG.hero}</h3><div class="rankrow">${[0,1,2,3,4].map(i=>`<figure class="${i===heroRank()?'cur':i<heroRank()?'past':''}"><img src="assets/units/hero_${i}.png" alt=""><figcaption>${L.ranks[i]}</figcaption></figure>`).join('')}</div>${SHOP.filter(i=>i.grp==='hero').map(row).join('')}</section>`}
-$('#shgrid').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(!b||b.disabled)return;const rk0=heroRank();const it=SHOP.find(x=>x.id===b.dataset.sh),c=shopPrice(it);
- if(SH(it.id)<it.max&&SAVE.gems>=c&&!(it.grp==='tow'&&SH(it.id)>=FORGE_CAP(LEVELS.filter(l=>levelSave(l.id).cleared).length))){SAVE.gems-=c;SAVE.shop[it.id]=SH(it.id)+1;persist();renderShop();if(heroRank()>rk0){const r=heroRank();sfx('lvup');showCard({icon:`<img class="rankimg" src="assets/units/hero_${r}.png" alt="">`,col:HERO.col,kicker:L.newRank,title:L.ranks[r],text:L.rankD})}}});
+ $('#shgrid').innerHTML=Object.keys(FORGE).map(k=>`<section class="skbr fgt"><h3><img class="fgimg" src="assets/towers/${k}_3.png" alt="">${L.tw[k][0]}</h3>${SHOP.filter(i=>i.tw===k).map(row).join('')}</section>`).join('')}
+$('#shgrid').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(!b||b.disabled)return;const it=SHOP.find(x=>x.id===b.dataset.sh),c=shopPrice(it);
+ if(SH(it.id)<it.max&&SAVE.gems>=c&&!(it.grp==='tow'&&SH(it.id)>=FORGE_CAP(LEVELS.filter(l=>levelSave(l.id).cleared).length))){SAVE.gems-=c;SAVE.shop[it.id]=SH(it.id)+1;persist();renderShop()}});
+// ===== Hős menü =====
+const GICON={h_sword:'<path d="M15.5 2.5l2 2-8 8-2-2z" fill="currentColor"/><path d="M5 11l4 4M3 17l3-3M4.5 12.5l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+ h_armor:'<path d="M10 2.5l6 2.2v4.6c0 4-2.6 6.9-6 8.2-3.4-1.3-6-4.2-6-8.2V4.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 5.5v9M6.8 9h6.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+ h_boots:'<path d="M6 2.5h5v8.5l5 2.5c1 .5 1.5 1.3 1.5 2.5V17H4.5L6 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M2 8h3M1.5 11h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+ h_ring:'<circle cx="10" cy="12.5" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 4.5L10 2l2.5 2.5L10 7z" fill="currentColor"/>',
+ spin:'<path d="M10 3a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 3.5l.4 4.2 4-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+ strike:'<path d="M11 1.5L5 11h4l-1 7.5 7-10.5h-4.5z" fill="currentColor"/>',
+ aura:'<circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M10 5l1.5 3.2 3.5.4-2.6 2.3.8 3.4L10 12.5l-3.2 1.8.8-3.4L5 8.6l3.5-.4z" fill="currentColor"/>',
+ storm:'<path d="M10 10l7-6M10 10l-7-6M10 10l7 6M10 10l-7 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/>'};
+const gsvg=k=>`<svg viewBox="0 0 20 20">${GICON[k]}</svg>`;
+let heroFrom='map';
+function openHero(from){heroFrom=from;renderHeroScr();show('hero');$('#hero .mapscroll').scrollTop=0;requestAnimationFrame(centerRank)}
+function centerRank(){const rr=$('#hrwrap .hrranks'),cr=rr&&rr.querySelector('.cur');if(cr)rr.scrollLeft=cr.offsetLeft-rr.offsetLeft-rr.clientWidth/2+cr.offsetWidth/2}
+function heroStats(){const m=M.hero()*M.heroRk();return{hp:Math.round(HERO.hp*m*M.heroHp()),d:Math.round(HERO.d*m*M.heroDmg()*(1+.1*SK('t1'))),spd:Math.round(M.heroSpd()*100),resp:M.heroResp()}}
+const CUR_MAX=()=>{let n=0;LEVELS.forEach((l,i)=>{if(levelSave(l.id).cleared)n=i+1});return n};
+function renderHeroScr(){const H=L.hro,x=SAVE.heroXp||0,r=heroRank(),a=HXP[r],b=HXP[r+1],p=b?(x-a)/(b-a):1,st=heroStats();
+ txt('#hr-title',L.hro.title);$('#hr-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;$('#hr-back').setAttribute('aria-label',L.back);
+ const gear=SHOP.filter(i=>i.grp==='hero').map(it=>{const lv=SH(it.id),full=lv>=it.max,c=full?0:shopPrice(it),can=!full&&SAVE.gems>=c;
+  return `<div class="gslot"><i class="gic">${gsvg(it.id)}</i><div><b>${L.shopI[it.id][0]}</b><i class="pips">${Array.from({length:it.max},(_,i)=>`<u class="${i<lv?'on':''}"></u>`).join('')}</i></div><span>${L.shopI[it.id][1]}</span><button class="${can?'primary':''}" data-hg="${it.id}" ${can?'':'disabled'}>${full?L.maxed:c+' '+GEMICON}</button></div>`}).join('');
+ const ab=[['spin',0],['strike',HAB.strike],['aura',HAB.aura],['storm',HAB.storm]].map(([k,at])=>{const on=r>=at;return `<div class="hrab${on?'':' lock'}"><i class="gic">${gsvg(k)}</i><div><b>${H.ab[k][0]}</b><span>${H.ab[k][1]}${on?'':` <em>🔒 ${H.from(L.ranks[at])}</em>`}</span></div></div>`}).join('');
+ $('#hrwrap').innerHTML=`<div class="hrstage"><img src="assets/units/hr${r}.png" alt="">${b?`<div class="hrnext"><img src="assets/units/hr${r+1}.png" alt=""><small>${H.next}<br>${L.ranks[r+1]}</small></div>`:''}</div>
+ <div class="hrname"><b>${L.ranks[r]}</b><small>${H.rank(r+1,HXP.length)}</small></div>
+ <div class="hrxp"><div class="row"><span>XP</span><span>${b?`${x} / ${b}`:`${x} · ${L.maxed}`}</span></div><i class="xpbar"><u style="width:${Math.round(p*100)}%"></u></i></div>
+ <div class="hrranks">${HXP.map((_,i)=>`<figure class="${i===r?'cur':i<r?'past':''}"><img src="assets/units/hr${i}.png" alt="" loading="lazy"><figcaption>${L.ranks[i]}</figcaption></figure>`).join('')}</div>
+ ${CUR_MAX()<HERO.unlock?`<p class="hrlock">${H.locked(HERO.unlock+1)}</p>`:''}
+ <section class="hrsec"><h3>${H.stats}</h3><div class="hrstats"><div><b>${st.hp}</b><span>${H.hp}</span></div><div><b>${st.d}</b><span>${L.dmg}</span></div><div><b>${st.spd}%</b><span>${H.spd}</span></div><div><b>${st.resp}s</b><span>${H.resp}</span></div></div></section>
+ <section class="hrsec"><h3>${H.gear}</h3><div class="hrgear">${gear}</div></section>
+ <section class="hrsec"><h3>${H.abs}</h3>${ab}</section>
+ <p class="hrtip">${H.tip}</p>`;
+ centerRank()}
+$('#hrwrap').addEventListener('click',e=>{const b=e.target.closest('[data-hg]');if(!b||b.disabled)return;const it=SHOP.find(x=>x.id===b.dataset.hg),c=shopPrice(it);
+ if(SH(it.id)<it.max&&SAVE.gems>=c){SAVE.gems-=c;SAVE.shop[it.id]=SH(it.id)+1;persist();sfx('build');const sc=$('#hero .mapscroll'),y=sc.scrollTop;renderHeroScr();sc.scrollTop=y}});
+$('#hr-back').addEventListener('click',()=>{if(heroFrom==='menu'){renderMenu();show('menu')}else openMap()});
 $('#sh-back').addEventListener('click',()=>{if(shopFrom==='menu'){renderMenu();show('menu')}else openMap()});
