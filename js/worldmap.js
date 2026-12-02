@@ -18,7 +18,7 @@ function renderMap(){
   const rk=lv?levelSave(lv.id).rank||0:0,md=ok&&lv?['md-p','md-b','md-s','md-g'][rk]:'';
   const cls='node'+(ok?'':' locked')+(lv?'':' soon')+(i===cur?' cur':'')+(md?' md '+md:'');
   const label=lv?L.lvn(i+1,L.lv[lv.id]):L.csoon;
-  return `<button class="${cls}" data-i="${i}" style="left:${n.x/MAP_W*100}%;top:${n.y/MAP_H*100}%" aria-label="${label.replace(/"/g,'&quot;')}"${rk?` title="${L.diffs[['','easy','normal','hard'][rk]]}"`:''}>${ok?i+1:LOCK}</button>`+
+  return `<button class="${cls}" data-i="${i}" style="left:${n.x/MAP_W*100}%;top:${n.y/MAP_H*100}%" aria-label="${label.replace(/"/g,'&quot;')}"${rk?` title="${L.diffs[['','easy','normal','hard'][rk]]}"`:''}>${ok?i+1:LOCK}${i===cur&&lv?`<i class="narrow"></i>`:``}</button>`+
    (lv&&ok&&(st||rk)?`<div class="nst" style="left:${n.x/MAP_W*100}%;top:${(n.y+(rk?44:36))/MAP_H*100}%">${starsHTML(st)}</div>`:'');
 
  }).join('');

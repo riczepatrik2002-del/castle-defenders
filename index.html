@@ -533,6 +533,15 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 #lex .lexi{box-shadow:0 6px 14px #000b,inset 0 0 0 2px #fff6;border-color:#c98f1c}
 #lex .lexi:not(.unk){background:linear-gradient(#f7ecd0,#e2cf9f)}
 #sk-reset{display:block;margin:4px auto 0}
+.recbr{display:block;font-size:.78em;opacity:.8;font-weight:700}
+
+/* Térkép: zárolt pálya faragott kőérem, a következő pálya ugráló nyíllal és fénnyel */
+.node.locked{background:radial-gradient(circle at 50% 50%,#8d9091 0 52%,#6a6d6f 53% 56%,#a4a7a8 57% 63%,#5d6062 64% 100%),#777;border:3px solid #3a3c3e;box-shadow:0 4px 0 #2a2c2e,0 6px 10px #0008,inset 0 2px 3px #fff4,inset 0 -3px 4px #0006;color:#2e3133;filter:saturate(.6)}
+.node.locked svg{filter:drop-shadow(0 1px 0 #fff5)}
+.node.cur{z-index:3;box-shadow:0 0 0 0 #ffd65a,0 0 22px 6px #ffd65aaa}
+
+.narrow{position:absolute;left:50%;top:calc(var(--d,58px)*-0.62);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:15px solid #ffd65a;transform:translateX(-50%);filter:drop-shadow(0 2px 0 #7a4a10) drop-shadow(0 3px 4px #000a);animation:nbob .9s ease-in-out infinite;pointer-events:none}
+@keyframes nbob{50%{transform:translate(-50%,-6px)}}
 </style>
 </head>
 <body>

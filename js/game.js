@@ -183,7 +183,7 @@ function openBook(k){showCard({enemy:k,kicker:L.newE,title:L.en[k],text:L.ed[k]}
 // Erősség, gyengeség, ajánlott tornyok a kártya alján
 function fillMore(k){$('#bk-more').hidden=!k;if(!k)return;
  txt('#bk-sl',L.strongL);txt('#bk-s',L.es[k]);txt('#bk-wl',L.weakL);txt('#bk-w',L.ew[k]);txt('#bk-rl',L.recL);
- $('#bk-rec').innerHTML=COUNTER[k].map(t=>`<span><i style="--c:${TD[t].col}">${TICON[t]}</i>${L.tw[t][0]}</span>`).join('')}
+ $('#bk-rec').innerHTML=COUNTER[k].map((t,i)=>`<span><i style="--c:${TD[t].col}">${TICON[t]}</i>${L.tw[t][0]}${COUNTER_BR[k]?`<small class="recbr">${L.bn[t][COUNTER_BR[k][i]]}</small>`:''}</span>`).join('')}
 // Szörny kirajzolása 120×110-es vászonra; ismeretlennél csak sötét sziluett
 function drawEnemyIcon(gg,k,unknown){const U=64;gg.save();gg.clearRect(0,0,120,110);
  drawEnemy({k,x:60/U,y:(ED[k].fly?72:62)/U,vx:0,vy:1,hp:1,max:1,slow:0,burn:0,stun:0,under:0,seen:true,d:0},gg,U,0);

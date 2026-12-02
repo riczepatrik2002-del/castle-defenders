@@ -15,8 +15,8 @@ const TD={
   lv:[{d:20,r:2.2,f:.55,sp:.9},{d:36,r:2.4,f:.6,sp:1.05},{d:60,r:2.6,f:.65,sp:1.2}],
   b:[{d:130,r:2.8,f:.5,sp:1.45},{d:42,r:2.6,f:1.4,sp:1}]},
  mage:{unlock:1,cost:75,col:'#7b4fc4',dt:'magic',air:1,ground:1,up:[60,100],br:160,
-  lv:[{d:5,r:2.4,f:1.1,sl:.45},{d:9,r:2.6,f:1.3,sl:.55},{d:15,r:2.9,f:1.5,sl:.65}],
-  b:[{d:20,r:3,f:1.6,sl:.8,sd:2.6},{d:30,r:3,f:1.3,burn:20}]},
+  lv:[{d:7,r:2.4,f:1.1,sl:.45},{d:12,r:2.6,f:1.3,sl:.55},{d:20,r:2.9,f:1.5,sl:.65}],
+  b:[{d:26,r:3,f:1.6,sl:.8,sd:2.6},{d:38,r:3,f:1.3,burn:24}]},
  lightning:{unlock:4,cost:110,col:'#3a8fd6',dt:'magic',air:1,ground:1,up:[90,140],br:170,
   lv:[{d:12,r:2.4,f:.8,ch:3},{d:21,r:2.6,f:.9,ch:4},{d:33,r:2.8,f:1,ch:5}],
   b:[{d:38,r:3,f:1,ch:6},{d:110,r:3,f:.85,ch:1,stun:.5}]},
@@ -62,6 +62,9 @@ const BOOK_TYPES=['goblin','wolf','ork','troll','bat','knight','shaman','slime',
 const COUNTER={goblin:['archer','cannon'],wolf:['mage','barracks','archer'],ork:['cannon','barracks','mage'],troll:['mage','barracks','cannon'],
  bat:['ballista','archer','lightning'],knight:['mage','lightning'],shaman:['archer','lightning'],slime:['cannon','lightning'],
  thief:['mage','lightning'],dragon:['ballista','archer','mage'],worm:['barracks','archer','cannon'],colossus:['mage','lightning'],priest:['archer','lightning'],necro:['cannon','mage','lightning'],treant:['mage','cannon','barracks']};
+
+// Ajánlott toronyirány (0/1) a COUNTER-lista tornyaihoz, ugyanabban a sorrendben
+const COUNTER_BR={goblin:[1,1],wolf:[0,0,1],ork:[0,0,1],troll:[1,1,0],bat:[1,1,0],knight:[1,1],shaman:[0,1],slime:[0,0],thief:[0,0],dragon:[0,0,0],worm:[0,0,0],colossus:[1,1],priest:[0,1],necro:[0,1,0],treant:[1,0,1]};
 
 // HULLÁMOK
 // Ellenségek alap időköze (mp) ugyanazon csoporton belül, és szünet két csoport között.
