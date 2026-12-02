@@ -241,6 +241,10 @@ function drawEnemy(e,g,U,now){g=g||cx;U=U||T;now=now||0;const d=ED[e.k],X=e.x*U,
  g.globalAlpha=1}
 
 function drawSoldier(s,arm,kind){const X=s.x*T,Y=s.y*T,r=T*.15,g=cx;
+ {const hk='s_'+(kind||'soldier');if(typeof hsReady==='function'&&hsReady(hk)){const box=T*(kind==='soldier'?.62:.68),dx=s.x-(s._lx??s.x),dy=s.y-(s._ly??s.y);s._lx=s.x;s._ly=s.y;const mv=Math.hypot(dx,dy)>.001;if(Math.abs(dx)>.002)s._f=dx<0?-1:1;
+  const eng=!!(s.tg&&!s.tg.gone&&Math.hypot(s.tg.x-s.x,s.tg.y-s.y)<.45),f=s.sw>0?((1-s.sw/.28)<.45?8:9):eng&&(s.cd||0)<.25?7:eng?6:mv?1+Math.floor(performance.now()/120+s.x*7)%4:0,fl=eng?(s.tg.x<s.x?-1:1):(s._f||1);
+  g.fillStyle='#0005';ell(g,X,Y+r*.9,r*1.05,r*.34);drawHS(g,hk,X,Y+r*1.05,box,fl,f,s.hf);
+  if(s.hp<s.max){const w=T*.34,h=Math.max(2,T*.05),hy=Y+r*1.05-box*1.05;g.fillStyle='#000a';g.fillRect(X-w/2,hy,w,h);g.fillStyle='#5ab0ff';g.fillRect(X-w/2,hy,w*s.hp/s.max,h)}return}}
  {const im=USPR[kind||'soldier'];if(im&&im.ok){const box=T*(kind==='soldier'?.66:.72),fight=s.tg&&!s.tg.gone&&Math.hypot(s.tg.x-s.x,s.tg.y-s.y)<.4,rot=fight?Math.sin(performance.now()/90+s.x*9)*.12:0;g.fillStyle='#0005';ell(g,X,Y+r*.9,r*1.05,r*.34);const P=atkPose(s.cd||0,s.sw||0,.28,fight),ldx=s.tg?(s.tg.x-s.x):0,ldy=s.tg?(s.tg.y-s.y):0,ll=Math.hypot(ldx,ldy)||1;g.save();g.translate(X+ldx/ll*P.off*T*.8,Y+r*1.05+ldy/ll*P.off*T*.8);g.rotate((fight?rot*.4:0)+(s.tg&&s.tg.x<s.x-.05?-1:1)*P.rot);if(s.tg&&s.tg.x<s.x-.05)g.scale(-1,1);g.scale(2-P.sq,P.sq);g.drawImage(im,-box/2,-box,box,box);if(s.hf>0){g.globalAlpha=Math.min(1,s.hf*6)*.7;g.drawImage(USPR.white[kind||'soldier']||im,-box/2,-box,box,box);g.globalAlpha=1}g.restore();
   if(s.hp<s.max){const w=T*.34,h=Math.max(2,T*.05),hy=Y+r*1.05-box*.95;g.fillStyle='#000a';g.fillRect(X-w/2,hy,w,h);g.fillStyle='#5ab0ff';g.fillRect(X-w/2,hy,w*s.hp/s.max,h)}return}}
  g.fillStyle='#0004';ell(g,X,Y+r*.9,r*.9,r*.3);g.fillStyle=arm?'#6f7a86':'#24456e';circ(g,X,Y,r);g.fillStyle=arm?'#c4ccd4':'#3d6fb8';circ(g,X-r*.1,Y-r*.1,r*.8);
