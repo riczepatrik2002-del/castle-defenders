@@ -186,16 +186,16 @@ function decoImg(W,kind,x,y){const L=DECOR[W]||DECOR.forest,a=L[kind],im=DSPR[a[
 // Festett szörnyképek + előre elkészített fehér (találat) és kék (fagyás) változat
 const ESPR={},EBOX={bat:4.1,dragon:3.5,worm:3.1,slime:3,mini:3.2,troll:3.1,golem:3.1,colossus:3.1,ork:3.2};
 for(const k of Object.keys(ED)){const im=new Image();im.onload=()=>{const mk=c=>{const cv2=document.createElement('canvas');cv2.width=im.width;cv2.height=im.height;const g=cv2.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,cv2.width,cv2.height);return cv2};
- im.white=mk('#ffffff');im.ice=mk('#8fdcff');im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){top=Math.floor(i/48);break}im.hf=(48-top)/48}catch(e){}im.ok=1};im.src=`assets/enemies/${k}.png`;ESPR[k]=im}
+ im.white=mk('#ffffff');im.ice=mk('#8fdcff');im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){top=Math.floor(i/48);break}im.hf=(48-top)/48;let l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const x=i%48;if(x<l)l=x;if(x>r)r=x}im.wf=(r-l+1)/48}catch(e){}im.ok=1};im.src=`assets/enemies/${k}.png`;ESPR[k]=im}
 // Sétáló szörnyek képsorból (6 kocka, jobbra néznek)
-const EWALK={wolf:[137,118,115],goblin:[147,135,131],ork:[140,153,147],thief:[137,138,135]},EWI={};
+const EWALK={wolf:[137,118,115],goblin:[147,135,131],ork:[140,153,147],thief:[137,138,135],golem:[144,157,151],colossus:[147,154,149],treant:[136,153,148],worm:[160,141,138],dragon:[153,127,123],mini:[142,110,75],bat:[150,109,106],imp:[142,148,145],necro:[155,151,147],priest:[148,150,146],shaman:[139,150,147],knight:[160,148,144],troll:[137,142,139],slime:[172,93,90]},EWI={};
 for(const k in EWALK){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');im.ok=1};im.src=`assets/enemies/${k}_w.png`;EWI[k]=im}
 function drawEnemySprite(e,d,g,U,now,X,Y,Y0,r,im){const WI=EWI[e.k],anim=!!(WI&&WI.ok);const k=e.k,box=r*(EBOX[k]||3.4),still=e.stun>0||e.frz>0||e.block;
  const rot=d.fly||still||anim?0:Math.sin((e.d||0)*9)*.07,sy=anim?1:d.fly?1+Math.sin(now/90+(e.d||0)*7)*.07:1+(still?0:Math.abs(Math.sin((e.d||0)*9))*.05-.025),
   bottom=d.fly?Y+box*.45:Y0+r*.9-(Y0-Y),flip=anim?((e.vx||0)<-.05?-1:1):k==='wolf'||k==='thief'?(e.vx>.2?-1:1):1;
  const lb=e.sw>0&&e.block?Math.sin((1-e.sw/.3)*Math.PI):0,lx=lb?(e.block.x-e.x):0,ly=lb?(e.block.y-e.y):0,lL=Math.hypot(lx,ly)||1;
  const hk=e.hf>0?e.hf/.12:0,rcx=hk&&e.rc?-(e.vx||0)*e.rc*T*hk:0,rcy=hk&&e.rc?-(e.vy||0)*e.rc*T*hk:0;g.save();g.translate(X+lx/lL*lb*T*.13+rcx,bottom+ly/lL*lb*T*.13+rcy);g.rotate(rot+lb*.18*(lx<0?-1:1));g.scale(flip*(1+.1*hk),sy*(1-.08*hk));
- if(anim){const [fw,fh,fg]=EWALK[k],sc=box*(im.hf||.9)/fg,w=fw*sc,h=fh*sc,f=still?0:Math.floor((e.d||0)*7)%6,dr=src=>g.drawImage(src,f*fw,0,fw,fh,-w/2,-h,w,h);dr(WI);
+ if(anim){const [fw,fh,fg]=EWALK[k],sc=d.fly&&im.wf?box*im.wf/(fw*.92):box*(im.hf||.9)/fg,w=fw*sc,h=fh*sc,f=d.fly?Math.floor(now/90+(e.d||0)*3)%6:still?0:Math.floor((e.d||0)*(d.boss?4:7))%6,dr=src=>g.drawImage(src,f*fw,0,fw,fh,-w/2,-h,w,h);dr(WI);
   if(e.frz>0){g.globalAlpha*=.55;dr(WI.ice)}if(e.hf>0){g.globalAlpha=Math.min(1,e.hf*7)*.8*(e._fa??1);dr(WI.white)}}
  else{g.drawImage(im,-box/2,-box,box,box);
  if(e.frz>0){g.globalAlpha*=.55;g.drawImage(im.ice,-box/2,-box,box,box)}
