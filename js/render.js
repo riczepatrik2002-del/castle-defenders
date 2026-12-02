@@ -241,7 +241,7 @@ function drawEnemy(e,g,U,now){g=g||cx;U=U||T;now=now||0;const d=ED[e.k],X=e.x*U,
  g.globalAlpha=1}
 
 function drawSoldier(s,arm,kind){const X=s.x*T,Y=s.y*T,r=T*.15,g=cx;
- {const im=USPR[kind||'soldier'];if(im&&im.ok){const box=T*(kind==='soldier'?.66:.72),fight=s.tg&&!s.tg.gone&&Math.hypot(s.tg.x-s.x,s.tg.y-s.y)<.4,rot=fight?Math.sin(performance.now()/90+s.x*9)*.12:0;g.fillStyle='#0005';ell(g,X,Y+r*.9,r*1.05,r*.34);const ls=s.sw>0?Math.sin((1-s.sw/.28)*Math.PI):0,ldx=s.tg?(s.tg.x-s.x):0,ldy=s.tg?(s.tg.y-s.y):0,ll=Math.hypot(ldx,ldy)||1;g.save();g.translate(X+ldx/ll*ls*T*.14,Y+r*1.05+ldy/ll*ls*T*.14);g.rotate(rot+(s.tg&&s.tg.x<s.x-.05?-1:1)*ls*.35);if(s.tg&&s.tg.x<s.x-.05)g.scale(-1,1);g.drawImage(im,-box/2,-box,box,box);if(s.hf>0){g.globalAlpha=Math.min(1,s.hf*6)*.7;g.drawImage(USPR.white[kind||'soldier']||im,-box/2,-box,box,box);g.globalAlpha=1}g.restore();
+ {const im=USPR[kind||'soldier'];if(im&&im.ok){const box=T*(kind==='soldier'?.66:.72),fight=s.tg&&!s.tg.gone&&Math.hypot(s.tg.x-s.x,s.tg.y-s.y)<.4,rot=fight?Math.sin(performance.now()/90+s.x*9)*.12:0;g.fillStyle='#0005';ell(g,X,Y+r*.9,r*1.05,r*.34);const P=atkPose(s.cd||0,s.sw||0,.28,fight),ldx=s.tg?(s.tg.x-s.x):0,ldy=s.tg?(s.tg.y-s.y):0,ll=Math.hypot(ldx,ldy)||1;g.save();g.translate(X+ldx/ll*P.off*T*.8,Y+r*1.05+ldy/ll*P.off*T*.8);g.rotate((fight?rot*.4:0)+(s.tg&&s.tg.x<s.x-.05?-1:1)*P.rot);if(s.tg&&s.tg.x<s.x-.05)g.scale(-1,1);g.scale(2-P.sq,P.sq);g.drawImage(im,-box/2,-box,box,box);if(s.hf>0){g.globalAlpha=Math.min(1,s.hf*6)*.7;g.drawImage(USPR.white[kind||'soldier']||im,-box/2,-box,box,box);g.globalAlpha=1}g.restore();
   if(s.hp<s.max){const w=T*.34,h=Math.max(2,T*.05),hy=Y+r*1.05-box*.95;g.fillStyle='#000a';g.fillRect(X-w/2,hy,w,h);g.fillStyle='#5ab0ff';g.fillRect(X-w/2,hy,w*s.hp/s.max,h)}return}}
  g.fillStyle='#0004';ell(g,X,Y+r*.9,r*.9,r*.3);g.fillStyle=arm?'#6f7a86':'#24456e';circ(g,X,Y,r);g.fillStyle=arm?'#c4ccd4':'#3d6fb8';circ(g,X-r*.1,Y-r*.1,r*.8);
  g.fillStyle='#9aa3ad';g.beginPath();g.arc(X,Y-r*.2,r*.75,Math.PI,0);g.fill();
@@ -266,6 +266,7 @@ function draw(now){const zz0=typeof ZM!=='undefined'?ZM:{z:1,x:0,y:0},sk=S&&S.sh
  if(S.storm>0){const a=Math.min(1,S.storm)*.28;cx.fillStyle=`rgba(214,170,100,${a})`;cx.fillRect(0,0,COLS*T,ROWS*T);cx.strokeStyle=`rgba(255,230,180,${a*1.6})`;cx.lineWidth=1.5;for(let i=0;i<30;i++){const y=((i*37+now/4)%(ROWS*T)),x=((i*91+now/2)%(COLS*T+80))-40;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+40,y+6);cx.stroke()}}
  tutDraw(now);
  drawWeather(now);
+ if(S.bossIn>0){const a=Math.min(1,S.bossIn/.6)*(.4+.15*Math.sin(now/90)),gr=cx.createRadialGradient(COLS*T/2,ROWS*T/2,Math.max(COLS,ROWS)*T*.22,COLS*T/2,ROWS*T/2,Math.max(COLS,ROWS)*T*.5);gr.addColorStop(0,'rgba(200,30,20,0)');gr.addColorStop(1,`rgba(200,30,20,${a})`);cx.fillStyle=gr;cx.fillRect(0,0,COLS*T,ROWS*T)}
  if(S.flash>0){cx.fillStyle=`rgba(255,246,214,${Math.min(.55,S.flash*1.6)})`;cx.fillRect(0,0,COLS*T,ROWS*T)}
  for(const f of S.fx)if(f.meteor)drawMeteor(f);
  for(const f of S.fx){if(f.meteor)continue;const a=Math.max(0,1-f.t/f.life);cx.globalAlpha=a;
