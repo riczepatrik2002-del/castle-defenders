@@ -96,29 +96,20 @@ function updateHero(dt){if(S.hero.sw>0)S.hero.sw-=dt;if(S.hero.hf>0)S.hero.hf-=d
  if(!h.tg&&h.hp<h.max)h.hp=Math.min(h.max,h.hp+6*dt);
  h.ab-=dt;if(h.ab<=0){const st=heroRank()>=HAB.storm,rr=st?1.8:1.2,list=S.enemies.filter(e=>near(e,rr));if(list.length){h.ab=st?8:10;h.spin=st?.7:.4;h.storm=st;sfx('swing');for(const e of list)heroHit(h,e,(st?75*M.heroRing():40)*heroMul(h)*M.heroDmg());S.fx.push({ring:1,col:st?'#ffe58a':'#e9b6ff',x:h.x,y:h.y,r:rr,t:0,life:st?.6:.4});if(st)S.fx.push({ring:1,col:'#fff3c4',x:h.x,y:h.y,r:rr*.6,t:0,life:.45})}else h.ab=.5}
  if(h.spin>0)h.spin-=dt}
-// Darabokra bontott (cutout) hős: a részeket kóddal mozgatjuk (járás, felhúzás-csapás, légzés)
-const RIGS={_off_hr0:{dir:'assets/units/rig0/',ax:92,ay:337,h:337,parts:{head:[63,0,36,74],torso:[51.5,54.5,51.8,117.6],armR:[.5,17,59,59],armL:[120,64,31,11],legL:[34.5,171.5,47.7,7],legR:[95,173.5,33.2,7]}}};
-const RIGIMG={};
-function rigReady(k){const R=RIGS[k];if(!R)return false;let ok=true;for(const p in R.parts){const id=k+p;if(!RIGIMG[id]){const im=new Image();im.onload=()=>im.ok=1;im.src=R.dir+p+'.png';RIGIMG[id]=im}if(!RIGIMG[id].ok)ok=false}return ok}
-function rigPose(h,mv,eng,now){
- const P={legL:0,legR:0,armL:0,armR:0,torso:0,head:0,bob:0};
- if(h.sw>0||(eng&&h.cd<.25)){const t=h.sw>0?.35+(1-h.sw/.3)*.65:(1-Math.max(0,h.cd)/.25)*.35;let a,l;
-  if(t<.35){let k=t/.35;k=k*(2-k);a=.65*k;l=-.06*k}else if(t<.5){const k=(t-.35)/.15;a=.65-1.1*k;l=-.06+.16*k}else{let k=(t-.5)/.5;k=k*k*(3-2*k);a=-.45*(1-k);l=.1*(1-k)}
-  Object.assign(P,{legL:-.1,legR:.12,armR:a,torso:l,head:l*.5,armL:.2*l})}
- else if(mv){h._wp=(h._wp||0)+.16;const s=Math.sin(h._wp);Object.assign(P,{legL:.35*s,legR:-.35*s,armL:-.3*s,armR:.12*s,head:.03*s,bob:-Math.abs(Math.cos(h._wp))*6})}
- else{const b=Math.sin(now/600);Object.assign(P,{armL:.03*b,head:.02*b,bob:b*2.5})}
- return P}
-function drawRig(g,k,X,Y,box,flip,P){const R=RIGS[k],s=box/R.h;g.save();g.translate(X,Y);g.scale(flip*s,s);g.translate(-R.ax,-R.ay);
- for(const p of['legL','legR','armL','torso','head','armR']){const [x,y,px,py]=R.parts[p],im=RIGIMG[k+p],dy=(p==='legL'||p==='legR')?0:P.bob;g.save();g.translate(x+px,y+py+dy);g.rotate(P[p]);g.drawImage(im,-px,-py);g.restore()}
- g.restore()}
+// Animált hős mozdulatsorból (sprite sheet): 0-5 séta, 6 harci állás, 7 felhúzás, 8 döfés, 9 visszaállás
+const HSHEETS={hr0:{src:'assets/units/hs0.png',fw:271,fh:176,fig:171}};
+const HSIMG={};
+function hsReady(k){const D=HSHEETS[k];if(!D)return false;let im=HSIMG[k];if(!im){im=HSIMG[k]=new Image();im.onload=()=>{im.ok=1;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);im.white=c};im.src=D.src}return !!im.ok}
+function hsFrame(h,mv,eng,now){if(h.sw>0)return (1-h.sw/.3)<.45?8:9;if(eng&&h.cd<.25)return 7;if(eng)return 6;if(mv)return 1+Math.floor(now/120)%4;return 0}
+function drawHS(g,k,X,Y,box,flip,f,hf){const D=HSHEETS[k],im=HSIMG[k],s=box/D.fig,w=D.fw*s,hh=D.fh*s;g.save();g.translate(X,Y);g.scale(flip,1);g.drawImage(im,f*D.fw,0,D.fw,D.fh,-w/2,-hh,w,hh);if(hf>0&&im.white){g.globalAlpha=Math.min(1,hf*6)*.7;g.drawImage(im.white,f*D.fw,0,D.fw,D.fh,-w/2,-hh,w,hh);g.globalAlpha=1}g.restore()}
 function drawHero(now){const h=S.hero;if(!h||h.dead)return;const X=h.x*T,Y=h.y*T,r=T*.2,g=cx;
  {const hk=heroImgName();loadU(hk);USPR.cur=USPR[hk];USPR.curW=USPR.white[hk]}
  if(USPR.cur&&USPR.cur.ok){const dx=h.x-(h._lx??h.x),dy=h.y-(h._ly??h.y);h._lx=h.x;h._ly=h.y;if(Math.abs(dx)>.002)h._f=dx<0?-1:1;const im=USPR.cur,box=T*.95,mv=Math.hypot(dx,dy)>.001?Math.abs(Math.sin(now/110))*T*.04:0;g.fillStyle='#0005';ell(g,X,Y+r*.95,r*1.2,r*.38);
   if(heroRank()>=HAB.aura){g.save();const ap=.5+.15*Math.sin(now/400);g.beginPath();g.ellipse(X,Y+r*.9,AURA_R*T,AURA_R*T*.62,0,0,7);g.globalAlpha=ap*.25;g.fillStyle='#ffd65a';g.fill();g.globalAlpha=ap;g.strokeStyle='#ffe58a';g.lineWidth=Math.max(2,T*.06);g.setLineDash([T*.22,T*.14]);g.lineDashOffset=-now/50;g.stroke();g.restore()}
   if(h.spin>0){g.strokeStyle=h.storm?'#fff3c4':'#ffe58acc';g.lineWidth=T*(h.storm?.08:.05);g.beginPath();g.arc(X,Y-r*.6,T*(h.storm?.8:.45),now/50,now/50+4.5);g.stroke();if(h.storm){g.beginPath();g.arc(X,Y-r*.6,T*.55,-now/45,-now/45+3.5);g.stroke()}}
-  const eng=!!(h.tg&&!h.tg.gone&&Math.hypot(h.tg.x-h.x,h.tg.y-h.y)<.6);if(rigReady(heroImgName())){const f=h.tg&&!h.tg.gone?(h.tg.x<h.x?-1:1):(h._f||1);drawRig(g,heroImgName(),X,Y+r*1.05,box,f,rigPose(h,mv>0||Math.hypot(dx,dy)>.001,eng,now))}else{const P=atkPose(h.cd||0,h.sw||0,.3,eng),tx=h.tg&&!h.tg.gone?h.tg.x-h.x:0,ty=h.tg&&!h.tg.gone?h.tg.y-h.y:0,tl=Math.hypot(tx,ty)||1;g.save();g.translate(X+tx/tl*P.off*T*.9,Y+r*1.05-mv+ty/tl*P.off*T*.9);if(h._f<0)g.scale(-1,1);g.rotate(P.rot);g.scale(2-P.sq,P.sq);g.drawImage(im,-box/2,-box,box,box);if(h.hf>0&&USPR.curW){g.globalAlpha=Math.min(1,h.hf*6)*.7;g.drawImage(USPR.curW,-box/2,-box,box,box);g.globalAlpha=1}g.restore();}
+  const eng=!!(h.tg&&!h.tg.gone&&Math.hypot(h.tg.x-h.x,h.tg.y-h.y)<.6);if(hsReady(heroImgName())){const fl=h.tg&&!h.tg.gone&&eng?(h.tg.x<h.x?-1:1):(h._f||1);drawHS(g,heroImgName(),X,Y+r*1.05,box,fl,hsFrame(h,Math.hypot(dx,dy)>.001,eng,now),h.hf)}else{const P=atkPose(h.cd||0,h.sw||0,.3,eng),tx=h.tg&&!h.tg.gone?h.tg.x-h.x:0,ty=h.tg&&!h.tg.gone?h.tg.y-h.y:0,tl=Math.hypot(tx,ty)||1;g.save();g.translate(X+tx/tl*P.off*T*.9,Y+r*1.05-mv+ty/tl*P.off*T*.9);if(h._f<0)g.scale(-1,1);g.rotate(P.rot);g.scale(2-P.sq,P.sq);g.drawImage(im,-box/2,-box,box,box);if(h.hf>0&&USPR.curW){g.globalAlpha=Math.min(1,h.hf*6)*.7;g.drawImage(USPR.curW,-box/2,-box,box,box);g.globalAlpha=1}g.restore();}
   g.font=`900 ${Math.round(T*.22)}px Nunito,sans-serif`;g.textAlign='center';g.fillStyle='#ffd65a';g.strokeStyle='#000a';g.lineWidth=3;g.strokeText(h.lvl,X+T*.3,Y+r*1.3);g.fillText(h.lvl,X+T*.3,Y+r*1.3);
-  const w=T*.5,hh=Math.max(3,T*.07),hy=Y+r*1.05-box*(RIGS[heroImgName()]&&RIGIMG[heroImgName()+"head"]&&RIGIMG[heroImgName()+"head"].ok?1.06:.95);g.fillStyle='#000a';g.fillRect(X-w/2,hy,w,hh);g.fillStyle='#d98cff';g.fillRect(X-w/2,hy,w*h.hp/h.max,hh);return}
+  const w=T*.5,hh=Math.max(3,T*.07),hy=Y+r*1.05-box*(HSHEETS[heroImgName()]?1.04:.95);g.fillStyle='#000a';g.fillRect(X-w/2,hy,w,hh);g.fillStyle='#d98cff';g.fillRect(X-w/2,hy,w*h.hp/h.max,hh);return}
  g.fillStyle='#0004';ell(g,X,Y+r*.95,r,r*.32);
  g.fillStyle='#8a1f2a';g.beginPath();g.moveTo(X-r*.9,Y-r*.2);g.lineTo(X+r*.9,Y-r*.2);g.lineTo(X+r*1.1,Y+r*1.05);g.lineTo(X-r*1.1,Y+r*1.05);g.fill();
  g.fillStyle='#4a1758';circ(g,X,Y,r);g.fillStyle='#a35bbf';circ(g,X-r*.1,Y-r*.1,r*.82);
