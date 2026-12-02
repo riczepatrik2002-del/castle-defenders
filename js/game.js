@@ -119,7 +119,7 @@ function updateBarracks(t,dt){const L=stat(t);if(!t.rally)return;
 function chain(t,L,first){const hitList=[first],pts=[{x:t.x+.5,y:t.y-.25},{x:first.x,y:first.y}];let cur=first,dmg=L.d*M.dmg(t);
  const stn=e=>{if(L.stun)e.stun=Math.max(e.stun,L.stun);else if(Math.random()<M.stun())e.stun=Math.max(e.stun,.5)};hit(first,dmg,'magic');stn(first);
  for(let i=1;i<(L.ch||1)+M.chain();i++){let nx=null,nd=1.7;for(const e of S.enemies){if(e.gone||hitList.includes(e)||e.under>0||(ED[e.k].stealth&&!e.seen))continue;const d=Math.hypot(e.x-cur.x,e.y-cur.y);if(d<nd){nd=d;nx=e}}
-  if(!nx)break;dmg*=.5;hitList.push(nx);pts.push({x:nx.x,y:nx.y});hit(nx,dmg,'magic');stn(nx);cur=nx}
+  if(!nx)break;dmg*=.6;hitList.push(nx);pts.push({x:nx.x,y:nx.y});hit(nx,dmg,'magic');stn(nx);cur=nx}
  const zig=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];for(let k=0;k<4;k++){const f=k/4;zig.push({x:a.x+(b.x-a.x)*f+(k?(Math.random()-.5)*.25:0),y:a.y+(b.y-a.y)*f+(k?(Math.random()-.5)*.25:0)})}}
  zig.push(pts.at(-1));S.fx.push({bolt:zig,col:L.stun?'#fff27a':'#9fe0ff',t:0,life:.18})}
 
