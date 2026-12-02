@@ -122,7 +122,8 @@ function chain(t,L,first){const hitList=[first],pts=[{x:t.x+.5,y:t.y-.25},{x:fir
  const zig=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];for(let k=0;k<4;k++){const f=k/4;zig.push({x:a.x+(b.x-a.x)*f+(k?(Math.random()-.5)*.25:0),y:a.y+(b.y-a.y)*f+(k?(Math.random()-.5)*.25:0)})}}
  zig.push(pts.at(-1));S.fx.push({bolt:zig,col:L.stun?'#fff27a':'#9fe0ff',t:0,life:.18})}
 
-function update(dt){
+function update(dt){for(const t of S.towers)if(t.brT>0){const a=Math.ceil(t.brT);t.brT-=dt;if(S.sel&&S.sel.t===t&&Math.ceil(Math.max(0,t.brT))!==a)renderPanel()}
+
  updatePowers(dt);
  if(S.q.length){S.qt-=dt;if(S.qt<=0){const it=S.q.shift();spawn(it.k,ED[it.k].fly?FLY[it.p]:PATHS[it.p],0,hpScale(it.k,S.wave));S.qt=it.t}}
  for(const e of S.enemies){if(e.gone)continue;const E=ED[e.k];
@@ -228,7 +229,8 @@ function renderPanel(){const s=S.sel;let h='';
   const cap=TOWER_CAP(CUR);
   if(t.l>=cap&&t.l<3){const at=TOWER_CAP_AT[t.l-1];acts=`<p class="phint">🔒 ${L.capAt(at+1)}</p><div class="acts"><button disabled>${L.max}</button>${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`}
   else if(t.l<2){const up=M.price(d.up[t.l]);acts=`<div class="acts"><button class="primary" data-act="up" data-cost="${up}">${L.up} · ${up}</button>${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`}
-  else if(t.l===2)acts=`<div class="brs">${[0,1].map(b=>`<button class="br" data-act="br" data-b="${b}" data-cost="${M.price(d.br)}">${SPRITES[t.k]?`<img class="tspr" src="assets/towers/${t.k}_${'AB'[b]}.png" alt="">`:''}<b>${L.bn[t.k][b]}</b><span>${L.bd[t.k][b]}</span><em><svg class="coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#e9b63b" stroke="#8a5f10" stroke-width="1.5"/><circle cx="10" cy="10" r="5" fill="none" stroke="#b07f15" stroke-width="1.3"/></svg>${M.price(d.br)}</em></button>`).join('')}</div><div class="acts two2">${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`;
+  else if(t.l===2)acts=`<p class="phint">⇄ ${L.brHint}</p><div class="brs">${[0,1].map(b=>`<button class="br" data-act="br" data-b="${b}" data-cost="${M.price(d.br)}">${SPRITES[t.k]?`<img class="tspr" src="assets/towers/${t.k}_${'AB'[b]}.png" alt="">`:''}<b>${L.bn[t.k][b]}</b><span>${L.bd[t.k][b]}</span><em><svg class="coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#e9b63b" stroke="#8a5f10" stroke-width="1.5"/><circle cx="10" cy="10" r="5" fill="none" stroke="#b07f15" stroke-width="1.3"/></svg>${M.price(d.br)}</em></button>`).join('')}</div><div class="acts two2">${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`;
+  else if(t.brT>0)acts=`<p class="phint">⏳ ${L.brTry(Math.ceil(t.brT))}</p><div class="acts"><button class="primary" data-act="swap">⇄ ${L.bn[t.k][1-t.br]}</button>${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`;
   else acts=`<div class="acts"><button disabled>${L.max}</button>${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`;
   h=`<div class="tinfo"><b>${name}</b><span class="lv">${lvl}</span>${mode}<div class="sub">${statLine(t)}</div></div>${acts}`}
  else if(s)h=`<div class="picks">${Object.entries(TD).filter(([k,d])=>CUR>=d.unlock).map(([k,d])=>`<button class="pick" data-act="b" data-k="${k}" data-cost="${M.price(d.cost)}"><span class="pimg">${towerImg(k)}</span><b>${L.tw[k][0]}</b><small>${L.tw[k][1]}</small><em><svg class="coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#e9b63b" stroke="#8a5f10" stroke-width="1.5"/><circle cx="10" cy="10" r="5" fill="none" stroke="#b07f15" stroke-width="1.3"/></svg>${M.price(d.cost)}</em></button>`).join('')}</div>`;
@@ -268,13 +270,14 @@ function boardTap(ev){if(S.over)return;if(S.aim){if(S.paused)return;const rr=cv.
  const t=S.towers.find(t=>t.x==x&&t.y==y)||(!spotAt(x,y)&&S.towers.find(t=>t.x==x&&t.y==y+1));
  if(t)S.sel=S.sel&&S.sel.t==t?null:{t};else if(spotAt(x,y)){S.sel=S.sel&&!S.sel.t&&S.sel.x==x&&S.sel.y==y?null:{x,y};if(S.sel){S.fx.push({ring:1,col:'#ffd65a',x:x+.5,y:y+.58,r:.6,t:0,life:.3});puff(x+.5,y+.55,'#ffe7a0',6,1,.04,.35,-.5)}}else S.sel=null;renderPanel()}
 $('#ctx').addEventListener('click',ev=>{const b=ev.target.closest('button[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,s=S.sel;
- if(S.paused&&['b','up','br','sell','mode'].includes(a))return;
+ if(S.paused&&['b','up','br','sell','mode','swap'].includes(a))return;
  if(a!=='sell')S.sellArm=null;
  if(a=='noaim'){S.aim=null;return renderPanel()}
  if(a=='b'&&s&&!s.t){const d=TD[b.dataset.k],c=M.price(d.cost);if(S.gold<c)return;S.gold-=c;const t={k:b.dataset.k,x:s.x,y:s.y,l:0,br:0,cd:0,a:-Math.PI/2,spent:c,mode:'first'};if(t.k==='barracks')setupBarracks(t);S.towers.push(t);S.sel=null;S.fx.push({ring:1,col:'#ffd65a',x:t.x+.5,y:t.y+.58,r:.55,t:0,life:.35});setUndo(t,'build',c);sfx('build');puff(t.x+.5,t.y+.6,'#c9b48a',8,1.2,.08,.45)}
  if(a=='up'&&s&&s.t){if(s.t.l>=TOWER_CAP(CUR))return;const c=M.price(TD[s.t.k].up[s.t.l]);if(S.gold<c)return;S.gold-=c;s.t.spent+=c;s.t.l++;if(s.t.k==='barracks')setupBarracks(s.t);setUndo(s.t,'up',c);sfx('up');puff(s.t.x+.5,s.t.y+.3,'#ffd65a',10,1.6,.06,.5)}
- if(a=='br'&&s&&s.t&&s.t.l===2&&TOWER_CAP(CUR)>=3){const c=M.price(TD[s.t.k].br);if(S.gold<c)return;S.gold-=c;s.t.spent+=c;s.t.l=3;s.t.br=+b.dataset.b;if(s.t.k==='barracks')setupBarracks(s.t);setUndo(s.t,'up',c);sfx('lvup');puff(s.t.x+.5,s.t.y+.3,'#ffd65a',16,2,.07,.6)}
- if(a=='mode'&&s&&s.t){s.t.mode=MODES[(MODES.indexOf(s.t.mode||'first')+1)%MODES.length]}
+ if(a=='br'&&s&&s.t&&s.t.l===2&&TOWER_CAP(CUR)>=3){const c=M.price(TD[s.t.k].br);if(S.gold<c)return;S.gold-=c;s.t.spent+=c;s.t.l=3;s.t.br=+b.dataset.b;s.t.brT=25;if(s.t.k==='barracks')setupBarracks(s.t);setUndo(s.t,'up',c);sfx('lvup');puff(s.t.x+.5,s.t.y+.3,'#ffd65a',16,2,.07,.6)}
+ if(a=='swap'&&s&&s.t&&s.t.l===3&&s.t.brT>0){const t=s.t;t.br=1-t.br;if(t.k==='barracks')setupBarracks(t);sfx('up');puff(t.x+.5,t.y+.3,'#ffd65a',10,1.5,.06,.5);renderPanel();return}
+if(a=='mode'&&s&&s.t){s.t.mode=MODES[(MODES.indexOf(s.t.mode||'first')+1)%MODES.length]}
  if(a=='sell'&&s&&s.t){
   // drága toronynál két koppintás kell az eladáshoz
   if(s.t.spent>SELL_CONFIRM&&S.sellArm!==s.t){S.sellArm=s.t;S.sellArmT=3;return renderPanel()}
@@ -288,7 +291,7 @@ const UNDO_TIME=8,SELL_CONFIRM=150;
 function setUndo(t,kind,cost){S.undo={t,kind,cost,time:UNDO_TIME,l:kind==='up'?(t.l===3?2:t.l-1):0}}
 function doUndo(){const u=S.undo;if(!u||S.over)return;S.undo=null;const t=u.t;
  if(u.kind==='build'){S.towers=S.towers.filter(x=>x!==t);if(S.sel&&S.sel.t===t)S.sel=null}
- else{t.l=u.l;t.br=0;t.spent-=u.cost;if(t.k==='barracks'){t.sold.length=Math.min(t.sold.length,stat(t).n);setupBarracks(t)}}
+ else{t.l=u.l;t.br=0;t.brT=0;t.spent-=u.cost;if(t.k==='barracks'){t.sold.length=Math.min(t.sold.length,stat(t).n);setupBarracks(t)}}
  S.gold+=u.cost;S.fx.push({x:t.x+.5,y:t.y,txt:'+'+u.cost,col:'#ffd65a',t:0,life:.9});renderPanel()}
 function updateUndo(dt){const b=$('#undo');if(S.sellArm){S.sellArmT-=dt;if(S.sellArmT<=0){S.sellArm=null;renderPanel()}}
  if(S.undo){S.undo.time-=dt;if(S.undo.time<=0){S.undo=null;if(S.sel&&S.sel.t)renderPanel()}}
