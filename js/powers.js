@@ -97,7 +97,7 @@ function updateHero(dt){if(S.hero.sw>0)S.hero.sw-=dt;if(S.hero.hf>0)S.hero.hf-=d
  h.ab-=dt;if(h.ab<=0){const st=heroRank()>=HAB.storm,rr=st?1.8:1.2,list=S.enemies.filter(e=>near(e,rr));if(list.length){h.ab=st?8:10;h.spin=st?.7:.4;h.storm=st;sfx('swing');for(const e of list)heroHit(h,e,(st?75*M.heroRing():40)*heroMul(h)*M.heroDmg());S.fx.push({ring:1,col:st?'#ffe58a':'#e9b6ff',x:h.x,y:h.y,r:rr,t:0,life:st?.6:.4});if(st)S.fx.push({ring:1,col:'#fff3c4',x:h.x,y:h.y,r:rr*.6,t:0,life:.45})}else h.ab=.5}
  if(h.spin>0)h.spin-=dt}
 // Darabokra bontott (cutout) hős: a részeket kóddal mozgatjuk (járás, felhúzás-csapás, légzés)
-const RIGS={hr0:{dir:'assets/units/rig0/',ax:92,ay:337,h:337,parts:{head:[63,0,36,74],torso:[51.5,54.5,51.8,117.6],armR:[.5,17,59,59],armL:[120,64,31,11],legL:[34.5,171.5,47.7,7],legR:[95,173.5,33.2,7]}}};
+const RIGS={_off_hr0:{dir:'assets/units/rig0/',ax:92,ay:337,h:337,parts:{head:[63,0,36,74],torso:[51.5,54.5,51.8,117.6],armR:[.5,17,59,59],armL:[120,64,31,11],legL:[34.5,171.5,47.7,7],legR:[95,173.5,33.2,7]}}};
 const RIGIMG={};
 function rigReady(k){const R=RIGS[k];if(!R)return false;let ok=true;for(const p in R.parts){const id=k+p;if(!RIGIMG[id]){const im=new Image();im.onload=()=>im.ok=1;im.src=R.dir+p+'.png';RIGIMG[id]=im}if(!RIGIMG[id].ok)ok=false}return ok}
 function rigPose(h,mv,eng,now){
