@@ -666,10 +666,10 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 <script src="js/powers.js"></script>
 <script src="js/worldmap.js"></script>
 <script src="js/tutorial.js"></script>
-<script src="js/game.js"></script>
+<script src="js/game.js"></script><script src="js/app.js"></script>
 <script>
 // Telepíthető app (saját weboldalon, pl. GitHub Pages): offline működés; a Claude-os előnézetben kimarad
-if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)&&!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>

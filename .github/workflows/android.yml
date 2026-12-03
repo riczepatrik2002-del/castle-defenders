@@ -1,0 +1,93 @@
+# Castle Defenders – Android app automatikus építése (Capacitor).
+# Minden push után elkészül egy telepíthető APK (tesztelésre) a GitHub Actions "Artifacts" részében.
+# Ha a KEYSTORE_* titkok be vannak állítva, a Google Playre feltölthető, aláírt AAB is elkészül.
+name: Android build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KS: ${{ secrets.KEYSTORE_B64 }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Web files to www/
+        run: |
+          mkdir -p www
+          cp -r index.html manifest.webmanifest js assets www/
+          [ -f privacy.html ] && cp privacy.html www/ || true
+
+      - name: Bundle fonts offline
+        run: |
+          python3 - <<'PY'
+          import re, urllib.request, os
+          url = "https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:wght@500;700;800&display=swap"
+          ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"}
+          css = urllib.request.urlopen(urllib.request.Request(url, headers=ua)).read().decode()
+          os.makedirs("www/fonts", exist_ok=True)
+          for i, u in enumerate(sorted(set(re.findall(r"url\((https://[^)]+)\)", css)))):
+              name = f"f{i}.woff2"
+              open(f"www/fonts/{name}", "wb").write(urllib.request.urlopen(urllib.request.Request(u, headers=ua)).read())
+              css = css.replace(u, f"fonts/{name}")
+          open("www/fonts/fonts.css", "w").write(css)
+          p = "www/index.html"
+          h = open(p).read()
+          h = re.sub(r'<link rel="preconnect" href="https://fonts.googleapis.com">', "", h)
+          h = re.sub(r'<link href="https://fonts.googleapis.com/css2[^"]*" rel="stylesheet">', '<link href="fonts/fonts.css" rel="stylesheet">', h)
+          open(p, "w").write(h)
+          print("fonts bundled")
+          PY
+
+      - name: Capacitor project
+        run: |
+          npm init -y >/dev/null
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/app@7 @capacitor/assets
+          npx cap init "Castle Defenders" com.patrikgames.castledefenders --web-dir www
+          npx cap add android
+          mkdir -p resources
+          cp assets/icon-1024.png resources/icon.png
+          cp assets/icon-1024.png resources/splash.png
+          npx @capacitor/assets generate --android --iconBackgroundColor '#1a120a' --splashBackgroundColor '#1a120a' || true
+          # álló képernyő, verziószám
+          sed -i 's/<activity/<activity android:screenOrientation="portrait"/' android/app/src/main/AndroidManifest.xml
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"0.9.${{ github.run_number }}\"/" android/app/build.gradle
+          npx cap sync android
+
+      - name: Build debug APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: castle-defenders-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Build signed AAB (Google Play)
+        if: ${{ env.KS != '' }}
+        env:
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "$KS" | base64 -d > android/upload.jks
+          cd android && ./gradlew bundleRelease --no-daemon
+          jarsigner -keystore upload.jks -storepass "$KS_PASS" -keypass "$KEY_PASS" app/build/outputs/bundle/release/app-release.aab "$KEY_ALIAS"
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('android/app/build/outputs/bundle/release/app-release.aab') != '' }}
+        with:
+          name: castle-defenders-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
