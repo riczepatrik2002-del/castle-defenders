@@ -392,7 +392,7 @@ function tickWaves(){const box=$('#waves');if(!box)return;const f=S.running?1:(S
 $('#waves').addEventListener('click',e=>{const b=e.target.closest('.wvc');if(!b||S.paused||S.over)return;
  if(WV.peek>0||S.wave===0&&TUT){WV.peek=0;hidePeek();$('#go').click();return}
  WV.peek=3;showPeek(b)});
-function showPeek(b){const c=$('#ctx');if(S.sel){S.sel=null;renderPanel()}c.className='bar';c.innerHTML=`<p class="hint">${L.next(L.wv(S.wave+1),preview(S.wave+1)).split('<br>')[0]}</p><p class="hint" style="opacity:.8;font-size:11px">${L.tapAgain||'Tap again to call the wave'}</p>`;c.hidden=false;
+function showPeek(b){const c=$('#ctx');if(S.sel){S.sel=null;renderPanel()}c.className='bar';c.innerHTML=`<p class="hint"><b>${L.wv(S.wave+1)}</b></p><p class="hint" style="opacity:.8;font-size:11px">${L.tapAgain||'Tap again to call the wave'}</p>`;c.hidden=false;
  const r=b.getBoundingClientRect(),w=wrap.getBoundingClientRect();c.style.transform='translateX(-50%)';c.style.maxWidth=(w.width-16)+'px';
  const cx2=Math.max(110,Math.min(w.width-110,r.left-w.left+r.width/2));c.style.left=cx2+'px';const below=r.top-w.top<w.height/2;c.style.top=below?(r.bottom-w.top+6)+'px':'';c.style.bottom=below?'':(w.bottom-r.top+6)+'px';tickWaves()}
 function hidePeek(){const c=$('#ctx');if(c.className==='bar'&&!S.aim){c.hidden=true;c.style.bottom=''}}
