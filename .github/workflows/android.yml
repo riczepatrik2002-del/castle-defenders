@@ -58,8 +58,13 @@ jobs:
       - name: Capacitor project
         run: |
           npm init -y >/dev/null
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/app@7 @capacitor/assets
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/app@7 @capacitor/status-bar@7 @capacitor/assets
           npx cap init "Castle Defenders" com.patrikgames.castledefenders --web-dir www
+          cat > capacitor.config.json <<'JSON'
+          {"appId":"com.patrikgames.castledefenders","appName":"Castle Defenders","webDir":"www",
+           "android":{"adjustMarginsForEdgeToEdge":"force","backgroundColor":"#1a120a"},
+           "plugins":{"StatusBar":{"overlaysWebView":false,"backgroundColor":"#1a120a","style":"DARK"}}}
+          JSON
           npx cap add android
           mkdir -p resources
           cp app-res/* resources/

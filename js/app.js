@@ -5,6 +5,8 @@ if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
 document.documentElement.classList.add('native');
 // Felhőmentés csak a Claude-os változatban van; az appban a helyi mentés és a mentési kód marad.
 const st=document.createElement('style');st.textContent='html.native #s-cloud{display:none}';document.head.appendChild(st);
+// A telefon felső sávját (óra, akku) elrejtjük, hogy ne lógjon bele a játék fejlécébe.
+const SB=C.Plugins&&C.Plugins.StatusBar;if(SB){try{SB.setOverlaysWebView&&SB.setOverlaysWebView({overlay:false})}catch(e){}try{SB.hide()}catch(e){}document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{SB.hide()}catch(e){}})}
 const App=C.Plugins&&C.Plugins.App;
 if(!App)return;
 const vis=id=>{const e=document.getElementById(id);return e&&!e.hidden};
