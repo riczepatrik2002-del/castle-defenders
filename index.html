@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Várvédők">
-<meta name="theme-color" content="#12221a">
+<meta name="theme-color" content="#1a120a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -200,7 +200,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:30px}
 #io textarea{width:100%;font:13px/1.35 ui-monospace,Menlo,monospace;border:2px solid #7a5630;border-radius:10px;padding:8px;background:#fffaf0;color:#3a2610;resize:none;margin-bottom:6px;user-select:text;-webkit-user-select:text}
 .iom{min-height:1.2em;margin:0 0 10px!important;font-size:14px}
 .cloudn{margin:2px 0 8px}.seg.two{grid-auto-flow:column;grid-auto-columns:1fr}
-#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(110% 60% at 50% 30%,#21402c 0%,#12221a 65%);transition:opacity .4s}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(110% 60% at 50% 30%,#3c2a66 0%,#2a1a4a 65%);transition:opacity .4s}
 #splash.out{opacity:0;pointer-events:none}
 .spl{display:grid;justify-items:center;gap:10px}.spl svg{width:132px;height:132px;filter:drop-shadow(0 10px 20px #0008)}
 .spl p{margin:0;font:900 30px Cinzel,serif;color:#e9b63b;text-shadow:0 3px 0 #0008}
@@ -547,27 +547,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 </style>
 </head>
 <body>
-<div id="splash"><div class="spl"><svg viewBox="0 0 512 512" aria-hidden="true">
- <defs>
-  <linearGradient id="e-sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6b3a"/><stop offset="1" stop-color="#173a22"/></linearGradient>
-  <linearGradient id="e-gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#c98f1c"/></linearGradient>
-  <linearGradient id="e-st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8d1c3"/><stop offset="1" stop-color="#9c9486"/></linearGradient>
- </defs>
- <rect width="512" height="512" rx="112" fill="#12221a"/>
- <g transform="rotate(-38 256 270)"><rect x="244" y="60" width="24" height="330" rx="6" fill="#e6e6e6"/><rect x="196" y="350" width="120" height="22" rx="8" fill="url(#e-gd)"/><rect x="246" y="372" width="20" height="56" rx="6" fill="#6b4423"/><circle cx="256" cy="438" r="16" fill="url(#e-gd)"/></g>
- <g transform="rotate(38 256 270)"><rect x="244" y="60" width="24" height="330" rx="6" fill="#e6e6e6"/><rect x="196" y="350" width="120" height="22" rx="8" fill="url(#e-gd)"/><rect x="246" y="372" width="20" height="56" rx="6" fill="#6b4423"/><circle cx="256" cy="438" r="16" fill="url(#e-gd)"/></g>
- <path d="M256 92 L400 140 V262 C400 352 336 410 256 444 C176 410 112 352 112 262 V140 Z" fill="url(#e-sh)" stroke="url(#e-gd)" stroke-width="16" stroke-linejoin="round"/>
- <g transform="translate(256 286)">
-  <rect x="-70" y="-30" width="140" height="96" fill="url(#e-st)"/>
-  <rect x="-96" y="-78" width="48" height="144" fill="url(#e-st)"/><rect x="48" y="-78" width="48" height="144" fill="url(#e-st)"/>
-  <g fill="#e8e1d3"><rect x="-96" y="-96" width="12" height="20"/><rect x="-78" y="-96" width="12" height="20"/><rect x="-60" y="-96" width="12" height="20"/><rect x="48" y="-96" width="12" height="20"/><rect x="66" y="-96" width="12" height="20"/><rect x="84" y="-96" width="12" height="20"/>
-  <rect x="-48" y="-46" width="14" height="18"/><rect x="-24" y="-46" width="14" height="18"/><rect x="0" y="-46" width="14" height="18"/><rect x="24" y="-46" width="14" height="18"/></g>
-  <path d="M-22 66 V24 a22 22 0 0 1 44 0 V66z" fill="#2e2016"/>
-  <rect x="-78" y="-50" width="12" height="22" rx="3" fill="#ffd65a"/><rect x="66" y="-50" width="12" height="22" rx="3" fill="#ffd65a"/>
-  <path d="M0 -30 V-118" stroke="#4a3a2a" stroke-width="6"/><path d="M0 -118 L52 -104 L0 -88z" fill="#e0503c"/>
- </g>
-</svg>
-<p>Várvédők</p><i></i></div></div>
+<div id="splash"><div class="spl"><img src="assets/icon-512.png" alt="" width="200" height="200" style="width:min(46vw,220px);height:auto;border-radius:22%;box-shadow:0 10px 40px #0009"><p>Castle Defenders</p><i></i></div></div>
 <header>
   <h1 id="ttl">Várvédők</h1>
   <div class="stats">
