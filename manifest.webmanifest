@@ -1,15 +1,28 @@
 {
-  "name": "Várvédők – Tower Defense",
-  "short_name": "Várvédők",
+  "name": "Castle Defenders – Tower Defense",
+  "short_name": "Castle Defenders",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#12221a",
-  "theme_color": "#2b1d12",
+  "background_color": "#2a1a4a",
+  "theme_color": "#1a120a",
   "icons": [
-    {"src": "assets/icon-180.png", "sizes": "180x180", "type": "image/png"},
-    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
-    {"src": "assets/icon-1024.png", "sizes": "1024x1024", "type": "image/png"}
+    {
+      "src": "assets/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
   ]
 }
