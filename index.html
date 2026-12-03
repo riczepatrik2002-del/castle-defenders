@@ -60,7 +60,7 @@ button:disabled{opacity:.45;cursor:default}
 #ov{position:absolute;inset:0;display:grid;place-items:center;background:#0009;padding:20px}
 #ov[hidden],#cf[hidden]{display:none}
 #cf{position:fixed;z-index:40;inset:0;display:grid;place-items:center;background:#0009;padding:20px}
-.card .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card .ghost{background:#fff6;color:#3a2610;border-color:#7a5630}
+.card .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card .ghost{background:linear-gradient(#fff6dc,#ead2a0);color:#3a2610;border-color:#7a5630;box-shadow:0 4px 0 #7a5630,inset 0 1px 0 #fff}
 .card{background:linear-gradient(#f3e6c4,#e2cf9f);color:#3a2610;border-radius:16px;padding:22px 24px;text-align:center;max-width:320px;box-shadow:0 0 0 4px #7a5630,0 20px 40px #000b}
 .card h2{font:900 30px/1.05 Cinzel,serif;margin:0 0 8px}
 .card p{margin:0 0 16px;font-weight:700}
@@ -543,6 +543,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 
 .narrow{position:absolute;left:50%;top:calc(var(--d,58px)*-0.62);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:15px solid #ffd65a;transform:translateX(-50%);filter:drop-shadow(0 2px 0 #7a4a10) drop-shadow(0 3px 4px #000a);animation:nbob .9s ease-in-out infinite;pointer-events:none}
 @keyframes nbob{50%{transform:translate(-50%,-6px)}}
+#lvc .two:has(#lvc-go[hidden]){grid-template-columns:1fr}
 </style>
 </head>
 <body>
