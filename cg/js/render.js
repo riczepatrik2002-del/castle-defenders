@@ -186,7 +186,7 @@ const DECOR={forest:{t:['forest_tree','forest_tree','forest_bush','forest_tree']
  snow:{t:['snow_pine','snow_pine','snow_bush'],r:['snow_rock','snow_crystal'],x:['snow_bush','snow_rock','snow_crystal']}};
 function decoImg(W,kind,x,y){const L=DECOR[W]||DECOR.forest,a=L[kind],im=DSPR[a[(x*7+y*13)%a.length]];return im&&im.ok?im:null}
 // Festett szörnyképek + előre elkészített fehér (találat) és kék (fagyás) változat
-const ESPR={},EBOX={bat:4.1,dragon:3.5,worm:3.1,slime:3,mini:3.2,troll:3.1,golem:3.1,colossus:3.1,ork:3.2,icedrake:3.5,icebear:3.2,yeti:3.1,boar:3.2,sled:3.5};
+const ESPR={},EBOX={bat:4.1,dragon:3.5,worm:3.1,slime:3,mini:3.2,troll:3.1,golem:3.1,colossus:3.1,ork:3.2,icedrake:3.5,icebear:3.2,yeti:3.1,boar:2.2,sled:3.5};
 for(const k of Object.keys(ED)){const im=new Image();im.onload=()=>{const mk=c=>{const cv2=document.createElement('canvas');cv2.width=im.width;cv2.height=im.height;const g=cv2.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,cv2.width,cv2.height);return cv2};
  im.white=mk('#ffffff');im.ice=mk('#8fdcff');im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){top=Math.floor(i/48);break}im.hf=(48-top)/48;let l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const x=i%48;if(x<l)l=x;if(x>r)r=x}im.wf=(r-l+1)/48}catch(e){}im.ok=1};im.src=`assets/enemies/${k}.png`;ESPR[k]=im}
 // Sétáló szörnyek képsorból (6 kocka, jobbra néznek)
