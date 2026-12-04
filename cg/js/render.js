@@ -1,9 +1,9 @@
 // Várvédők – rajzolás (vászon, pálya, tornyok, ellenségek, effektek)
 const $=q=>document.querySelector(q);
 const cv=$('#cv'),cx=cv.getContext('2d'),wrap=$('#wrap');let T=40,DPR=1,bg=null;
-function fit(){if(typeof LV==="undefined"||!LV)return;const sp=document.getElementById('spells'),w=wrap.clientWidth-12,h=wrap.clientHeight-16;T=Math.max(16,Math.floor(Math.min(w/COLS,h/ROWS)));DPR=Math.min(3,window.devicePixelRatio||1);cv.style.width=COLS*T+'px';cv.style.height=ROWS*T+'px';cv.width=COLS*T*DPR;cv.height=ROWS*T*DPR;bg=drawBg();fillAround();if(typeof placeHud==='function')placeHud();if(typeof placePop==='function')placePop()}
+function fit(){if(typeof LV==="undefined"||!LV)return;const sp=document.getElementById('spells'),w=wrap.clientWidth,h=wrap.clientHeight;T=Math.max(16,Math.floor(Math.min(w/COLS,h/ROWS)));DPR=Math.min(3,window.devicePixelRatio||1);cv.style.width=COLS*T+'px';cv.style.height=ROWS*T+'px';cv.width=COLS*T*DPR;cv.height=ROWS*T*DPR;bg=drawBg();fillAround();if(typeof placeHud==='function')placeHud();if(typeof placePop==='function')placePop()}
 // a pálya körüli üres részt a pálya saját talajával töltjük ki, hogy ne legyen felesleges üres sáv
-function fillAround(){try{const W=LV.world||'forest',gl=GROUND[W]||GROUND.forest,n=gl[LEVELS.indexOf(LV)%gl.length];wrap.style.background=`linear-gradient(#0000004d,#0000004d),url(assets/ground/${n}.jpg) center/${T*4}px repeat`}catch(e){}}
+function fillAround(){try{const W=LV.world||'forest',gl=GROUND[W]||GROUND.forest,n=gl[LEVELS.indexOf(LV)%gl.length];wrap.style.background=`linear-gradient(#00000026,#00000026),url(assets/ground/${n}.jpg) center/${T*4}px repeat`}catch(e){}}
 const ro=new ResizeObserver(fit);ro.observe(wrap);
 
 function ell(g,x,y,rx,ry){g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()}
