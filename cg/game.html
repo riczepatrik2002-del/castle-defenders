@@ -98,7 +98,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:30px}
 .mapbar h2{flex:1;margin:0;font:900 22px/1.1 Cinzel,serif;color:var(--gold)}
 .mapbar button{width:46px;padding:0}.mapbar svg{width:20px;height:20px;display:block;margin:auto}
 .mapscroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.mapin{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:941/1672}
+.mapin{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:1024/3616}
 .mapimg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none}
 .mapin>svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .node{position:absolute;transform:translate(-50%,-50%);width:58px;height:58px;min-height:0;border-radius:50%;padding:0;display:grid;place-items:center;font:900 22px Cinzel,serif;background:radial-gradient(circle at 35% 30%,#ffe9a0,#e9b63b 55%,#a8730f);color:#3a2306;border:3px solid #5a3b12;box-shadow:0 4px 0 #0006,0 8px 16px #0005}
@@ -108,7 +108,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:30px}
 .node.cur::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid #fff3c4;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.12);opacity:.3}}
 .node svg{width:22px;height:22px}
-.nst{position:absolute;transform:translate(-50%,0);display:flex;gap:1px;pointer-events:none}
+.nst{position:absolute;transform:translate(-50%,0);margin-top:26px;display:flex;gap:1px;pointer-events:none}
 .stars{display:flex;gap:2px;justify-content:center}
 .st{width:15px;height:15px;display:block}
 .big3 .st{width:38px;height:38px}
@@ -414,7 +414,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 #wrap{place-items:center;padding-top:0}
 /* görgethető, felnagyított világtérkép */
 #mapscroll{overflow:auto;overscroll-behavior:contain}
-#mapin{width:175vw;max-width:none;margin:0}
+#mapin{width:100%;max-width:560px;margin:0 auto}
 #mapscroll{touch-action:pan-x pan-y}
 .node{width:50px;height:50px;font-size:19px;--d:50px}.node svg{width:18px;height:18px}
 /* győzelem / vereség animáció */
@@ -639,6 +639,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 <script src="js/lang/zh.js"></script>
 <script src="js/lang/forge.js"></script>
 <script src="js/lang/levels2.js"></script>
+<script src="js/lang/levels3.js"></script>
 <script src="js/lang/enemies2.js"></script>
 <script src="js/lang/index.js"></script><script src="js/lang/hero.js"></script><script src="js/lang/crown.js"></script><script src="js/lang/branch.js"></script><script src="js/lang/golem.js"></script>
 <script src="js/render.js"></script>

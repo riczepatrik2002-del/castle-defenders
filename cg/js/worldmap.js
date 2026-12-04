@@ -19,7 +19,7 @@ function renderMap(){
   const cls='node'+(ok?'':' locked')+(lv?'':' soon')+(i===cur?' cur':'')+(md?' md '+md:'');
   const label=lv?L.lvn(i+1,L.lv[lv.id]):L.csoon;
   return `<button class="${cls}" data-i="${i}" style="left:${n.x/MAP_W*100}%;top:${n.y/MAP_H*100}%" aria-label="${label.replace(/"/g,'&quot;')}"${rk?` title="${L.diffs[['','easy','normal','hard'][rk]]}"`:''}>${ok?i+1:LOCK}${i===cur&&lv?`<i class="narrow"></i>`:``}</button>`+
-   (lv&&ok&&(st||rk)?`<div class="nst" style="left:${n.x/MAP_W*100}%;top:${(n.y+(rk?44:36))/MAP_H*100}%">${starsHTML(st)}</div>`:'');
+   (lv&&ok&&(st||rk)?`<div class="nst" style="left:${n.x/MAP_W*100}%;top:${n.y/MAP_H*100}%;${rk?'margin-top:32px':''}">${starsHTML(st)}</div>`:'');
 
  }).join('');
  $('#mapin').innerHTML=mapSVG()+html;
@@ -32,7 +32,7 @@ function renderMap(){
 function openMap(){
  renderMap();show('map');
  const i=Math.max(0,currentNode()<0?LEVELS.length-1:currentNode()),sc=$('#mapscroll');
- requestAnimationFrame(()=>{const m=$('#mapin');sc.scrollTop=MAP_NODES[i].y/MAP_H*m.clientHeight-sc.clientHeight/2;sc.scrollLeft=MAP_NODES[i].x/MAP_W*m.clientWidth-sc.clientWidth/2});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const m=$('#mapin');sc.scrollTop=MAP_NODES[i].y/MAP_H*m.clientHeight-sc.clientHeight/2;sc.scrollLeft=MAP_NODES[i].x/MAP_W*m.clientWidth-sc.clientWidth/2}));
 }
 
 let lvcIndex=-1;
@@ -64,7 +64,7 @@ $('#map-back').addEventListener('click',()=>{renderMenu();show('menu')});
 
 // Térkép nagyítása két ujjal (és Ctrl+görgővel gépen).
 // Csippentés közben csak CSS-transzformációval nagyítunk (sima, nem ugrál), a végén rögzítjük a méretet és a görgetést.
-(function(){const sc=$('#mapscroll'),m=$('#mapin');let g=null,MZ=1.75;
+(function(){const sc=$('#mapscroll'),m=$('#mapin');let g=null,MZ=1.35;
  const minW=()=>sc.clientWidth,maxW=()=>sc.clientWidth*3.2;
  const rel=(x,y)=>{const r=sc.getBoundingClientRect();return[x-r.left,y-r.top]};
  const mid=t=>rel((t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2),dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)||1;
