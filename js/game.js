@@ -260,10 +260,10 @@ function renderPanel(){const s=S.sel;let h='';
 function placePop(){const c=$('#ctx'),s=S&&S.sel;c.style.left=c.style.top=c.style.bottom=c.style.width='';
  // a hullám-előnézet sávja a barlangoktól távolabbi oldalra kerül, hogy ne takarja a kijáratot
  // a hullám-előnézet a pálya alatti sávba kerül, így soha nem takar el semmit a pályán
- if(!c.hidden&&c.classList.contains('bar')){const r=cv.getBoundingClientRect(),w=wrap.getBoundingClientRect();
+ if(!c.hidden&&c.classList.contains('bar')){const r=cvR(),w=wrap.getBoundingClientRect();
   c.style.top=(r.top-w.top+8)+'px';c.style.bottom='';c.style.left='50%';c.style.right='';c.style.transform='translateX(-50%)';c.style.maxWidth=Math.min(r.width-120,w.width-16)+'px';return}
  c.style.right='';c.style.maxWidth='';c.style.transform='';c.classList.remove('side','wide');if(c.hidden||!c.classList.contains('pop')||!s)return;
- const x=s.t?s.t.x:s.x,y=s.t?s.t.y:s.y,r=cv.getBoundingClientRect(),w=wrap.getBoundingClientRect(),W=w.width,H=w.height,
+ const x=s.t?s.t.x:s.x,y=s.t?s.t.y:s.y,r=cvR(),w=wrap.getBoundingClientRect(),W=w.width,H=w.height,
   Z=ZM.z,sx=r.left-w.left+ZM.x+(x+.5)*T*Z,sy=r.top-w.top+ZM.y+(y+.55)*T*Z,gap=T*.62*Z,MG=6,tip=$('#ctx .tip')||c.appendChild(Object.assign(document.createElement('i'),{className:'tip'}));
  const put=(X0,Tp,side)=>{c.style.left=X0+'px';c.style.top=Tp+'px';tip.dataset.side=side;
   if(side=='l'||side=='r')tip.style.cssText=`top:${Math.max(14,Math.min(c.offsetHeight-14,sy-Tp))}px`;else tip.style.cssText=`left:${Math.max(16,Math.min(c.offsetWidth-16,sx-X0))}px`};
@@ -280,7 +280,7 @@ function refresh(){updWaves();const k=[S.gold,S.lives,S.wave,S.running,S.over,ca
  document.querySelectorAll('[data-cost]').forEach(b=>b.disabled=S.gold<+b.dataset.cost||S.over||S.paused);
  document.querySelectorAll('#ctx [data-act=sell],#ctx [data-act=mode]').forEach(b=>b.disabled=S.paused);if(S.paused)go.disabled=true;$('#ctx').classList.toggle('locked',!!S.paused)}
 
-function boardTap(ev){if(S.over)return;if(S.aim){if(S.paused)return;const rr=cv.getBoundingClientRect();return castAt((ev.clientX-rr.left-ZM.x)/(T*ZM.z),(ev.clientY-rr.top-ZM.y)/(T*ZM.z))}const r=cv.getBoundingClientRect(),x=Math.floor((ev.clientX-r.left-ZM.x)/(T*ZM.z)),fy=(ev.clientY-r.top-ZM.y)/(T*ZM.z);let y=Math.floor(fy);if(x<0||y<0||x>=COLS||y>=ROWS)return;
+function boardTap(ev){if(S.over)return;if(S.aim){if(S.paused)return;const rr=cvR();return castAt((ev.clientX-rr.left-ZM.x)/(T*ZM.z),(ev.clientY-rr.top-ZM.y)/(T*ZM.z))}const r=cvR(),x=Math.floor((ev.clientX-r.left-ZM.x)/(T*ZM.z)),fy=(ev.clientY-r.top-ZM.y)/(T*ZM.z);let y=Math.floor(fy);if(x<0||y<0||x>=COLS||y>=ROWS)return;
  // egy hely/torony alatti mező felső harmadára koppintás is a helyet választja (kis ujjhiba-tűrés)
  if(!spotAt(x,y)&&y>0&&fy-y<.33&&spotAt(x,y-1))y--;
  const t=S.towers.find(t=>t.x==x&&t.y==y)||(!spotAt(x,y)&&S.towers.find(t=>t.x==x&&t.y==y+1));
@@ -356,7 +356,7 @@ document.addEventListener('click',e=>{if(e.target.closest('button:not(:disabled)
 // ---------- Saját nagyítás a pályán (két ujjal), a kezelőfelület mérete nem változik ----------
 // Egy ujjal húzva a nagyított pálya mozgatható; koppintás csak akkor számít, ha nem volt nagyítás vagy húzás.
 const ZM={z:1,x:0,y:0};const ptrs=new Map();let gest=null,tapOk=false,tapEv=null;
-function applyZoom(){const w=cv.offsetWidth,h=cv.offsetHeight;ZM.z=Math.max(1,Math.min(2.6,ZM.z));
+function applyZoom(){const w=cv.offsetWidth,h=cv.offsetHeight-OY;ZM.z=Math.max(1,Math.min(2.6,ZM.z));
  ZM.x=Math.min(0,Math.max(w-w*ZM.z,ZM.x));ZM.y=Math.min(0,Math.max(h-h*ZM.z,ZM.y));
 if(typeof placePop==='function')placePop()}
 function resetZoom(){ZM.z=1;ZM.x=ZM.y=0;applyZoom();sharpen()}
@@ -365,7 +365,7 @@ function sharpen(){const q=Math.max(1,Math.min(ZM.z,4/DPR));if(Math.abs(q-BGQ)>.
 cv.style.touchAction='none';
 cv.addEventListener('pointerdown',ev=>{ptrs.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});try{cv.setPointerCapture(ev.pointerId)}catch(e){}
  if(ptrs.size===1){tapOk=true;tapEv={clientX:ev.clientX,clientY:ev.clientY};gest={mode:'pan',sx:ev.clientX,sy:ev.clientY,ox:ZM.x,oy:ZM.y}}
- else if(ptrs.size===2){tapOk=false;const[a,b]=[...ptrs.values()],cl=cv.getBoundingClientRect();
+ else if(ptrs.size===2){tapOk=false;const[a,b]=[...ptrs.values()],cl=cvR();
   ZM.pin=1;gest={mode:'pinch',d0:Math.hypot(a.x-b.x,a.y-b.y)||1,z0:ZM.z,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,ox:ZM.x,oy:ZM.y,bx:cl.left,by:cl.top};
   if(S.sel){S.sel=null;renderPanel()}}});
 cv.addEventListener('pointermove',ev=>{if(!ptrs.has(ev.pointerId))return;ptrs.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});if(!gest)return;
@@ -384,7 +384,7 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault
 // ---------- Pályára tett kezelőfelület ----------
 // rejtett újrakezdés-gomb a meglévő logikához (a menüből hívjuk)
 // vezérlők a pálya jobb felső sarkában, varázslatok a bal alsóban
-function placeHud(){const r=cv.getBoundingClientRect(),w=wrap.getBoundingClientRect(),L0=r.left-w.left,T0=r.top-w.top,hr=$('#hudR'),sp=$('#spells');
+function placeHud(){const r=cvR(),w=wrap.getBoundingClientRect(),L0=r.left-w.left,T0=r.top-w.top,hr=$('#hudR'),sp=$('#spells');
  sp.style.left=(L0+8)+'px';sp.style.top='';sp.style.bottom=(w.height-(T0+r.height)+8)+'px';placeWaves();
  // a vezérlők a jobb szélen a pályához számolt helyen (LV.hudY), ahol nincs hívókör és építési hely
  const x0=L0+r.width-52,top=T0+r.height-(hr.offsetHeight||150)-8;
@@ -396,7 +396,7 @@ function waveOn(){return S&&!S.over&&S.wave<MAXW&&(!S.running||canEarly())}
 function updWaves(){const box=$('#waves');if(!box||!S||!LV)return;const on=waveOn(),w=S.wave+1,key=LV.id+'|'+w+'|'+on;
  if(key!==WV.key){WV.key=key;WV.peek=0;box.innerHTML=on?PATHS.map((p,i)=>`<button class="wvc" data-i="${i}" aria-label="${L.wv(w)}"><svg class="ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="none" stroke="#0008" stroke-width="5"/><circle class="rf" cx="28" cy="28" r="25" fill="none" stroke="#e0402c" stroke-width="5" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="0"/></svg><span class="face"><img src="assets/enemies/${waveMain(w)}.png" alt=""></span>${makeWave(w).some(i=>ED[i.k].boss)?'<i class="skull">!</i>':''}</button>`).join(''):'';placeHud()}
  tickWaves()}
-function placeWaves(){const box=$('#waves');if(!box||!PATHS)return;const r=cv.getBoundingClientRect(),w=wrap.getBoundingClientRect();
+function placeWaves(){const box=$('#waves');if(!box||!PATHS)return;const r=cvR(),w=wrap.getBoundingClientRect();
  box.querySelectorAll('.wvc').forEach(b=>{if(!PATHS[+b.dataset.i])return;const P=PATHS[+b.dataset.i].P;let p=P[0];const q=P[1]||p;
   // a körtől kissé beljebb az út mentén, hogy elérhető legyen
   let x=Math.max(.0,Math.min(COLS,p.x)),y=Math.max(0,Math.min(ROWS,p.y));const dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy)||1;x+=dx/l*.9;y+=dy/l*.9;

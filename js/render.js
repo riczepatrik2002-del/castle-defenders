@@ -1,9 +1,11 @@
 // Várvédők – rajzolás (vászon, pálya, tornyok, ellenségek, effektek)
 const $=q=>document.querySelector(q);
 const cv=$('#cv'),cx=cv.getContext('2d'),wrap=$('#wrap');let T=40,DPR=1,bg=null;
-function fit(){if(typeof LV==="undefined"||!LV)return;const sp=document.getElementById('spells'),w=wrap.clientWidth,h=wrap.clientHeight;T=Math.max(16,Math.floor(Math.min(w/COLS,h/ROWS)));DPR=Math.min(3,window.devicePixelRatio||1);cv.style.width=COLS*T+'px';cv.style.height=ROWS*T+'px';cv.width=COLS*T*DPR;cv.height=ROWS*T*DPR;bg=drawBg();fillAround();if(typeof placeHud==='function')placeHud();if(typeof placePop==='function')placePop()}
+// OY: átlátszó sáv a tábla fölött, hogy a felső sor tornyai (és repülők) ne vágódjanak le
+let OY=0;const cvR=()=>{const r=cv.getBoundingClientRect();return{left:r.left,right:r.right,top:r.top+OY,bottom:r.bottom,width:r.width,height:r.height-OY,x:r.left,y:r.top+OY}};
+function fit(){if(typeof LV==="undefined"||!LV)return;const sp=document.getElementById('spells'),w=wrap.clientWidth,h=wrap.clientHeight;T=Math.max(16,Math.floor(Math.min(w/COLS,h/ROWS)));DPR=Math.min(3,window.devicePixelRatio||1);OY=Math.round(T*.9);cv.style.width=COLS*T+'px';cv.style.height=(ROWS*T+OY)+'px';cv.style.marginTop=-OY+'px';cv.width=COLS*T*DPR;cv.height=Math.round((ROWS*T+OY)*DPR);bg=drawBg();fillAround();if(typeof placeHud==='function')placeHud();if(typeof placePop==='function')placePop()}
 // a pálya körüli üres részt a pálya saját talajával töltjük ki, hogy ne legyen felesleges üres sáv
-function fillAround(){try{const W=LV.world||'forest',gl=GROUND[W]||GROUND.forest,n=gl[LEVELS.indexOf(LV)%gl.length];wrap.style.background=`linear-gradient(#00000026,#00000026),url(assets/ground/${n}.jpg) center/${T*4}px repeat`}catch(e){}}
+function fillAround(){try{const W=LV.world||'forest',gl=GROUND[W]||GROUND.forest,n=gl[LEVELS.indexOf(LV)%gl.length];wrap.style.background=`linear-gradient(#00000000,#00000000),url(assets/ground/${n}.jpg) ${cv.offsetLeft}px ${cv.offsetTop+OY}px/${T*4}px repeat`}catch(e){}}
 const ro=new ResizeObserver(fit);ro.observe(wrap);
 
 function ell(g,x,y,rx,ry){g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()}
@@ -22,6 +24,9 @@ const THEMES={
  snow:{g1:'#e3ebf1',g2:'#ecf2f6',tuft:'#c6d4de',edge:'#6f6258',road:'#a8998b',lite:'#c4b7aa',flowers:['#ffffff','#cfe3f0']}
 };
 let BGQ=1; // nagyításkor élesebb háttér (a memória miatt legfeljebb 4× felbontás)
+// a tábla talajának széle lágyan beleolvad a körülötte lévő (ugyanabból a képből rakott) talajba
+function featherBg(g,W,H){const f=T*.6;g.save();g.globalCompositeOperation='destination-out';
+ for(const [x0,y0,x1,y1,x,y,w,h] of [[0,0,0,f,0,0,W,f],[0,H,0,H-f*.6,0,H-f*.6,W,f*.6],[0,0,f,0,0,0,f,H],[W,0,W-f,0,W-f,0,f,H]]){const gr=g.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,'#000');gr.addColorStop(1,'#0000');g.fillStyle=gr;g.fillRect(x,y,w,h)}g.restore()}
 function drawBg(){const Q=DPR*BGQ,b=document.createElement('canvas');b.width=Math.round(COLS*T*Q);b.height=Math.round(ROWS*T*Q);const g=b.getContext('2d');g.scale(Q,Q);
  const th=THEMES[LV.world]||THEMES.forest,W=LV.world;
  let sd=7+LEVELS.indexOf(LV)*131;const R=()=>(sd=sd*16807%2147483647)/2147483647,Wd=COLS*T,Hd=ROWS*T;
@@ -42,6 +47,7 @@ function drawBg(){const Q=DPR*BGQ,b=document.createElement('canvas');b.width=Mat
   else{g.fillStyle='#0002';ell(g,x,y+T*.03,T*.12,T*.04);for(const[c,o]of[['#2f6b2c',-1],['#3f8a3a',1],['#57a548',0]]){g.strokeStyle=c;g.beginPath();g.moveTo(x+o*T*.02,y);g.quadraticCurveTo(x+o*T*.05,y-T*.08,x+o*T*.1,y-T*.13);g.stroke()}}}
  g.lineJoin='round';
  const roadPath=(gg)=>{for(const pa of PATHS){gg.beginPath();pa.P.forEach((p,i)=>i?gg.lineTo(p.x*T,p.y*T):gg.moveTo(p.x*T,p.y*T));gg.stroke()}};
+ featherBg(g,Wd,Hd);
  // út: lágy árnyék-szél, majd textúrázott burkolat
  g.strokeStyle='#0000001a';for(const w of[1.06,.98,.92]){g.lineWidth=T*w;roadPath(g)}
  g.strokeStyle=th.edge;g.lineWidth=T*.86;roadPath(g);
@@ -76,7 +82,7 @@ function drawBg(){const Q=DPR*BGQ,b=document.createElement('canvas');b.width=Mat
   const im=decoImg(W,'x',x,y);if(!im)continue;const box=T*.72,X=(x+.5)*T,Y=(y+.5)*T;g.fillStyle='#00000026';ell(g,X+T*.03,Y+T*.3,T*.26,T*.08);g.drawImage(im,X-box/2,Y+T*.38-box,box,box)}
  // építési helyek: kőkerettel szegélyezett földkör
  for(const o of SPOTS)drawSpot(g,(o.x+.5)*T,(o.y+.58)*T,W);
- { const vg=g.createRadialGradient(Wd/2,Hd/2,Math.min(Wd,Hd)*.35,Wd/2,Hd/2,Math.max(Wd,Hd)*.75);vg.addColorStop(0,'#0000');vg.addColorStop(1,'#0000004d');g.fillStyle=vg;g.fillRect(0,0,Wd,Hd)}
+ // (a régi széli sötétítés kikerült: a keret nélküli tábla a körülötte lévő talajba olvad)
  // vár
  {const cim=SCN['castle_'+W];if(cim&&cim.ok){const C=LV.castle,box=C.w*T*1.15,cxm=(C.x+1.5)*T;g.fillStyle='#0005';ell(g,cxm,ROWS*T,box*.48,T*.3);g.drawImage(cim,cxm-box/2,ROWS*T+T*.12-box,box,box);return b}}
  const C=LV.castle,ox=C.x+1.5,cx0=C.x*T,cy0=(C.y+.1)*T,cw=C.w*T;g.fillStyle='#0004';ell(g,cx0+cw/2,ROWS*T,cw*.55,T*.2);
@@ -264,7 +270,7 @@ function drawSoldier(s,arm,kind){const X=s.x*T,Y=s.y*T,r=T*.15,g=cx;
  g.strokeStyle='#e6e6e6';g.lineWidth=Math.max(1.5,T*.03);g.beginPath();g.moveTo(X+r*.8,Y+r*.4);g.lineTo(X+r*1.4,Y-r*.6);g.stroke();
  if(s.hp<s.max){const w=T*.34,h=Math.max(2,T*.05);g.fillStyle='#000a';g.fillRect(X-w/2,Y-r-h*2.5,w,h);g.fillStyle='#5ab0ff';g.fillRect(X-w/2,Y-r-h*2.5,w*s.hp/s.max,h)}}
 
-function draw(now){const zz0=typeof ZM!=='undefined'?ZM:{z:1,x:0,y:0},sk=S&&S.shk>0&&SAVE.settings.shake!==false?(S.shkP||0)*T*.25*Math.min(1,S.shk*4):0,zz={z:zz0.z,x:zz0.x+(Math.random()-.5)*2*sk,y:zz0.y+(Math.random()-.5)*2*sk};if(zz.z>1.001){cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle='#1a120a';cx.fillRect(0,0,COLS*T,ROWS*T)}cx.setTransform(DPR*zz.z,0,0,DPR*zz.z,DPR*zz.x,DPR*zz.y);if(bg)cx.drawImage(bg,0,0,COLS*T,ROWS*T);
+function draw(now){const zz0=typeof ZM!=='undefined'?ZM:{z:1,x:0,y:0},sk=S&&S.shk>0&&SAVE.settings.shake!==false?(S.shkP||0)*T*.25*Math.min(1,S.shk*4):0,zz={z:zz0.z,x:zz0.x+(Math.random()-.5)*2*sk,y:zz0.y+(Math.random()-.5)*2*sk};cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);if(zz.z>1.001){cx.setTransform(DPR,0,0,DPR,0,DPR*OY);cx.fillStyle='#1a120a';cx.fillRect(0,0,COLS*T,ROWS*T)}cx.setTransform(DPR*zz.z,0,0,DPR*zz.z,DPR*zz.x,DPR*(zz.y+OY));if(bg)cx.drawImage(bg,0,0,COLS*T,ROWS*T);
  const s=S.sel;
  {const cheap=Math.min(...Object.values(TD).filter(d=>CUR>=d.unlock).map(d=>M.price(d.cost))),can=S.gold>=cheap&&!S.over,p=.5+.5*Math.sin(now/600);
   if(can)for(const o of SPOTS){if(S.towers.some(t=>t.x===o.x&&t.y===o.y)||(s&&!s.t&&s.x===o.x&&s.y===o.y))continue;cx.strokeStyle=`rgba(255,220,120,${.18+.17*p})`;cx.lineWidth=Math.max(1.5,T*.035);cx.beginPath();cx.ellipse((o.x+.5)*T,(o.y+.58)*T,T*.47,T*.33,0,0,7);cx.stroke()}}
