@@ -8,7 +8,7 @@ cp ../cg.js js/cg.js
 python3 - <<'PY'
 import re
 p='index.html';s=open(p,encoding='utf-8').read()
-s=s.replace('<link rel="manifest" href="manifest.webmanifest">','')
+s=s.replace('<link rel="manifest" href="manifest.webmanifest">','<script>try{if(parent!==window&&parent.localStorage)Object.defineProperty(window,"localStorage",{configurable:true,get:()=>parent.localStorage})}catch(e){}</script>')
 s=s.replace('<script src="js/cloud.js"></script>','<script>var cloudState="off",cloudForce=false;function cloudQueue(){}</script>')
 s=s.replace('<script src="js/app.js"></script>','<script src="js/cg.js"></script>')
 s=re.sub(r"if\('serviceWorker' in navigator.*?\n",'\n',s)
