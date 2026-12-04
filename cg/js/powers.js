@@ -33,10 +33,38 @@ const M={
 };
 const range=t=>stat(t).r*M.rng(t)*(S&&S.storm>0?.7:1);
 
+// Menüikonok (fejlesztések és kovácsműhely sorai) – a látványterv szerinti bal oldali ikoncsempékhez
+const MI=(p)=>`<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const MICON={
+ arrow:MI('<path d="M4 20L18 6" stroke="#e8e1d3" stroke-width="2.2"/><path d="M14 4h6v6z" fill="#cfd6dc" stroke="#7b848c" stroke-width="1.2"/><path d="M4 20l1-4M4 20l4-1M6 18l1-4M6 18l4-1" stroke="#e0503c" stroke-width="1.6"/>'),
+ magic:MI('<path d="M5 19L17 7" stroke="#b77dff" stroke-width="3"/><path d="M15 3l1.2 2.8L19 7l-2.8 1.2L15 11l-1.2-2.8L11 7l2.8-1.2z" fill="#f2d4ff" stroke="#b77dff" stroke-width="1.2"/><circle cx="6" cy="6" r="1.2" fill="#f2d4ff"/><circle cx="19" cy="15" r="1" fill="#f2d4ff"/>'),
+ spy:MI('<path d="M3 17l12-8" stroke="#c98f1c" stroke-width="5"/><path d="M3 17l12-8" stroke="#ffd65a" stroke-width="2"/><circle cx="18" cy="7" r="3.2" fill="#9fe0ff" stroke="#c98f1c" stroke-width="1.8"/>'),
+ gears:MI('<circle cx="9" cy="10" r="4.5" stroke="#ffd65a" stroke-width="2.4" stroke-dasharray="2.2 1.3"/><circle cx="9" cy="10" r="1.6" fill="#ffd65a"/><circle cx="17" cy="16" r="3.4" stroke="#e9b63b" stroke-width="2.2" stroke-dasharray="1.8 1.2"/><circle cx="17" cy="16" r="1.2" fill="#e9b63b"/>'),
+ coins:MI('<path d="M7 9c0-3 2-4 5-4s5 1 5 4c2 2 3 5 1 9H6c-2-4-1-7 1-9z" fill="#c98f4a" stroke="#6b4520" stroke-width="1.4"/><path d="M9 6l3 2 3-2" stroke="#6b4520" stroke-width="1.4"/><circle cx="12" cy="13.5" r="2.4" fill="#ffd65a" stroke="#c98f1c"/>'),
+ hammer:MI('<path d="M13 9L5 19" stroke="#a0662c" stroke-width="3"/><path d="M10 4l6 0 4 4-3 3-3-3-3 0z" fill="#9aa3ab" stroke="#4a5058" stroke-width="1.3"/>'),
+ trade:MI('<circle cx="9" cy="14" r="4.5" fill="#ffd65a" stroke="#c98f1c" stroke-width="1.6"/><circle cx="15" cy="9" r="4.5" fill="#ffe58a" stroke="#c98f1c" stroke-width="1.6"/><path d="M15 7v4M13.5 9h3" stroke="#a06b10" stroke-width="1.4"/>'),
+ wall:MI('<path d="M4 9h16v11H4zM4 9V6h3v3M10.5 9V6h3v3M17 9V6h3v3" fill="#a9a194" stroke="#5e574c" stroke-width="1.4"/><path d="M4 14h16M9 9v5M15 9v5M12 14v6" stroke="#5e574c" stroke-width="1.2"/>'),
+ heart:MI('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="#e0503c" stroke="#7a1f14" stroke-width="1.4"/><path d="M8.5 9.5a2 2 0 0 1 2-2" stroke="#ffb3a6" stroke-width="1.4"/>'),
+ sword:MI('<path d="M18 3l3 0 0 3-10 10-3-3z" fill="#dfe4e8" stroke="#7b848c" stroke-width="1.2"/><path d="M6 13l5 5M4 19l3-3" stroke="#c98f1c" stroke-width="2.4"/>'),
+ hourglass:MI('<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9" stroke="#ffd65a" stroke-width="1.8"/><path d="M9 19c1-2 2-3 3-3s2 1 3 3z" fill="#e9b63b"/>'),
+ meteor:MI('<path d="M3 3l8 8M7 2l6 6M2 7l6 6" stroke="#ffb347" stroke-width="1.8"/><circle cx="15" cy="15" r="5.5" fill="#d9532b" stroke="#7a2410" stroke-width="1.3"/><circle cx="13.5" cy="13.5" r="1.4" fill="#ffb347"/>'),
+ clock:MI('<circle cx="12" cy="13" r="7.5" fill="#2a3a5a" stroke="#9fe0ff" stroke-width="1.8"/><path d="M12 9v4l3 2" stroke="#fff" stroke-width="1.8"/><path d="M9 3h6" stroke="#9fe0ff" stroke-width="2"/>'),
+ plus:MI('<circle cx="12" cy="12" r="8" fill="#5a2a8a" stroke="#ffd65a" stroke-width="1.8"/><path d="M12 8v8M8 12h8" stroke="#fff3c4" stroke-width="2.4"/>'),
+ target:MI('<circle cx="12" cy="12" r="8.5" fill="#fff3c4" stroke="#c0392b" stroke-width="2.2"/><circle cx="12" cy="12" r="5" stroke="#c0392b" stroke-width="2.2"/><circle cx="12" cy="12" r="1.8" fill="#c0392b"/>'),
+ rate:MI('<path d="M4 20L15 9M8 20L19 9" stroke="#e8e1d3" stroke-width="1.8"/><path d="M12 6h5v5zM16 6h5v5" fill="#ffd65a" stroke="#c98f1c" stroke-width="1"/>'),
+ burst:MI('<path d="M12 2l2 6 6-2-3 5 5 3-6 1 1 6-5-4-5 4 1-6-6-1 5-3-3-5 6 2z" fill="#ff8a2a" stroke="#c0392b" stroke-width="1.2"/><circle cx="12" cy="12" r="2.6" fill="#ffe58a"/>'),
+ crit:MI('<path d="M12 3c-4.5 0-7 2.8-7 6.5 0 2.4 1.2 4 3 4.8V18h8v-3.7c1.8-.8 3-2.4 3-4.8C19 5.8 16.5 3 12 3z" fill="#e8e1d3" stroke="#5e574c" stroke-width="1.3"/><circle cx="9.3" cy="10" r="1.8" fill="#c0392b"/><circle cx="14.7" cy="10" r="1.8" fill="#c0392b"/><path d="M10 18v2M14 18v2M12 18v2" stroke="#5e574c" stroke-width="1.3"/>'),
+ snow:MI('<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7" stroke="#9fe0ff" stroke-width="2"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5" stroke="#dff6ff" stroke-width="1.6"/>'),
+ chain:MI('<path d="M13 2L6 13h5l-2 9 8-12h-5z" fill="#ffe58a" stroke="#c98f1c" stroke-width="1.3"/>'),
+ stun:MI('<path d="M12 3l2.3 5.4 5.7.5-4.3 3.8 1.3 5.6L12 15.4l-5 2.9 1.3-5.6L4 8.9l5.7-.5z" fill="#fff27a" stroke="#c98f1c" stroke-width="1.3"/>'),
+ pierce:MI('<path d="M3 12h15" stroke="#e8e1d3" stroke-width="2.2"/><path d="M16 8l5 4-5 4z" fill="#cfd6dc" stroke="#7b848c" stroke-width="1.2"/><circle cx="9" cy="12" r="3" stroke="#e0503c" stroke-width="1.8"/>')};
+const SKICON={t1:'arrow',t2:'magic',t3:'spy',t4:'gears',e1:'coins',e2:'hammer',e3:'trade',e4:'wall',a1:'heart',a2:'sword',a3:'hourglass',s1:'meteor',s3:'clock',s5:'plus'};
+const STICONK={dmg:'sword',mdmg:'magic',rng:'target',rate:'rate',splash:'burst',crit:'crit',slow:'snow',chain:'chain',stun:'stun',shp:'heart',sdmg:'sword',spawn:'hourglass',pierce:'pierce'};
+const miTile=k=>`<i class="mit">${MICON[k]||''}</i>`;
 function renderSkills(){
  txt('#sk-title',L.skills);txt('#sk-pts',L.ptsL(freeStars()));txt('#sk-reset',L.resetSk);$('#sk-back').setAttribute('aria-label',L.back);
- $('#skgrid').innerHTML=['tow','eco','army','abl'].map(br=>`<section class="skbr"><h3>${L.skBr[br]}</h3>${SKILLS.filter(s=>s.br===br).map(s=>{const r=SK(s.id),full=r>=s.max,can=!full&&freeStars()>=s.cost;
-  return `<div class="skrow"><div class="skt"><b>${L.sk[s.id][0]}</b><span>${L.sk[s.id][1]}</span><i class="pips">${Array.from({length:s.max},(_,i)=>`<u class="${i<r?'on':''}"></u>`).join('')}</i></div>
+ $('#skgrid').innerHTML=['tow','eco','army','abl'].map(br=>`<section class="skbr"><h3><img class="fgimg" src="${{tow:'assets/towers/archer_3.png',eco:'assets/ui/sp_boost.png',army:'assets/towers/barracks_3.png',abl:'assets/ui/sp_meteor.png'}[br]}" alt="">${L.skBr[br]}</h3>${SKILLS.filter(s=>s.br===br).map(s=>{const r=SK(s.id),full=r>=s.max,can=!full&&freeStars()>=s.cost;
+  return `<div class="skrow">${miTile(SKICON[s.id])}<div class="skt"><b>${L.sk[s.id][0]}</b><span>${L.sk[s.id][1]}</span><i class="pips">${Array.from({length:s.max},(_,i)=>`<u class="${i<r?'on':''}"></u>`).join('')}</i></div>
   <button class="${can?'primary':''}" data-sk="${s.id}" ${can?'':'disabled'}>${full?L.maxed:`+ ${s.cost}★`}</button></div>`}).join('')}</section>`).join('');
  $('#sk-reset').disabled=spentStars()===0}
 let skFrom='map';
@@ -144,7 +172,7 @@ function renderShop(){
  txt('#sh-title',L.shop);$('#sh-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;$('#sh-back').setAttribute('aria-label',L.back);
  const done=LEVELS.filter(l=>levelSave(l.id).cleared).length,fc=FORGE_CAP(done),nextAt=FORGE_CAP_AT.find(n=>n>done);
  const row=it=>{const r=SH(it.id),full=r>=it.max,lock=!full&&it.grp==='tow'&&r>=fc,c=full?0:shopPrice(it),can=!full&&!lock&&SAVE.gems>=c;
-  return `<div class="skrow"><div class="skt"><b>${shopName(it)}</b><span>${shopDesc(it)}</span><i class="pips">${Array.from({length:it.max},(_,i)=>`<u class="${i<r?'on':''}"></u>`).join('')}</i></div>
+  return `<div class="skrow">${miTile(STICONK[it.st])}<div class="skt"><b>${shopName(it)}</b><span>${shopDesc(it)}</span><i class="pips">${Array.from({length:it.max},(_,i)=>`<u class="${i<r?'on':''}"></u>`).join('')}</i></div>
   <button class="${can?'primary':''}" data-sh="${it.id}" ${can?'':'disabled'}>${full?L.maxed:lock?'🔒 '+L.capAt(nextAt+1):c+' '+GEMICON}</button></div>`};
  $('#shgrid').innerHTML=Object.keys(FORGE).map(k=>`<section class="skbr fgt"><h3><img class="fgimg" src="assets/towers/${k}_3.png" alt="">${L.tw[k][0]}</h3>${SHOP.filter(i=>i.tw===k).map(row).join('')}</section>`).join('')}
 $('#shgrid').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(!b||b.disabled)return;const it=SHOP.find(x=>x.id===b.dataset.sh),c=shopPrice(it);
