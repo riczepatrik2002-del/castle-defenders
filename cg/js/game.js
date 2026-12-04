@@ -41,7 +41,8 @@ function fitMenu(){const rg=document.createRange();for(const el of document.quer
 addEventListener('resize',()=>{if(screen==='menu')fitMenu()});
 $('#m-cont').addEventListener('click',()=>{show(null);S.paused=menuPaused;setPauseBtn()});
 $('#m-rst').addEventListener('click',()=>{show(null);S.paused=menuPaused;setPauseBtn();$('#rst').click()});
-$('#m-play').addEventListener('click',openMap);
+// Gyors kezdés: legelső indításkor a Play rögtön az 1. pályát indítja (Normál)
+$('#m-play').addEventListener('click',()=>{if(!inGame()&&!Object.values(SAVE.levels).some(l=>l&&(l.cleared||l.best||l.stars||l.rank))&&!SAVE.seen.qs){SAVE.seen.qs=1;SAVE.settings.diff='normal';persist();startGame(0)}else openMap()});
 $('#m-set').addEventListener('click',()=>{renderSettings();show('settings');$('#s-back').focus()});
 $('#mnu').addEventListener('click',openMenu);
 
