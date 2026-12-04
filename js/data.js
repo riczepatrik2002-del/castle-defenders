@@ -53,30 +53,42 @@ const ED={
  imp:{hp:26,sp:1.15,rw:2,sz:.2,col:'#e8dcc0',dk:'#6b5a3a',dmg:1,atk:3},
  treant:{abT:7,hp:1700,sp:.38,rw:200,sz:.52,col:'#6b4a2a',dk:'#2f5a24',dmg:8,atk:40,armor:.1,boss:1},
  golem:{hp:380,sp:.5,rw:40,sz:.38,col:'#8a8f96',dk:'#3f7d99',dmg:4,atk:22,ground_rod:1},
- colossus:{abT:7,hp:3400,sp:.4,rw:220,sz:.52,col:'#9fd0e6',dk:'#3f7d99',dmg:10,atk:50,armor:.3,chill:1,boss:1}
+ colossus:{abT:7,hp:3400,sp:.4,rw:220,sz:.52,col:'#9fd0e6',dk:'#3f7d99',dmg:10,atk:50,armor:.3,chill:1,boss:1},
+ // 2026-12: új szörnyek. drop: halálakor ez marad utána (a vaddisznós goblinból a páncélos vaddisznó; a szánból 3 fagygoblin)
+ // rage: fél élet alatt gyorsabb · smash: a körülötte álló összes katonát üti · icebolt: tornyokat lassít · freeze2: két tornyot fagyaszt (a tűzmágust nem)
+ rider:{hp:50,sp:.95,rw:7,sz:.3,col:'#8a6a3a',dk:'#4a3420',dmg:1,atk:6,drop:'boar'},
+ boar:{hp:85,sp:1.3,rw:7,sz:.31,col:'#6b4a2a',dk:'#3a2614',dmg:1,atk:7,armor:.4},
+ frostgob:{hp:40,sp:1.1,rw:5,sz:.25,col:'#7cb342',dk:'#2f5f8a',dmg:1,atk:5},
+ sled:{hp:200,sp:1.5,rw:12,sz:.34,col:'#8a6a3a',dk:'#dfe9f2',dmg:3,atk:8,drop:'frostgob',dropN:3},
+ icebear:{hp:560,sp:.55,rw:50,sz:.4,col:'#e8f4ff',dk:'#6fb7e8',dmg:4,atk:26,armor:.2,rage:1},
+ yeti:{hp:640,sp:.5,rw:55,sz:.42,col:'#eef6ff',dk:'#7fa9d6',dmg:5,atk:22,smash:1},
+ icemage:{hp:95,sp:.7,rw:18,sz:.28,col:'#4f8fd6',dk:'#1d3f7a',dmg:2,atk:6,icebolt:1},
+ icedrake:{abT:6,hp:1500,sp:.45,rw:180,sz:.5,col:'#9fd4ff',dk:'#2f6fa8',dmg:8,atk:0,fly:1,boss:1,freeze2:1}
 };
 // Ezekről első találkozáskor bemutatókártya jön, és ezek kerülnek a szörnylexikonba (a kis nyálka a nyálkához tartozik)
 // Figyelmeztetés a főellenség érkezése előtt
-const BOSS_WARN=['dragon','worm','treant','colossus'];
-const BOOK_TYPES=['goblin','wolf','ork','troll','bat','knight','shaman','slime','thief','priest','necro','golem','dragon','worm','treant','colossus'];
+const BOSS_WARN=['dragon','worm','treant','colossus','icedrake'];
+const BOOK_TYPES=['goblin','wolf','ork','troll','bat','knight','shaman','slime','thief','priest','necro','golem','dragon','worm','treant','colossus','rider','frostgob','sled','icebear','yeti','icemage','icedrake'];
 // Ajánlott tornyok szörnyenként
 const COUNTER={goblin:['archer','cannon'],wolf:['mage','barracks','archer'],ork:['cannon','barracks','mage'],troll:['mage','barracks','cannon'],
  bat:['ballista','archer','lightning'],knight:['mage','lightning'],shaman:['archer','lightning'],slime:['cannon','lightning'],
- thief:['mage','lightning'],dragon:['ballista','archer','mage'],worm:['barracks','archer','cannon'],colossus:['mage','lightning'],priest:['archer','lightning'],necro:['cannon','mage','lightning'],golem:['cannon','barracks','archer'],treant:['mage','cannon','barracks']};
+ thief:['mage','lightning'],dragon:['ballista','archer','mage'],worm:['barracks','archer','cannon'],colossus:['mage','lightning'],priest:['archer','lightning'],necro:['cannon','mage','lightning'],golem:['cannon','barracks','archer'],treant:['mage','cannon','barracks'],
+ rider:['mage','barracks','archer'],frostgob:['archer','cannon'],sled:['cannon','archer','mage'],icebear:['mage','barracks','cannon'],yeti:['archer','cannon','mage'],icemage:['archer','lightning'],icedrake:['ballista','archer','mage']};
 
 // Ajánlott toronyirány (0/1) a COUNTER-lista tornyaihoz, ugyanabban a sorrendben
-const COUNTER_BR={goblin:[1,1],wolf:[0,0,1],ork:[0,0,1],troll:[1,1,0],bat:[1,1,0],knight:[1,1],shaman:[0,1],slime:[0,0],thief:[0,0],dragon:[0,0,0],worm:[0,0,0],colossus:[1,1],priest:[0,1],necro:[0,1,0],golem:[0,0,0],treant:[1,0,1]};
+const COUNTER_BR={goblin:[1,1],wolf:[0,0,1],ork:[0,0,1],troll:[1,1,0],bat:[1,1,0],knight:[1,1],shaman:[0,1],slime:[0,0],thief:[0,0],dragon:[0,0,0],worm:[0,0,0],colossus:[1,1],priest:[0,1],necro:[0,1,0],golem:[0,0,0],treant:[1,0,1],rider:[0,0,1],frostgob:[1,1],sled:[0,1,0],icebear:[1,1,0],yeti:[0,0,1],icemage:[0,1],icedrake:[0,0,1]};
 
 // HULLÁMOK
 // Ellenségek alap időköze (mp) ugyanazon csoporton belül, és szünet két csoport között.
-const GAP={goblin:.85,wolf:.5,ork:1,troll:1.8,bat:.6,knight:1.1,shaman:1.2,slime:1,thief:.7,dragon:2,worm:2,colossus:2,priest:1.2,necro:1.6,imp:.4,treant:2},GROUP_PAUSE=1.2;
+const GAP={goblin:.85,wolf:.5,ork:1,troll:1.8,bat:.6,knight:1.1,shaman:1.2,slime:1,thief:.7,dragon:2,worm:2,colossus:2,priest:1.2,necro:1.6,imp:.4,treant:2,rider:.9,boar:.8,frostgob:.8,sled:1.4,icebear:1.6,yeti:1.7,icemage:1.3,icedrake:2},GROUP_PAUSE=1.2;
 // Egy hullám csoportok listája. Két írásmód:
 //   tömb:    [['goblin',6], ['wolf',4,0.4], ['ork',3,0,1]]   (3. = időköz, 4. = út sorszáma)
 //   szöveg:  'g6 w4 o3@1 t1'
 //     g goblin · w farkas · o ork · t troll · b denevér · k lovag · s sámán · l nyálka · x tolvaj
-//     d sárkány · u homoki féreg · c jégkolosszus · @1 = 2. út
+//     d sárkány · u homoki féreg · c jégkolosszus · p pap · n nekromanta · e treant · r rúnagólem
+//     h vaddisznós goblin · j fagygoblin · z farkasszán · f jegesmedve · y jeti · m jégmágus · i jégsárkány · @1 = 2. út
 // Ha nincs megadva út, a csoportok felváltva jönnek a pálya útjain.
-const ABBR={g:'goblin',w:'wolf',o:'ork',t:'troll',b:'bat',k:'knight',s:'shaman',l:'slime',x:'thief',d:'dragon',u:'worm',c:'colossus',p:'priest',n:'necro',e:'treant',r:'golem'};
+const ABBR={g:'goblin',w:'wolf',o:'ork',t:'troll',b:'bat',k:'knight',s:'shaman',l:'slime',x:'thief',d:'dragon',u:'worm',c:'colossus',p:'priest',n:'necro',e:'treant',r:'golem',h:'rider',j:'frostgob',z:'sled',f:'icebear',y:'yeti',m:'icemage',i:'icedrake'};
 function parseWave(src){if(Array.isArray(src))return src;
  return src.trim().split(/\s+/).map(tok=>{const m=tok.match(/^([a-z])(\d+)(?:@(\d+))?$/);return[ABBR[m[1]],+m[2],0,m[3]===undefined?undefined:+m[3]]})}
 function makeWave(w){const q=[],groups=parseWave(LV.waves[w-1]||[]),np=PATHS.length;

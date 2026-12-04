@@ -88,7 +88,9 @@ function canHit(t,e){const d=TD[t.k],L=stat(t),E=ED[e.k];
 function hit(e,amount,type){if(e.gone||e.under>0)return;const E=ED[e.k];if(type!=='dot')e.rc=E.boss?.06:.14;e.hf=.12;sfx('hit');
  const a=type==='phys'&&E.armor?amount*(1-E.armor):amount;e.hp-=a;if(type!=='dot')e.dn=(e.dn||0)+a;if(e.hp<=0)kill(e)}
 function kill(e){e.gone=true;const d=ED[e.k],rw=M.loot(d.rw);deathFx(e);if(d.boss)bossDeath(e);sfx('pop');sfx('coin');S.gold+=rw;S.fx.push({x:e.x,y:e.y-.2,txt:'+'+rw,col:'#ffd65a',t:0,life:.9});
- if(d.split)for(const off of[-.3,.3])spawn('mini',e.r,Math.max(0,e.d+off),e.sc)}
+ if(d.split)for(const off of[-.3,.3])spawn('mini',e.r,Math.max(0,e.d+off),e.sc);
+ // a lovas után a vaddisznó fut tovább; a szánból fagygoblinok szállnak le
+ if(d.drop){const n=d.dropN||1;for(let i=0;i<n;i++){spawn(d.drop,e.r,Math.max(0,e.d+(i-(n-1)/2)*.3),e.sc);const o=S.enemies.at(-1);o.vx=e.vx;o.vy=e.vy}puff(e.x,e.y,'#d8c8a8',8,1.2,.07,.5)}}
 function spawn(k,route,dist,sc){const E=ED[k],hp=Math.round(E.hp*sc),p=posAt(route,dist);
  S.enemies.push({k,r:route,sc,hp,max:hp,d:dist,x:p.x,y:p.y,vx:0,vy:1,slow:0,sf:0,burn:0,bd:0,stun:0,ht:2.5,bt:E.burrow?3:0,under:0,seen:false,block:null,at:0});
  if(E.boss){S.bossIn=2;puff(p.x,p.y+.2,'#c8b898',16,2.4,.14,.9,-.3);S.fx.push({ring:1,col:'#ff8a6a',x:p.x,y:p.y+.2,r:1.2,t:0,life:.5});shake(.5,.4);sfx('drum');setTimeout(()=>sfx('drum'),260)}
@@ -137,16 +139,22 @@ function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>
   if(E.summon&&!(e.stun>0)&&!(e.frz>0)){e.smt=(e.smt??2.5)-dt;if(e.smt<=0){e.smt=4;for(const off of[-.35,.35])spawn('imp',e.r,Math.max(0,e.d+off),e.sc*.9);S.fx.push({ring:1,col:'#b77dff',x:e.x,y:e.y,r:.9,t:0,life:.5});puff(e.x,e.y,'#b77dff',10,1.2,.06,.5)}}
   if(E.burrow){if(e.under>0)e.under-=dt;else{e.bt-=dt;if(e.bt<=0){e.under=1.6;e.bt=4.5}}}
   if(E.stealth)e.seen=S.towers.some(t=>(t.k==='mage'||t.k==='lightning')&&Math.hypot(e.x-t.x-.5,e.y-t.y-.5)<=range(t));
+  if(E.rage&&!e.rg&&e.hp<e.max*.5){e.rg=1;S.fx.push({x:e.x,y:e.y-.7,txt:'!!',col:'#ff6a5a',t:0,life:1,big:1});puff(e.x,e.y,'#ff8a7a',10,1.4,.07,.5)}
+  if(E.icebolt&&!(e.stun>0)&&!(e.frz>0)){e.ict=(e.ict??2)-dt;if(e.ict<=0){e.ict=5;let best=null,bd=2.6;for(const t of S.towers){const d=Math.hypot(t.x+.5-e.x,t.y+.5-e.y);if(d<bd&&!(t.icy>0)){bd=d;best=t}}
+   if(best){best.icy=3;S.fx.push({bolt:[{x:e.x,y:e.y-.4},{x:best.x+.5,y:best.y+.2}],col:'#bfe9ff',t:0,life:.25});puff(best.x+.5,best.y+.3,'#dff6ff',10,1.2,.06,.6);sfx('freeze')}}}
   const b=e.block,blocked=b&&!b.dead&&b.tg===e;if(!blocked)e.block=null;
-  if(e.sw>0)e.sw-=dt;if(blocked){e.at-=dt;if(e.at<=0){e.at=1;e.sw=.3;b.hf=.15;const tw=S.towers.find(t=>t.sold&&t.sold.includes(b));hurtSoldier(b,E.atk||4,tw?stat(tw).arm:0)}}
-  else if(e.stun<=0&&!(e.frz>0))e.d+=E.sp*(e.slow>0?1-e.sf:1)*dt;
+  if(e.sw>0)e.sw-=dt;if(blocked){e.at-=dt;if(e.at<=0){e.at=1;e.sw=.3;b.hf=.15;const tw=S.towers.find(t=>t.sold&&t.sold.includes(b));hurtSoldier(b,E.atk||4,tw?stat(tw).arm:0);
+   // jeti: földre csap, a körülötte álló összes katonát (és a hőst) eltalálja
+   if(E.smash){for(const t of S.towers)if(t.sold)for(const o of t.sold)if(o!==b&&!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<.9)hurtSoldier(o,E.atk*.7,stat(t).arm);
+    const H=S.hero;if(H&&H!==b&&!H.dead&&Math.hypot(H.x-e.x,H.y-e.y)<.9)hurtSoldier(H,E.atk*.7,0);S.fx.push({ring:1,col:'#dff6ff',x:e.x,y:e.y,r:.9,t:0,life:.35});shake(.12,.08)}}}
+  else if(e.stun<=0&&!(e.frz>0))e.d+=E.sp*(e.slow>0?1-e.sf:1)*(e.rg?1.6:1)*dt;
   if(e.d>=e.r.TOTAL){e.gone=true;S.lives=Math.max(0,S.lives-E.dmg);buzz(30);sfx('hurt');shake(.25,.12);puff(LV.castle.x+LV.castle.w/2,LV.castle.y,'#e0503c',8,1.5,.08,.5);S.fx.push({x:LV.castle.x+LV.castle.w/2,y:LV.castle.y-.4,txt:'-'+E.dmg,col:'#ff7a66',t:0,life:1,big:1});continue}
   const p=posAt(e.r,e.d),dx=p.x-e.x,dy=p.y-e.y,l=Math.hypot(dx,dy);if(l>1e-4){e.vx+=(dx/l-e.vx)*.25;e.vy+=(dy/l-e.vy)*.25}e.x=p.x;e.y=p.y}
  for(const t of S.towers){const L=stat(t),X=t.x+.5,Y=t.y+.5;
   if(t.k==='barracks'){updateBarracks(t,dt);continue}
   t.chilled=S.enemies.some(e=>!e.gone&&ED[e.k].chill&&Math.hypot(e.x-X,e.y-Y)<2.2)?1:0;
-  if(t.frz>0){t.frz-=dt;continue}if(t.scorch>0)t.scorch-=dt;
-  t.cd-=dt*(t.chilled?.5:1)*(t.scorch>0?.5:1);
+  if(t.frz>0){t.frz-=dt;continue}if(t.scorch>0)t.scorch-=dt;if(t.icy>0)t.icy-=dt;
+  t.cd-=dt*(t.chilled?.5:1)*(t.scorch>0?.5:1)*(t.icy>0?.6:1);
   const R=range(t),list=S.enemies.filter(e=>!e.gone&&canHit(t,e)&&Math.hypot(e.x-X,e.y-Y)<=R);
   if(!list.length)continue;
   const tg=pick(t,list,X,Y);
@@ -412,6 +420,10 @@ function bossTick(e,E,dt){e.ab=(e.ab??(E.abT||6)*.6)-dt;if(e.ab>0||e.under>0||e.
  else if(e.k==='worm'){S.storm=3.5;shake(.3,.6);S.fx.push({x:COLS/2,y:ROWS*.35,txt:L.bossA.worm,col:'#ffd08a',t:0,life:1.8,big:1});sfx('boom')}
  else if(e.k==='colossus'){let best=null,bd=9;for(const t of S.towers){const d=Math.hypot(t.x+.5-e.x,t.y+.5-e.y);if(d<bd&&!(t.frz>0)){bd=d;best=t}}
   if(best&&bd<3.5){best.frz=3.5;puff(best.x+.5,best.y+.3,'#dff6ff',14,1.6,.07,.6);S.fx.push({x:best.x+.5,y:best.y-.3,txt:L.bossA.colossus,col:'#9fe0ff',t:0,life:1.4});sfx('freeze')}}
+ else if(e.k==='icedrake'){// jégsárkány: a két legközelebbi tornyot befagyasztja – a tűzmágust (mágus 2. ág) nem
+  const fire=t=>t.k==='mage'&&t.l===3&&t.br===1;const ts=S.towers.filter(t=>!fire(t)&&!(t.frz>0)&&Math.hypot(t.x+.5-e.x,t.y+.5-e.y)<2.8).sort((a,b)=>Math.hypot(a.x+.5-e.x,a.y+.5-e.y)-Math.hypot(b.x+.5-e.x,b.y+.5-e.y)).slice(0,2);
+  for(const t of ts){t.frz=3;puff(t.x+.5,t.y+.3,'#dff6ff',14,1.6,.07,.6)}for(let i=0;i<14;i++)puff(e.x,e.y,Math.random()<.5?'#bfe9ff':'#ffffff',1,2.2,.07,.5);
+  S.fx.push({ring:1,col:'#9fe0ff',x:e.x,y:e.y,r:2.8,t:0,life:.5});if(ts.length){S.fx.push({x:e.x,y:e.y-.6,txt:L.bossA.icedrake,col:'#9fe0ff',t:0,life:1.4});sfx('freeze')}}
  else if(e.k==='treant'){if(e.hp<e.max){e.hp=Math.min(e.max,e.hp+e.max*.08);S.fx.push({ring:1,col:'#7dff9a',x:e.x,y:e.y,r:1,t:0,life:.6});S.fx.push({x:e.x,y:e.y-.6,txt:L.bossA.treant,col:'#7dff9a',t:0,life:1.2});for(let i=0;i<10;i++)puff(e.x,e.y,'#9dff7a',1,1.2,.05,.6,-.6)}}}
 function bossDeath(e){for(let i=0;i<40;i++)puff(e.x,e.y,['#ffd65a','#ff8a2a','#fff3c4'][i%3],1,3.2,.09,.9);S.fx.push({ring:1,col:'#ffd65a',x:e.x,y:e.y,r:2.6,t:0,life:.7});S.fx.push({ring:1,col:'#fff3c4',x:e.x,y:e.y,r:4,t:0,life:1});S.fx.push({x:e.x,y:e.y-.8,txt:L.bossDown,col:'#ffd65a',t:0,life:2,big:1});sfx('bossdie');S.slowmo=1.1;S.flash=.35}
 

@@ -6,7 +6,7 @@ function puff(x,y,col,n,spd,size,life,grav){if(!S||S.parts.length>MAX_PARTS)retu
 function updateParts(dt){for(const p of S.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.9;p.vy=p.vy*.9+p.grav*dt}S.parts=S.parts.filter(p=>p.t<p.life)}
 function drawParts(){for(const p of S.parts){const a=1-p.t/p.life;cx.globalAlpha=a;cx.fillStyle=p.col;circ(cx,p.x*T,p.y*T,p.r*T*(.6+.4*a))}cx.globalAlpha=1}
 // Halálkor: por és a szörny színe; robbanás: tűz és füst
-const DEATH_KIND={slime:'goo',mini:'goo',bat:'wing',dragon:'wing',troll:'heavy',colossus:'heavy',treant:'leaf',worm:'heavy',necro:'soul',priest:'soul',shaman:'soul',imp:'ember'};
+const DEATH_KIND={slime:'goo',mini:'goo',bat:'wing',dragon:'wing',troll:'heavy',colossus:'heavy',treant:'leaf',worm:'heavy',necro:'soul',priest:'soul',shaman:'soul',imp:'ember',icedrake:'wing',icebear:'heavy',yeti:'heavy',icemage:'soul'};
 function deathFx(e){corpseFx(e);const d=ED[e.k],k=DEATH_KIND[e.k];puff(e.x,e.y,d.col,7,1.6,.09,.45);
  if(k==='goo'){puff(e.x,e.y,'#7fd65a',10,2.4,.07,.55,4);puff(e.x,e.y+.1,'#4f9a34',5,.8,.12,.9)}
  else if(k==='wing'){puff(e.x,e.y,'#3a2a3a',8,1.8,.05,.9,1.5);puff(e.x,e.y,'#e8dcc0',4,1,.1,.6,-.3)}
