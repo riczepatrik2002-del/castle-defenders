@@ -2,7 +2,7 @@
 // 1) a böngésző tárhelyén (azonnal), 2) biztonsági másolat, 3) felhőben, a Claude-fiókhoz kötve (cloud.js),
 // 4) mentési kód, amit kézzel ki lehet másolni és máshol betölteni.
 const SAVE_KEY='vv-save';
-const SAVE_DEFAULT={v:1,lang:'',settings:{sfx:80,music:60,vib:true,speed:1,diff:'normal',auto:true,autoT:15},levels:{},seen:{},skills:{},gems:0,shop:{},heroXp:0};
+const SAVE_DEFAULT={v:1,lang:'',settings:{sfx:80,music:60,vib:true,speed:1,diff:'normal',auto:true,autoT:15},levels:{},seen:{},skills:{},gems:0,shop:{},heroXp:0,econ2:1};
 const clone=o=>JSON.parse(JSON.stringify(o));
 
 // Hiányzó mezők pótlása (régebbi vagy kívülről jött mentésnél)
@@ -17,7 +17,13 @@ function normalizeSave(d){
   for(const id in old){const n=sh[id]||0;d.gems+=old[id].slice(0,n).reduce((a,b)=>a+b,0);delete sh[id]}
   for(const id of['s2','s4'])delete d.skills[id];d.forge2=1}if(typeof d.lang!=='string')d.lang='';
  // hős-XP bevezetése: a már teljesített pályákért járó XP jóváírása
- if(typeof d.heroXp!=='number'){let x=0;LEVELS.forEach((l,i)=>{const ls=d.levels[l.id];if(ls&&ls.cleared){x+=heroXpFor(i,true,'normal',false);ls.xpd={normal:1}}});d.heroXp=x}
+ if(typeof d.heroXp!=='number'){let x=0;LEVELS.forEach((l,i)=>{const ls=d.levels[l.id];if(ls&&ls.cleared){x+=heroXpFor(i,true,'normal',false);ls.xpd={normal:1}}});d.heroXp=x;d.econ2=1}
+ // 2026-12 gazdaság-átállás (30 pálya): a hős rangja megmarad az új XP-táblán; ha a drágább képességfán
+ // több csillag van elköltve, mint amennyi van, a képességfa visszaáll (a csillagok újra elkölthetők)
+ if(!d.econ2){const OLD=[0,80,200,380,620,920,1280,1700,2200,2800],x=d.heroXp||0;let r=0;for(let i=0;i<OLD.length;i++)if(x>=OLD[i])r=i;
+  const f=OLD[r+1]?(x-OLD[r])/(OLD[r+1]-OLD[r]):0;d.heroXp=Math.round(HXP[r]+(HXP[r+1]?f*(HXP[r+1]-HXP[r]):0));
+  const tot=Object.values(d.levels).reduce((a,l)=>a+((l&&l.stars)||0),0),sp=SKILLS.reduce((a,s)=>a+Math.min(d.skills[s.id]||0,s.max)*s.cost,0);
+  if(sp>tot)d.skills={};d.econ2=1}
  return d}
 function loadSave(){
  let d=null;

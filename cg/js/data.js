@@ -99,20 +99,20 @@ const TICON={
  ballista:'<svg viewBox="0 0 24 24"><path d="M4 8c4-4 12-4 16 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M12 5v15M8.5 16.5L12 20l3.5-3.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 8l8 4 8-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg>'
 };
 
-// SKILL TREE – csillagokért vásárolható tartós fejlesztések
+// SKILL TREE – csillagokért vásárolható tartós fejlesztések (összesen 84 csillag – a 30 pálya 90 csillagából)
 //  br: ág (tow tornyok, eco gazdaság, spl varázslat és hős) · max: szintek száma · cost: csillag/szint
 const SKILLS=[
- {id:'t1',br:'tow',max:3,cost:1},{id:'t2',br:'tow',max:3,cost:1},{id:'t3',br:'tow',max:2,cost:3},{id:'t4',br:'tow',max:2,cost:3},
- {id:'e1',br:'eco',max:3,cost:1},{id:'e2',br:'eco',max:2,cost:3},{id:'e3',br:'eco',max:2,cost:1},{id:'e4',br:'eco',max:3,cost:1},
- {id:'a1',br:'army',max:3,cost:1},{id:'a2',br:'army',max:3,cost:1},{id:'a3',br:'army',max:3,cost:1},
- {id:'s1',br:'abl',max:5,cost:1},{id:'s3',br:'abl',max:5,cost:1},{id:'s5',br:'abl',max:2,cost:3}
+ {id:'t1',br:'tow',max:5,cost:1},{id:'t2',br:'tow',max:5,cost:1},{id:'t3',br:'tow',max:3,cost:4},{id:'t4',br:'tow',max:3,cost:4},
+ {id:'e1',br:'eco',max:4,cost:1},{id:'e2',br:'eco',max:2,cost:4},{id:'e3',br:'eco',max:2,cost:1},{id:'e4',br:'eco',max:3,cost:2},
+ {id:'a1',br:'army',max:4,cost:1},{id:'a2',br:'army',max:4,cost:1},{id:'a3',br:'army',max:4,cost:1},
+ {id:'s1',br:'abl',max:5,cost:1},{id:'s3',br:'abl',max:5,cost:1},{id:'s5',br:'abl',max:2,cost:4}
 ];
 // VARÁZSLATOK – unlock: ettől a pályától (0 = 1. pálya) · cd: töltési idő (mp)
 const SPELLS={meteor:{unlock:1,cd:60,col:'#d9532b'},freeze:{unlock:3,cd:75,col:'#4aa8d8'},boost:{unlock:5,cd:90,col:'#d9a52b'}};
 // HŐS – a 3. pályától
 // Hős rangok: XP (pályák teljesítéséért), 10 rang, rangonként +6% élet és sebzés
-const HXP=[0,80,200,380,620,920,1280,1700,2200,2800],HAB={strike:2,aura:5,storm:8};
-const heroXpFor=(i,win,dk,rep)=>Math.round((40+10*i)*(win?1:.15)*({easy:.7,normal:1,hard:1.5}[dk]||1)*(rep?.5:1));
+const HXP=[0,120,300,560,900,1350,1900,2600,3500,4600],HAB={strike:2,aura:5,storm:8};
+const heroXpFor=(i,win,dk,rep)=>Math.round((40+6*i)*(win?1:.15)*({easy:.7,normal:1,hard:1.5}[dk]||1)*(rep?.5:1));
 const HERO={unlock:2,hp:190,d:15,spd:2.5,col:'#7a2a8a',xp:[60,160,300,500]};
 // NEHÉZSÉG – ellenség életerő és kezdő arany szorzója
 // rw: drágakő-jutalom szorzója · rank: a térképen jelzett korona szintje
@@ -129,8 +129,8 @@ const SPICON={
 // FEJLŐDÉSI PLAFONOK – a pályán elérhető legmagasabb toronyszint (0-tól: 1 = 2. szint, 2 = 3. szint, 3 = ágak)
 // és a kovácsműhely szintplafonja a teljesített pályák száma szerint
 const TOWER_CAP=i=>i<2?1:i<7?2:3, TOWER_CAP_AT=[2,7];
-const FORGE_CAP=c=>c<6?1:c<12?2:3, FORGE_CAP_AT=[6,12];
-const GEMS={base:i=>15+2*i,star:5,repeat:.5,consol:w=>Math.floor(w/3)};
+const FORGE_CAP=c=>c<6?1:c<12?2:c<20?3:4, FORGE_CAP_AT=[6,12,20];
+const GEMS={base:i=>15+Math.round(1.5*i),star:5,repeat:.5,consol:w=>Math.floor(w/3)};
 // KOVÁCSMŰHELY – drágakőért vásárolható tartós fejlesztések (cost: szintenkénti ár)
 // KOVÁCSMŰHELY – toronyonként 3 saját tulajdonság (f_<torony>_<0-2>), plusz a hős felszerelése
 // st: a tulajdonság fajtája (szöveg és hatás) · v: hatás szintenként
@@ -142,8 +142,8 @@ const FORGE={
  barracks:[{st:'shp',v:.10},{st:'sdmg',v:.10},{st:'spawn',v:.10}],
  ballista:[{st:'dmg',v:.08},{st:'rng',v:.06},{st:'pierce',v:.12}]};
 const SHOP=[
- ...Object.keys(FORGE).flatMap(k=>FORGE[k].map((f,i)=>({id:`f_${k}_${i}`,grp:'tow',tw:k,st:f.st,v:f.v,max:3,cost:[25,50,90]}))),
- {id:'h_sword',grp:'hero',max:3,cost:[30,60,110]},{id:'h_armor',grp:'hero',max:3,cost:[30,60,110]},{id:'h_boots',grp:'hero',max:2,cost:[40,80]},{id:'h_ring',grp:'hero',max:3,cost:[40,80,140]}
+ ...Object.keys(FORGE).flatMap(k=>FORGE[k].map((f,i)=>({id:`f_${k}_${i}`,grp:'tow',tw:k,st:f.st,v:f.v,max:4,cost:[30,60,110,180]}))),
+ {id:'h_sword',grp:'hero',max:4,cost:[40,80,140,220]},{id:'h_armor',grp:'hero',max:4,cost:[40,80,140,220]},{id:'h_boots',grp:'hero',max:2,cost:[50,100]},{id:'h_ring',grp:'hero',max:3,cost:[50,100,170]}
 ];
 const GEMICON='<svg class="gem" viewBox="0 0 20 20"><path d="M5 3h10l3.5 4.5L10 18 1.5 7.5z" fill="#4fd1e8" stroke="#1d5e6e" stroke-width="1.3" stroke-linejoin="round"/><path d="M1.5 7.5h17M7 3L6 7.5l4 10.5 4-10.5L13 3" fill="none" stroke="#1d5e6e" stroke-width="1" stroke-linejoin="round"/><path d="M6 4.2l-2.4 3.1" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>';
 const CROWN=['','#cd8a4f','#c9d1d9','#ffd54a'];
