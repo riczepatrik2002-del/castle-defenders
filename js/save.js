@@ -2,7 +2,7 @@
 // 1) a böngésző tárhelyén (azonnal), 2) biztonsági másolat, 3) felhőben, a Claude-fiókhoz kötve (cloud.js),
 // 4) mentési kód, amit kézzel ki lehet másolni és máshol betölteni.
 const SAVE_KEY='vv-save';
-const SAVE_DEFAULT={v:1,lang:'',settings:{sfx:80,music:60,vib:true,speed:1,diff:'normal',auto:true,autoT:15},levels:{},seen:{},skills:{},gems:0,shop:{},heroXp:0,econ2:1,econ3:1};
+const SAVE_DEFAULT={v:1,lang:'',settings:{sfx:80,music:60,vib:true,speed:1,diff:'normal',auto:true,autoT:15},levels:{},seen:{},skills:{},gems:0,shop:{},heroXp:0,econ2:1,econ3:1,econ4:1};
 const clone=o=>JSON.parse(JSON.stringify(o));
 
 // Hiányzó mezők pótlása (régebbi vagy kívülről jött mentésnél)
@@ -24,6 +24,9 @@ function normalizeSave(d){
   const f=OLD[r+1]?(x-OLD[r])/(OLD[r+1]-OLD[r]):0;d.heroXp=Math.round(HXP[r]+(HXP[r+1]?f*(HXP[r+1]-HXP[r]):0));
   const tot=Object.values(d.levels).reduce((a,l)=>a+((l&&l.stars)||0),0),sp=SKILLS.reduce((a,s)=>a+Math.min(d.skills[s.id]||0,s.max)*s.cost,0);
   if(sp>tot)d.skills={};d.econ2=1}
+ if(!d.econ4){const X=[['u1','u2'],['u3','u4'],['u6','u5'],['u7','u8']];for(const [a,b] of X)if(d.skills[a]&&d.skills[b])d.skills[b]=0;
+  const tot=Object.values(d.levels).reduce((a,l)=>a+((l&&l.stars)||0),0),sp=SKILLS.reduce((a,s)=>a+Math.min(d.skills[s.id]||0,s.max)*s.cost,0);
+  if(sp>0&&!d.skills.r0&&sp<tot)d.skills.r0=1;d.econ4=1}
  if(!d.econ3){const tot=Object.values(d.levels).reduce((a,l)=>a+((l&&l.stars)||0),0);let sp=0;for(const s of SKILLS){if((d.skills[s.id]||0)>s.max)d.skills[s.id]=s.max;sp+=(d.skills[s.id]||0)*s.cost}if(sp>tot)d.skills={};d.econ3=1}
  return d}
 function loadSave(){

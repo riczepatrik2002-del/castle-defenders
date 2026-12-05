@@ -119,8 +119,13 @@ const SKILLS=[
  {id:'a1',br:'army',max:3,cost:1},{id:'a2',br:'army',max:3,cost:1},{id:'a3',br:'army',max:3,cost:1},
  {id:'s1',br:'abl',max:5,cost:1},{id:'s3',br:'abl',max:5,cost:1},{id:'s5',br:'abl',max:2,cost:4},
  // egyedi képességek (a Reddit-tesztelő javaslata: ne csak +%-os fejlesztések legyenek)
- {id:'u1',br:'tow',max:1,cost:2,uq:1},{id:'u2',br:'tow',max:1,cost:2,uq:1},{id:'u3',br:'eco',max:1,cost:1,uq:1},{id:'u4',br:'eco',max:1,cost:2,uq:1},{id:'u5',br:'eco',max:1,cost:1,uq:1},{id:'u6',br:'army',max:1,cost:2,uq:1},{id:'u7',br:'abl',max:1,cost:2,uq:1},{id:'u8',br:'abl',max:1,cost:1,uq:1}
+ {id:'u1',br:'tow',max:1,cost:2,uq:1},{id:'u2',br:'tow',max:1,cost:2,uq:1},{id:'u3',br:'eco',max:1,cost:1,uq:1},{id:'u4',br:'eco',max:1,cost:2,uq:1},{id:'u5',br:'army',max:1,cost:2,uq:1},{id:'u6',br:'army',max:1,cost:2,uq:1},{id:'u7',br:'abl',max:1,cost:2,uq:1},{id:'u8',br:'abl',max:1,cost:2,uq:1},
+ // Hadi Tanács (képességfa): gyökér és végső képesség
+ {id:'r0',br:'root',max:3,cost:1},{id:'ux',br:'ult',max:1,cost:5,ult:1}
 ];
+// A fa felépítése alulról felfelé ágonként; [a,b] = VAGY-pár (csak az egyik választható)
+const TREE={tow:['t1','t2','t3',['u1','u2'],'t4'],eco:['e1','e3','e2',['u3','u4'],'e4'],army:['a1','a2','a3',['u6','u5']],abl:['s1','s3','s5',['u7','u8']]};
+const TREE_BR=['tow','eco','army','abl'];
 // VARÁZSLATOK – unlock: ettől a pályától (0 = 1. pálya) · cd: töltési idő (mp)
 const SPELLS={meteor:{unlock:1,cd:60,col:'#d9532b'},freeze:{unlock:3,cd:75,col:'#4aa8d8'},boost:{unlock:5,cd:90,col:'#d9a52b'}};
 // HŐS – a 3. pályától
@@ -143,7 +148,7 @@ const SPICON={
 // FEJLŐDÉSI PLAFONOK – a pályán elérhető legmagasabb toronyszint (0-tól: 1 = 2. szint, 2 = 3. szint, 3 = ágak)
 // és a kovácsműhely szintplafonja a teljesített pályák száma szerint
 const TOWER_CAP=i=>i<2?1:i<7?2:3, TOWER_CAP_AT=[2,7];
-const FORGE_CAP=c=>c<6?1:c<12?2:c<20?3:4, FORGE_CAP_AT=[6,12,20];
+const FORGE_CAP=c=>c<6?1:c<12?2:c<20?3:c<26?4:5, FORGE_CAP_AT=[6,12,20,26];
 const GEMS={base:i=>15+Math.round(1.5*i),star:5,repeat:.5,consol:w=>Math.floor(w/3)};
 // KOVÁCSMŰHELY – drágakőért vásárolható tartós fejlesztések (cost: szintenkénti ár)
 // KOVÁCSMŰHELY – toronyonként 3 saját tulajdonság (f_<torony>_<0-2>), plusz a hős felszerelése
@@ -156,7 +161,7 @@ const FORGE={
  barracks:[{st:'shp',v:.10},{st:'sdmg',v:.10},{st:'spawn',v:.10}],
  ballista:[{st:'dmg',v:.08},{st:'rng',v:.06},{st:'pierce',v:.12}]};
 const SHOP=[
- ...Object.keys(FORGE).flatMap(k=>FORGE[k].map((f,i)=>({id:`f_${k}_${i}`,grp:'tow',tw:k,st:f.st,v:f.v,max:4,cost:[30,60,110,180]}))),
+ ...Object.keys(FORGE).flatMap(k=>FORGE[k].map((f,i)=>({id:`f_${k}_${i}`,grp:'tow',tw:k,st:f.st,v:f.v,max:5,cost:[30,60,110,180,260]}))),
  {id:'h_sword',grp:'hero',max:4,cost:[40,80,140,220]},{id:'h_armor',grp:'hero',max:4,cost:[40,80,140,220]},{id:'h_boots',grp:'hero',max:2,cost:[50,100]},{id:'h_ring',grp:'hero',max:3,cost:[50,100,170]}
 ];
 const GEMICON='<svg class="gem" viewBox="0 0 20 20"><path d="M5 3h10l3.5 4.5L10 18 1.5 7.5z" fill="#4fd1e8" stroke="#1d5e6e" stroke-width="1.3" stroke-linejoin="round"/><path d="M1.5 7.5h17M7 3L6 7.5l4 10.5 4-10.5L13 3" fill="none" stroke="#1d5e6e" stroke-width="1" stroke-linejoin="round"/><path d="M6 4.2l-2.4 3.1" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>';

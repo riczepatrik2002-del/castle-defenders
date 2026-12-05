@@ -171,14 +171,15 @@ function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>
   if(t.kick>0)t.kick-=dt;if(t.cd>0)continue;t.cd=1/(L.f*M.rate(t));t.kick=.15;sfx(t.k);
   if(t.k==='lightning'){chain(t,L,tg);continue}
   const targets=L.multi?[tg,...list.filter(e=>e!==tg).sort((a,b)=>left(a)-left(b))].slice(0,L.multi):[tg];
-  const oy={archer:-.62,cannon:-.12,mage:-.78,ballista:-.15}[t.k]||0;for(const e of targets){const sy=Y+oy;S.shots.push({k:t.k,x:X,y:sy,sx:X,sy,d0:Math.hypot(e.x-X,e.y-sy)||1,e,tx:e.x,ty:e.y,v:SHOT_SPEED[t.k],home:t.k!=='cannon',L,dm:M.dmg(t)*(t.k==='ballista'&&ED[e.k].boss?M.pierce():1),crit:t.k==='cannon'&&Math.random()<M.crit(),dt:TD[t.k].dt,a:0,br:t.l===3?t.br:-1});
+  let mm=1;if(t.k==='archer'&&MAST('archer')){t.n5=(t.n5||0)+1;if(t.n5%5===0)mm=3}
+  const oy={archer:-.62,cannon:-.12,mage:-.78,ballista:-.15}[t.k]||0;for(const e of targets){const sy=Y+oy;S.shots.push({k:t.k,x:X,y:sy,sx:X,sy,d0:Math.hypot(e.x-X,e.y-sy)||1,e,tx:e.x,ty:e.y,v:SHOT_SPEED[t.k],home:t.k!=='cannon',L,dm:mm*M.dmg(t)*(t.k==='ballista'&&ED[e.k].boss?M.pierce():1),crit:t.k==='cannon'&&Math.random()<M.crit(),dt:TD[t.k].dt,a:0,br:t.l===3?t.br:-1});
    // u1 Kettős lövés: az íjász 20% eséllyel még egy nyilat lő
    if(t.k==='archer'&&SK('u1')&&Math.random()<.2){const o=S.shots.at(-1);S.shots.push({...o,x:o.x+.12,sx:o.sx+.12,y:o.y-.05})}}}
  for(const o of S.shots){if(o.home&&!o.e.gone){o.tx=o.e.x;o.ty=o.e.y-(ED[o.e.k].fly?.32:0)}const dx=o.tx-o.x,dy=o.ty-o.y,l=Math.hypot(dx,dy),st=o.v*dt;o.a=Math.atan2(dy,dx);
   if(l<=st){o.done=true;
-   if(o.k==='cannon'){const R=o.L.sp*M.splash(),dm=o.L.d*o.dm*(o.crit?2:1);for(const e of S.enemies)if(!ED[e.k].fly&&Math.hypot(e.x-o.tx,e.y-o.ty)<=R){hit(e,dm,'phys');if(SK('u2')&&!e.gone){e.burn=Math.max(e.burn||0,2.5);e.bd=Math.max(e.bd||0,o.L.d*.18)}}S.fx.push({ring:1,x:o.tx,y:o.ty,r:R,t:0,life:.35,col:o.crit?'#ff5a2a':undefined});blastFx(o.tx,o.ty,R);if(o.crit){S.fx.push({x:o.tx,y:o.ty-.3,txt:L.critL,col:'#ff8a5a',t:0,life:.8,big:1});shake(.15,.08);sfx('crit')}sfx('boom')}
+   if(o.k==='cannon'){const R=o.L.sp*M.splash(),dm=o.L.d*o.dm*(o.crit?2:1);for(const e of S.enemies)if(!ED[e.k].fly&&Math.hypot(e.x-o.tx,e.y-o.ty)<=R){hit(e,dm,'phys');if(MAST('cannon')&&!e.gone){e.sf=Math.max(e.slow>0?e.sf:0,.3);e.slow=Math.max(e.slow||0,2)}if(SK('u2')&&!e.gone){e.burn=Math.max(e.burn||0,2.5);e.bd=Math.max(e.bd||0,o.L.d*.18)}}S.fx.push({ring:1,x:o.tx,y:o.ty,r:R,t:0,life:.35,col:o.crit?'#ff5a2a':undefined});blastFx(o.tx,o.ty,R);if(o.crit){S.fx.push({x:o.tx,y:o.ty-.3,txt:L.critL,col:'#ff8a5a',t:0,life:.8,big:1});shake(.15,.08);sfx('crit')}sfx('boom')}
    else if(!o.e.gone){const e=o.e;
-    if(o.k==='mage'){const fx=M.effect();if(o.L.burn){e.burn=3;e.bd=o.L.burn*fx}else{const sl=Math.min(.85,o.L.sl*fx);e.sf=e.slow>0?Math.max(e.sf,sl):sl;e.slow=o.L.sd||1.6}}
+    if(o.k==='mage'){const fx=M.effect();const ml=MAST('mage')?1.5:1;if(o.L.burn){e.burn=3*ml;e.bd=o.L.burn*fx}else{const sl=Math.min(.85,o.L.sl*fx);e.sf=e.slow>0?Math.max(e.sf,sl):sl;e.slow=(o.L.sd||1.6)*ml}}
     hit(e,o.L.d*o.dm,o.dt);const iy=e.y-(ED[e.k].fly?.32:0);if(o.k==='mage'){const c=o.L.burn?'#ff8a2a':o.L.sd?'#9fe8ff':'#c9a6ff';puff(e.x,iy,c,8,1.8,.06,.3);S.fx.push({ring:1,col:c,x:e.x,y:iy,r:.45,t:0,life:.25})}else{sparkFx(e.x,iy,o.k==='ballista'?'#ffe2a0':'#fff2c4');if(o.k==='ballista'){S.fx.push({ring:1,col:'#ffe2a0',x:e.x,y:iy,r:.35,t:0,life:.18})}}sfx(o.k==='mage'?'zap':o.k==='ballista'?'thunk':'thud')}}
   else{o.x+=dx/l*st;o.y+=dy/l*st}}
  S.shots=S.shots.filter(o=>!o.done);S.enemies=S.enemies.filter(e=>!e.gone);
