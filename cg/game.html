@@ -683,6 +683,10 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 .fgmast p{margin:0;font:700 13.5px/1.3 Nunito,sans-serif;color:#f2e4ff}.fgmast p b{color:#ffd65a}
 .fgmast>img{width:52px;height:52px;object-fit:contain;filter:grayscale(1) brightness(.5) sepia(1) hue-rotate(230deg) saturate(3);opacity:.7}
 .fgmast.on{border-color:#ffd65a;box-shadow:0 0 0 1.5px #000,0 0 26px #ffd65aaa}.fgmast.on>img{filter:drop-shadow(0 0 8px #ffd65a);opacity:1}
+
+/* a csomópontok ne ugorjanak koppintáskor (a globális button:active eltolás felülírta a középre igazítást) */
+#sktree .tn,#sktree .tn:active,#sktree .tn:active:not(:disabled),#sktree .tn:hover{transform:translate(-50%,-50%)!important;box-shadow:none!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#sktree .tn:active .tic{transform:scale(.92)}
 </style>
 </head>
 <body>
