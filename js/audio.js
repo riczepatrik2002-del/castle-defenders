@@ -5,7 +5,7 @@ function audioInit(){if(AC)return;try{const A=window.AudioContext||window.webkit
  const master=AC.createGain();master.connect(AC.destination);SFXG=AC.createGain();MUSG=AC.createGain();SFXG.connect(master);MUSG.connect(master);
  NOISE=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  applyVolumes()}catch(e){AC=null}}
-function applyVolumes(){if(!AC)return;SFXG.gain.value=(SAVE.settings.sfx/100)**1.5*.9;MUSG.gain.value=(SAVE.settings.music/100)**1.5*.55}
+function applyVolumes(){if(!AC)return;SFXG.gain.value=(SAVE.settings.sfx/100)**1.5*.9;MUSG.gain.value=(SAVE.settings.music/100)**1.5*.7}
 // iPhone: a hangot csak egy valódi koppintás (felengedés vagy kattintás) indíthatja el, a lenyomás nem elég.
 // Ezért több eseményre is figyelünk, és az első alkalommal egy néma hangot is lejátszunk a hangmotor feloldásához.
 // A 'playback' hangmenet miatt a némító kapcsoló sem némítja el a játékot (mint egy videónál).
@@ -82,10 +82,18 @@ const mus={name:null,step:0,next:0,timer:0};
 const hash=n=>((n*2654435761)>>>0)%9973;
 const mf=m=>440*2**((m-69)/12);
 function mtone(m,dur,o){tone(mf(m),dur,{...o,dest:MUSG})}
-function musicUpdate(){if(typeof screen==='undefined')return;const want=SAVE.settings.music>0?(screen==='game'&&typeof LV!=='undefined'&&LV?LV.world:'menu'):null;
- if(want!==mus.name){mus.name=want;mus.step=0;if(AC)mus.next=AC.currentTime+.15}
- if(!mus.timer)mus.timer=setInterval(musicTick,90)}
-function musicTick(){if(!AC||AC.state!=='running'||!mus.name)return;const th=MUSIC[mus.name],spb=60/th.bpm/2;
+// Felvett zene (assets/music): vidékenként más, főellenség alatt harci zene; lágy átúsztatás. Ha egy fájl nem tölt be, a régi generált dallam szól.
+const MTRK={},MLOAD={};let mcur=null;
+function mload(n){if(MLOAD[n]||!AC)return;MLOAD[n]=fetch(`assets/music/${n}.mp3`).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>{MTRK[n]=buf;musicUpdate()}).catch(()=>{MTRK[n]=null})}
+function mwant(){if(typeof screen==='undefined'||!(SAVE.settings.music>0))return null;if(screen!=='game'||typeof LV==='undefined'||!LV)return'menu';
+ return(typeof S!=='undefined'&&S&&!S.over&&S.enemies&&S.enemies.some(e=>!e.gone&&ED[e.k].boss))?'boss':LV.world}
+function musicUpdate(){if(!mus.timer)mus.timer=setInterval(musicTick,250);if(!AC||AC.state!=='running')return;const want=mwant();
+ if(want&&MTRK[want]===undefined){mload(want);if(want!=='menu')mload('menu')}
+ const key=want&&MTRK[want]?want:null;if((mcur&&mcur.n)===key&&key){mus.name=null;return}
+ if(mcur&&mcur.n!==key){const o=mcur,t=AC.currentTime;o.g.gain.cancelScheduledValues(t);o.g.gain.setValueAtTime(o.g.gain.value,t);o.g.gain.linearRampToValueAtTime(0,t+1.2);setTimeout(()=>{try{o.src.stop()}catch(e){}},1400);mcur=null}
+ if(key){const src=AC.createBufferSource(),g=AC.createGain();src.buffer=MTRK[key];src.loop=true;g.gain.value=0;src.connect(g);g.connect(MUSG);src.start();g.gain.linearRampToValueAtTime(1,AC.currentTime+1.5);mcur={n:key,src,g};mus.name=null}
+ else mus.name=want&&MTRK[want]===null?(want==='boss'?(LV&&LV.world):want):null}
+function musicTick(){musicUpdate();if(!AC||AC.state!=='running'||!mus.name||!MUSIC[mus.name])return;const th=MUSIC[mus.name],spb=60/th.bpm/2;
  if(mus.next<AC.currentTime-.2)mus.next=AC.currentTime+.05;
  while(mus.next<AC.currentTime+.35){musicStep(th,mus.step,mus.next-AC.currentTime,spb);mus.step++;mus.next+=spb}}
 function musicStep(th,s,at,spb){const bar=Math.floor(s/8)%th.prog.length,beat=s%8,deg=th.prog[bar];
