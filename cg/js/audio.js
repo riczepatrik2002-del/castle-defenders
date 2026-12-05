@@ -69,7 +69,11 @@ const SFX={
 // Ugyanaz a hang ennél sűrűbben nem szólhat (2× sebességnél sem lesz hangzavar)
 const SFX_GAP={thud:.05,thunk:.08,zap:.06,crit:.1,drum:.1,clash:.08,archer:.07,mage:.07,hit:.06,pop:.06,coin:.09,cannon:.1,lightning:.09,ballista:.09,boom:.09,build:.05};
 const sfxLast={};
-function sfx(n){if(!AC||AC.state!=='running'||!(SAVE.settings.sfx>0))return;const t=AC.currentTime;if(sfxLast[n]&&t-sfxLast[n]<(SFX_GAP[n]||.03))return;sfxLast[n]=t;try{SFX[n]()}catch(e){}}
+// Felvett hangeffektek (assets/sfx): ha betöltött, ezt játsszuk (enyhe hangmagasság-szórással), különben a generált hang szól
+const SMP={},SMPV={archer:.55,cannon:.7,boom:.8,mage:.55,lightning:.55,ballista:.65,horn:.9},SMPN=Object.keys(SMPV);
+function smpLoad(){if(!AC||smpLoad.done)return;smpLoad.done=1;for(const n of SMPN)fetch(`assets/sfx/${n}.mp3`).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>SMP[n]=buf).catch(()=>{})}
+function smpPlay(n){const src=AC.createBufferSource(),g=AC.createGain();src.buffer=SMP[n];if(n!=='horn')src.playbackRate.value=.94+Math.random()*.12;g.gain.value=SMPV[n];src.connect(g);g.connect(SFXG);src.start()}
+function sfx(n){if(!AC||AC.state!=='running'||!(SAVE.settings.sfx>0))return;smpLoad();const t=AC.currentTime;if(sfxLast[n]&&t-sfxLast[n]<(SFX_GAP[n]||.03))return;sfxLast[n]=t;try{if(SMP[n])smpPlay(n);else SFX[n]()}catch(e){}}
 
 // ---------- Zene: egyszerű, ismétlődő dallam világonként ----------
 const MUSIC={
