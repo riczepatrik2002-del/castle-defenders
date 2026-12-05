@@ -32,6 +32,8 @@ function loadLevel(i){
  // Repülők útja: a bejárattól egyenesen a vár közepéig
  const cc=[LV.castle.x+Math.floor(LV.castle.w/2),LV.castle.y];
  FLY=PATHS.map(pa=>buildPath(arc(pa.W[0],cc),true));
+ // a barlangból előbújás: eddig a távolságig az ellenség a barlangban van (nem látszik, nem lőhető)
+ for(const r of[...PATHS,...FLY]){const s0=r.P[0],side=s0.x<0||s0.x>COLS;let d=0;for(;d<r.TOTAL;d+=.05){const p=posAt(r,d);if(side?(p.x>.55&&p.x<COLS-.55):p.y>.75)break}r.caveD=(s0.x<0||s0.x>COLS||s0.y<0)?d:0}
  // Út menti pontok a barakk gyülekezőhelyéhez
  ROADPTS=[];for(const pa of PATHS)for(let d=0;d<pa.TOTAL;d+=.2){const p=posAt(pa,d);if(p.x>0&&p.y>0&&p.x<COLS&&p.y<ROWS)ROADPTS.push(p)}
  B=Array.from({length:ROWS},()=>Array(COLS).fill(0));

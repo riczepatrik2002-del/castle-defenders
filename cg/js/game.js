@@ -89,9 +89,9 @@ function cloudRestored(){if(I18N[SAVE.lang])lang=SAVE.lang;applyLang();renderMen
 // ---------- Harc ----------
 // Eltalálható-e az ellenség ettől a toronytól (repülő/földi, föld alatt, láthatatlan)
 function canHit(t,e){const d=TD[t.k],L=stat(t),E=ED[e.k];
- if(e.under>0)return false;if(E.stealth&&!e.seen)return false;
+ if(e.under>0||e.cv)return false;if(E.stealth&&!e.seen)return false;
  return E.fly?!!(L.air??d.air):!!(L.ground??d.ground)}
-function hit(e,amount,type){if(e.gone||e.under>0)return;const E=ED[e.k];if(type!=='dot')e.rc=E.boss?.06:.14;e.hf=.12;sfx('hit');
+function hit(e,amount,type){if(e.gone||e.under>0||e.cv)return;const E=ED[e.k];if(type!=='dot')e.rc=E.boss?.06:.14;e.hf=.12;sfx('hit');
  const a=type==='phys'&&E.armor?amount*(1-E.armor):amount;e.hp-=a;if(type!=='dot')e.dn=(e.dn||0)+a;if(e.hp<=0)kill(e)}
 function kill(e){e.gone=true;const d=ED[e.k];let rw=M.loot(d.rw);if(SK('u3')&&Math.random()<.15){rw*=2;S.fx.push({x:e.x,y:e.y-.55,txt:'×2',col:'#fff27a',t:0,life:.9})}
  if(d.boss&&SK('u8'))for(const k of['meteor','freeze','boost'])S.ch[k]=Math.min(M.charges(),S.ch[k]+1);deathFx(e);if(d.boss)bossDeath(e);sfx('pop');sfx('coin');S.gold+=rw;S.fx.push({x:e.x,y:e.y-.2,txt:'+'+rw,col:'#ffd65a',t:0,life:.9});
@@ -120,8 +120,8 @@ function updateBarracks(t,dt){const L=stat(t);if(!t.rally)return;
  t.sold.forEach((s,i)=>{if(s.sw>0)s.sw-=dt;if(s.hf>0)s.hf-=dt;
   if(s.dead){s.resp-=dt;if(s.resp<=0){s.dead=false;s.hp=s.max;s.x=t.x+.5;s.y=t.y+.5}return}
   const home={x:t.rally.x+Math.cos(i*2.1)*.28,y:t.rally.y+Math.sin(i*2.1)*.28};
-  if(s.tg&&(s.tg.gone||s.tg.under>0||Math.hypot(s.tg.x-t.rally.x,s.tg.y-t.rally.y)>1.4))s.tg=null;
-  if(!s.tg){let best=null,bd=1e9;for(const e of S.enemies){const E=ED[e.k];if(e.gone||E.fly||e.under>0||(E.stealth&&!e.seen))continue;const dd=Math.hypot(e.x-t.rally.x,e.y-t.rally.y);if(dd>1.2)continue;
+  if(s.tg&&(s.tg.gone||s.tg.under>0||s.tg.cv||Math.hypot(s.tg.x-t.rally.x,s.tg.y-t.rally.y)>1.4))s.tg=null;
+  if(!s.tg){let best=null,bd=1e9;for(const e of S.enemies){const E=ED[e.k];if(e.gone||E.fly||e.under>0||e.cv||(E.stealth&&!e.seen))continue;const dd=Math.hypot(e.x-t.rally.x,e.y-t.rally.y);if(dd>1.2)continue;
    // először a még fel nem tartott ellenségeket választja
    const taken=e.block&&!e.block.dead&&e.block.tg===e&&e.block!==s,score=dd+(taken?5:0);if(score<bd){bd=score;best=e}}s.tg=best}
   const goal=s.tg||home,dx=goal.x-s.x,dy=goal.y-s.y,dist=Math.hypot(dx,dy);
@@ -130,7 +130,7 @@ function updateBarracks(t,dt){const L=stat(t);if(!t.rally)return;
 // Láncvillám: a célponttól a legközelebbi még el nem talált ellenségekre ugrik
 function chain(t,L,first){const hitList=[first],pts=[{x:t.x+.5,y:t.y-.25},{x:first.x,y:first.y}];let cur=first,dmg=L.d*M.dmg(t);
  const stn=e=>{if(L.stun)e.stun=Math.max(e.stun,L.stun);else if(Math.random()<M.stun())e.stun=Math.max(e.stun,.5)};const gr=e=>ED[e.k].ground_rod;hit(first,gr(first)?dmg*.25:dmg,'magic');if(gr(first))sparkFx(first.x,first.y-.3,'#7fd8ff');else stn(first);
- for(let i=1;i<(gr(first)?1:(L.ch||1)+M.chain());i++){let nx=null,nd=1.7;for(const e of S.enemies){if(e.gone||hitList.includes(e)||e.under>0||(ED[e.k].stealth&&!e.seen))continue;const d=Math.hypot(e.x-cur.x,e.y-cur.y);if(d<nd){nd=d;nx=e}}
+ for(let i=1;i<(gr(first)?1:(L.ch||1)+M.chain());i++){let nx=null,nd=1.7;for(const e of S.enemies){if(e.gone||hitList.includes(e)||e.under>0||e.cv||(ED[e.k].stealth&&!e.seen))continue;const d=Math.hypot(e.x-cur.x,e.y-cur.y);if(d<nd){nd=d;nx=e}}
   if(!nx)break;dmg*=.6;hitList.push(nx);pts.push({x:nx.x,y:nx.y});if(gr(nx)){hit(nx,dmg*.25,'magic');sparkFx(nx.x,nx.y-.3,'#7fd8ff');break}hit(nx,dmg,'magic');stn(nx);cur=nx}
  const zig=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];for(let k=0;k<4;k++){const f=k/4;zig.push({x:a.x+(b.x-a.x)*f+(k?(Math.random()-.5)*.25:0),y:a.y+(b.y-a.y)*f+(k?(Math.random()-.5)*.25:0)})}}
  zig.push(pts.at(-1));S.fx.push({bolt:zig,col:L.stun?'#fff27a':'#9fe0ff',t:0,life:.18})}
@@ -139,7 +139,7 @@ function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>
 
  updatePowers(dt);
  if(S.q.length){S.qt-=dt;if(S.qt<=0){const it=S.q.shift();spawn(it.k,ED[it.k].fly?FLY[it.p]:PATHS[it.p],0,hpScale(it.k,S.wave));S.qt=it.t}}
- for(const e of S.enemies){if(e.gone)continue;const E=ED[e.k];
+ for(const e of S.enemies){if(e.gone)continue;const E=ED[e.k];e.cv=e.d<(e.r.caveD||0);
   if(e.slow>0)e.slow-=dt;if(e.stun>0)e.stun-=dt;if(e.frz>0)e.frz-=dt;if(e.hf>0)e.hf-=dt;
   if(e.burn>0){e.burn-=dt;hit(e,e.bd*dt,'dot');if(e.gone)continue}
   if(e.dn>0){e.dt=(e.dt||0)-dt;if(e.dt<=0){e.dt=.35;if(SAVE.settings.dmgNum!==false&&e.dn>=1)S.fx.push({dmgn:1,x:e.x+(Math.random()-.5)*.3,y:e.y-.35-(ED[e.k].fly?.3:0),txt:String(Math.round(e.dn)),col:e.dn>=150?'#ffb347':'#ffffff',t:0,life:.6});e.dn=0}}

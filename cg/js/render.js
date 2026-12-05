@@ -222,7 +222,8 @@ function drawEnemySprite(e,d,g,U,now,X,Y,Y0,r,im){const WI=EWI[e.k],anim=!!(WI&&
  g.globalAlpha=1}
 
 // Ellenség rajza; g/U megadásával máshova (pl. az ellenségkönyvbe) is rajzolható
-function drawEnemy(e,g,U,now){g=g||cx;U=U||T;now=now||0;const d=ED[e.k],X=e.x*U,Y0=e.y*U,r=d.sz*U,k=e.k;
+function drawEnemy(e,g,U,now){g=g||cx;U=U||T;now=now||0;if(e.cv&&g===cx)return;const em=e.r&&e.r.caveD&&g===cx?Math.min(1,(e.d-e.r.caveD)/.5):1;if(em<1){g.save();g.globalAlpha*=Math.max(0,em);drawEnemy0(e,g,U,now);g.restore();return}drawEnemy0(e,g,U,now)}
+function drawEnemy0(e,g,U,now){const d=ED[e.k],X=e.x*U,Y0=e.y*U,r=d.sz*U,k=e.k;
  // a barlangból előjövet fokozatosan válik láthatóvá
  const fadeIn=g===cx&&e.r?Math.max(0,Math.min(1,((e.d||0)-(d.fly?.1:.85))/(d.fly?.5:.75))):1;if(fadeIn<=0)return;e._fa=fadeIn;g.globalAlpha=fadeIn;
  if(e.under>0&&WUP.ok){const im=ESPR.worm,box=r*(EBOX.worm||3.4),[fw,fh,fg]=WUPD,sc=box*((im&&im.hf)||.9)*1.15/fg;g.drawImage(WUP,0,0,fw,fh,X-fw*sc/2,Y0+r*.9-fh*sc,fw*sc,fh*sc);return}
