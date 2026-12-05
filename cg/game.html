@@ -687,6 +687,22 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 /* a csomópontok ne ugorjanak koppintáskor (a globális button:active eltolás felülírta a középre igazítást) */
 #sktree .tn,#sktree .tn:active,#sktree .tn:active:not(:disabled),#sktree .tn:hover{transform:translate(-50%,-50%)!important;box-shadow:none!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #sktree .tn:active .tic{transform:scale(.92)}
+
+/* Hős menü a Hadi Tanács / Kovácsműhely stílusában */
+#hrpop{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:56px 16px 16px;overflow:auto;background:#000a;backdrop-filter:blur(2px)}#hrpop[hidden]{display:none}
+#hero .fgtr.hg{grid-template-rows:auto auto auto}
+#hero .fgtr .mit{grid-row:1/4;background:radial-gradient(circle at 50% 35%,#4a3a2a,#1a120b);color:#ffd65a}
+#hero .fgtr .mit svg{width:30px;height:30px}
+#hero .fgt small{display:block;font:700 12px/1.25 Nunito,sans-serif;color:#9dff7a;opacity:.9;margin-top:2px}
+#hero .fgtr button{grid-row:1/4}
+#hero .fgem{grid-column:2}
+.hrabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:16px 4px 10px;border-radius:14px;background:#1a120bcc url(assets/ui/tree_bg.jpg) center 70%/cover;border:2.5px solid #c98f1c;box-shadow:0 0 0 1.5px #000,inset 0 0 30px #000c}
+.hrabs::before{content:"";position:absolute;left:12%;right:12%;top:48px;height:5px;background:linear-gradient(90deg,#ffd65a,#c98f1c);box-shadow:0 0 6px #ffd65a;border-radius:3px}
+.hrabs .tn{position:relative;transform:none!important;width:auto;left:auto;top:auto}
+.hrabs .tn .tic{width:62px;height:62px;color:#fff3c4;background:radial-gradient(circle at 50% 35%,#8a4ac0,#2a0f3a)}.hrabs .tn .tic svg{width:32px;height:32px}
+.hrabs .tn b{font-size:12px}
+.hrabs .tn:active .tic{transform:scale(.92)}
+#hrpop .pic{color:#fff3c4}#hrpop .pic svg{width:52px;height:52px}
 </style>
 </head>
 <body>
@@ -743,7 +759,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
  <div class="mapscroll"><div id="skgrid"></div><div class="skwrap"><button id="sk-reset" class="danger"></button></div></div>
  <div id="skmini" aria-hidden="true"></div><div id="skpop" hidden></div>
 </section>
-<section id="hero" class="screen mapscr" hidden><div class="mapbar"><button id="hr-back"><svg viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="hr-title"></h2><span id="hr-gems" class="chip"></span></div><div class="mapscroll hrscroll"><div id="hrwrap"></div></div></section>
+<section id="hero" class="screen mapscr" hidden><div class="mapbar"><button id="hr-back"><svg viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="hr-title"></h2><span id="hr-gems" class="chip"></span></div><div class="mapscroll hrscroll"><div id="hrwrap"></div></div><div id="hrpop" class="skpopx" hidden></div></section>
 <section id="shop" class="screen mapscr" hidden>
  <div class="mapbar"><button id="sh-back"><svg viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="sh-title"></h2><span id="sh-gems" class="chip"></span></div>
  <div class="mapscroll"><div class="skwrap"><div id="shgrid"></div></div></div>

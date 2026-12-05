@@ -248,20 +248,28 @@ function heroStats(){const m=M.hero()*M.heroRk();return{hp:Math.round(HERO.hp*m*
 const CUR_MAX=()=>{let n=0;LEVELS.forEach((l,i)=>{if(levelSave(l.id).cleared)n=i+1});return n};
 function renderHeroScr(){const H=L.hro,x=SAVE.heroXp||0,r=heroRank(),a=HXP[r],b=HXP[r+1],p=b?(x-a)/(b-a):1,st=heroStats();
  txt('#hr-title',L.hro.title);$('#hr-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;$('#hr-back').setAttribute('aria-label',L.back);
+ const gv=(id,lv)=>!lv?'0':id==='h_boots'?`+${lv*15}% · −${lv*2}s`:`+${lv*15}%`;
  const gear=SHOP.filter(i=>i.grp==='hero').map(it=>{const lv=SH(it.id),full=lv>=it.max,c=full?0:shopPrice(it),can=!full&&SAVE.gems>=c;
-  return `<div class="gslot"><i class="gic">${gsvg(it.id)}</i><div><b>${L.shopI[it.id][0]}</b><i class="pips">${Array.from({length:it.max},(_,i)=>`<u class="${i<lv?'on':''}"></u>`).join('')}</i></div><span>${L.shopI[it.id][1]}</span><button class="${can?'primary':''}" data-hg="${it.id}" ${can?'':'disabled'}>${full?L.maxed:c+' '+GEMICON}</button></div>`}).join('');
- const ab=[['spin',0],['strike',HAB.strike],['aura',HAB.aura],['storm',HAB.storm]].map(([k,at])=>{const on=r>=at;return `<div class="hrab${on?'':' lock'}"><i class="gic">${gsvg(k)}</i><div><b>${H.ab[k][0]}</b><span>${H.ab[k][1]}${on?'':` <em>🔒 ${H.from(L.ranks[at])}</em>`}</span></div></div>`}).join('');
+  return `<div class="fgtr hg"><i class="mit">${gsvg(it.id)}</i><div class="fgt"><b>${L.shopI[it.id][0]}</b><span>${gv(it.id,lv)}${full?'':` <em>→</em> <strong>${gv(it.id,lv+1)}</strong>`}</span><small>${L.shopI[it.id][1]}</small></div>
+  <i class="fgem">${Array.from({length:it.max},(_,i)=>`<u class="${i<lv?'on':''}"></u>`).join('')}</i>
+  <button class="${can?'primary':''}" data-hg="${it.id}" ${can?'':'disabled'}>${full?L.maxed:c+' '+GEMICON}</button></div>`}).join('');
+ const AB=[['spin',0],['strike',HAB.strike],['aura',HAB.aura],['storm',HAB.storm]];
+ const ab=`<div class="hrabs">${AB.map(([k,at])=>{const on=r>=at;return `<button class="tn tn-one hab ${on?'st-max':'st-lock'}" data-hab="${k}"><i class="tic">${gsvg(k)}${on?'':'<u class="pad">🔒</u>'}</i><b>${H.ab[k][0]}</b><small>${on?L.activeL||'✔':L.ranks[at]}</small></button>`}).join('')}</div>`;
  $('#hrwrap').innerHTML=`<div class="hrstage"><img src="assets/units/hr${r}.png" alt="">${b?`<div class="hrnext"><img src="assets/units/hr${r+1}.png" alt=""><small>${H.next}<br>${L.ranks[r+1]}</small></div>`:''}</div>
  <div class="hrname"><b>${L.ranks[r]}</b><small>${H.rank(r+1,HXP.length)}</small></div>
  <div class="hrxp"><div class="row"><span>XP</span><span>${b?`${x} / ${b}`:`${x} · ${L.maxed}`}</span></div><i class="xpbar"><u style="width:${Math.round(p*100)}%"></u></i></div>
  <div class="hrranks">${HXP.map((_,i)=>`<figure class="${i===r?'cur':i<r?'past':''}"><img src="assets/units/hr${i}.png" alt="" loading="lazy"><figcaption>${L.ranks[i]}</figcaption></figure>`).join('')}</div>
  ${CUR_MAX()<HERO.unlock?`<p class="hrlock">${H.locked(HERO.unlock+1)}</p>`:''}
  <section class="hrsec"><h3>${H.stats}</h3><div class="hrstats"><div><b>${st.hp}</b><span>${H.hp}</span></div><div><b>${st.d}</b><span>${L.dmg}</span></div><div><b>${st.spd}%</b><span>${H.spd}</span></div><div><b>${st.resp}s</b><span>${H.resp}</span></div></div></section>
- <section class="hrsec"><h3>${H.gear}</h3><div class="hrgear">${gear}</div></section>
+ <section class="hrsec"><h3>${H.gear}</h3><div class="fgtracks">${gear}</div></section>
  <section class="hrsec"><h3>${H.abs}</h3>${ab}</section>
  <p class="hrtip">${H.tip}</p>`;
  centerRank()}
-$('#hrwrap').addEventListener('click',e=>{const b=e.target.closest('[data-hg]');if(!b||b.disabled)return;const it=SHOP.find(x=>x.id===b.dataset.hg),c=shopPrice(it);
+$('#hrwrap').addEventListener('click',e=>{const hb=e.target.closest('[data-hab]');if(hb){const k=hb.dataset.hab,at={spin:0,strike:HAB.strike,aura:HAB.aura,storm:HAB.storm}[k],on=heroRank()>=at,H=L.hro;
+  $('#hrpop').innerHTML=`<div class="pcard uq"><button class="px" aria-label="${L.back}">✕</button><i class="pic">${gsvg(k)}</i><h4>${H.ab[k][0]}</h4><em class="ptag">${L.hro.abs}</em><p class="pd">${H.ab[k][1]}</p>
+   <p class="prq ${on?'ok':''}">${on?(L.activeL||'✔')+' ✔':'🔒 '+H.from(L.ranks[at])}</p><button class="pok primary">${L.okL||'OK'}</button></div>`;$('#hrpop').hidden=false;return}
+ const b=e.target.closest('[data-hg]');if(!b||b.disabled)return;const it=SHOP.find(x=>x.id===b.dataset.hg),c=shopPrice(it);
  if(SH(it.id)<it.max&&SAVE.gems>=c){SAVE.gems-=c;SAVE.shop[it.id]=SH(it.id)+1;persist();sfx('build');const sc=$('#hero .mapscroll'),y=sc.scrollTop;renderHeroScr();sc.scrollTop=y}});
-$('#hr-back').addEventListener('click',()=>{if(heroFrom==='menu'){renderMenu();show('menu')}else openMap()});
+$('#hrpop').addEventListener('click',e=>{if(e.target.id==='hrpop'||e.target.closest('.px,.pok'))$('#hrpop').hidden=true});
+$('#hr-back').addEventListener('click',()=>{$('#hrpop').hidden=true;if(heroFrom==='menu'){renderMenu();show('menu')}else openMap()});
 $('#sh-back').addEventListener('click',()=>{if(shopFrom==='menu'){renderMenu();show('menu')}else openMap()});
