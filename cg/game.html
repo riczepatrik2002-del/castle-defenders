@@ -744,6 +744,14 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 
 #settings #s-autoT-row{grid-template-columns:26px minmax(0,1fr)}
 #settings #s-autoT-row>.seg{grid-column:1/-1;justify-self:stretch;display:grid;grid-template-columns:repeat(3,1fr)}
+
+/* VAGY-párok: ugyanolyan kerek, aranykeretes érmek, mint a többi csomópont (csak lila belsővel és kisebbek) */
+#sktree .tn.uq .tic{clip-path:none!important;border-radius:50%!important;border:3px solid #c98f1c!important;width:48px!important;height:48px!important;background:radial-gradient(circle at 50% 35%,#7a3aa8,#2a0f3a)!important;box-shadow:0 0 0 2px #000,0 4px 8px #000c!important}
+#sktree .tn.uq .tic::before{display:none}
+#sktree .tn.uq.st-own .tic,#sktree .tn.uq.st-max .tic{border-color:#ffd65a!important;box-shadow:0 0 0 2px #000,0 0 14px #ffd65acc!important}
+#sktree .tn.uq.st-avail .tic{animation:tnp 1.6s ease-in-out infinite}
+#sktree .tn-pair{width:58px}#sktree .tn-pair b{max-width:58px}
+#sktree .vagy{margin-top:-34px}
 </style>
 </head>
 <body>

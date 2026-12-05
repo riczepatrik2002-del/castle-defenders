@@ -79,7 +79,7 @@ function renderSkills(){
  const W=Math.min(680,$('#skills .mapscroll').clientWidth||390),RH=190,top=240,rows=5,H=top+rows*RH+300;TPOS={};
  const colX=b=>(TREE_BR.indexOf(b)*25+12.5)/100*W,rowY=i=>top+(rows-1-i)*RH;
  TPOS.ux={x:W/2,y:110,k:'ult'};TPOS.r0={x:W/2,y:H-95,k:'root'};
- for(const br of TREE_BR)TREE[br].forEach((n,i)=>{const y=rowY(i);if(Array.isArray(n)){const dx=W*.066,cx0=colX(br)+({tow:.035,abl:-.035}[br]||0)*W,yy=y+(TREE_BR.indexOf(br)%2?RH*.42:0);TPOS[n[0]]={x:cx0-dx,y:yy,k:'pair',p:br};TPOS[n[1]]={x:cx0+dx,y:yy,k:'pair',p:br}}else TPOS[n]={x:colX(br),y,k:'one'}});
+ for(const br of TREE_BR)TREE[br].forEach((n,i)=>{const y=rowY(i);if(Array.isArray(n)){const dx=W*.076,cx0=colX(br)+({tow:.035,abl:-.035}[br]||0)*W,yy=y+(TREE_BR.indexOf(br)%2?RH*.42:0);TPOS[n[0]]={x:cx0-dx,y:yy,k:'pair',p:br};TPOS[n[1]]={x:cx0+dx,y:yy,k:'pair',p:br}}else TPOS[n]={x:colX(br),y,k:'one'}});
  const ids=Object.keys(TPOS),lines=[];
  const link=(a,b)=>{const A=TPOS[a],B=TPOS[b],on=SK(a)>0&&SK(b)>0,av=SK(b)>0||nodeState(a)!=='lock';const my=(A.y+B.y)/2;lines.push(`<path d="M${A.x} ${A.y}C${A.x} ${my},${B.x} ${my},${B.x} ${B.y}" class="${on?'on':av?'av':''}"/>`)};
  for(const id of ids){for(const r of treeReq(id))for(const x of(Array.isArray(r)?r:[r]))link(id,x)}
