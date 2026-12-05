@@ -93,7 +93,8 @@ function canHit(t,e){const d=TD[t.k],L=stat(t),E=ED[e.k];
  return E.fly?!!(L.air??d.air):!!(L.ground??d.ground)}
 function hit(e,amount,type){if(e.gone||e.under>0)return;const E=ED[e.k];if(type!=='dot')e.rc=E.boss?.06:.14;e.hf=.12;sfx('hit');
  const a=type==='phys'&&E.armor?amount*(1-E.armor):amount;e.hp-=a;if(type!=='dot')e.dn=(e.dn||0)+a;if(e.hp<=0)kill(e)}
-function kill(e){e.gone=true;const d=ED[e.k],rw=M.loot(d.rw);deathFx(e);if(d.boss)bossDeath(e);sfx('pop');sfx('coin');S.gold+=rw;S.fx.push({x:e.x,y:e.y-.2,txt:'+'+rw,col:'#ffd65a',t:0,life:.9});
+function kill(e){e.gone=true;const d=ED[e.k];let rw=M.loot(d.rw);if(SK('u3')&&Math.random()<.15){rw*=2;S.fx.push({x:e.x,y:e.y-.55,txt:'×2',col:'#fff27a',t:0,life:.9})}
+ if(d.boss&&SK('u8'))for(const k of['meteor','freeze','boost'])S.ch[k]=Math.min(M.charges(),S.ch[k]+1);deathFx(e);if(d.boss)bossDeath(e);sfx('pop');sfx('coin');S.gold+=rw;S.fx.push({x:e.x,y:e.y-.2,txt:'+'+rw,col:'#ffd65a',t:0,life:.9});
  if(d.split)for(const off of[-.3,.3])spawn('mini',e.r,Math.max(0,e.d+off),e.sc);
  // a lovas után a vaddisznó fut tovább; a szánból fagygoblinok szállnak le
  if(d.drop){const n=d.dropN||1;for(let i=0;i<n;i++){spawn(d.drop,e.r,Math.max(0,e.d+(i-(n-1)/2)*.3),e.sc);const o=S.enemies.at(-1);o.vx=e.vx;o.vy=e.vy}puff(e.x,e.y,'#d8c8a8',8,1.2,.07,.5)}}
@@ -112,7 +113,9 @@ function setupBarracks(t){const L=stat(t),X=t.x+.5,Y=t.y+.5;let best=null,bd=ran
  t.rally=best?{x:best.x,y:best.y}:null;t.sold=t.sold||[];
  const HP=Math.round(L.hp*M.solHp());while(t.sold.length<L.n)t.sold.push({x:X,y:Y,hp:HP,max:HP,dead:false,resp:0,cd:0,tg:null});
  for(const s of t.sold){s.max=HP;s.rt=8*M.solResp();if(!s.dead)s.hp=HP}}
-function hurtSoldier(s,a,arm){s.hp-=a*(1-(arm||0));if(s.hp<=0){s.dead=true;s.resp=s.hero?M.heroResp():(s.rt||8);s.tg=null}}
+function hurtSoldier(s,a,arm){s.hp-=a*(1-(arm||0));if(s.hp<=0){s.dead=true;
+  // u6 Hősi halál: az elesett katona robbanással sebzi a körülötte állókat
+  if(!s.hero&&SK('u6')&&S){for(const e of S.enemies)if(!e.gone&&!ED[e.k].fly&&Math.hypot(e.x-s.x,e.y-s.y)<1)hit(e,30+S.wave*4,'phys');S.fx.push({ring:1,col:'#ffd65a',x:s.x,y:s.y,r:1,t:0,life:.4});puff(s.x,s.y,'#ffd65a',8,1.4,.07,.5)}s.resp=s.hero?M.heroResp():(s.rt||8);s.tg=null}}
 function updateBarracks(t,dt){const L=stat(t);if(!t.rally)return;
  t.sold.forEach((s,i)=>{if(s.sw>0)s.sw-=dt;if(s.hf>0)s.hf-=dt;
   if(s.dead){s.resp-=dt;if(s.resp<=0){s.dead=false;s.hp=s.max;s.x=t.x+.5;s.y=t.y+.5}return}
@@ -154,7 +157,7 @@ function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>
    if(E.smash){for(const t of S.towers)if(t.sold)for(const o of t.sold)if(o!==b&&!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<.9)hurtSoldier(o,E.atk*.7,stat(t).arm);
     const H=S.hero;if(H&&H!==b&&!H.dead&&Math.hypot(H.x-e.x,H.y-e.y)<.9)hurtSoldier(H,E.atk*.7,0);S.fx.push({ring:1,col:'#dff6ff',x:e.x,y:e.y,r:.9,t:0,life:.35});shake(.12,.08)}}}
   else if(e.stun<=0&&!(e.frz>0))e.d+=E.sp*(e.slow>0?1-e.sf:1)*(e.rg?1.6:1)*dt;
-  if(e.d>=e.r.TOTAL){e.gone=true;S.lives=Math.max(0,S.lives-E.dmg);buzz(30);sfx('hurt');shake(.25,.12);puff(LV.castle.x+LV.castle.w/2,LV.castle.y,'#e0503c',8,1.5,.08,.5);S.fx.push({x:LV.castle.x+LV.castle.w/2,y:LV.castle.y-.4,txt:'-'+E.dmg,col:'#ff7a66',t:0,life:1,big:1});continue}
+  if(e.d>=e.r.TOTAL){e.gone=true;S.lives=Math.max(0,S.lives-E.dmg);if(SK('u5')&&!S.lastStand&&S.lives>0&&S.lives<=5){S.lastStand=1;S.lives+=6;S.fx.push({x:LV.castle.x+LV.castle.w/2,y:LV.castle.y-1,txt:'+6 ♥',col:'#7dff9a',t:0,life:1.6,big:1});for(const o of S.enemies)if(!o.gone&&!ED[o.k].boss)o.stun=Math.max(o.stun||0,1.5)}buzz(30);sfx('hurt');shake(.25,.12);puff(LV.castle.x+LV.castle.w/2,LV.castle.y,'#e0503c',8,1.5,.08,.5);S.fx.push({x:LV.castle.x+LV.castle.w/2,y:LV.castle.y-.4,txt:'-'+E.dmg,col:'#ff7a66',t:0,life:1,big:1});continue}
   const p=posAt(e.r,e.d),dx=p.x-e.x,dy=p.y-e.y,l=Math.hypot(dx,dy);if(l>1e-4){e.vx+=(dx/l-e.vx)*.25;e.vy+=(dy/l-e.vy)*.25}e.x=p.x;e.y=p.y}
  for(const t of S.towers){const L=stat(t),X=t.x+.5,Y=t.y+.5;
   if(t.k==='barracks'){updateBarracks(t,dt);continue}
@@ -168,10 +171,12 @@ function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>
   if(t.kick>0)t.kick-=dt;if(t.cd>0)continue;t.cd=1/(L.f*M.rate(t));t.kick=.15;sfx(t.k);
   if(t.k==='lightning'){chain(t,L,tg);continue}
   const targets=L.multi?[tg,...list.filter(e=>e!==tg).sort((a,b)=>left(a)-left(b))].slice(0,L.multi):[tg];
-  const oy={archer:-.62,cannon:-.12,mage:-.78,ballista:-.15}[t.k]||0;for(const e of targets){const sy=Y+oy;S.shots.push({k:t.k,x:X,y:sy,sx:X,sy,d0:Math.hypot(e.x-X,e.y-sy)||1,e,tx:e.x,ty:e.y,v:SHOT_SPEED[t.k],home:t.k!=='cannon',L,dm:M.dmg(t)*(t.k==='ballista'&&ED[e.k].boss?M.pierce():1),crit:t.k==='cannon'&&Math.random()<M.crit(),dt:TD[t.k].dt,a:0,br:t.l===3?t.br:-1})}}
+  const oy={archer:-.62,cannon:-.12,mage:-.78,ballista:-.15}[t.k]||0;for(const e of targets){const sy=Y+oy;S.shots.push({k:t.k,x:X,y:sy,sx:X,sy,d0:Math.hypot(e.x-X,e.y-sy)||1,e,tx:e.x,ty:e.y,v:SHOT_SPEED[t.k],home:t.k!=='cannon',L,dm:M.dmg(t)*(t.k==='ballista'&&ED[e.k].boss?M.pierce():1),crit:t.k==='cannon'&&Math.random()<M.crit(),dt:TD[t.k].dt,a:0,br:t.l===3?t.br:-1});
+   // u1 Kettős lövés: az íjász 20% eséllyel még egy nyilat lő
+   if(t.k==='archer'&&SK('u1')&&Math.random()<.2){const o=S.shots.at(-1);S.shots.push({...o,x:o.x+.12,sx:o.sx+.12,y:o.y-.05})}}}
  for(const o of S.shots){if(o.home&&!o.e.gone){o.tx=o.e.x;o.ty=o.e.y-(ED[o.e.k].fly?.32:0)}const dx=o.tx-o.x,dy=o.ty-o.y,l=Math.hypot(dx,dy),st=o.v*dt;o.a=Math.atan2(dy,dx);
   if(l<=st){o.done=true;
-   if(o.k==='cannon'){const R=o.L.sp*M.splash(),dm=o.L.d*o.dm*(o.crit?2:1);for(const e of S.enemies)if(!ED[e.k].fly&&Math.hypot(e.x-o.tx,e.y-o.ty)<=R)hit(e,dm,'phys');S.fx.push({ring:1,x:o.tx,y:o.ty,r:R,t:0,life:.35,col:o.crit?'#ff5a2a':undefined});blastFx(o.tx,o.ty,R);if(o.crit){S.fx.push({x:o.tx,y:o.ty-.3,txt:L.critL,col:'#ff8a5a',t:0,life:.8,big:1});shake(.15,.08);sfx('crit')}sfx('boom')}
+   if(o.k==='cannon'){const R=o.L.sp*M.splash(),dm=o.L.d*o.dm*(o.crit?2:1);for(const e of S.enemies)if(!ED[e.k].fly&&Math.hypot(e.x-o.tx,e.y-o.ty)<=R){hit(e,dm,'phys');if(SK('u2')&&!e.gone){e.burn=Math.max(e.burn||0,2.5);e.bd=Math.max(e.bd||0,o.L.d*.18)}}S.fx.push({ring:1,x:o.tx,y:o.ty,r:R,t:0,life:.35,col:o.crit?'#ff5a2a':undefined});blastFx(o.tx,o.ty,R);if(o.crit){S.fx.push({x:o.tx,y:o.ty-.3,txt:L.critL,col:'#ff8a5a',t:0,life:.8,big:1});shake(.15,.08);sfx('crit')}sfx('boom')}
    else if(!o.e.gone){const e=o.e;
     if(o.k==='mage'){const fx=M.effect();if(o.L.burn){e.burn=3;e.bd=o.L.burn*fx}else{const sl=Math.min(.85,o.L.sl*fx);e.sf=e.slow>0?Math.max(e.sf,sl):sl;e.slow=o.L.sd||1.6}}
     hit(e,o.L.d*o.dm,o.dt);const iy=e.y-(ED[e.k].fly?.32:0);if(o.k==='mage'){const c=o.L.burn?'#ff8a2a':o.L.sd?'#9fe8ff':'#c9a6ff';puff(e.x,iy,c,8,1.8,.06,.3);S.fx.push({ring:1,col:c,x:e.x,y:iy,r:.45,t:0,life:.25})}else{sparkFx(e.x,iy,o.k==='ballista'?'#ffe2a0':'#fff2c4');if(o.k==='ballista'){S.fx.push({ring:1,col:'#ffe2a0',x:e.x,y:iy,r:.35,t:0,life:.18})}}sfx(o.k==='mage'?'zap':o.k==='ballista'?'thunk':'thud')}}
@@ -180,7 +185,7 @@ function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>
  for(const f of S.fx)f.t+=dt;S.fx=S.fx.filter(f=>f.t<f.life);updateParts(dt);if(S.shk>0){S.shk-=dt;if(S.shk<=0)S.shkP=0}if(S.storm>0)S.storm-=dt;
  if(S.lives<=0)return end(false);
  if(!S.running&&S.autoT>0&&!S.over){S.autoT-=dt;if(S.autoT<=0){S.autoT=0;startWave()}}
- if(S.running&&!S.q.length&&!S.enemies.length){S.running=false;if(SAVE.settings.auto&&S.wave<MAXW)S.autoT=SAVE.settings.autoT;const bonus=15+S.wave*2;S.gold+=bonus;S.fx.push({x:COLS/2,y:ROWS/2,txt:L.done(bonus),col:'#ffd65a',t:0,life:1.8,big:1});if(S.wave>=MAXW)return end(true);if(!S.sel)renderPanel()}}
+ if(S.running&&!S.q.length&&!S.enemies.length){S.running=false;if(SAVE.settings.auto&&S.wave<MAXW)S.autoT=SAVE.settings.autoT;const bonus=15+S.wave*2+(SK('u4')?Math.min(25,Math.floor(S.gold*.04)):0);S.gold+=bonus;S.fx.push({x:COLS/2,y:ROWS/2,txt:L.done(bonus),col:'#ffd65a',t:0,life:1.8,big:1});if(S.wave>=MAXW)return end(true);if(!S.sel)renderPanel()}}
 
 // ---------- Ellenségkönyv ----------
 // Bemutatókártya (új ellenség vagy új torony); egyszerre egy látszik, a többi sorban vár

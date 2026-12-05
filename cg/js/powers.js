@@ -58,13 +58,13 @@ const MICON={
  chain:MI('<path d="M13 2L6 13h5l-2 9 8-12h-5z" fill="#ffe58a" stroke="#c98f1c" stroke-width="1.3"/>'),
  stun:MI('<path d="M12 3l2.3 5.4 5.7.5-4.3 3.8 1.3 5.6L12 15.4l-5 2.9 1.3-5.6L4 8.9l5.7-.5z" fill="#fff27a" stroke="#c98f1c" stroke-width="1.3"/>'),
  pierce:MI('<path d="M3 12h15" stroke="#e8e1d3" stroke-width="2.2"/><path d="M16 8l5 4-5 4z" fill="#cfd6dc" stroke="#7b848c" stroke-width="1.2"/><circle cx="9" cy="12" r="3" stroke="#e0503c" stroke-width="1.8"/>')};
-const SKICON={t1:'arrow',t2:'magic',t3:'spy',t4:'gears',e1:'coins',e2:'hammer',e3:'trade',e4:'wall',a1:'heart',a2:'sword',a3:'hourglass',s1:'meteor',s3:'clock',s5:'plus'};
+const SKICON={u1:'rate',u2:'burst',u3:'trade',u4:'coins',u5:'heart',u6:'stun',u7:'snow',u8:'plus',t1:'arrow',t2:'magic',t3:'spy',t4:'gears',e1:'coins',e2:'hammer',e3:'trade',e4:'wall',a1:'heart',a2:'sword',a3:'hourglass',s1:'meteor',s3:'clock',s5:'plus'};
 const STICONK={dmg:'sword',mdmg:'magic',rng:'target',rate:'rate',splash:'burst',crit:'crit',slow:'snow',chain:'chain',stun:'stun',shp:'heart',sdmg:'sword',spawn:'hourglass',pierce:'pierce'};
 const miTile=k=>`<i class="mit">${MICON[k]||''}</i>`;
 function renderSkills(){
  txt('#sk-title',L.skills);txt('#sk-pts',L.ptsL(freeStars()));txt('#sk-reset',L.resetSk);$('#sk-back').setAttribute('aria-label',L.back);
  $('#skgrid').innerHTML=['tow','eco','army','abl'].map(br=>`<section class="skbr"><h3><img class="fgimg" src="${{tow:'assets/towers/archer_3.png',eco:'assets/ui/sp_boost.png',army:'assets/towers/barracks_3.png',abl:'assets/ui/sp_meteor.png'}[br]}" alt="">${L.skBr[br]}</h3>${SKILLS.filter(s=>s.br===br).map(s=>{const r=SK(s.id),full=r>=s.max,can=!full&&freeStars()>=s.cost;
-  return `<div class="skrow">${miTile(SKICON[s.id])}<div class="skt"><b>${L.sk[s.id][0]}</b><span>${L.sk[s.id][1]}</span><i class="pips">${Array.from({length:s.max},(_,i)=>`<u class="${i<r?'on':''}"></u>`).join('')}</i></div>
+  return `<div class="skrow${s.uq?' uq':''}">${miTile(SKICON[s.id])}<div class="skt"><b ${s.uq?`data-uq="${L.uqL}"`:''}>${L.sk[s.id][0]}</b><span>${s.uq?L.sk[s.id][1].replace(/^[^:]{3,14}: /,'').replace(/^./,c=>c.toUpperCase()):L.sk[s.id][1]}</span><i class="pips">${Array.from({length:s.max},(_,i)=>`<u class="${i<r?'on':''}"></u>`).join('')}</i></div>
   <button class="${can?'primary':''}" data-sk="${s.id}" ${can?'':'disabled'}>${full?L.maxed:`+ ${s.cost}★`}</button></div>`}).join('')}</section>`).join('');
  $('#sk-reset').disabled=spentStars()===0}
 let skFrom='map';
@@ -104,7 +104,7 @@ function updatePowers(dt){
  if(!S.ch){const n=M.charges();S.ch={meteor:n,freeze:n,boost:n}}
  for(const k in S.cd)if(S.cd[k]>0){S.cd[k]-=dt;if(S.cd[k]<=0){S.cd[k]=0;S.ch[k]=Math.min(M.charges(),S.ch[k]+1);if(S.ch[k]<M.charges())S.cd[k]=cdOf(k)}}
  if(S.boostT>0)S.boostT-=dt;
- for(const f of S.fx)if(f.meteor&&!f.hit&&f.t>=f.life*.85){f.hit=1;for(const e of S.enemies)if(!e.gone&&Math.hypot(e.x-f.x,e.y-f.y)<=1.3)hit(e,f.dmg,'spell');S.fx.push({ring:1,col:'#ff8a2a',x:f.x,y:f.y,r:1.3,t:0,life:.45});shake(.45,.25);blastFx(f.x,f.y,1.3);puff(f.x,f.y,'#5a2f1e',8,2,.1,.6);sfx('boom')}
+ for(const f of S.fx)if(f.meteor&&!f.hit&&f.t>=f.life*.85){f.hit=1;for(const e of S.enemies)if(!e.gone&&Math.hypot(e.x-f.x,e.y-f.y)<=1.3){hit(e,f.dmg,'spell');if(SK('u7')&&!e.gone){e.sf=Math.max(e.slow>0?e.sf:0,.45);e.slow=3}}S.fx.push({ring:1,col:'#ff8a2a',x:f.x,y:f.y,r:1.3,t:0,life:.45});shake(.45,.25);blastFx(f.x,f.y,1.3);puff(f.x,f.y,'#5a2f1e',8,2,.1,.6);sfx('boom')}
  if(S.hero)updateHero(dt)}
 
 // ---------- Hős ----------
@@ -167,7 +167,9 @@ const shopPrice=it=>it.cost[SH(it.id)];
 function shopName(it){return it.grp==='tow'?L.fst[it.st][0]:L.shopI[it.id][0]}
 function shopDesc(it){return it.grp==='tow'?L.fst[it.st][1](it.st==='chain'?it.v:Math.round(it.v*100)):L.shopI[it.id][1]}
 let shopFrom='map';
-function openShop(from){shopFrom=from;renderShop();show('shop')}
+function openShop(from){shopFrom=from;renderShop();show('shop');
+ // első megnyitáskor rövid magyarázat (Reddit-tesztelő javaslata)
+ if(!SAVE.seen.forgeX){SAVE.seen.forgeX=1;persist();showCard({icon:'<svg viewBox="0 0 24 24"><path d="M4 10h11l3-3h2v4l-3 2v2H8l-4-3z" fill="#cfd6dc" stroke="#fff" stroke-width="1.2"/><path d="M8 15v4h8v-4" fill="#8a939b" stroke="#fff" stroke-width="1.2"/></svg>',col:'#c98f1c',kicker:L.fgK,title:L.fgT,text:L.fgX})}}
 function renderShop(){
  txt('#sh-title',L.shop);$('#sh-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;$('#sh-back').setAttribute('aria-label',L.back);
  const done=LEVELS.filter(l=>levelSave(l.id).cleared).length,fc=FORGE_CAP(done),nextAt=FORGE_CAP_AT.find(n=>n>done);

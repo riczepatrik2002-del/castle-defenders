@@ -1,0 +1,38 @@
+// Várvédők – egyedi képességek (u1–u8) és a Kovácsműhely magyarázó kártyája; hiányzó nyelvnél angol
+(function(){
+const U={
+hu:{u1:['Kettős lövés','Egyedi: az íjászok 20% eséllyel még egy nyilat lőnek.'],
+ u2:['Gyújtó ágyúgolyó','Egyedi: az ágyú robbanása lángra lobbantja az ellenségeket.'],
+ u3:['Kincsvadász','Egyedi: 15% esély, hogy egy legyőzött ellenség dupla aranyat ad.'],
+ u4:['Kamat','Egyedi: hullám végén a meglévő aranyad 4%-át is megkapod (max. 25).'],
+ u5:['Utolsó bástya','Egyedi: pályánként egyszer, ha 5 élet alá esel, +6 életet kapsz, és az ellenségek megtorpannak.'],
+ u6:['Hősi halál','Egyedi: az elesett katona robbanással sebzi a körülötte álló ellenségeket.'],
+ u7:['Fagyos meteor','Egyedi: a meteor a túlélőket 3 mp-re 45%-kal lelassítja.'],
+ u8:['Varázskút','Egyedi: minden legyőzött főellenség után mindhárom varázslat +1 töltést kap.'],
+ uq:'Egyedi',
+ fgK:'Kovácsműhely',fgT:'Tornyok tartós fejlesztése',
+ fgX:'Itt drágakövekért fejlesztheted a tornyokat – minden toronytípusnak saját tulajdonságai vannak (sebzés, hatótáv, tüzelési sebesség…).\n\nDrágakövet minden megnyert pályáért kapsz, a nehezebb fokozatokon többet.\n\nA Fejlesztések (csillagok) minden toronyra hatnak, a Kovácsműhely egy-egy toronytípust erősít. A 4. szint 20 teljesített pálya után nyílik.'},
+en:{u1:['Double Shot','Unique: archers have a 20% chance to fire an extra arrow.'],
+ u2:['Incendiary Shells','Unique: cannon blasts set enemies on fire.'],
+ u3:['Treasure Hunter','Unique: 15% chance that a defeated enemy drops double gold.'],
+ u4:['Interest','Unique: at the end of each wave you also get 4% of your gold (max 25).'],
+ u5:['Last Bastion','Unique: once per level, when you drop below 5 lives, gain +6 lives and enemies are stunned.'],
+ u6:['Heroic Sacrifice','Unique: a fallen soldier explodes, damaging nearby enemies.'],
+ u7:['Frost Meteor','Unique: the meteor slows survivors by 45% for 3 s.'],
+ u8:['Mana Well','Unique: every defeated boss gives +1 charge to all three spells.'],
+ uq:'Unique',
+ fgK:'Forge',fgT:'Permanent tower upgrades',
+ fgX:'Spend gems here to upgrade your towers – each tower type has its own stats (damage, range, fire rate…).\n\nYou earn gems for every level you win, more on harder difficulties.\n\nUpgrades (stars) affect all towers; the Forge strengthens one tower type at a time. Level 4 unlocks after clearing 20 levels.'},
+de:{u1:['Doppelschuss','Einzigartig: Bogenschützen schießen mit 20% Chance einen zusätzlichen Pfeil.'],
+ u2:['Brandgeschosse','Einzigartig: Kanonenexplosionen setzen Gegner in Brand.'],
+ u3:['Schatzjäger','Einzigartig: 15% Chance auf doppeltes Gold pro besiegtem Gegner.'],
+ u4:['Zinsen','Einzigartig: Am Wellenende erhältst du zusätzlich 4% deines Goldes (max. 25).'],
+ u5:['Letzte Bastion','Einzigartig: Einmal pro Level bei unter 5 Leben +6 Leben, und die Gegner werden betäubt.'],
+ u6:['Heldentod','Einzigartig: Ein gefallener Soldat explodiert und schadet Gegnern in der Nähe.'],
+ u7:['Frostmeteor','Einzigartig: Der Meteor verlangsamt Überlebende 3 s lang um 45%.'],
+ u8:['Manaquelle','Einzigartig: Jeder besiegte Boss gibt allen drei Zaubern +1 Ladung.'],
+ uq:'Einzigartig',
+ fgK:'Schmiede',fgT:'Dauerhafte Turm-Verbesserungen',
+ fgX:'Hier verbesserst du deine Türme mit Edelsteinen – jeder Turmtyp hat eigene Werte (Schaden, Reichweite, Feuerrate…).\n\nEdelsteine gibt es für jedes gewonnene Level, auf höheren Stufen mehr.\n\nVerbesserungen (Sterne) wirken auf alle Türme, die Schmiede stärkt jeweils einen Turmtyp. Stufe 4 öffnet sich nach 20 geschafften Levels.'}};
+for(const c in I18N){const d=I18N[c],v=U[c]||U.en;d.sk=d.sk||{};for(const k of ['u1','u2','u3','u4','u5','u6','u7','u8'])d.sk[k]=v[k];d.uqL=v.uq;d.fgK=v.fgK;d.fgT=v.fgT;d.fgX=v.fgX}
+})();

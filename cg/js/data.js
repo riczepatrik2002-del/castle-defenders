@@ -111,13 +111,15 @@ const TICON={
  ballista:'<svg viewBox="0 0 24 24"><path d="M4 8c4-4 12-4 16 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M12 5v15M8.5 16.5L12 20l3.5-3.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 8l8 4 8-4" fill="none" stroke="#fff" stroke-width="1.2"/></svg>'
 };
 
-// SKILL TREE – csillagokért vásárolható tartós fejlesztések (összesen 84 csillag – a 30 pálya 90 csillagából)
+// SKILL TREE – csillagokért vásárolható tartós fejlesztések (összesen 89 csillag – a 30 pálya 90 csillagából; 8 egyedi képességgel)
 //  br: ág (tow tornyok, eco gazdaság, spl varázslat és hős) · max: szintek száma · cost: csillag/szint
 const SKILLS=[
- {id:'t1',br:'tow',max:5,cost:1},{id:'t2',br:'tow',max:5,cost:1},{id:'t3',br:'tow',max:3,cost:4},{id:'t4',br:'tow',max:3,cost:4},
- {id:'e1',br:'eco',max:4,cost:1},{id:'e2',br:'eco',max:2,cost:4},{id:'e3',br:'eco',max:2,cost:1},{id:'e4',br:'eco',max:3,cost:2},
- {id:'a1',br:'army',max:4,cost:1},{id:'a2',br:'army',max:4,cost:1},{id:'a3',br:'army',max:4,cost:1},
- {id:'s1',br:'abl',max:5,cost:1},{id:'s3',br:'abl',max:5,cost:1},{id:'s5',br:'abl',max:2,cost:4}
+ {id:'t1',br:'tow',max:3,cost:1},{id:'t2',br:'tow',max:3,cost:1},{id:'t3',br:'tow',max:3,cost:4},{id:'t4',br:'tow',max:3,cost:4},
+ {id:'e1',br:'eco',max:3,cost:1},{id:'e2',br:'eco',max:2,cost:4},{id:'e3',br:'eco',max:2,cost:1},{id:'e4',br:'eco',max:3,cost:2},
+ {id:'a1',br:'army',max:3,cost:1},{id:'a2',br:'army',max:3,cost:1},{id:'a3',br:'army',max:3,cost:1},
+ {id:'s1',br:'abl',max:5,cost:1},{id:'s3',br:'abl',max:5,cost:1},{id:'s5',br:'abl',max:2,cost:4},
+ // egyedi képességek (a Reddit-tesztelő javaslata: ne csak +%-os fejlesztések legyenek)
+ {id:'u1',br:'tow',max:1,cost:2,uq:1},{id:'u2',br:'tow',max:1,cost:2,uq:1},{id:'u3',br:'eco',max:1,cost:1,uq:1},{id:'u4',br:'eco',max:1,cost:2,uq:1},{id:'u5',br:'eco',max:1,cost:1,uq:1},{id:'u6',br:'army',max:1,cost:2,uq:1},{id:'u7',br:'abl',max:1,cost:2,uq:1},{id:'u8',br:'abl',max:1,cost:1,uq:1}
 ];
 // VARÁZSLATOK – unlock: ettől a pályától (0 = 1. pálya) · cd: töltési idő (mp)
 const SPELLS={meteor:{unlock:1,cd:60,col:'#d9532b'},freeze:{unlock:3,cd:75,col:'#4aa8d8'},boost:{unlock:5,cd:90,col:'#d9a52b'}};
