@@ -703,6 +703,47 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 .hrabs .tn b{font-size:12px}
 .hrabs .tn:active .tic{transform:scale(.92)}
 #hrpop .pic{color:#fff3c4}#hrpop .pic svg{width:52px;height:52px}
+
+/* ===== Beállítások – látványterv szerint (zöld bársony, aranykeret) ===== */
+#settings{background:radial-gradient(120% 70% at 50% 20%,#1f4a30,#0e2417 70%,#081a10)}
+#settings .set{position:relative;max-width:440px;border:3px solid #c98f1c;border-radius:18px;padding:64px 14px 18px;background:radial-gradient(120% 80% at 50% 0,#245536,#12301f);box-shadow:0 0 0 2px #000,0 0 0 5px #7a5410,0 14px 40px #000c,inset 0 0 40px #0008;gap:10px}
+#settings .stitle{position:absolute;left:50%;top:-14px;transform:translateX(-50%);margin:0;padding:10px 28px;white-space:nowrap;font:900 clamp(20px,6vw,28px)/1 Cinzel,serif;color:#ffe58a;text-transform:uppercase;letter-spacing:.04em;text-shadow:0 2px 0 #000;isolation:isolate;background:none}
+#settings .stitle::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#2f5fb3,#1a3a7a 55%,#122a5c);clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);box-shadow:inset 0 0 0 2px #ffd65a}
+#settings .stitle::after{content:"";position:absolute;inset:-3px -9px;z-index:-2;background:linear-gradient(#ffe58a,#c98f1c 60%,#7a5410);clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+#settings .srow{background:linear-gradient(#1d3f2a,#122c1c);border:2px solid #c98f1c;border-radius:14px;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #ffe08a22;color:#fff3c4;font:800 16px/1.2 Nunito,sans-serif}
+#settings .srow.ic{grid-template-columns:26px minmax(0,1fr) minmax(0,1.3fr) 52px}
+#settings .srow.two.ic{grid-template-columns:26px minmax(0,1fr) auto}
+.sic{width:26px;height:26px}
+#settings output{font:900 16px/1 Cinzel,serif;color:#ffd65a}
+#settings input[type=range]{accent-color:#ffd65a;height:28px}
+#settings .note{color:#e8dcc0;text-align:center;font-size:13px;margin:-4px 8px 0}
+#settings .tog{background:#2a2a2a;border:2px solid #7a5410;box-shadow:inset 0 2px 4px #000a}
+#settings .tog i{background:linear-gradient(#bbb,#777)}
+#settings .tog[aria-checked=true]{background:linear-gradient(#ffe58a,#c98f1c)}#settings .tog[aria-checked=true] i{background:linear-gradient(#fff,#ffe58a);box-shadow:0 0 6px #fff8}
+#settings .seg button{background:linear-gradient(#1d3f2a,#0e2417);color:#fff3c4;border:2px solid #c98f1c;border-radius:10px;font:900 15px/1 Cinzel,serif;min-height:40px}
+#settings .seg button[aria-pressed=true]{background:linear-gradient(#ffe58a,#e9b63b 50%,#c98f1c);color:#2a1a0e;box-shadow:0 0 10px #ffd65a88}
+#settings .sbox{position:relative;margin-top:22px;padding-top:30px;background:linear-gradient(#173a25,#0e2417)}
+#settings .sbh{position:absolute;left:50%;top:-20px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;margin:0;padding:8px 26px;white-space:nowrap;font:900 20px/1 Cinzel,serif;color:#ffe58a;isolation:isolate}
+#settings .sbh::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#2f5fb3,#122a5c);clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%);box-shadow:inset 0 0 0 2px #ffd65a}
+#settings .sbh::after{content:"";position:absolute;inset:-2px -7px;z-index:-2;background:linear-gradient(#ffe58a,#c98f1c 60%,#7a5410);clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%)}
+#s-lang{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#s-lang button{display:flex;align-items:center;gap:10px;justify-content:flex-start;padding:6px 10px;min-height:40px;font:800 15px/1 Nunito,sans-serif}
+#s-lang .flag{width:26px;height:26px;flex:none;filter:drop-shadow(0 1px 1px #000a)}
+#settings #s-wipe{background:linear-gradient(#a8321e,#5a140a);color:#ffe58a;border:2px solid #c98f1c;border-radius:12px;font:900 16px/1 Cinzel,serif;min-height:48px}
+#settings #s-back{min-height:60px;font:900 24px/1 Cinzel,serif;border-radius:14px}
+
+#settings .srow.ic{grid-template-columns:26px auto minmax(0,1fr) 46px}
+#settings .srow.two.ic{grid-template-columns:26px auto minmax(0,1fr)}
+#settings .srow.two.ic>.seg,#settings .srow.two.ic>.tog{justify-self:end}
+#settings #s-autoT button{padding:0 8px;font-size:14px;min-width:0}
+#settings #s-autoT{display:flex;gap:5px}
+
+#settings .srow.ic{grid-template-columns:26px max-content minmax(70px,1fr) 46px}
+#settings .srow.two.ic{grid-template-columns:26px minmax(0,1fr) auto}
+#settings #s-autoT button{white-space:nowrap}
+
+#settings #s-autoT-row{grid-template-columns:26px minmax(0,1fr)}
+#settings #s-autoT-row>.seg{grid-column:1/-1;justify-self:stretch;display:grid;grid-template-columns:repeat(3,1fr)}
 </style>
 </head>
 <body>
@@ -767,16 +808,16 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 <section id="settings" class="screen" hidden>
  <div class="mwrap set">
   <h2 id="s-title" class="stitle"></h2>
-  <div class="srow"><label for="s-sfx" id="s-sfx-l"></label><input type="range" id="s-sfx" min="0" max="100" step="5"><output id="s-sfx-o" for="s-sfx"></output></div>
-  <div class="srow"><label for="s-mus" id="s-mus-l"></label><input type="range" id="s-mus" min="0" max="100" step="5"><output id="s-mus-o" for="s-mus"></output></div>
+  <div class="srow ic"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#ffd65a" stroke="#7a5410" stroke-width="1.2"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#ffd65a" stroke-width="2" stroke-linecap="round"/></svg><label for="s-sfx" id="s-sfx-l"></label><input type="range" id="s-sfx" min="0" max="100" step="5"><output id="s-sfx-o" for="s-sfx"></output></div>
+  <div class="srow ic"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="#ffd65a" stroke-width="2.2"/><circle cx="6.5" cy="18" r="3" fill="#ffd65a"/><circle cx="17.5" cy="16" r="3" fill="#ffd65a"/></svg><label for="s-mus" id="s-mus-l"></label><input type="range" id="s-mus" min="0" max="100" step="5"><output id="s-mus-o" for="s-mus"></output></div>
   <p class="note" id="s-soon"></p>
-  <div class="srow two"><span id="s-vib-l"></span><button id="s-vib" class="tog" role="switch" aria-checked="true"><i></i></button></div>
+  <div class="srow two ic"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="2" fill="#ffd65a" stroke="#7a5410" stroke-width="1.2"/><path d="M4 8v8M20 8v8M1.5 10v4M22.5 10v4" stroke="#ffd65a" stroke-width="1.8" stroke-linecap="round"/></svg><span id="s-vib-l"></span><button id="s-vib" class="tog" role="switch" aria-checked="true"><i></i></button></div>
   <p class="note" id="s-vibno" hidden></p>
-  <div class="srow two"><span id="s-auto-l"></span><button id="s-auto" class="tog" role="switch" aria-checked="true"><i></i></button></div>
-  <div class="srow two" id="s-autoT-row"><span id="s-autoT-l"></span><div class="seg" id="s-autoT"><button data-v="10">10</button><button data-v="15">15</button><button data-v="25">25</button></div></div>
-  <div class="srow two"><span id="s-spd-l"></span><div class="seg" id="s-spd"><button data-v="1">1×</button><button data-v="2">2×</button></div></div>
-  <div class="srow col"><span id="s-lang-l"></span><div class="seg four" id="s-lang"></div></div>
-  <div class="srow col"><span id="s-sv-l"></span><p class="note cloudn" id="s-cloud"></p><div class="seg two"><button id="s-exp"></button><button id="s-imp"></button></div></div>
+  <div class="srow two ic"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5 5 0 0 1 5 5v4l2 4H5l2-4V8a5 5 0 0 1 5-5z" fill="#ffd65a" stroke="#7a5410" stroke-width="1.2"/><circle cx="12" cy="19.5" r="2" fill="#ffd65a"/></svg><span id="s-auto-l"></span><button id="s-auto" class="tog" role="switch" aria-checked="true"><i></i></button></div>
+  <div class="srow two ic" id="s-autoT-row"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9" fill="none" stroke="#ffd65a" stroke-width="2"/><path d="M9 19c1-2 2-3 3-3s2 1 3 3z" fill="#ffd65a"/></svg><span id="s-autoT-l"></span><div class="seg" id="s-autoT"><button data-v="10">10</button><button data-v="15">15</button><button data-v="25">25</button></div></div>
+  <div class="srow two ic"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l8 7-8 7zM12 5l8 7-8 7z" fill="#ffd65a" stroke="#7a5410" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="s-spd-l"></span><div class="seg" id="s-spd"><button data-v="1">1×</button><button data-v="2">2×</button></div></div>
+  <div class="srow col sbox"><h3 class="sbh"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#ffd65a" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="#ffd65a" stroke-width="1.6"/></svg><span id="s-lang-l"></span></h3><div class="seg four" id="s-lang"></div></div>
+  <div class="srow col sbox"><h3 class="sbh"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z" fill="#ffd65a" stroke="#7a5410" stroke-width="1.2"/><path d="M12 16v-5M9.5 13.5L12 11l2.5 2.5" fill="none" stroke="#2a1a0e" stroke-width="1.8" stroke-linecap="round"/></svg><span id="s-sv-l"></span></h3><p class="note cloudn" id="s-cloud"></p><div class="seg two"><button id="s-exp"></button><button id="s-imp"></button></div></div>
   <button id="s-wipe" class="danger"></button>
   <button id="s-back" class="primary big"></button>
  </div>

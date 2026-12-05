@@ -59,7 +59,7 @@ function renderSettings(){const st=SAVE.settings;
  $('#s-sfx').value=st.sfx;txt('#s-sfx-o',st.sfx+'%');$('#s-mus').value=st.music;txt('#s-mus-o',st.music+'%');
  const v=$('#s-vib');v.setAttribute('aria-checked',String(st.vib&&canVibrate));v.disabled=!canVibrate;v.setAttribute('aria-label',L.vib);$('#s-vibno').hidden=canVibrate;
  document.querySelectorAll('#s-spd button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===st.speed)));
- $('#s-lang').innerHTML=LANGS.map(([c,n])=>`<button data-v="${c}" lang="${LANG_TAG[c]||c}" aria-pressed="${c===lang}">${n}</button>`).join('')}
+ $('#s-lang').innerHTML=LANGS.map(([c,n])=>`<button data-v="${c}" lang="${LANG_TAG[c]||c}" aria-pressed="${c===lang}">${FLAG(c)}<span>${n}</span></button>`).join('')}
 $('#s-sfx').addEventListener('input',e=>{SAVE.settings.sfx=+e.target.value;txt('#s-sfx-o',e.target.value+'%');applyVolumes();persist()});
 $('#s-sfx').addEventListener('change',()=>sfx('coin'));
 $('#s-mus').addEventListener('input',e=>{SAVE.settings.music=+e.target.value;txt('#s-mus-o',e.target.value+'%');applyVolumes();musicUpdate();persist()});
