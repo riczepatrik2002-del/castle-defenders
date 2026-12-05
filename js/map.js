@@ -1,8 +1,23 @@
 // Várvédők – pályaépítés
 // A pálya felépítése a LEVELS leírásból: utak, tiltott mezők, díszek.
 let LV,COLS,ROWS,MAXW,PATHS,FLY,B,TUFTS,ROADPTS,SPOTS;
-function buildPath(W){const P=W.map(([x,y])=>({x:x+.5,y:y+.5})),SEG=[];let TOTAL=0;
- for(let k=0;k<P.length-1;k++){const a=P[k],b=P[k+1],l=Math.hypot(b.x-a.x,b.y-a.y);SEG.push({a,b,l,s:TOTAL});TOTAL+=l}
+// Az út íves: a rácspontokból (W) sima görbét készítünk – a kanyarok nagy ívek, a hosszú egyenesek enyhén kanyarognak.
+// A rács (építési helyek, tiltott mezők) továbbra is W-ből számolódik, csak az ellenségek mozgása és a rajz íves.
+function smoothPts(W,wob){const Q=W.map(([x,y])=>({x:x+.5,y:y+.5}));if(Q.length<3&&!wob)return Q;const out=[Q[0]];
+ const lerp=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
+ for(let i=1;i<Q.length;i++){const a=Q[i-1],b=Q[i],L=Math.hypot(b.x-a.x,b.y-a.y)||1;
+  // a szakasz eleje/vége az ívek miatt rövidül
+  const rA=i>1?Math.min(.95,L/2,Math.hypot(a.x-Q[i-2].x,a.y-Q[i-2].y)/2):0,rB=i<Q.length-1?Math.min(.95,L/2,Math.hypot(Q[i+1].x-b.x,Q[i+1].y-b.y)/2):0;
+  const s0=rA/L,s1=1-rB/L,nx=-(b.y-a.y)/L,ny=(b.x-a.x)/L;
+  // egyenes rész enyhe hullámzással (csak hosszabb szakaszon)
+  const n=Math.max(1,Math.round((s1-s0)*L/.25)),amp=wob&&L>2.5?Math.min(.12,(L-2.5)*.05):0,ph=(a.x*1.7+a.y*2.3)%6.28;
+  for(let k=1;k<=n;k++){const t=s0+(s1-s0)*k/n,p=lerp(a,b,t),w=amp*Math.sin(Math.PI*k/n)*Math.sin(ph+t*L*1.3);out.push({x:p.x+nx*w,y:p.y+ny*w})}
+  // kanyar: másodfokú Bézier-ív a sarok körül
+  if(rB>0){const c=Q[i+1],L2=Math.hypot(c.x-b.x,c.y-b.y)||1,p0=lerp(a,b,s1),p2=lerp(b,c,rB/L2);
+   for(let k=1;k<=8;k++){const t=k/8,u=1-t;out.push({x:u*u*p0.x+2*u*t*b.x+t*t*p2.x,y:u*u*p0.y+2*u*t*b.y+t*t*p2.y})}}}
+ return out}
+function buildPath(W,straight){const P=straight?W.map(([x,y])=>({x:x+.5,y:y+.5})):smoothPts(W,true),SEG=[];let TOTAL=0;
+ for(let k=0;k<P.length-1;k++){const a=P[k],b=P[k+1],l=Math.hypot(b.x-a.x,b.y-a.y);if(l<1e-6)continue;SEG.push({a,b,l,s:TOTAL});TOTAL+=l}
  return{W,P,SEG,TOTAL}}
 // Repülők útja: enyhe ív a bejárattól a várig, a pálya közepe felé hajolva
 function arc(a,b){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;
@@ -16,7 +31,7 @@ function loadLevel(i){
  PATHS=raw.map(buildPath);
  // Repülők útja: a bejárattól egyenesen a vár közepéig
  const cc=[LV.castle.x+Math.floor(LV.castle.w/2),LV.castle.y];
- FLY=PATHS.map(pa=>buildPath(arc(pa.W[0],cc)));
+ FLY=PATHS.map(pa=>buildPath(arc(pa.W[0],cc),true));
  // Út menti pontok a barakk gyülekezőhelyéhez
  ROADPTS=[];for(const pa of PATHS)for(let d=0;d<pa.TOTAL;d+=.2){const p=posAt(pa,d);if(p.x>0&&p.y>0&&p.x<COLS&&p.y<ROWS)ROADPTS.push(p)}
  B=Array.from({length:ROWS},()=>Array(COLS).fill(0));
