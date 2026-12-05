@@ -24,7 +24,7 @@ function renderMap(){
  }).join('');
  $('#mapin').innerHTML=mapSVG()+html;
  txt('#map-title',L.map);$('#map-back').setAttribute('aria-label',L.back);
- $('#map-sk').setAttribute('aria-label',L.skills);$('#map-sk').title=L.skills;const fs=freeStars();$('#map-sk').dataset.n=fs>0?fs:'';
+ $('#map-sk').setAttribute('aria-label',L.skills);$('#map-sk').title=L.skills;const fs=freeStars();$('#map-sk').dataset.n=fs>0?fs:'';setTimeout(menuLocks,0);menuLocks();
  {const gc=LEVELS.filter(l=>(levelSave(l.id).rank||0)>=3).length;$('#map-crowns').innerHTML=CROWNICON+`<span>${gc}/${LEVELS.length}</span>`;$('#map-crowns').title=L.crowns}
  $('#map-stars').innerHTML=STAR.replace('F','#ffd54a')+`<span>${totalStars()}/${LEVELS.length*3}</span>`;$('#map-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;
  txt('#mb-sk',L.skills);txt('#mb-sh',L.shop);txt('#mb-lex',L.lex);txt('#mb-hr',L.hro.title);
@@ -57,9 +57,15 @@ $('#lvc-go').addEventListener('click',()=>{const i=lvcIndex;$('#lvc').hidden=tru
 const hardOpen=i=>{const lv=LEVELS[i];return !!lv&&(levelSave(lv.id).rank||0)>=2};
 function renderDiff(){const ho=hardOpen(lvcIndex);if(!ho&&diff()==='hard'){SAVE.settings.diff='normal';persist()}txt('#lvc-dl',L.diffL);$('#lvc-dseg').innerHTML=['easy','normal','hard'].map(k=>`<button data-d="${k}" aria-pressed="${diff()===k}" ${k==='hard'&&!ho?'disabled':''}>${k==='hard'&&!ho?'🔒 ':''}${L.diffs[k]}</button>`).join('');$('#lvc-hl').hidden=ho;txt('#lvc-hl',L.hardLock);$('#lvc-rw').innerHTML=GEMICON+' '+L.rewardL(String(DIFF[diff()].rw).replace('.',L.dec))}
 $('#lvc-dseg').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;SAVE.settings.diff=b.dataset.d;persist();renderDiff()});
-$('#map-sk').addEventListener('click',()=>openSkills('map'));
-$('#map-sh').addEventListener('click',()=>openShop('map'));
-$('#map-hr').addEventListener('click',()=>openHero('map'));
+// Menük zárolása: Fejlesztések a 2., Kovácsműhely az 5. teljesített pálya után; a Hős addig, amíg el nem érhető a pályán
+const MENU_AT={sk:2,sh:5,hr:HERO.unlock};
+const menuOpen=k=>CUR_MAX()>=MENU_AT[k];
+function menuLocks(){for(const k of['sk','sh','hr']){const b=$('#map-'+k);if(!b)continue;const on=menuOpen(k);b.classList.toggle('mlock',!on);b.dataset.lk=on?'':'🔒';if(!on)b.dataset.n=''}}
+function mtoast(t){let d=$('#mtoast');if(!d){d=document.createElement('div');d.id='mtoast';document.body.appendChild(d)}d.textContent=t;d.classList.remove('on');void d.offsetWidth;d.classList.add('on')}
+function menuTry(k,fn){if(menuOpen(k))return fn();const nm={sk:L.skills,sh:L.shop,hr:L.hro.title}[k];mtoast(`🔒 ${nm}: ${L.capAt(MENU_AT[k]+1)}`)}
+$('#map-sk').addEventListener('click',()=>menuTry('sk',()=>openSkills('map')));
+$('#map-sh').addEventListener('click',()=>menuTry('sh',()=>openShop('map')));
+$('#map-hr').addEventListener('click',()=>menuTry('hr',()=>openHero('map')));
 $('#map-back').addEventListener('click',()=>{renderMenu();show('menu')});
 
 // Térkép nagyítása két ujjal (és Ctrl+görgővel gépen).
