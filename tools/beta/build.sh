@@ -14,7 +14,13 @@ s=s.replace('<script src="js/cloud.js"></script>','<script>var cloudState="off",
 s=re.sub(r"if\('serviceWorker' in navigator.*?\n",'\n',s)
 s=re.sub(r'<title>(.*?)</title>',r'<title>\1 – BÉTA</title>',s,1)
 s=s.replace('</body>','<div style="position:fixed;left:6px;bottom:6px;z-index:9999;pointer-events:none;padding:2px 8px;border-radius:8px;background:#c0392bdd;color:#fff;font:800 11px system-ui;letter-spacing:.08em">BÉTA</div>\n</body>')
+import time
+st=str(int(time.time()))
+s=re.sub(r'(src|href)="(js/[^"?]+)"',lambda m:f'{m.group(1)}="{m.group(2)}?b={st}"',s)
+s=s.replace('<head>','<head>\n<meta http-equiv="Cache-Control" content="no-cache">',1)
 open(p,'w',encoding='utf-8').write(s)
+v=open('js/village.js',encoding='utf-8').read().replace('assets/village/bg.jpg','assets/village/bg.jpg?b='+st).replace('.webp"','.webp?b='+st+'"').replace(".webp`",".webp?b="+st+"`")
+open('js/village.js','w',encoding='utf-8').write(v)
 p='js/save.js';s=open(p,encoding='utf-8').read()
 a="const SAVE_KEY='vv-save';"
 assert a in s
