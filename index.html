@@ -849,6 +849,19 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 #map-end.lk{filter:grayscale(.7) brightness(.8)}
 .endrec{display:grid;gap:4px;margin-bottom:8px}.endrec b{font:800 17px Cinzel,serif}.endrec.up b{color:#2f8f3a}
 .mapnav:has(#map-end) #mb-vils{display:none}
+#wld .mapbar h2{text-align:center}
+.wldscroll{background:#1d2a3a;overflow-y:auto;overflow-x:hidden}
+.wldin{position:relative;width:min(100%,calc((100dvh - 70px)*.6667));margin:0 auto;aspect-ratio:2/3}
+.wldin .wbg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wbg.fake{background:radial-gradient(38% 26% at 30% 78%,#6f9a3a 0,#4f7a2a 55%,#0000 72%),radial-gradient(34% 22% at 68% 48%,#5a5a3a 0,#3e4a2e 50%,#0000 70%),radial-gradient(30% 20% at 38% 18%,#4a3a5e 0,#2e2440 55%,#0000 72%),repeating-radial-gradient(circle at 50% 50%,#2a5a7a 0 10px,#285676 10px 20px);filter:saturate(1.1)}
+.wbg.fake::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#0000 55%,#000a)}
+.wch{position:absolute!important;z-index:2;transform:translate(-50%,-50%);display:grid;justify-items:center;padding:0;border:0;background:none;box-shadow:none;min-height:0;width:auto;color:#fff3c4}
+.wch .wmed{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffe58a,#c98f1c 60%,#7a4e0c);border:3px solid #fff3c4;box-shadow:0 0 0 3px #5a3a0c,0 6px 14px #000c,0 0 22px #ffd65a88;font:900 24px/1 Cinzel,serif;color:#3a2208;animation:wmp 2.4s ease-in-out infinite}
+@keyframes wmp{50%{box-shadow:0 0 0 3px #5a3a0c,0 6px 14px #000c,0 0 34px #ffd65aee}}
+.wch .wcard{margin-top:-8px;display:grid;justify-items:center;gap:2px;padding:10px 14px 8px;border-radius:12px;border:2px solid #c98f1c;background:linear-gradient(#4a3220f2,#2a1a0ef2);box-shadow:0 4px 10px #000b;max-width:62vw;text-align:center}
+.wch small{font:700 11px system-ui;color:#e8d6a8;letter-spacing:.06em;text-transform:uppercase}.wch b{font:900 16px/1.1 Cinzel,serif;color:#ffe58a}.wch em{font:600 11px/1.2 system-ui;font-style:normal;color:#d8c8a0}.wch .wpr{font:800 12px system-ui;color:#fff3c4;margin-top:2px}
+.wch.lk .wmed{filter:grayscale(1) brightness(.7);animation:none}.wch.lk .wcard{filter:grayscale(.7) brightness(.8)}
+.wch:active{transform:translate(-50%,-50%) scale(.96)}
 </style>
 </head>
 <body>
@@ -899,6 +912,10 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 <div id="mer" hidden><div class="mcard"><img class="mport" src="assets/village/merchant.jpg" alt=""><h2 id="mer-t"></h2><p id="mer-s"></p><div id="mer-l"></div><button id="mer-x" class="ghost" data-close="mer"></button></div></div>
 <div id="bk" hidden><div class="card"><p id="bk-k" class="kicker"></p><canvas id="bk-cv" width="120" height="110" style="width:120px;height:110px"></canvas><div id="bk-ic" class="bkic" hidden></div><h2 id="bk-t"></h2><p id="bk-p" class="bkp"></p><div id="bk-more"><dl class="sw"><dt id="bk-sl"></dt><dd id="bk-s"></dd><dt id="bk-wl"></dt><dd id="bk-w"></dd></dl><p id="bk-rl" class="recl"></p><div id="bk-rec" class="rec"></div></div><button id="bk-ok" class="primary wide"></button></div></div>
 <div id="lvc" hidden><div class="card"><h2 id="lvc-t"></h2><div id="lvc-s" class="stars big3"></div><p id="lvc-i"></p><p id="lvc-r" class="rule"></p><div id="lvc-d" class="lvcd"><p id="lvc-dl" class="recl"></p><div id="lvc-dseg" class="seg dseg"></div><p id="lvc-hl" class="rwline hardl" hidden></p><p id="lvc-rw" class="rwline"></p></div><div class="two"><button id="lvc-no" class="ghost"></button><button id="lvc-go" class="primary"></button></div></div></div>
+<section id="wld" class="screen mapscr" hidden>
+ <div class="mapbar"><button id="wld-back"><svg viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="wld-title"></h2><span id="wld-gems" class="chip"></span></div>
+ <div class="mapscroll wldscroll"><div class="wldin" id="wldin"></div></div>
+</section>
 <section id="vil" class="screen mapscr" hidden>
  <div class="mapbar"><button id="vil-back"><svg viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="vil-title"></h2><span id="vil-gems" class="chip"></span></div>
  <div class="mapscroll vilscroll"><div class="vilin" id="vilin"></div></div>
@@ -968,7 +985,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 <script src="js/village.js"></script>
 <script src="js/keys.js"></script>
 <script src="js/tutorial.js"></script>
-<script src="js/game.js"></script><script src="js/juice.js"></script><script src="js/towerbook.js"></script><script src="js/runes.js"></script><script src="js/xp.js"></script><script src="js/skills2.js"></script><script src="js/intro.js"></script><script src="js/endless.js"></script><script src="js/app.js"></script>
+<script src="js/game.js"></script><script src="js/juice.js"></script><script src="js/towerbook.js"></script><script src="js/runes.js"></script><script src="js/xp.js"></script><script src="js/skills2.js"></script><script src="js/intro.js"></script><script src="js/endless.js"></script><script src="js/world.js"></script><script src="js/app.js"></script>
 <script>
 // Telepíthető app (saját weboldalon, pl. GitHub Pages): offline működés; a Claude-os előnézetben kimarad
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)&&!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()))navigator.serviceWorker.register('sw.js').catch(()=>{});

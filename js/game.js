@@ -30,7 +30,7 @@ function reset(){$('#mer').hidden=true;S={gold:M.gold(),lives:M.lives(),maxLives
 // Képernyők: főmenü, beállítások, játék
 let screen='menu',menuPaused=false,CUR=0;
 const inGame=()=>S&&!S.over&&(S.wave>0||S.towers.length>0);
-function show(id){screen=id||'game';if(id)$('#ov').hidden=true;setTimeout(musicUpdate,0);for(const s of ['menu','settings','map','lex','skills','shop','hero','vil'])$('#'+s).hidden=id!==s}
+function show(id){screen=id||'game';if(id)$('#ov').hidden=true;setTimeout(musicUpdate,0);for(const s of ['menu','settings','map','lex','skills','shop','hero','vil','wld'])$('#'+s).hidden=id!==s}
 function openMenu(){if(screen==='game'&&S){menuPaused=S.paused;S.paused=true;setPauseBtn()}renderMenu();show('menu');$('#m-play').focus()}
 function startGame(i){CUR=i;if(typeof ZM!=='undefined'){ZM.z=1;ZM.x=ZM.y=0;BGQ=1}loadLevel(i);mus.name=null;fit();reset();txt('#ttl',L.lvn(i+1,L.lv[LV.id]));show(null);storyStart(i);introTowers();introPowers();tutStart()}
 // Történet: pályánként egyszer, Elara szavaival (régió első pályáján a régió bevezetője is; az 1. pálya előtt a fejezet bevezetője)
