@@ -57,7 +57,7 @@ $('#vilin').addEventListener('click',e=>{const b=e.target.closest('.vb');if(!b)r
  else if(k==='library')openLex('vil');else if(k==='watch'){window.setFrom='vil';renderSettings();show('settings')}});
 $('#vil-back').addEventListener('click',()=>{if(vilFrom==='menu'){renderMenu();show('menu')}else openMap()});
 $('#map-vil').addEventListener('click',()=>openVillage('map'));
-window.vilLabel=()=>{txt('#mb-vil',V().title)};
+window.vilLabel=()=>{txt('#mb-vil',V().title);const fs=menuOpen('sk')?freeStars():0;$('#map-vil').dataset.n=fs>0?fs:''};
 
 /* ---------- Vándorkereskedő ---------- */
 const OFF={sharp:{c:70},haste:{c:70},mana:{c:60,ok:()=>Object.keys(SPELLS).some(k=>SPELLS[k].unlock<=CUR)},heal:{c:80,ok:()=>S.lives<S.maxLives},blood:{c:0,ok:()=>S.lives>5},chest:{c:50},loot:{c:50}};
