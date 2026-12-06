@@ -114,7 +114,7 @@ function openSkills(from){skFrom=from;$('#skpop').hidden=true;show('skills');ren
 $('#skills .mapscroll').addEventListener('scroll',syncMini,{passive:true});
 $('#skmini').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),t=$('#sktree'),sc=$('#skills .mapscroll');sc.scrollTo({top:t.offsetTop+(e.clientY-r.top)/r.height*t.offsetHeight-sc.clientHeight/2,behavior:'smooth'})});
 $('#sk-reset').addEventListener('click',()=>{SAVE.skills={};persist();renderSkills()});
-$('#sk-back').addEventListener('click',()=>{if(skFrom==='menu'){renderMenu();show('menu')}else openMap()});
+$('#sk-back').addEventListener('click',()=>{if(skFrom==='menu'){renderMenu();show('menu')}else if(skFrom==='vil')openVillage();else openMap()});
 
 // ---------- Varázslatok ----------
 // Töltési idő: alapérték, csökkenti a skill és a kovácsműhely varázskönyve
@@ -271,5 +271,5 @@ $('#hrwrap').addEventListener('click',e=>{const hb=e.target.closest('[data-hab]'
  const b=e.target.closest('[data-hg]');if(!b||b.disabled)return;const it=SHOP.find(x=>x.id===b.dataset.hg),c=shopPrice(it);
  if(SH(it.id)<it.max&&SAVE.gems>=c){SAVE.gems-=c;SAVE.shop[it.id]=SH(it.id)+1;persist();sfx('build');const sc=$('#hero .mapscroll'),y=sc.scrollTop;renderHeroScr();sc.scrollTop=y}});
 $('#hrpop').addEventListener('click',e=>{if(e.target.id==='hrpop'||e.target.closest('.px,.pok'))$('#hrpop').hidden=true});
-$('#hr-back').addEventListener('click',()=>{$('#hrpop').hidden=true;if(heroFrom==='menu'){renderMenu();show('menu')}else openMap()});
-$('#sh-back').addEventListener('click',()=>{if(shopFrom==='menu'){renderMenu();show('menu')}else openMap()});
+$('#hr-back').addEventListener('click',()=>{$('#hrpop').hidden=true;if(heroFrom==='menu'){renderMenu();show('menu')}else if(heroFrom==='vil')openVillage();else openMap()});
+$('#sh-back').addEventListener('click',()=>{if(shopFrom==='menu'){renderMenu();show('menu')}else if(shopFrom==='vil')openVillage();else openMap()});

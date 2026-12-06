@@ -25,12 +25,12 @@ $('#cfyes').addEventListener('click',()=>{$('#cf').hidden=true;if(cfYes)cfYes()}
 function buzz(ms){if(!SAVE.settings.vib||!navigator.vibrate)return;try{navigator.vibrate(ms)}catch(e){}}
 
 let S;
-function reset(){S={gold:M.gold(),lives:M.lives(),maxLives:M.lives(),cd:{meteor:0,freeze:0,boost:0},ch:{meteor:M.charges(),freeze:M.charges(),boost:M.charges()},boostT:0,parts:[],aim:null,hero:null,wave:0,running:false,towers:[],enemies:[],shots:[],fx:[],q:[],qt:0,sel:null,speed:SAVE.settings.speed,paused:false,over:false};$('#ov').hidden=true;$('#spd').textContent=S.speed+'×';if(spellOn('hero'))spawnHero();renderSpells();setPauseBtn();renderPanel()}
+function reset(){$('#mer').hidden=true;S={gold:M.gold(),lives:M.lives(),maxLives:M.lives(),cd:{meteor:0,freeze:0,boost:0},ch:{meteor:M.charges(),freeze:M.charges(),boost:M.charges()},boostT:0,parts:[],aim:null,hero:null,wave:0,running:false,towers:[],enemies:[],shots:[],fx:[],q:[],qt:0,sel:null,speed:SAVE.settings.speed,paused:false,over:false};$('#ov').hidden=true;$('#spd').textContent=S.speed+'×';if(spellOn('hero'))spawnHero();renderSpells();setPauseBtn();renderPanel()}
 
 // Képernyők: főmenü, beállítások, játék
 let screen='menu',menuPaused=false,CUR=0;
 const inGame=()=>S&&!S.over&&(S.wave>0||S.towers.length>0);
-function show(id){screen=id||'game';if(id)$('#ov').hidden=true;setTimeout(musicUpdate,0);for(const s of ['menu','settings','map','lex','skills','shop','hero'])$('#'+s).hidden=id!==s}
+function show(id){screen=id||'game';if(id)$('#ov').hidden=true;setTimeout(musicUpdate,0);for(const s of ['menu','settings','map','lex','skills','shop','hero','vil'])$('#'+s).hidden=id!==s}
 function openMenu(){if(screen==='game'&&S){menuPaused=S.paused;S.paused=true;setPauseBtn()}renderMenu();show('menu');$('#m-play').focus()}
 function startGame(i){CUR=i;if(typeof ZM!=='undefined'){ZM.z=1;ZM.x=ZM.y=0;BGQ=1}loadLevel(i);mus.name=null;fit();reset();txt('#ttl',L.lvn(i+1,L.lv[LV.id]));show(null);storyStart(i);introTowers();introPowers();tutStart()}
 // Történet: pályánként egyszer, Elara szavaival (régió első pályáján a régió bevezetője is; az 1. pálya előtt a fejezet bevezetője)
@@ -49,7 +49,7 @@ $('#m-cont').addEventListener('click',()=>{show(null);S.paused=menuPaused;setPau
 $('#m-rst').addEventListener('click',()=>{show(null);S.paused=menuPaused;setPauseBtn();$('#rst').click()});
 // Gyors kezdés: legelső indításkor a Play rögtön az 1. pályát indítja (Normál)
 $('#m-play').addEventListener('click',()=>{if(!inGame()&&!Object.values(SAVE.levels).some(l=>l&&(l.cleared||l.best||l.stars||l.rank))&&!SAVE.seen.qs){SAVE.seen.qs=1;SAVE.settings.diff='normal';persist();startGame(0)}else openMap()});
-$('#m-set').addEventListener('click',()=>{renderSettings();show('settings');$('#s-back').focus()});
+$('#m-set').addEventListener('click',()=>{window.setFrom='';renderSettings();show('settings');$('#s-back').focus()});
 $('#mnu').addEventListener('click',openMenu);
 
 const canVibrate=typeof navigator.vibrate==='function';
@@ -69,7 +69,7 @@ $('#s-autoT').addEventListener('click',e=>{const b=e.target.closest('button');if
 $('#s-spd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SAVE.settings.speed=+b.dataset.v;persist();renderSettings()});
 $('#s-lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.v)});
 $('#s-wipe').addEventListener('click',()=>ask(L.wipeT,L.wipeP,L.wipeY,()=>{wipeSave();renderSettings();renderMenu()}));
-$('#s-back').addEventListener('click',()=>{renderMenu();show('menu')});
+$('#s-back').addEventListener('click',()=>{if(window.setFrom==='vil'){window.setFrom='';return openVillage()}renderMenu();show('menu')});
 // Mentési kód kimásolása és betöltése
 let ioMode='';
 function openIO(mode){ioMode=mode;const x=$('#io-x');txt('#io-m','');txt('#io-no',L.close);
@@ -186,7 +186,7 @@ function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>
  for(const f of S.fx)f.t+=dt;S.fx=S.fx.filter(f=>f.t<f.life);updateParts(dt);if(S.shk>0){S.shk-=dt;if(S.shk<=0)S.shkP=0}if(S.storm>0)S.storm-=dt;
  if(S.lives<=0)return end(false);
  if(!S.running&&S.autoT>0&&!S.over){S.autoT-=dt;if(S.autoT<=0){S.autoT=0;startWave()}}
- if(S.running&&!S.q.length&&!S.enemies.length){S.running=false;if(SAVE.settings.auto&&S.wave<MAXW)S.autoT=SAVE.settings.autoT;const bonus=15+S.wave*2+(SK('u4')?Math.min(25,Math.floor(S.gold*.04)):0);S.gold+=bonus;S.fx.push({x:COLS/2,y:ROWS/2,txt:L.done(bonus),col:'#ffd65a',t:0,life:1.8,big:1});if(S.wave>=MAXW)return end(true);if(!S.sel)renderPanel()}}
+ if(S.running&&!S.q.length&&!S.enemies.length){S.running=false;if(SAVE.settings.auto&&S.wave<MAXW)S.autoT=SAVE.settings.autoT;const bonus=15+S.wave*2+(SK('u4')?Math.min(25,Math.floor(S.gold*.04)):0);S.gold+=bonus;S.fx.push({x:COLS/2,y:ROWS/2,txt:L.done(bonus),col:'#ffd65a',t:0,life:1.8,big:1});merWaveDone();if(S.wave>=MAXW)return end(true);if(!S.sel)renderPanel()}}
 
 // ---------- Ellenségkönyv ----------
 // Bemutatókártya (új ellenség vagy új torony); egyszerre egy látszik, a többi sorban vár
@@ -219,7 +219,7 @@ function renderLex(){const seen=BOOK_TYPES.filter(k=>SAVE.seen[k]).length;
  document.querySelectorAll('#lexgrid .lexi').forEach(b=>{const c=b.querySelector('canvas');c.width=120*dpr;c.height=110*dpr;const gg=c.getContext('2d');gg.setTransform(dpr,0,0,dpr,0,0);drawEnemyIcon(gg,b.dataset.k,!SAVE.seen[b.dataset.k])})}
 $('#lexgrid').addEventListener('click',e=>{const b=e.target.closest('.lexi');if(!b)return;const k=b.dataset.k,ok=!!SAVE.seen[k];
  showCard(ok?{enemy:k,kicker:L.lex,title:L.en[k],text:L.ed[k]}:{enemy:k,unknown:true,kicker:L.lex,title:L.unk,text:L.unkT})});
-$('#lex-back').addEventListener('click',()=>{if(lexFrom==='map')openMap();else{renderMenu();show('menu')}});
+$('#lex-back').addEventListener('click',()=>{if(lexFrom==='vil')openVillage();else if(lexFrom==='map')openMap();else{renderMenu();show('menu')}});
 $('#m-lex').addEventListener('click',()=>openLex('menu'));
 $('#map-lex').addEventListener('click',()=>openLex('map'));
 // Bezáró X gombok (győzelem/vereség ablak)
@@ -399,10 +399,10 @@ function placeHud(){const r=cvR(),w=wrap.getBoundingClientRect(),L0=r.left-w.lef
 const WV={peek:0,key:''};
 function waveMain(w){const c={};makeWave(w).forEach(i=>c[i.k]=(c[i.k]||0)+ (ED[i.k].boss?50:ED[i.k].hp/40));return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]}
 function waveOn(){return S&&!S.over&&S.wave<MAXW&&(!S.running||canEarly())}
-function updWaves(){const box=$('#waves');if(!box||!S||!LV)return;const on=waveOn(),w=S.wave+1,key=LV.id+'|'+w+'|'+on;
+function updWaves(){merSync();const box=$('#waves');if(!box||!S||!LV)return;const on=waveOn(),w=S.wave+1,key=LV.id+'|'+w+'|'+on;
  if(key!==WV.key){WV.key=key;WV.peek=0;box.innerHTML=on?PATHS.map((p,i)=>`<button class="wvc" data-i="${i}" aria-label="${L.wv(w)}"><svg class="ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="none" stroke="#0008" stroke-width="5"/><circle class="rf" cx="28" cy="28" r="25" fill="none" stroke="#e0402c" stroke-width="5" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="0"/></svg><span class="face"><img src="assets/enemies/${waveMain(w)}.png" alt=""></span>${makeWave(w).some(i=>ED[i.k].boss)?'<i class="skull">!</i>':''}</button>`).join(''):'';placeHud()}
  tickWaves()}
-function placeWaves(){const box=$('#waves');if(!box||!PATHS)return;const r=cvR(),w=wrap.getBoundingClientRect();
+function placeWaves(){merSync();const box=$('#waves');if(!box||!PATHS)return;const r=cvR(),w=wrap.getBoundingClientRect();
  box.querySelectorAll('.wvc').forEach(b=>{if(!PATHS[+b.dataset.i])return;const P=PATHS[+b.dataset.i].P;let p=P[0];const q=P[1]||p;
   // a körtől kissé beljebb az út mentén, hogy elérhető legyen
   let x=Math.max(.0,Math.min(COLS,p.x)),y=Math.max(0,Math.min(ROWS,p.y));const dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy)||1;x+=dx/l*.9;y+=dy/l*.9;

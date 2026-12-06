@@ -27,7 +27,7 @@ function renderMap(){
  $('#map-sk').setAttribute('aria-label',L.skills);$('#map-sk').title=L.skills;const fs=freeStars();$('#map-sk').dataset.n=fs>0?fs:'';setTimeout(menuLocks,0);menuLocks();
  {const gc=LEVELS.filter(l=>(levelSave(l.id).rank||0)>=3).length;$('#map-crowns').innerHTML=CROWNICON+`<span>${gc}/${LEVELS.length}</span>`;$('#map-crowns').title=L.crowns}
  $('#map-stars').innerHTML=STAR.replace('F','#ffd54a')+`<span>${totalStars()}/${LEVELS.length*3}</span>`;$('#map-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;
- txt('#mb-sk',L.skills);txt('#mb-sh',L.shop);txt('#mb-lex',L.lex);txt('#mb-hr',L.hro.title);
+ vilLabel();txt('#mb-sk',L.skills);txt('#mb-sh',L.shop);txt('#mb-lex',L.lex);txt('#mb-hr',L.hro.title);
 }
 function openMap(){
  renderMap();show('map');

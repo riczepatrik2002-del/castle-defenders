@@ -762,6 +762,43 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 /* az oktató doboz nem fogja meg a koppintást (csak az Átugrás gomb), és lekerül a pálya aljára, ha a hullámgombot takarná */
 .tut{pointer-events:none}.tut button{pointer-events:auto}
 .tut.low{top:auto;bottom:calc(150px + env(safe-area-inset-bottom))}
+/* Falu */
+.mapnav{grid-template-columns:1fr}#map-lex,#map-sk,#map-sh,#map-hr{display:none!important}
+.mapnav #map-vil{grid-auto-flow:column;justify-content:center;align-items:center;gap:10px;min-height:58px;font:800 19px/1 Cinzel,serif;letter-spacing:.04em;color:#ffe58a}.mapnav #map-vil svg{width:28px;height:28px}.mapnav #map-vil span{overflow:visible}
+.mapnav #map-vil.badge::after{top:-8px!important;right:calc(50% - 90px)!important}
+#vil .mapbar h2{text-align:center}
+.vilscroll{background:linear-gradient(#7f9a2a,#5d7a1e);overflow-y:auto;overflow-x:hidden}
+.vilin{position:relative;width:100%;max-width:min(620px,calc((100dvh - 70px)*.6667));margin:0 auto;aspect-ratio:2/3}
+.vilin::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:12%;background:linear-gradient(#0000,#6f8b24);pointer-events:none}
+.vilin .vbg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vb{position:absolute;transform:translate(-50%,-100%);padding:0;border:0;background:none;box-shadow:none;min-height:0;border-radius:0;transition:transform .15s}
+.vb img{width:100%;display:block;filter:drop-shadow(0 6px 6px #0008)}
+.vb:active{transform:translate(-50%,-100%) scale(.95)!important}
+.vb .vbn{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;border-radius:9px;border:2px solid #c98f1c;background:linear-gradient(#4a3220,#2a1a0e);color:#ffe7a0;font:800 clamp(10px,2.9vw,14px)/1.15 Cinzel,serif;text-shadow:0 1px 0 #000;box-shadow:0 3px 6px #000a;display:grid;justify-items:center}
+.vb .vbn small{font:600 clamp(9px,2.4vw,11px)/1.1 system-ui,sans-serif;color:#e8d6a8}
+.vb.lk img{filter:drop-shadow(0 6px 6px #0008) saturate(.75) brightness(.85)}
+.vb .vbd{position:absolute;top:8%;right:8%;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#e0402c;border:2px solid #fff3c4;color:#fff;font:800 12px/18px system-ui;font-style:normal;box-shadow:0 2px 4px #000a;animation:vbp 1.4s ease-in-out infinite}
+@keyframes vbp{50%{transform:scale(1.15)}}
+.vb.grow img{animation:vgrow 1.4s ease-out}
+@keyframes vgrow{0%{transform:scale(.6);filter:brightness(2.2) drop-shadow(0 0 20px #ffd65a)}60%{transform:scale(1.08);filter:brightness(1.4) drop-shadow(0 0 16px #ffd65a)}100%{transform:none}}
+/* Vándorkereskedő */
+#merw{position:absolute;z-index:6;padding:0;border:0;background:none;box-shadow:none;min-height:0;transform:translate(-50%,-62%);animation:merb 1.6s ease-in-out infinite;filter:drop-shadow(0 4px 4px #000a)}
+#merw img{width:100%;display:block}
+#merw::after{content:"!";position:absolute;top:-4px;right:8%;width:20px;height:20px;border-radius:50%;background:#ffd65a;color:#5a3a0c;font:900 14px/20px system-ui;text-align:center;border:2px solid #fff3c4;box-shadow:0 0 10px #ffd65a}
+@keyframes merb{50%{transform:translate(-50%,-68%)}}
+#mer{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#000a;padding:16px}
+#mer[hidden]{display:none}
+#mer .mcard{position:relative;width:min(380px,100%);max-height:92vh;overflow:auto;padding:58px 14px 14px;margin-top:50px;border-radius:18px;border:3px solid #c98f1c;background:linear-gradient(#3b2918,#1f140b);box-shadow:0 10px 30px #000c,inset 0 1px 0 #ffe08a55;color:#fff3c4;text-align:center}
+#mer .mport{position:absolute;left:50%;top:-50px;width:104px;height:104px;margin-left:-52px;border-radius:50%;border:3px solid #ffd65a;box-shadow:0 0 0 3px #5a3a0c,0 6px 14px #000c;object-fit:cover}
+#mer h2{margin:0;font:900 22px/1.1 Cinzel,serif;color:#ffd65a;text-shadow:0 2px 0 #000}
+#mer p{margin:6px 0 12px;font-size:13.5px;color:#e8d6a8;font-style:italic}
+#mer-l{display:grid;gap:8px}
+.mo{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;text-align:left;padding:9px 10px;border-radius:12px;border:2px solid #c98f1c;background:linear-gradient(#4a3220,#2a1a0e);color:#fff3c4;min-height:0;box-shadow:inset 0 1px 0 #ffe08a44,0 3px 0 #000a}
+.mo .moi{font-style:normal;font-size:26px;text-align:center}
+.mo b{display:block;font:800 15px/1.15 Cinzel,serif;color:#ffe58a}.mo small{display:block;font-size:12.5px;line-height:1.3;color:#e8d6a8;margin-top:2px}
+.mo em{font-style:normal;font-weight:800;font-size:15px;display:flex;align-items:center;gap:4px;color:#ffd65a}.mo em svg{width:16px;height:16px}
+.mo:disabled{opacity:.5;filter:grayscale(.6)}.mo.got{opacity:.6}.mo.got em{color:#9dff7a;font-size:12px}
+#mer-x{margin-top:12px;width:100%}
 </style>
 </head>
 <body>
@@ -779,6 +816,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
   <div id="spells" class="spells" hidden></div>
   <div id="hudR" class="hudR"><button id="pause"></button><button id="spd">1×</button><button id="mnu"><svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
   <div id="waves"></div>
+  <button id="merw" hidden aria-label="Merchant"><img src="assets/village/wagon.webp" alt=""></button>
   <button id="undo" class="undo" hidden></button>
   <div id="ctx" hidden></div>
   <div id="tut" class="tut" hidden><b id="tut-k"></b><span id="tut-t"></span><button id="tut-skip"></button></div>
@@ -804,11 +842,16 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 <section id="map" class="screen mapscr" hidden>
  <div class="mapbar"><button id="map-back" aria-label="Vissza"><svg viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="map-title"></h2><span id="map-gems" class="chip"></span><span id="map-crowns" class="chip"></span><span id="map-stars" class="chip"></span></div>
  <div class="mapscroll" id="mapscroll"><div class="mapin" id="mapin"></div></div>
- <nav class="mapnav"><button id="map-sk" class="badge"><svg viewBox="0 0 20 20"><path d="M10 2l2.3 4.9 5.2.6-3.9 3.6 1.1 5.2L10 13.6l-4.7 2.7 1.1-5.2L2.5 7.5l5.2-.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 7v5M7.5 9.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="mb-sk"></span></button><button id="map-sh"><svg viewBox="0 0 20 20"><path d="M2 6h11c0 2 2 3 5 3v1c-3 0-4 1-4 3H8c0-2-1-3-3-3V8C3 8 2 7 2 6z" fill="currentColor"/><path d="M7 13h6l1 4H6z" fill="currentColor"/></svg><span id="mb-sh"></span></button><button id="map-hr" class="badge"><svg viewBox="0 0 20 20"><path d="M4 9c0-4 2.7-6.5 6-6.5S16 5 16 9v3.5l-2 1V17h-3v-4H9v4H6v-3.5l-2-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 9.5h6M10 6v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="mb-hr"></span></button><button id="map-lex"><svg viewBox="0 0 20 20"><path d="M3 4.5c2.5-1 5-1 7 .5 2-1.5 4.5-1.5 7-.5V16c-2.5-1-5-1-7 .5-2-1.5-4.5-1.5-7-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 5v11.5" stroke="currentColor" stroke-width="1.6"/></svg><span id="mb-lex"></span></button></nav>
+ <nav class="mapnav"><button id="map-vil" class="badge"><svg viewBox="0 0 20 20"><path d="M2.5 9.5L10 3l7.5 6.5M4.5 8v8.5h11V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 16.5v-4.5h4v4.5" fill="currentColor"/></svg><span id="mb-vil"></span></button><button id="map-sk" class="badge"><svg viewBox="0 0 20 20"><path d="M10 2l2.3 4.9 5.2.6-3.9 3.6 1.1 5.2L10 13.6l-4.7 2.7 1.1-5.2L2.5 7.5l5.2-.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 7v5M7.5 9.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="mb-sk"></span></button><button id="map-sh"><svg viewBox="0 0 20 20"><path d="M2 6h11c0 2 2 3 5 3v1c-3 0-4 1-4 3H8c0-2-1-3-3-3V8C3 8 2 7 2 6z" fill="currentColor"/><path d="M7 13h6l1 4H6z" fill="currentColor"/></svg><span id="mb-sh"></span></button><button id="map-hr" class="badge"><svg viewBox="0 0 20 20"><path d="M4 9c0-4 2.7-6.5 6-6.5S16 5 16 9v3.5l-2 1V17h-3v-4H9v4H6v-3.5l-2-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 9.5h6M10 6v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="mb-hr"></span></button><button id="map-lex"><svg viewBox="0 0 20 20"><path d="M3 4.5c2.5-1 5-1 7 .5 2-1.5 4.5-1.5 7-.5V16c-2.5-1-5-1-7 .5-2-1.5-4.5-1.5-7-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 5v11.5" stroke="currentColor" stroke-width="1.6"/></svg><span id="mb-lex"></span></button></nav>
 </section>
 <div id="io" hidden><div class="card"><h2 id="io-t"></h2><p id="io-p"></p><textarea id="io-x" rows="5" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea><p id="io-m" class="iom"></p><div class="two"><button id="io-no" class="ghost"></button><button id="io-go" class="primary"></button></div></div></div>
+<div id="mer" hidden><div class="mcard"><img class="mport" src="assets/village/merchant.jpg" alt=""><h2 id="mer-t"></h2><p id="mer-s"></p><div id="mer-l"></div><button id="mer-x" class="ghost" data-close></button></div></div>
 <div id="bk" hidden><div class="card"><p id="bk-k" class="kicker"></p><canvas id="bk-cv" width="120" height="110" style="width:120px;height:110px"></canvas><div id="bk-ic" class="bkic" hidden></div><h2 id="bk-t"></h2><p id="bk-p" class="bkp"></p><div id="bk-more"><dl class="sw"><dt id="bk-sl"></dt><dd id="bk-s"></dd><dt id="bk-wl"></dt><dd id="bk-w"></dd></dl><p id="bk-rl" class="recl"></p><div id="bk-rec" class="rec"></div></div><button id="bk-ok" class="primary wide"></button></div></div>
 <div id="lvc" hidden><div class="card"><h2 id="lvc-t"></h2><div id="lvc-s" class="stars big3"></div><p id="lvc-i"></p><p id="lvc-r" class="rule"></p><div id="lvc-d" class="lvcd"><p id="lvc-dl" class="recl"></p><div id="lvc-dseg" class="seg dseg"></div><p id="lvc-hl" class="rwline hardl" hidden></p><p id="lvc-rw" class="rwline"></p></div><div class="two"><button id="lvc-no" class="ghost"></button><button id="lvc-go" class="primary"></button></div></div></div>
+<section id="vil" class="screen mapscr" hidden>
+ <div class="mapbar"><button id="vil-back"><svg viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="vil-title"></h2><span id="vil-gems" class="chip"></span></div>
+ <div class="mapscroll vilscroll"><div class="vilin" id="vilin"></div></div>
+</section>
 <section id="lex" class="screen mapscr" hidden>
  <div class="mapbar"><button id="lex-back"><svg viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="lex-title"></h2><span id="lex-count" class="chip"></span></div>
  <div class="mapscroll"><div class="lexgrid" id="lexgrid"></div></div>
@@ -869,6 +912,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 <script src="js/audio.js"></script>
 <script src="js/powers.js"></script>
 <script src="js/worldmap.js"></script>
+<script src="js/village.js"></script>
 <script src="js/tutorial.js"></script>
 <script src="js/game.js"></script><script src="js/app.js"></script>
 <script>
