@@ -340,7 +340,7 @@ $('#go').addEventListener('click',()=>{if(S.over||S.wave>=MAXW)return;
  if(S.running&&!canEarly())return;
  if(canEarly()){const b=earlyBonus();S.gold+=b;S.fx.push({x:COLS/2,y:1.2,txt:'+'+b,col:'#ffd65a',t:0,life:1.2,big:1})}
  startWave()});
-$('#spd').addEventListener('click',e=>{S.speed=S.speed==1?2:1;e.currentTarget.textContent=S.speed+'×'});
+$('#spd').addEventListener('click',e=>{S.speed=S.speed>=3?1:S.speed+1;e.currentTarget.textContent=S.speed+'×'});
 $('#pause').addEventListener('click',()=>setUserPause(!S.paused));
 $('#cur-go').addEventListener('click',()=>setUserPause(false));
 // Ha az app a háttérbe kerül (hívás, alkalmazásváltás), a játék megáll
