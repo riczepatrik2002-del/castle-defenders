@@ -65,7 +65,7 @@ function openBld(k){if(k==='council')openSkills('vil');else if(k==='forge')openS
  else if(k==='library')openLex('vil');else if(k==='watch'){window.setFrom='vil';renderSettings();show('settings')}}
 $('#vil-back').addEventListener('click',()=>{if(vilFrom==='menu'){renderMenu();show('menu')}else openMap()});
 $('#map-vil').addEventListener('click',()=>openVillage('map'));
-window.vilLabel=()=>{txt('#mb-vil',V().title);const fs=menuOpen('sk')?freeStars():0;$('#map-vil').dataset.n=vilHasNew()?'!':fs>0?fs:''};
+window.vilLabel=()=>{txt('#mb-vil',V().title);txt('#mb-vils',[V().b.council,V().b.forge,V().b.tavern].join(' · '));const fs=menuOpen('sk')?freeStars():0;$('#map-vil').dataset.n=vilHasNew()?'!':fs>0?fs:''};
 
 /* ---------- Vándorkereskedő ---------- */
 const OFF={rfire:{c:90,ok:()=>S.towers.length>0,rune:'fire'},rfrost:{c:90,ok:()=>S.towers.length>0,rune:'frost'},rstorm:{c:90,ok:()=>S.towers.length>0,rune:'storm'},sharp:{c:70},haste:{c:70},mana:{c:60,ok:()=>Object.keys(SPELLS).some(k=>SPELLS[k].unlock<=CUR)},heal:{c:80,ok:()=>S.lives<S.maxLives},blood:{c:0,ok:()=>S.lives>5},chest:{c:50},loot:{c:50}};
