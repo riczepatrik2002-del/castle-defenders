@@ -19,7 +19,7 @@ de:{title:'Dorf',role:{council:'Fähigkeitspunkte (✦)',forge:'Türme verbesser
  mer:'Wanderhändler',merSub:'Nur jetzt, nur für dich! Nach der nächsten Welle ziehe ich weiter.',later:'Später',arr:'Der Händler ist da!',free:'Gratis',bought:'Gekauft',left:'Der Händler ist weitergezogen.',
  o:{sharp:['Wetzstein','Alle Türme +25% Schaden für 2 Wellen.'],haste:['Eiltrank','Alle Türme +25% Feuerrate für 2 Wellen.'],mana:['Manarolle','Jeder Zauber erhält +1 Ladung.'],heal:['Heiltrank','+3 Leben.'],blood:['Blutpakt',g=>`−3 Leben, dafür +${g} Gold.`],chest:['Geheimnisvolle Truhe','Viel Gold, Leben und Zauber… oder nichts.'],loot:['Goldrausch','2 Wellen lang gibt jeder Kill 1,5× Gold.']},
  res:{gold:g=>`+${g} Gold!`,lives:'+2 Leben und Zauber!',none:'Leere Truhe… 😅'}}};
-const V=()=>VT[lang]||VT.en;
+v11merge(VT,'VT');const V=()=>VT[lang]||VT.en;
 window.MARKET_AT=8;
 
 /* ---------- Falu ---------- */
@@ -43,16 +43,16 @@ window.vilHasNew=()=>BLD.some(isNew);
 function renderVillage(){const T=V();SAVE.vil=SAVE.vil||{};let grew=null;
  txt('#vil-title',T.title);$('#vil-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;$('#vil-back').setAttribute('aria-label',L.back);
  const fs=freeStars();
- $('#vilin').innerHTML=`<img class="vbg" src="assets/village/bg.jpg?b=1796559261" alt="">`+BLD.map((k,i)=>{const[x,y,w]=PLOT[i],s=stage(k),lk=isLocked(k),old=SAVE.vil[k];
+ $('#vilin').innerHTML=`<img class="vbg" src="assets/village/bg.jpg?b=1796560188" alt="">`+BLD.map((k,i)=>{const[x,y,w]=PLOT[i],s=stage(k),lk=isLocked(k),old=SAVE.vil[k];
   const g=old!==undefined&&s>old;if(g)grew=k;
   const nw=isNew(k),badge=nw?'<i class="vbd vnew">!</i>':k==='council'&&!lk&&fs>0?`<i class="vbd">${fs}</i>`:'';
-  return `<button class="vb${lk?' lk':''}${g?' grow':''}${nw?' nw':''}" data-k="${k}" style="left:${x}%;top:${y}%;width:${k==='watch'?w*.62:w}%"><img src="assets/village/${k}${s}.webp?b=1796559261" alt="">${badge}<span class="vbn">${lk?'🔒 ':''}${T.b[k]}<small>${lk?T.lock(lockAt(k)):T.role[k]}</small></span></button>`}).join('');
+  return `<button class="vb${lk?' lk':''}${g?' grow':''}${nw?' nw':''}" data-k="${k}" style="left:${x}%;top:${y}%;width:${k==='watch'?w*.62:w}%"><img src="assets/village/${k}${s}.webp?b=1796560188" alt="">${badge}<span class="vbn">${lk?'🔒 ':''}${T.b[k]}<small>${lk?T.lock(lockAt(k)):T.role[k]}</small></span></button>`}).join('');
  for(const k of BLD)SAVE.vil[k]=stage(k);persist();
  if(grew){sfx('rank');setTimeout(()=>mtoast('✨ '+T.up(T.b[grew])),350)}}
 window.openVillage=function(from){if(from)vilFrom=from;renderVillage();show('vil');const sc=$('#vil .mapscroll');sc.scrollTop=0;
- if(!SAVE.seen.vilIntro){SAVE.seen.vilIntro=1;persist();const T=V();setTimeout(()=>showCard({icon:'<img src="assets/village/council2.webp?b=1796559261" alt="" style="width:86%;height:86%;object-fit:contain">',col:'#3f6fb0',kicker:T.title,title:T.welT,text:T.welX}),400)}};
+ if(!SAVE.seen.vilIntro){SAVE.seen.vilIntro=1;persist();const T=V();setTimeout(()=>showCard({icon:'<img src="assets/village/council2.webp?b=1796560188" alt="" style="width:86%;height:86%;object-fit:contain">',col:'#3f6fb0',kicker:T.title,title:T.welT,text:T.welX}),400)}};
 function bldCard(k,then){const T=V(),lk=isLocked(k);const wasOpen=!$('#bk').hidden;
- showCard({icon:`<img src="assets/village/${k}${Math.max(1,stage(k))}.webp?b=1796559261" alt="" style="width:88%;height:88%;object-fit:contain">`,col:lk?'#6b6b6b':'#3f6fb0',kicker:lk?'🔒 '+T.lock(lockAt(k)):T.what,title:T.b[k],text:T.desc[k]});
+ showCard({icon:`<img src="assets/village/${k}${Math.max(1,stage(k))}.webp?b=1796560188" alt="" style="width:88%;height:88%;object-fit:contain">`,col:lk?'#6b6b6b':'#3f6fb0',kicker:lk?'🔒 '+T.lock(lockAt(k)):T.what,title:T.b[k],text:T.desc[k]});
  if(then&&!wasOpen){const prev=bookClose;bookClose=()=>{prev&&prev();then()}}}
 function marketCard(){const T=V();showCard({icon:'<img src="assets/village/merchant.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">',col:'#c98f1c',kicker:T.mkK,title:T.mkT,text:stage('market')?T.mkX:T.mkLock})}
 $('#vilin').addEventListener('click',e=>{const b=e.target.closest('.vb');if(!b)return;const k=b.dataset.k;sfx('click');
@@ -69,8 +69,8 @@ window.vilLabel=()=>{txt('#mb-vil',V().title);const fs=menuOpen('sk')?freeStars(
 
 /* ---------- Vándorkereskedő ---------- */
 const OFF={rfire:{c:90,ok:()=>S.towers.length>0,rune:'fire'},rfrost:{c:90,ok:()=>S.towers.length>0,rune:'frost'},rstorm:{c:90,ok:()=>S.towers.length>0,rune:'storm'},sharp:{c:70},haste:{c:70},mana:{c:60,ok:()=>Object.keys(SPELLS).some(k=>SPELLS[k].unlock<=CUR)},heal:{c:80,ok:()=>S.lives<S.maxLives},blood:{c:0,ok:()=>S.lives>5},chest:{c:50},loot:{c:50}};
-const RD={hu:(e,n,ts)=>`Tedd egy toronyra: ${e}. 2 db ugyanarra (${ts}) = LEGENDÁS torony!`,en:(e,n,ts)=>`Socket it in a tower: ${e}. 2 on the same tower (${ts}) = LEGENDARY tower!`,de:(e,n,ts)=>`In einen Turm einsetzen: ${e}. 2 im selben Turm (${ts}) = LEGENDÄRER Turm!`};
-function runeOffer(el){const R=RUNE_R(),ts=Object.keys(RUNE_LEG).filter(k=>RUNE_LEG[k]===el).map(k=>L.tw[k][0]).join(lang==='hu'?' vagy ':lang==='de'?' oder ':' or ');return[R.n[el],(RD[lang]||RD.en)(R.e[el],R.n[el],ts)]}
+const RD={hu:(e,n,ts)=>`Tedd egy toronyra: ${e}. 2 db ugyanarra (${ts}) = LEGENDÁS torony!`,en:(e,n,ts)=>`Socket it in a tower: ${e}. 2 on the same tower (${ts}) = LEGENDARY tower!`,de:(e,n,ts)=>`In einen Turm einsetzen: ${e}. 2 im selben Turm (${ts}) = LEGENDÄRER Turm!`};for(const lg in V11.RD)RD[lg]=V11.RD[lg];
+function runeOffer(el){const R=RUNE_R(),ts=Object.keys(RUNE_LEG).filter(k=>RUNE_LEG[k]===el).map(k=>L.tw[k][0]).join(lang==='hu'?' vagy ':lang==='de'?' oder ':lang==='en'?' or ':' / ');return[R.n[el],(RD[lang]||RD.en)(R.e[el],R.n[el],ts)]}
 const bloodGold=()=>120+12*S.wave;
 const price=k=>{const b=OFF[k].c;if(!b)return 0;return Math.round(b*(1+CUR*.03)*(stage('market')>=2?.85:1)/5)*5};
 // módosítók a meglévő szorzókra

@@ -199,7 +199,7 @@ for(const k of Object.keys(ED)){const im=new Image();im.onload=()=>{const mk=c=>
 const EWALK={worm:[195,116,110],wolf:[137,118,115],goblin:[147,135,131],ork:[140,153,147],thief:[137,138,135],golem:[144,157,151],colossus:[147,154,149],treant:[136,153,148],dragon:[153,127,123],mini:[142,110,75],bat:[150,109,106],imp:[142,148,145],necro:[155,151,147],priest:[148,150,146],shaman:[139,150,147],knight:[160,148,144],troll:[137,142,139],slime:[172,93,90],rider:[108,143,135],boar:[150,160,141],frostgob:[108,144,137],sled:[155,118,108],icebear:[120,137,116],yeti:[113,129,115],icemage:[123,136,129],icedrake:[158,140,113]},EWI={};const WUP=new Image();WUP.onload=()=>WUP.ok=1;WUP.src='assets/enemies/wormup_w.png';const WUPD=[156,160,154];
 function wormUpFrame(e){if(e.under>0)return 0;if(e.bt>4)return Math.min(5,Math.floor((4.5-e.bt)/.5*6));if(e.bt<.5)return Math.max(0,Math.min(5,Math.floor(e.bt/.5*6)));return -1}
 
-for(const k in EWALK){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');im.ok=1};im.src=`assets/enemies/${k}_w.png`;EWI[k]=im}
+for(const k in EWALK){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));im.ok=1};im.src=`assets/enemies/${k}_w.png`;EWI[k]=im}
 function drawEnemySprite(e,d,g,U,now,X,Y,Y0,r,im){const WI=EWI[e.k],anim=!!(WI&&WI.ok);const k=e.k,box=r*(EBOX[k]||3.4),still=e.stun>0||e.frz>0||e.block;
  const rot=d.fly||still||anim?0:Math.sin((e.d||0)*9)*.07,sy=anim?1:d.fly?1+Math.sin(now/90+(e.d||0)*7)*.07:1+(still?0:Math.abs(Math.sin((e.d||0)*9))*.05-.025),
   bottom=d.fly?Y+box*.45:Y0+r*.9-(Y0-Y),flip=anim?((e.vx||0)<-.05?-1:1):k==='wolf'||k==='thief'?(e.vx>.2?-1:1):1;
@@ -207,7 +207,7 @@ function drawEnemySprite(e,d,g,U,now,X,Y,Y0,r,im){const WI=EWI[e.k],anim=!!(WI&&
  const hk=e.hf>0?e.hf/.12:0,rcx=hk&&e.rc?-(e.vx||0)*e.rc*T*hk:0,rcy=hk&&e.rc?-(e.vy||0)*e.rc*T*hk:0;g.save();g.translate(X+lx/lL*lb*T*.13+rcx,bottom+ly/lL*lb*T*.13+rcy);g.rotate(rot+lb*.18*(lx<0?-1:1));g.scale(flip*(1+.1*hk),sy*(1-.08*hk));
  const wu=k==='worm'&&WUP.ok?wormUpFrame(e):-1;
  if(wu>=0){const [fw,fh,fg]=WUPD,sc=box*(im.hf||.9)*1.15/fg,w=fw*sc,h=fh*sc;g.drawImage(WUP,wu*fw,0,fw,fh,-w/2,-h,w,h)}
- else if(anim){const [fw,fh,fg]=EWALK[k],sc=d.fly&&im.wf?box*im.wf/(fw*.92):box*(im.hf||.9)/fg,w=fw*sc,h=fh*sc,f=d.fly?Math.floor(now/90+(e.d||0)*3)%6:still?0:Math.floor((e.d||0)*(d.boss?4:7))%6,dr=src=>g.drawImage(src,f*fw,0,fw,fh,-w/2,-h,w,h);dr(WI);
+ else if(anim){const [fw,fh,fg]=EWALK[k],sc=d.fly&&im.wf?box*im.wf/(fw*.92):box*(im.hf||.9)/fg,w=fw*sc,h=fh*sc,f=d.fly?Math.floor(now/90+(e.d||0)*3)%(WI.n||6):still?0:Math.floor((e.d||0)*(d.boss?4:7))%(WI.n||6),dr=src=>g.drawImage(src,f*fw,0,fw,fh,-w/2,-h,w,h);dr(WI);
   if(e.frz>0){g.globalAlpha*=.55;dr(WI.ice)}if(e.hf>0){g.globalAlpha=Math.min(1,e.hf*7)*.8*(e._fa??1);dr(WI.white)}}
  else{g.drawImage(im,-box/2,-box,box,box);
  if(e.frz>0){g.globalAlpha*=.55;g.drawImage(im.ice,-box/2,-box,box,box)}

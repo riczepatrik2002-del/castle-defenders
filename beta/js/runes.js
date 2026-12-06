@@ -10,7 +10,7 @@ const RT={hu:{n:{fire:'Tűzrúna',frost:'Fagyrúna',storm:'Viharrúna'},e:{fire:
  de:{n:{fire:'Feuerrune',frost:'Frostrune',storm:'Sturmrune'},e:{fire:'Brand',frost:'Verlangsamung',storm:'Funke'},
   leg:{archer:'Drachenbogen',ballista:'Feuerharpune',cannon:'Frostmörser',mage:'Schneesturmspitze',lightning:'Himmelshammer',barracks:'Donnerritter'},
   legT:'LEGENDÄR!',put:'Rune einsetzen:',full:'Dieser Turm hat schon 2 Runen.',got:n=>`${n} im Beutel! Tippe auf einen Turm, um sie einzusetzen.`,on:'Runen:',hint2:k=>`Noch eine solche Rune und er wird zu ${k}!`}};
-const R=()=>RT[lang]||RT.en;
+v11merge(RT,'RT');const R=()=>RT[lang]||RT.en;
 window.RUNE_R=R;
 const EL=['fire','frost','storm'],ICON={fire:'🔥',frost:'❄️',storm:'⚡'},COL={fire:'#ff7a2a',frost:'#7fd8ff',storm:'#b48aff'};
 window.RUNE_ICON=ICON;

@@ -22,7 +22,7 @@ const TX={hu:{t5:['Páncéltörő','−8% ellenséges páncél szintenként'],t6
   e5:['Kriegsbeute','+4% Gold pro Kill pro Stufe'],e6:['Wellenprämie','+4 Gold nach jeder überstandenen Welle pro Stufe'],e7:['Edelsteinjäger','+6% Edelsteine am Levelende pro Stufe'],
   a4:['Eisenschild','−6% Schaden an Soldaten pro Stufe'],a5:['Heldenkraft','+6% Heldenschaden pro Stufe'],a6:['Heldenherz','+8% Heldenleben pro Stufe'],
   s6:['Tiefkühlung','+0,4 s Einfrieren pro Stufe'],s7:['Kriegshorn','+1 s Kriegshorn pro Stufe'],s8:['Zaubergold','+6 Gold pro Zauber pro Stufe']}};
-for(const lg in I18N){const o=I18N[lg];if(o&&o.sk)Object.assign(o.sk,TX[lg]||TX.en)}
+v11merge(TX,'TX');for(const lg in I18N){const o=I18N[lg];if(o&&o.sk)Object.assign(o.sk,TX[lg]||TX.en)}
 if(typeof L!=='undefined'&&L&&L.sk)Object.assign(L.sk,TX[lang]||TX.en);
 const _rs=renderSkills;renderSkills=function(){if(L&&L.sk&&!L.sk.t5)Object.assign(L.sk,TX[lang]||TX.en);return _rs.apply(this,arguments)};
 // 4) hatások

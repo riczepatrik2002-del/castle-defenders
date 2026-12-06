@@ -22,7 +22,7 @@ de:{mon:'Monster',tow:'Türme',newT:'Neuer Turm',lock:n=>`Nach Level ${n}`,air:'
   barracks:['Schickt Soldaten auf den Weg, die Monster aufhalten und schlagen. Soldaten fallen, doch neue kommen nach.','Monster vor deinen Türmen aufhalten','Flieger (fliegen darüber)'],
   ballista:['Schießt nur auf Flieger, trifft sie aber sehr hart.','Fledermäuse, Drachen','Bodenmonster (ignoriert sie)'],
   lightning:['Schießt Kettenblitze, die von Monster zu Monster springen. Enthüllt auch Diebe.','Horden, Gepanzerte','ein einzelnes sehr starkes Monster']}}};
-const X=()=>TT[lang]||TT.en;
+v11merge(TT,'TT');const X=()=>TT[lang]||TT.en;
 const ORDER=['archer','cannon','mage','barracks','ballista','lightning'];
 const img=k=>`<img src="assets/towers/${k}_2.png" alt="" style="width:92%;height:92%;object-fit:contain;margin-top:-6%">`;
 function towerText(k,full){const x=X(),d=TD[k],[desc,good,weak]=x.t[k];

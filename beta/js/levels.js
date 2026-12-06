@@ -58,7 +58,7 @@ const LEVELS=[
   trees:[[2, 11], [1, 12], [0, 11], [7, 13], [0, 12], [1, 13], [0, 13], [8, 2], [8, 9]],
   rocks:[[8, 13], [1, 11], [1, 10]],
   waves:['g8 w4', 'w8 g6', 'o3 g8 w4', 'w10 o3', 'o4 g8 p2', 'w8 w8 o2', 'o6 k2 w6', 'g10 o6 b6', 'w12 o5 k3', 'o8 w8 p3 t1', 'w12 o8 k4', 'o10 w10 t1 o6 t1']},
- {id:'forest-6',world:'forest',cols:9,rows:14,gold:170,lives:20,hp:1.15,
+ {id:'forest-6',world:'forest',cols:9,rows:14,gold:195,lives:20,hp:1.1,
   path:[[4, -1], [4, 3], [1, 3], [1, 8], [7, 8], [7, 11], [4, 11], [4, 13]],
   castle:{x:3,y:13,w:3},
   trees:[[6, 2], [7, 5], [8, 2], [0, 12], [4, 5], [8, 5], [7, 4], [6, 7], [2, 9]],
@@ -156,7 +156,7 @@ const LEVELS=[
   trees:[[0,0],[5,0],[0,4],[4,3],[8,6],[3,7],[8,10],[6,11],[0,13],[8,13]],
   rocks:[[6,3],[4,9],[2,12]],
   waves:['g8','g6 w4 b6','o3 g6','w8 o3 k3','o5 w6 t1','g10 o4 x4','w10 o5','o8 w8 s3 l6','w12 o6','o8 w10 t1 b10','o10 w10','w14 r2 o8 k6 x6','o12 n2 w12','w16 r3 o10 l10 s4','o14 w14 t1','o12 t1 w16 t2 b12 k6']},
- {id:'snow-2',world:'snow',cols:9,rows:14,gold:220,lives:20,hp:1.3,
+ {id:'snow-2',world:'snow',cols:9,rows:14,gold:265,lives:20,hp:1.15,
   // felülről és jobbról, a 9. sorban összefutnak
   paths:[[[1,-1],[1,3],[4,3],[4,6],[1,6],[1,9],[4,9],[4,13]],
          [[9,5],[7,5],[7,9],[4,9]]],
