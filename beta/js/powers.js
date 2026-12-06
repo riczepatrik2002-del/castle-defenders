@@ -2,8 +2,10 @@
 // ---------- Skill tree ----------
 const SK=id=>SAVE.skills[id]||0;
 const SH=id=>SAVE.shop[id]||0;
-const spentStars=()=>SKILLS.reduce((a,s)=>a+SK(s.id)*s.cost,0);
-const freeStars=()=>(typeof cmdPoints==='function'?cmdPoints():totalStars())-spentStars();
+// a magasabb szint fokozatosan drágább: minden harmadik szint után nő az ár
+const costAt=(s,lv)=>s.cost+Math.floor(lv/3)*Math.max(1,Math.round(s.cost/2));
+const spentStars=()=>SKILLS.reduce((a,s)=>{let c=0;for(let i=0;i<SK(s.id);i++)c+=costAt(s,i);return a+c},0);
+const freeStars=()=>Math.max(0,(typeof cmdPoints==='function'?cmdPoints():totalStars())-spentStars());
 const diff=()=>DIFF[SAVE.settings.diff]?SAVE.settings.diff:'normal';
 // Szorzók, amiket a játék a skillek és a varázslatok alapján használ
 const FL=(k,i)=>SH(`f_${k}_${i}`);
@@ -95,7 +97,7 @@ function renderSkills(){
  const mm=$('#skmini');if(mm){mm.innerHTML=`<i></i>`+ids.map(id=>`<u class="${SK(id)>0?'on':''}" style="left:${TPOS[id].x/W*100}%;top:${TPOS[id].y/H*100}%"></u>`).join('');syncMini()}}
 function syncMini(){const sc=$('#skills .mapscroll'),t=$('#sktree'),i=$('#skmini i');if(!sc||!t||!i)return;const H=t.offsetHeight;i.style.top=Math.max(0,(sc.scrollTop-t.offsetTop)/H*100)+'%';i.style.height=Math.min(100,sc.clientHeight/H*100)+'%'}
 function nodeVal(id,lv){const m=nodeDesc(id).match(/([+\-−]?)(\d+(?:[.,]\d+)?)\s*(%|mp|s\b)?/);if(!m)return null;const n=parseFloat(m[2].replace(',','.'))*lv;return (lv?(m[1]||'+'):'')+(Math.round(n*10)/10)+(m[3]||'')}
-function openNode(id,flash){treePick=id;const s=SKD(id),st=nodeState(id),lv=SK(id),pop=$('#skpop'),can=(st==='avail'||st==='own')&&freeStars()>=s.cost;
+function openNode(id,flash){treePick=id;const s=SKD(id),st=nodeState(id),lv=SK(id),pop=$('#skpop'),can=(st==='avail'||st==='own')&&freeStars()>=costAt(s,SK(id));
  const tag=s.ult?L.ultTag:s.uq?L.uqTag:L.upTag,req=treeReq(id).map(r=>Array.isArray(r)?r:[r]).flat();
  let val='';if(s.uq||s.ult)val=`<p class="pv"><span>${L.nowL}: <b>${lv?L.activeL:L.noneL}</b></span>→<span>${L.afterL}: <b class="g">${L.activeL}</b></span></p>`;
  else{const a=nodeVal(id,lv),b=nodeVal(id,Math.min(s.max,lv+1));if(a!==null)val=`<p class="pv"><span>${L.nowL}: <b>${a}</b></span>→<span>${lv>=s.max?'':L.afterL+': '}<b class="g">${lv>=s.max?L.maxed:b}</b></span></p>`}
@@ -104,11 +106,11 @@ function openNode(id,flash){treePick=id;const s=SKD(id),st=nodeState(id),lv=SK(i
  pop.innerHTML=`<div class="pcard${flash?' flash':''}${s.uq?' uq':''}"><button class="px" aria-label="${L.back}">✕</button><i class="pic">${id==='ux'?'<img src="assets/emblem.svg" alt="">':id==='r0'?'<img src="assets/towers/archer_1.png" alt="">':MICON[SKICON[id]]||''}</i>
   <h4>${nodeName(id)}</h4><em class="ptag">${tag}</em>${flash?`<strong class="pfl">${L.unlockedL}</strong>`:''}<p class="pd">${nodeDesc(id)}</p>${flash&&(s.uq||s.ult)?'':val}${flash?'':rq+ex}
   <i class="pips">${Array.from({length:s.max},(_,i)=>`<u class="${i<lv?'on':''}"></u>`).join('')}</i>
-  ${flash||st==='max'?`<button class="pok primary">${L.okL}</button>`:`<div class="pbuy"><span class="pcost">${s.cost} ✦</span><button class="plearn ${can?'primary':''}" ${can?'':'disabled'}>${st==='lock'?'🔒 '+L.lockedL:st==='excl'?'🔒':freeStars()<s.cost?L.noStars:L.learnL}</button></div><button class="pno">${L.cancelL}</button>`}</div>`;
+  ${flash||st==='max'?`<button class="pok primary">${L.okL}</button>`:`<div class="pbuy"><span class="pcost">${costAt(s,SK(s.id))} ✦</span><button class="plearn ${can?'primary':''}" ${can?'':'disabled'}>${st==='lock'?'🔒 '+L.lockedL:st==='excl'?'🔒':freeStars()<costAt(s,SK(s.id))?L.noStars:L.learnL}</button></div><button class="pno">${L.cancelL}</button>`}</div>`;
  pop.hidden=false}
 $('#skgrid').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(b)openNode(b.dataset.sk)});
 $('#skpop').addEventListener('click',e=>{if(e.target.id==='skpop'||e.target.closest('.px,.pno,.pok')){$('#skpop').hidden=true;return}
- if(e.target.closest('.plearn')){const id=treePick,s=SKD(id),st=nodeState(id);if((st==='avail'||st==='own')&&freeStars()>=s.cost){SAVE.skills[id]=SK(id)+1;persist();sfx('build');renderSkills();openNode(id,true)}}});
+ if(e.target.closest('.plearn')){const id=treePick,s=SKD(id),st=nodeState(id);if((st==='avail'||st==='own')&&freeStars()>=costAt(s,SK(id))){SAVE.skills[id]=SK(id)+1;persist();sfx('build');renderSkills();openNode(id,true)}}});
 let skFrom='map';
 function openSkills(from){skFrom=from;$('#skpop').hidden=true;show('skills');renderSkills();const sc=$('#skills .mapscroll');requestAnimationFrame(()=>{sc.scrollTop=sc.scrollHeight;syncMini()})}
 $('#skills .mapscroll').addEventListener('scroll',syncMini,{passive:true});
