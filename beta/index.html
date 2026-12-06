@@ -803,6 +803,12 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 .mo:disabled{opacity:.5;filter:grayscale(.6)}.mo.got{opacity:.6}.mo.got em{color:#9dff7a;font-size:12px}
 #mer-x{margin-top:12px;width:100%}
 .flycoin{position:fixed;z-index:50;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c0,#ffd65a 45%,#b8801a);border:1.5px solid #8a5a10;box-shadow:0 0 6px #ffd65a;pointer-events:none;transition:transform .6s cubic-bezier(.5,-.3,.7,1),opacity .6s}
+.lextabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px;background:linear-gradient(#2a1a0e,#1f140b);border-bottom:2px solid #c98f1c;flex:none}
+.lextabs button{min-height:40px;padding:4px;border-radius:10px;border:2px solid #c98f1c;background:linear-gradient(#4a3220,#2a1a0e);color:#e8d6a8;font:800 15px/1 Cinzel,serif;box-shadow:inset 0 1px 0 #ffe08a44,0 3px 0 #000a}
+.lextabs button.on{background:linear-gradient(#ffe58a,#c98f1c);color:#3a2208;box-shadow:0 0 10px #ffd65a88,0 3px 0 #000a}
+.lexT .ltimg{display:grid;place-items:center;width:120px;height:96px;margin:0 auto 4px}.lexT .ltimg img{height:96px;width:120px;object-fit:contain;filter:drop-shadow(0 4px 4px #0008)}
+.lexT.unk .ltimg img{filter:brightness(0) opacity(.55)}
+#bk-p{white-space:pre-line}
 </style>
 </head>
 <body>
@@ -858,6 +864,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 </section>
 <section id="lex" class="screen mapscr" hidden>
  <div class="mapbar"><button id="lex-back"><svg viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="lex-title"></h2><span id="lex-count" class="chip"></span></div>
+ <div class="lextabs" id="lextabs"></div>
  <div class="mapscroll"><div class="lexgrid" id="lexgrid"></div></div>
 </section>
 <section id="skills" class="screen mapscr" hidden>
@@ -887,39 +894,39 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
   <button id="s-back" class="primary big"></button>
  </div>
 </section>
-<script src="js/levels.js?b=1796549321"></script>
-<script src="js/map.js?b=1796549321"></script>
-<script src="js/data.js?b=1796549321"></script>
-<script src="js/save.js?b=1796549321"></script>
+<script src="js/levels.js?b=1796549971"></script>
+<script src="js/map.js?b=1796549971"></script>
+<script src="js/data.js?b=1796549971"></script>
+<script src="js/save.js?b=1796549971"></script>
 <script>var cloudState="off",cloudForce=false;function cloudQueue(){}</script>
-<script src="js/i18n.js?b=1796549321"></script>
-<script src="js/lang/fr.js?b=1796549321"></script>
-<script src="js/lang/it.js?b=1796549321"></script>
-<script src="js/lang/pt.js?b=1796549321"></script>
-<script src="js/lang/nl.js?b=1796549321"></script>
-<script src="js/lang/pl.js?b=1796549321"></script>
-<script src="js/lang/tr.js?b=1796549321"></script>
-<script src="js/lang/ru.js?b=1796549321"></script>
-<script src="js/lang/ja.js?b=1796549321"></script>
-<script src="js/lang/ko.js?b=1796549321"></script>
-<script src="js/lang/zh.js?b=1796549321"></script>
-<script src="js/lang/forge.js?b=1796549321"></script>
-<script src="js/lang/levels2.js?b=1796549321"></script>
-<script src="js/lang/levels3.js?b=1796549321"></script>
-<script src="js/lang/enemies2.js?b=1796549321"></script>
-<script src="js/lang/index.js?b=1796549321"></script><script src="js/lang/hero.js?b=1796549321"></script><script src="js/lang/crown.js?b=1796549321"></script><script src="js/lang/branch.js?b=1796549321"></script><script src="js/lang/golem.js?b=1796549321"></script>
-<script src="js/lang/frost.js?b=1796549321"></script>
-<script src="js/lang/story.js?b=1796549321"></script>
-<script src="js/lang/unique.js?b=1796549321"></script>
-<script src="js/render.js?b=1796549321"></script>
-<script src="js/fx.js?b=1796549321"></script>
-<script src="js/audio.js?b=1796549321"></script>
-<script src="js/powers.js?b=1796549321"></script>
-<script src="js/worldmap.js?b=1796549321"></script>
-<script src="js/village.js?b=1796549321"></script>
-<script src="js/keys.js?b=1796549321"></script>
-<script src="js/tutorial.js?b=1796549321"></script>
-<script src="js/game.js?b=1796549321"></script><script src="js/juice.js?b=1796549321"></script><script src="js/app.js?b=1796549321"></script>
+<script src="js/i18n.js?b=1796549971"></script>
+<script src="js/lang/fr.js?b=1796549971"></script>
+<script src="js/lang/it.js?b=1796549971"></script>
+<script src="js/lang/pt.js?b=1796549971"></script>
+<script src="js/lang/nl.js?b=1796549971"></script>
+<script src="js/lang/pl.js?b=1796549971"></script>
+<script src="js/lang/tr.js?b=1796549971"></script>
+<script src="js/lang/ru.js?b=1796549971"></script>
+<script src="js/lang/ja.js?b=1796549971"></script>
+<script src="js/lang/ko.js?b=1796549971"></script>
+<script src="js/lang/zh.js?b=1796549971"></script>
+<script src="js/lang/forge.js?b=1796549971"></script>
+<script src="js/lang/levels2.js?b=1796549971"></script>
+<script src="js/lang/levels3.js?b=1796549971"></script>
+<script src="js/lang/enemies2.js?b=1796549971"></script>
+<script src="js/lang/index.js?b=1796549971"></script><script src="js/lang/hero.js?b=1796549971"></script><script src="js/lang/crown.js?b=1796549971"></script><script src="js/lang/branch.js?b=1796549971"></script><script src="js/lang/golem.js?b=1796549971"></script>
+<script src="js/lang/frost.js?b=1796549971"></script>
+<script src="js/lang/story.js?b=1796549971"></script>
+<script src="js/lang/unique.js?b=1796549971"></script>
+<script src="js/render.js?b=1796549971"></script>
+<script src="js/fx.js?b=1796549971"></script>
+<script src="js/audio.js?b=1796549971"></script>
+<script src="js/powers.js?b=1796549971"></script>
+<script src="js/worldmap.js?b=1796549971"></script>
+<script src="js/village.js?b=1796549971"></script>
+<script src="js/keys.js?b=1796549971"></script>
+<script src="js/tutorial.js?b=1796549971"></script>
+<script src="js/game.js?b=1796549971"></script><script src="js/juice.js?b=1796549971"></script><script src="js/towerbook.js?b=1796549971"></script><script src="js/app.js?b=1796549971"></script>
 <script>
 // Telepíthető app (saját weboldalon, pl. GitHub Pages): offline működés; a Claude-os előnézetben kimarad
 
