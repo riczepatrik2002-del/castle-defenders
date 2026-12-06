@@ -23,13 +23,16 @@ window.RUNE_LEG=LEG;
 const LEG_ART=['archer','ballista','mage','cannon','lightning','barracks'];const LIMG={};for(const k of LEG_ART){const i=new Image();i.onload=()=>measure(i);i.src=`assets/towers/${k}_L.png`;LIMG[k]=i}
 const cnt=(t,el)=>(t.ru||[]).filter(x=>x===el).length;
 // rúna a zsákba (a kereskedő hívja)
-window.runeGain=function(el){S.runes=S.runes||{};S.runes[el]=(S.runes[el]||0)+1;setTimeout(()=>mtoast(ICON[el]+' '+R().got(R().n[el])),300);S.runePulse=6};
+const RRULE={"hu": ["Rúnák – a szabály", "Egy rúna bármelyik tornyot erősíti:\n🔥 Tűz = égetés · ❄️ Fagy = lassítás · ⚡ Vihar = szikra\n\nLEGENDÁS torony: ugyanarra a toronyra 2 db a hozzá illő rúnából:\n🔥🔥 Íjász → Sárkányíj\n🔥🔥 Ballista → Tűzszigony\n❄️❄️ Ágyú → Jégmozsár\n❄️❄️ Mágus → Hóvihar-torony\n⚡⚡ Villám → Égi Kalapács\n⚡⚡ Laktanya → Villámlovagok\n\nA rúnák csak az adott csatára szólnak.", "Ez a rúna erősít, de legendás csak ebből lesz:", "Rúna"], "en": ["Runes – the rule", "Any rune strengthens any tower:\n🔥 Fire = burn · ❄️ Frost = slow · ⚡ Storm = spark\n\nLEGENDARY tower: put 2 of its matching rune on the same tower:\n🔥🔥 Archer → Dragonbow\n🔥🔥 Ballista → Fire Harpoon\n❄️❄️ Cannon → Frost Mortar\n❄️❄️ Mage → Blizzard Spire\n⚡⚡ Lightning → Sky Hammer\n⚡⚡ Barracks → Thunder Knights\n\nRunes last for the current battle only.", "This rune helps, but it only turns legendary with:", "Rune"], "de": ["Runen – die Regel", "Jede Rune verstärkt jeden Turm:\n🔥 Feuer = Brand · ❄️ Frost = Verlangsamung · ⚡ Sturm = Funke\n\nLEGENDÄRER Turm: 2 passende Runen in denselben Turm:\n🔥🔥 Bogenschütze → Drachenbogen\n🔥🔥 Ballista → Feuerharpune\n❄️❄️ Kanone → Frostmörser\n❄️❄️ Magier → Schneesturmspitze\n⚡⚡ Blitz → Himmelshammer\n⚡⚡ Kaserne → Donnerritter\n\nRunen gelten nur für die aktuelle Schlacht.", "Diese Rune hilft, legendär wird er aber nur mit:", "Rune"]};const RR=()=>RRULE[lang]||RRULE.en;
+window.runeRules=()=>showCard({icon:runeImg('fire').replace('rimg','rimg big'),col:'#7a3fb0',kicker:RR()[3],title:RR()[0],text:RR()[1]});
+window.runeGain=function(el){let first=false;if(!SAVE.seen.runeRule){first=true;SAVE.seen.runeRule=1;persist();setTimeout(runeRules,500)}S.runes=S.runes||{};S.runes[el]=(S.runes[el]||0)+1;if(!first)setTimeout(()=>mtoast(ICON[el]+' '+R().got(R().n[el])),300);S.runePulse=6};
 function socket(t,el){t.ru=t.ru||[];if(t.ru.length>=2)return mtoast(R().full);if(!S.runes||!S.runes[el])return;
  S.runes[el]--;t.ru.push(el);sfx('up');puff(t.x+.5,t.y+.2,COL[el],14,1.6,.07,.6,-1);S.fx.push({ring:1,col:COL[el],x:t.x+.5,y:t.y+.3,r:.8,t:0,life:.4});
  const was=t.leg;t.leg=cnt(t,LEG[t.k])>=2;
  if(t.leg&&!was){const x=t.x+.5,y=t.y+.1,c=COL[LEG[t.k]];for(let i=0;i<36;i++)puff(x,y,i%2?c:'#fff3c4',1,3,.08,.9,-.6);
   S.fx.push({ring:1,col:c,x,y,r:2,t:0,life:.6});S.fx.push({ring:1,col:'#fff3c4',x,y,r:3.2,t:0,life:.9});
   S.fx.push({x,y:y-1,txt:`${R().legT} ${R().leg[t.k]}`,col:'#ffe58a',t:0,life:2.4,big:1});S.flash=.3;S.slowmo=.6;shake(.3,.25);sfx('rank');buzz(40)}
+ else if(!t.leg&&el!==LEG[t.k])setTimeout(()=>mtoast(ICON[el]+' '+RR()[2]+' '+ICON[LEG[t.k]]+ICON[LEG[t.k]]),250);
  else if(!t.leg&&el===LEG[t.k]&&cnt(t,el)===1)setTimeout(()=>mtoast(ICON[el]+' '+R().hint2(R().leg[t.k])),250);
  S.sel=null;renderPanel()}
 // legendás erő: több sebzés, gyorsabb tüzelés, nagyobb lőtáv
@@ -60,8 +63,8 @@ const _ds=drawSoldier;drawSoldier=function(s,arm,kind){if(s.tk&&hsReady('s_tknig
 // toronymenü: rúnák ráhelyezése a zsákból
 const _rp=renderPanel;renderPanel=function(){_rp.apply(this,arguments);const s=S&&S.sel;if(!s||!s.t||S.over)return;const t=s.t,c=$('#ctx');if(c.hidden)return;
  const inv=EL.filter(el=>S.runes&&S.runes[el]>0),has=t.ru&&t.ru.length;if(!inv.length&&!has)return;
- let h='<div class="runerow">';if(!t.leg&&LEG[t.k])h+=`<span class="rleg">★ ${runeImg(LEG[t.k])}${runeImg(LEG[t.k])} = ${R().leg[t.k]}</span>`;if(has)h+=`<span class="ron">${R().on} ${t.ru.map(e=>runeImg(e)).join('')}${t.leg?' ★':''}</span>`;
- if(inv.length&&(!t.ru||t.ru.length<2))h+=`<span class="rput">${R().put}</span>`+inv.map(el=>`<button class="rbtn" data-rune="${el}" style="--rc:${COL[el]}">${runeImg(el)}<small>${S.runes[el]}</small></button>`).join('');
+ let h='<div class="runerow">';if(!t.leg&&LEG[t.k])h+=`<span class="rleg" onclick="runeRules()">★ ${runeImg(LEG[t.k])}${runeImg(LEG[t.k])} = ${R().leg[t.k]}</span>`;if(has)h+=`<span class="ron">${R().on} ${t.ru.map(e=>runeImg(e)).join('')}${t.leg?' ★':''}</span>`;
+ if(inv.length&&(!t.ru||t.ru.length<2))h+=`<span class="rput">${R().put}</span>`+inv.map(el=>`<button class="rbtn${el===LEG[t.k]?' rmatch':''}" data-rune="${el}" style="--rc:${COL[el]}">${runeImg(el)}<small>${S.runes[el]}</small></button>`).join('');
  h+='</div>';c.insertAdjacentHTML('beforeend',h);placePop()};
 $('#ctx').addEventListener('click',e=>{const b=e.target.closest('.rbtn');if(!b)return;e.stopPropagation();const s=S.sel;if(s&&s.t)socket(s.t,b.dataset.rune)},true);
 })();
