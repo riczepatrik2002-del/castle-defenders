@@ -85,7 +85,7 @@ function wagonSpot(){let best=null,bs=1e9;const cx=COLS/2,cy=ROWS/2;
  return best||{x:1.2,y:1.2}}
 window.merWaveDone=function(){if(!S||S.over)return;
  if(S.mer&&S.wave>S.mer.w){S.mer=null;S.fx.push({x:COLS/2,y:ROWS/2+1,txt:V().left,col:'#ffe7a0',t:0,life:1.6})}
- if(CUR_MAX()<MARKET_AT||S.wave%3||S.wave>=MAXW)return;
+ if(CUR_MAX()<MARKET_AT||CUR<MARKET_AT||S.wave%3||S.wave>=MAXW)return;
  const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
  const okk=k=>!OFF[k].ok||OFF[k].ok(),runes=shuf(Object.keys(OFF).filter(k=>OFF[k].rune&&okk(k))),rest=shuf(Object.keys(OFF).filter(k=>!OFF[k].rune&&okk(k)));
  const n=stage('market')>=2?4:3,nr=Math.min(runes.length,n>=4?2:1);

@@ -39,7 +39,7 @@ const waitCam=()=>{let n=0;const iv=setInterval(()=>{n++;if(screen!=='game'||n>6
 const _sg=startGame;startGame=function(i){_sg.apply(this,arguments);if(i<=5)waitCam()};
 
 /* ---- ingyen meteor az 1. pályán ---- */
-window.freeMeteor=()=>CUR===0&&S&&S.freeMet;
+window.freeMeteor=()=>CUR===0&&S&&S.freeMet===1;
 const _sw=startWave;startWave=function(){_sw.apply(this,arguments);if(!S||S.over||CUR!==0)return;
  if(S.wave===3&&!S.freeMet){S.freeMet=1;S.ch.meteor=1;S.cd.meteor=0;renderSpells();showCard({icon:SPICON.meteor,col:SPELLS.meteor.col,kicker:X().metK,title:X().metT,text:X().metX})}
  if(S.wave===3&&!S.cameoDone){S.cameoDone=1;S.cameoT=9}};
@@ -48,6 +48,7 @@ function cameo(){if(!S||S.over||CUR!==0||S.hero)return;spawnHero();S.cameo=16;co
  const r=PATHS[0],m=posAt(r,(r.TOTAL||12)*.62);h.tx=m.x;h.ty=m.y;banner(X().cameo);sfx('horn');renderSpells()}
 {const hm=M.hero;M.hero=()=>hm()*(S&&S.cameo>0?3:1)}
 const _up=update;update=function(dt){const r=_up(dt);if(!S)return r;
+ if(CUR===0&&S.freeMet===1&&S.ch.meteor<=0){S.freeMet=2;S.cd.meteor=0;renderSpells()}
  if(S.cameoT>0){S.cameoT-=dt;if(S.cameoT<=0)cameo()}
  if(S.cameo>0){S.cameo-=dt;if(S.cameo<=0&&S.hero){puff(S.hero.x,S.hero.y,'#e9b6ff',18,2,.08,.6,-.4);S.hero=null;renderSpells()}}
  // meteor-tipp: ha az ingyen meteor még nincs eldobva és sok szörny van egy rakáson
