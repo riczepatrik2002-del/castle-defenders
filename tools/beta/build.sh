@@ -21,6 +21,11 @@ s=s.replace('<head>','<head>\n<meta http-equiv="Cache-Control" content="no-cache
 open(p,'w',encoding='utf-8').write(s)
 v=open('js/village.js',encoding='utf-8').read().replace('assets/village/bg.jpg','assets/village/bg.jpg?b='+st).replace('.webp"','.webp?b='+st+'"').replace(".webp`",".webp?b="+st+"`")
 open('js/village.js','w',encoding='utf-8').write(v)
+import glob as _g
+for jf in _g.glob('js/**/*.js',recursive=True):
+  t=open(jf,encoding='utf-8').read();t2=re.sub(r"(assets/[A-Za-z0-9_/${}.-]+?\.(?:png|jpg|webp))(?=[`'\"])",lambda m:m.group(1)+'?b='+st,t)
+  t2=t2.replace('?b='+st+'?b='+st,'?b='+st)
+  if t2!=t:open(jf,'w',encoding='utf-8').write(t2)
 p='js/save.js';s=open(p,encoding='utf-8').read()
 a="const SAVE_KEY='vv-save';"
 assert a in s
