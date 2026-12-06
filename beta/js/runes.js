@@ -14,13 +14,13 @@ v11merge(RT,'RT');const R=()=>RT[lang]||RT.en;
 window.RUNE_R=R;
 const EL=['fire','frost','storm'],ICON={fire:'🔥',frost:'❄️',storm:'⚡'},COL={fire:'#ff7a2a',frost:'#7fd8ff',storm:'#b48aff'};
 window.RUNE_ICON=ICON;
-const RIMG={};for(const el of EL){const i=new Image();i.src=`assets/ui/rune_${el}.png`;RIMG[el]=i}
-window.runeImg=el=>`<img class="rimg" src="assets/ui/rune_${el}.png" alt="">`;
-HSHEETS.s_tknight={src:'assets/units/ss_tknight.png',fw:254,fh:176,fig:148};
+const RIMG={};for(const el of EL){const i=new Image();i.src=`assets/ui/rune_${el}.png?b=1796580938`;RIMG[el]=i}
+window.runeImg=el=>`<img class="rimg" src="assets/ui/rune_${el}.png?b=1796580938" alt="">`;
+HSHEETS.s_tknight={src:'assets/units/ss_tknight.png?b=1796580938',fw:254,fh:176,fig:148};
 const LEG={archer:'fire',ballista:'fire',cannon:'frost',mage:'frost',lightning:'storm',barracks:'storm'};
 window.RUNE_LEG=LEG;
 // legendás képek: amelyik elkészült, ide kerül a neve (assets/towers/<k>_L.png)
-const LEG_ART=['archer','ballista','mage','cannon','lightning','barracks'];const LIMG={};for(const k of LEG_ART){const i=new Image();i.onload=()=>measure(i);i.src=`assets/towers/${k}_L.png`;LIMG[k]=i}
+const LEG_ART=['archer','ballista','mage','cannon','lightning','barracks'];const LIMG={};for(const k of LEG_ART){const i=new Image();i.onload=()=>measure(i);i.src=`assets/towers/${k}_L.png?b=1796580938`;LIMG[k]=i}
 const cnt=(t,el)=>(t.ru||[]).filter(x=>x===el).length;
 // rúna a zsákba (a kereskedő hívja)
 const RRULE={"hu": ["Rúnák – a szabály", "Egy rúna bármelyik tornyot erősíti:\n🔥 Tűz = égetés · ❄️ Fagy = lassítás · ⚡ Vihar = szikra\n\nLEGENDÁS torony: ugyanarra a toronyra 2 db a hozzá illő rúnából:\n🔥🔥 Íjász → Sárkányíj\n🔥🔥 Ballista → Tűzszigony\n❄️❄️ Ágyú → Jégmozsár\n❄️❄️ Mágus → Hóvihar-torony\n⚡⚡ Villám → Égi Kalapács\n⚡⚡ Laktanya → Villámlovagok\n\nA rúnák csak az adott csatára szólnak.", "Ez a rúna erősít, de legendás csak ebből lesz:", "Rúna"], "en": ["Runes – the rule", "Any rune strengthens any tower:\n🔥 Fire = burn · ❄️ Frost = slow · ⚡ Storm = spark\n\nLEGENDARY tower: put 2 of its matching rune on the same tower:\n🔥🔥 Archer → Dragonbow\n🔥🔥 Ballista → Fire Harpoon\n❄️❄️ Cannon → Frost Mortar\n❄️❄️ Mage → Blizzard Spire\n⚡⚡ Lightning → Sky Hammer\n⚡⚡ Barracks → Thunder Knights\n\nRunes last for the current battle only.", "This rune helps, but it only turns legendary with:", "Rune"], "de": ["Runen – die Regel", "Jede Rune verstärkt jeden Turm:\n🔥 Feuer = Brand · ❄️ Frost = Verlangsamung · ⚡ Sturm = Funke\n\nLEGENDÄRER Turm: 2 passende Runen in denselben Turm:\n🔥🔥 Bogenschütze → Drachenbogen\n🔥🔥 Ballista → Feuerharpune\n❄️❄️ Kanone → Frostmörser\n❄️❄️ Magier → Schneesturmspitze\n⚡⚡ Blitz → Himmelshammer\n⚡⚡ Kaserne → Donnerritter\n\nRunen gelten nur für die aktuelle Schlacht.", "Diese Rune hilft, legendär wird er aber nur mit:", "Rune"]};const RR=()=>RRULE[lang]||RRULE.en;
