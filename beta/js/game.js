@@ -30,7 +30,7 @@ function reset(){$('#mer').hidden=true;S={gold:M.gold(),lives:M.lives(),maxLives
 // Képernyők: főmenü, beállítások, játék
 let screen='menu',menuPaused=false,CUR=0;
 const inGame=()=>S&&!S.over&&(S.wave>0||S.towers.length>0);
-function show(id){screen=id||'game';if(id)$('#ov').hidden=true;setTimeout(musicUpdate,0);for(const s of ['menu','settings','map','lex','skills','shop','hero','vil','wld'])$('#'+s).hidden=id!==s}
+function show(id){screen=id||'game';if(id)$('#ov').hidden=true;setTimeout(musicUpdate,0);for(const s of ['menu','settings','map','lex','skills','shop','hero','vil','wld','mkt'])$('#'+s).hidden=id!==s}
 function openMenu(){if(screen==='game'&&S){menuPaused=S.paused;S.paused=true;setPauseBtn()}renderMenu();show('menu');$('#m-play').focus()}
 function startGame(i){CUR=i;if(typeof ZM!=='undefined'){ZM.z=1;ZM.x=ZM.y=0;BGQ=1}loadLevel(i);mus.name=null;fit();reset();txt('#ttl',L.lvn(i+1,L.lv[LV.id]));show(null);storyStart(i);introTowers();introPowers();tutStart()}
 // Történet: pályánként egyszer, Elara szavaival (régió első pályáján a régió bevezetője is; az 1. pálya előtt a fejezet bevezetője)
@@ -193,7 +193,7 @@ function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>
 const cardQueue=[];let bookClose=null;
 function showCard(c){if(!$('#bk').hidden){cardQueue.push(c);return}
  const was=S?S.paused:false;if(S){S.paused=true;setPauseBtn()}
- txt('#bk-k',c.kicker);txt('#bk-t',c.title);txt('#bk-p',c.text);txt('#bk-ok',L.ok);
+ txt('#bk-k',c.kicker);txt('#bk-t',c.title);{const h=$('#bk-t');h.style.fontSize='';requestAnimationFrame(()=>{let f=parseFloat(getComputedStyle(h).fontSize),n=0;while(h.scrollWidth>h.clientWidth+2&&f>12&&n++<30){f-=1;h.style.fontSize=f+'px'}})}txt('#bk-p',c.text);txt('#bk-ok',L.ok);
  fillMore(c.enemy&&!c.unknown?c.enemy:null);
  const cv2=$('#bk-cv'),ic=$('#bk-ic');cv2.hidden=!c.enemy;ic.hidden=!!c.enemy;
  if(c.enemy){const k=c.enemy,dpr=Math.min(3,window.devicePixelRatio||1),U=64;cv2.width=120*dpr;cv2.height=110*dpr;const gg=cv2.getContext('2d');gg.setTransform(dpr,0,0,dpr,0,0);gg.clearRect(0,0,120,110);
