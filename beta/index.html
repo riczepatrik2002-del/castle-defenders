@@ -810,6 +810,11 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 .lexT.unk .ltimg img{filter:brightness(0) opacity(.55)}
 #bk-p{white-space:pre-line}
 #ctx .pick.nwt{position:relative;box-shadow:0 0 0 2px #ffd65a,0 0 12px #ffd65a99!important}#ctx .pick.nwt::after{content:attr(data-nw);position:absolute;top:-8px;right:-6px;padding:1px 6px;border-radius:8px;background:#e0402c;color:#fff;font:900 10px/14px system-ui;border:1.5px solid #fff3c4;box-shadow:0 2px 4px #0008;animation:vbp 1.4s ease-in-out infinite}
+.runerow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;padding-top:6px;border-top:1px solid #c98f1c66;font-size:12.5px;color:#ffe7a0}
+.runerow .ron{font-weight:800;margin-right:auto}.runerow .rput{opacity:.85}
+.rbtn{min-height:0;width:44px;height:38px;padding:0;border-radius:10px;border:2px solid var(--rc);background:radial-gradient(circle at 50% 35%,#ffffff22,#2a1a0e);color:#fff;font-size:18px;position:relative;box-shadow:0 0 8px var(--rc)}
+.rbtn small{position:absolute;right:2px;bottom:0;font:800 10px system-ui;color:#fff}
+#mtoast{white-space:normal!important;max-width:min(92vw,420px);text-align:center;line-height:1.3}
 </style>
 </head>
 <body>
@@ -856,7 +861,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
  <nav class="mapnav"><button id="map-vil" class="badge"><svg viewBox="0 0 20 20"><path d="M2.5 9.5L10 3l7.5 6.5M4.5 8v8.5h11V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 16.5v-4.5h4v4.5" fill="currentColor"/></svg><span id="mb-vil"></span></button><button id="map-sk" class="badge"><svg viewBox="0 0 20 20"><path d="M10 2l2.3 4.9 5.2.6-3.9 3.6 1.1 5.2L10 13.6l-4.7 2.7 1.1-5.2L2.5 7.5l5.2-.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 7v5M7.5 9.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="mb-sk"></span></button><button id="map-sh"><svg viewBox="0 0 20 20"><path d="M2 6h11c0 2 2 3 5 3v1c-3 0-4 1-4 3H8c0-2-1-3-3-3V8C3 8 2 7 2 6z" fill="currentColor"/><path d="M7 13h6l1 4H6z" fill="currentColor"/></svg><span id="mb-sh"></span></button><button id="map-hr" class="badge"><svg viewBox="0 0 20 20"><path d="M4 9c0-4 2.7-6.5 6-6.5S16 5 16 9v3.5l-2 1V17h-3v-4H9v4H6v-3.5l-2-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 9.5h6M10 6v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="mb-hr"></span></button><button id="map-lex"><svg viewBox="0 0 20 20"><path d="M3 4.5c2.5-1 5-1 7 .5 2-1.5 4.5-1.5 7-.5V16c-2.5-1-5-1-7 .5-2-1.5-4.5-1.5-7-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 5v11.5" stroke="currentColor" stroke-width="1.6"/></svg><span id="mb-lex"></span></button></nav>
 </section>
 <div id="io" hidden><div class="card"><h2 id="io-t"></h2><p id="io-p"></p><textarea id="io-x" rows="5" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea><p id="io-m" class="iom"></p><div class="two"><button id="io-no" class="ghost"></button><button id="io-go" class="primary"></button></div></div></div>
-<div id="mer" hidden><div class="mcard"><img class="mport" src="assets/village/merchant.jpg" alt=""><h2 id="mer-t"></h2><p id="mer-s"></p><div id="mer-l"></div><button id="mer-x" class="ghost" data-close></button></div></div>
+<div id="mer" hidden><div class="mcard"><img class="mport" src="assets/village/merchant.jpg" alt=""><h2 id="mer-t"></h2><p id="mer-s"></p><div id="mer-l"></div><button id="mer-x" class="ghost" data-close="mer"></button></div></div>
 <div id="bk" hidden><div class="card"><p id="bk-k" class="kicker"></p><canvas id="bk-cv" width="120" height="110" style="width:120px;height:110px"></canvas><div id="bk-ic" class="bkic" hidden></div><h2 id="bk-t"></h2><p id="bk-p" class="bkp"></p><div id="bk-more"><dl class="sw"><dt id="bk-sl"></dt><dd id="bk-s"></dd><dt id="bk-wl"></dt><dd id="bk-w"></dd></dl><p id="bk-rl" class="recl"></p><div id="bk-rec" class="rec"></div></div><button id="bk-ok" class="primary wide"></button></div></div>
 <div id="lvc" hidden><div class="card"><h2 id="lvc-t"></h2><div id="lvc-s" class="stars big3"></div><p id="lvc-i"></p><p id="lvc-r" class="rule"></p><div id="lvc-d" class="lvcd"><p id="lvc-dl" class="recl"></p><div id="lvc-dseg" class="seg dseg"></div><p id="lvc-hl" class="rwline hardl" hidden></p><p id="lvc-rw" class="rwline"></p></div><div class="two"><button id="lvc-no" class="ghost"></button><button id="lvc-go" class="primary"></button></div></div></div>
 <section id="vil" class="screen mapscr" hidden>
@@ -895,39 +900,39 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
   <button id="s-back" class="primary big"></button>
  </div>
 </section>
-<script src="js/levels.js?b=1796551705"></script>
-<script src="js/map.js?b=1796551705"></script>
-<script src="js/data.js?b=1796551705"></script>
-<script src="js/save.js?b=1796551705"></script>
+<script src="js/levels.js?b=1796552643"></script>
+<script src="js/map.js?b=1796552643"></script>
+<script src="js/data.js?b=1796552643"></script>
+<script src="js/save.js?b=1796552643"></script>
 <script>var cloudState="off",cloudForce=false;function cloudQueue(){}</script>
-<script src="js/i18n.js?b=1796551705"></script>
-<script src="js/lang/fr.js?b=1796551705"></script>
-<script src="js/lang/it.js?b=1796551705"></script>
-<script src="js/lang/pt.js?b=1796551705"></script>
-<script src="js/lang/nl.js?b=1796551705"></script>
-<script src="js/lang/pl.js?b=1796551705"></script>
-<script src="js/lang/tr.js?b=1796551705"></script>
-<script src="js/lang/ru.js?b=1796551705"></script>
-<script src="js/lang/ja.js?b=1796551705"></script>
-<script src="js/lang/ko.js?b=1796551705"></script>
-<script src="js/lang/zh.js?b=1796551705"></script>
-<script src="js/lang/forge.js?b=1796551705"></script>
-<script src="js/lang/levels2.js?b=1796551705"></script>
-<script src="js/lang/levels3.js?b=1796551705"></script>
-<script src="js/lang/enemies2.js?b=1796551705"></script>
-<script src="js/lang/index.js?b=1796551705"></script><script src="js/lang/hero.js?b=1796551705"></script><script src="js/lang/crown.js?b=1796551705"></script><script src="js/lang/branch.js?b=1796551705"></script><script src="js/lang/golem.js?b=1796551705"></script>
-<script src="js/lang/frost.js?b=1796551705"></script>
-<script src="js/lang/story.js?b=1796551705"></script>
-<script src="js/lang/unique.js?b=1796551705"></script>
-<script src="js/render.js?b=1796551705"></script>
-<script src="js/fx.js?b=1796551705"></script>
-<script src="js/audio.js?b=1796551705"></script>
-<script src="js/powers.js?b=1796551705"></script>
-<script src="js/worldmap.js?b=1796551705"></script>
-<script src="js/village.js?b=1796551705"></script>
-<script src="js/keys.js?b=1796551705"></script>
-<script src="js/tutorial.js?b=1796551705"></script>
-<script src="js/game.js?b=1796551705"></script><script src="js/juice.js?b=1796551705"></script><script src="js/towerbook.js?b=1796551705"></script><script src="js/app.js?b=1796551705"></script>
+<script src="js/i18n.js?b=1796552643"></script>
+<script src="js/lang/fr.js?b=1796552643"></script>
+<script src="js/lang/it.js?b=1796552643"></script>
+<script src="js/lang/pt.js?b=1796552643"></script>
+<script src="js/lang/nl.js?b=1796552643"></script>
+<script src="js/lang/pl.js?b=1796552643"></script>
+<script src="js/lang/tr.js?b=1796552643"></script>
+<script src="js/lang/ru.js?b=1796552643"></script>
+<script src="js/lang/ja.js?b=1796552643"></script>
+<script src="js/lang/ko.js?b=1796552643"></script>
+<script src="js/lang/zh.js?b=1796552643"></script>
+<script src="js/lang/forge.js?b=1796552643"></script>
+<script src="js/lang/levels2.js?b=1796552643"></script>
+<script src="js/lang/levels3.js?b=1796552643"></script>
+<script src="js/lang/enemies2.js?b=1796552643"></script>
+<script src="js/lang/index.js?b=1796552643"></script><script src="js/lang/hero.js?b=1796552643"></script><script src="js/lang/crown.js?b=1796552643"></script><script src="js/lang/branch.js?b=1796552643"></script><script src="js/lang/golem.js?b=1796552643"></script>
+<script src="js/lang/frost.js?b=1796552643"></script>
+<script src="js/lang/story.js?b=1796552643"></script>
+<script src="js/lang/unique.js?b=1796552643"></script>
+<script src="js/render.js?b=1796552643"></script>
+<script src="js/fx.js?b=1796552643"></script>
+<script src="js/audio.js?b=1796552643"></script>
+<script src="js/powers.js?b=1796552643"></script>
+<script src="js/worldmap.js?b=1796552643"></script>
+<script src="js/village.js?b=1796552643"></script>
+<script src="js/keys.js?b=1796552643"></script>
+<script src="js/tutorial.js?b=1796552643"></script>
+<script src="js/game.js?b=1796552643"></script><script src="js/juice.js?b=1796552643"></script><script src="js/towerbook.js?b=1796552643"></script><script src="js/runes.js?b=1796552643"></script><script src="js/app.js?b=1796552643"></script>
 <script>
 // Telepíthető app (saját weboldalon, pl. GitHub Pages): offline működés; a Claude-os előnézetben kimarad
 

@@ -125,11 +125,11 @@ function updateBarracks(t,dt){const L=stat(t);if(!t.rally)return;
    // először a még fel nem tartott ellenségeket választja
    const taken=e.block&&!e.block.dead&&e.block.tg===e&&e.block!==s,score=dd+(taken?5:0);if(score<bd){bd=score;best=e}}s.tg=best}
   const goal=s.tg||home,dx=goal.x-s.x,dy=goal.y-s.y,dist=Math.hypot(dx,dy);
-  if(s.tg&&dist<.34){if(!s.tg.block||s.tg.block.dead||s.tg.block.tg!==s.tg)s.tg.block=s;s.arm=L.arm;s.cd-=dt;if(s.cd<=0){s.cd=1;s.sw=.28;meleeFx(s,s.tg);hit(s.tg,L.d*M.dmg(t),'phys')}}
+  if(s.tg&&dist<.34){if(!s.tg.block||s.tg.block.dead||s.tg.block.tg!==s.tg)s.tg.block=s;s.arm=L.arm;s.cd-=dt;if(s.cd<=0){s.cd=1;s.sw=.28;meleeFx(s,s.tg);const tg0=s.tg;hit(tg0,L.d*M.dmg(t),'phys');if(t.ru)runeHit(t,tg0,L.d*M.dmg(t))}}
   else if(dist>.02){const st=Math.min(dist,2.3*dt);s.x+=dx/dist*st;s.y+=dy/dist*st}})}
 // Láncvillám: a célponttól a legközelebbi még el nem talált ellenségekre ugrik
 function chain(t,L,first){const hitList=[first],pts=[{x:t.x+.5,y:t.y-.25},{x:first.x,y:first.y}];let cur=first,dmg=L.d*M.dmg(t);
- const stn=e=>{if(L.stun)e.stun=Math.max(e.stun,L.stun);else if(Math.random()<M.stun())e.stun=Math.max(e.stun,.5)};const gr=e=>ED[e.k].ground_rod;hit(first,gr(first)?dmg*.25:dmg,'magic');if(gr(first))sparkFx(first.x,first.y-.3,'#7fd8ff');else stn(first);
+ const stn=e=>{if(L.stun)e.stun=Math.max(e.stun,L.stun);else if(Math.random()<M.stun())e.stun=Math.max(e.stun,.5)};const gr=e=>ED[e.k].ground_rod;hit(first,gr(first)?dmg*.25:dmg,'magic');if(t.ru)runeHit(t,first,dmg);if(gr(first))sparkFx(first.x,first.y-.3,'#7fd8ff');else stn(first);
  for(let i=1;i<(gr(first)?1:(L.ch||1)+M.chain());i++){let nx=null,nd=1.7;for(const e of S.enemies){if(e.gone||hitList.includes(e)||e.under>0||e.cv||(ED[e.k].stealth&&!e.seen))continue;const d=Math.hypot(e.x-cur.x,e.y-cur.y);if(d<nd){nd=d;nx=e}}
   if(!nx)break;dmg*=.6;hitList.push(nx);pts.push({x:nx.x,y:nx.y});if(gr(nx)){hit(nx,dmg*.25,'magic');sparkFx(nx.x,nx.y-.3,'#7fd8ff');break}hit(nx,dmg,'magic');stn(nx);cur=nx}
  const zig=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];for(let k=0;k<4;k++){const f=k/4;zig.push({x:a.x+(b.x-a.x)*f+(k?(Math.random()-.5)*.25:0),y:a.y+(b.y-a.y)*f+(k?(Math.random()-.5)*.25:0)})}}
@@ -172,15 +172,15 @@ function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>
   if(t.k==='lightning'){chain(t,L,tg);continue}
   const targets=L.multi?[tg,...list.filter(e=>e!==tg).sort((a,b)=>left(a)-left(b))].slice(0,L.multi):[tg];
   let mm=1;if(t.k==='archer'&&MAST('archer')){t.n5=(t.n5||0)+1;if(t.n5%5===0)mm=3}
-  const oy={archer:-.62,cannon:-.12,mage:-.78,ballista:-.15}[t.k]||0;for(const e of targets){const sy=Y+oy;S.shots.push({k:t.k,x:X,y:sy,sx:X,sy,d0:Math.hypot(e.x-X,e.y-sy)||1,e,tx:e.x,ty:e.y,v:SHOT_SPEED[t.k],home:t.k!=='cannon',L,dm:mm*M.dmg(t)*(t.k==='ballista'&&ED[e.k].boss?M.pierce():1),crit:t.k==='cannon'&&Math.random()<M.crit(),dt:TD[t.k].dt,a:0,br:t.l===3?t.br:-1});
+  const oy={archer:-.62,cannon:-.12,mage:-.78,ballista:-.15}[t.k]||0;for(const e of targets){const sy=Y+oy;S.shots.push({k:t.k,tw:t,x:X,y:sy,sx:X,sy,d0:Math.hypot(e.x-X,e.y-sy)||1,e,tx:e.x,ty:e.y,v:SHOT_SPEED[t.k],home:t.k!=='cannon',L,dm:mm*M.dmg(t)*(t.k==='ballista'&&ED[e.k].boss?M.pierce():1),crit:t.k==='cannon'&&Math.random()<M.crit(),dt:TD[t.k].dt,a:0,br:t.l===3?t.br:-1});
    // u1 Kettős lövés: az íjász 20% eséllyel még egy nyilat lő
    if(t.k==='archer'&&SK('u1')&&Math.random()<.2){const o=S.shots.at(-1);S.shots.push({...o,x:o.x+.12,sx:o.sx+.12,y:o.y-.05})}}}
  for(const o of S.shots){if(o.home&&!o.e.gone){o.tx=o.e.x;o.ty=o.e.y-(ED[o.e.k].fly?.32:0)}const dx=o.tx-o.x,dy=o.ty-o.y,l=Math.hypot(dx,dy),st=o.v*dt;o.a=Math.atan2(dy,dx);
   if(l<=st){o.done=true;
-   if(o.k==='cannon'){const R=o.L.sp*M.splash(),dm=o.L.d*o.dm*(o.crit?2:1);for(const e of S.enemies)if(!ED[e.k].fly&&Math.hypot(e.x-o.tx,e.y-o.ty)<=R){hit(e,dm,'phys');if(MAST('cannon')&&!e.gone){e.sf=Math.max(e.slow>0?e.sf:0,.3);e.slow=Math.max(e.slow||0,2)}if(SK('u2')&&!e.gone){e.burn=Math.max(e.burn||0,2.5);e.bd=Math.max(e.bd||0,o.L.d*.18)}}S.fx.push({ring:1,x:o.tx,y:o.ty,r:R,t:0,life:.35,col:o.crit?'#ff5a2a':undefined});blastFx(o.tx,o.ty,R);if(o.crit){S.fx.push({x:o.tx,y:o.ty-.3,txt:L.critL,col:'#ff8a5a',t:0,life:.8,big:1});shake(.15,.08);sfx('crit')}sfx('boom')}
+   if(o.k==='cannon'){const R=o.L.sp*M.splash(),dm=o.L.d*o.dm*(o.crit?2:1);for(const e of S.enemies)if(!ED[e.k].fly&&Math.hypot(e.x-o.tx,e.y-o.ty)<=R){hit(e,dm,'phys');if(o.tw&&o.tw.ru)runeHit(o.tw,e,dm);if(MAST('cannon')&&!e.gone){e.sf=Math.max(e.slow>0?e.sf:0,.3);e.slow=Math.max(e.slow||0,2)}if(SK('u2')&&!e.gone){e.burn=Math.max(e.burn||0,2.5);e.bd=Math.max(e.bd||0,o.L.d*.18)}}S.fx.push({ring:1,x:o.tx,y:o.ty,r:R,t:0,life:.35,col:o.crit?'#ff5a2a':undefined});blastFx(o.tx,o.ty,R);if(o.crit){S.fx.push({x:o.tx,y:o.ty-.3,txt:L.critL,col:'#ff8a5a',t:0,life:.8,big:1});shake(.15,.08);sfx('crit')}sfx('boom')}
    else if(!o.e.gone){const e=o.e;
     if(o.k==='mage'){const fx=M.effect();const ml=MAST('mage')?1.5:1;if(o.L.burn){e.burn=3*ml;e.bd=o.L.burn*fx}else{const sl=Math.min(.85,o.L.sl*fx);e.sf=e.slow>0?Math.max(e.sf,sl):sl;e.slow=(o.L.sd||1.6)*ml}}
-    hit(e,o.L.d*o.dm,o.dt);const iy=e.y-(ED[e.k].fly?.32:0);if(o.k==='mage'){const c=o.L.burn?'#ff8a2a':o.L.sd?'#9fe8ff':'#c9a6ff';puff(e.x,iy,c,8,1.8,.06,.3);S.fx.push({ring:1,col:c,x:e.x,y:iy,r:.45,t:0,life:.25})}else{sparkFx(e.x,iy,o.k==='ballista'?'#ffe2a0':'#fff2c4');if(o.k==='ballista'){S.fx.push({ring:1,col:'#ffe2a0',x:e.x,y:iy,r:.35,t:0,life:.18})}}sfx(o.k==='mage'?'zap':o.k==='ballista'?'thunk':'thud')}}
+    hit(e,o.L.d*o.dm,o.dt);if(o.tw&&o.tw.ru)runeHit(o.tw,e,o.L.d*o.dm);const iy=e.y-(ED[e.k].fly?.32:0);if(o.k==='mage'){const c=o.L.burn?'#ff8a2a':o.L.sd?'#9fe8ff':'#c9a6ff';puff(e.x,iy,c,8,1.8,.06,.3);S.fx.push({ring:1,col:c,x:e.x,y:iy,r:.45,t:0,life:.25})}else{sparkFx(e.x,iy,o.k==='ballista'?'#ffe2a0':'#fff2c4');if(o.k==='ballista'){S.fx.push({ring:1,col:'#ffe2a0',x:e.x,y:iy,r:.35,t:0,life:.18})}}sfx(o.k==='mage'?'zap':o.k==='ballista'?'thunk':'thud')}}
   else{o.x+=dx/l*st;o.y+=dy/l*st}}
  S.shots=S.shots.filter(o=>!o.done);S.enemies=S.enemies.filter(e=>!e.gone);
  for(const f of S.fx)f.t+=dt;S.fx=S.fx.filter(f=>f.t<f.life);updateParts(dt);if(S.shk>0){S.shk-=dt;if(S.shk<=0)S.shkP=0}if(S.storm>0)S.storm-=dt;
