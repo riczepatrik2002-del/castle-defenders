@@ -3,7 +3,7 @@
 const SK=id=>SAVE.skills[id]||0;
 const SH=id=>SAVE.shop[id]||0;
 const spentStars=()=>SKILLS.reduce((a,s)=>a+SK(s.id)*s.cost,0);
-const freeStars=()=>totalStars()-spentStars();
+const freeStars=()=>(typeof cmdPoints==='function'?cmdPoints():totalStars())-spentStars();
 const diff=()=>DIFF[SAVE.settings.diff]?SAVE.settings.diff:'normal';
 // Szorzók, amiket a játék a skillek és a varázslatok alapján használ
 const FL=(k,i)=>SH(`f_${k}_${i}`);
@@ -104,7 +104,7 @@ function openNode(id,flash){treePick=id;const s=SKD(id),st=nodeState(id),lv=SK(i
  pop.innerHTML=`<div class="pcard${flash?' flash':''}${s.uq?' uq':''}"><button class="px" aria-label="${L.back}">✕</button><i class="pic">${id==='ux'?'<img src="assets/emblem.svg" alt="">':id==='r0'?'<img src="assets/towers/archer_1.png" alt="">':MICON[SKICON[id]]||''}</i>
   <h4>${nodeName(id)}</h4><em class="ptag">${tag}</em>${flash?`<strong class="pfl">${L.unlockedL}</strong>`:''}<p class="pd">${nodeDesc(id)}</p>${flash&&(s.uq||s.ult)?'':val}${flash?'':rq+ex}
   <i class="pips">${Array.from({length:s.max},(_,i)=>`<u class="${i<lv?'on':''}"></u>`).join('')}</i>
-  ${flash||st==='max'?`<button class="pok primary">${L.okL}</button>`:`<div class="pbuy"><span class="pcost">${s.cost} ★</span><button class="plearn ${can?'primary':''}" ${can?'':'disabled'}>${st==='lock'?'🔒 '+L.lockedL:st==='excl'?'🔒':freeStars()<s.cost?L.noStars:L.learnL}</button></div><button class="pno">${L.cancelL}</button>`}</div>`;
+  ${flash||st==='max'?`<button class="pok primary">${L.okL}</button>`:`<div class="pbuy"><span class="pcost">${s.cost} ✦</span><button class="plearn ${can?'primary':''}" ${can?'':'disabled'}>${st==='lock'?'🔒 '+L.lockedL:st==='excl'?'🔒':freeStars()<s.cost?L.noStars:L.learnL}</button></div><button class="pno">${L.cancelL}</button>`}</div>`;
  pop.hidden=false}
 $('#skgrid').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(b)openNode(b.dataset.sk)});
 $('#skpop').addEventListener('click',e=>{if(e.target.id==='skpop'||e.target.closest('.px,.pno,.pok')){$('#skpop').hidden=true;return}
