@@ -1,7 +1,7 @@
 # Feltöltés előtti automata ellenőrzés: szintaxis + minden pálya és menü betöltése hibák nélkül
 import asyncio,subprocess,glob,sys,os
 from playwright.async_api import async_playwright
-SRC=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
+SRC=sys.argv[1] if len(sys.argv)>1 else '/home/claude/varvedok'
 URL=sys.argv[2] if len(sys.argv)>2 else 'http://localhost:8765/index.html'
 bad=0
 for f in sorted(glob.glob(SRC+'/js/**/*.js',recursive=True)):

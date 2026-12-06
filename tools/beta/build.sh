@@ -1,0 +1,26 @@
+#!/bin/bash
+# Béta verzió: /beta/ alá, külön mentéssel, felhő-szinkron és service worker nélkül
+set -e
+OUT=/home/claude/castle-defenders/beta
+rm -rf $OUT && mkdir -p $OUT
+cd /home/claude/varvedok
+cp -r index.html js assets privacy.html $OUT/
+cd $OUT
+python3 - <<'PY'
+import re
+p='index.html';s=open(p,encoding='utf-8').read()
+s=s.replace('<link rel="manifest" href="manifest.webmanifest">','')
+s=s.replace('<script src="js/cloud.js"></script>','<script>var cloudState="off",cloudForce=false;function cloudQueue(){}</script>')
+s=re.sub(r"if\('serviceWorker' in navigator.*?\n",'\n',s)
+s=re.sub(r'<title>(.*?)</title>',r'<title>\1 – BÉTA</title>',s,1)
+s=s.replace('</body>','<div style="position:fixed;left:6px;bottom:6px;z-index:9999;pointer-events:none;padding:2px 8px;border-radius:8px;background:#c0392bdd;color:#fff;font:800 11px system-ui;letter-spacing:.08em">BÉTA</div>\n</body>')
+open(p,'w',encoding='utf-8').write(s)
+p='js/save.js';s=open(p,encoding='utf-8').read()
+a="const SAVE_KEY='vv-save';"
+assert a in s
+s=s.replace(a,"const SAVE_KEY='vv-save-beta';try{if(!localStorage.getItem(SAVE_KEY)&&localStorage.getItem('vv-save'))localStorage.setItem(SAVE_KEY,localStorage.getItem('vv-save'))}catch(e){}")
+open(p,'w',encoding='utf-8').write(s)
+PY
+rm -f js/cloud.js
+rm -rf assets/music/*.wav 2>/dev/null || true
+echo "Béta kész: $(find . -type f | wc -l) fájl, $(du -sh . | cut -f1)"
