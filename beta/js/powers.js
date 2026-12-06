@@ -76,7 +76,7 @@ const nodeName=id=>(L.sk[id]||[id])[0],nodeDesc=id=>{const d=(L.sk[id]||['',''])
 let TPOS={},treePick=null;
 function renderSkills(){
  txt('#sk-title',L.treeT);txt('#sk-pts',L.ptsL(freeStars()));txt('#sk-reset',L.resetSk);$('#sk-back').setAttribute('aria-label',L.back);
- const W=Math.min(680,$('#skills .mapscroll').clientWidth||390),RH=190,top=240,rows=5,H=top+rows*RH+300;TPOS={};
+ const W=Math.min(680,$('#skills .mapscroll').clientWidth||390),RH=190,top=240,rows=Math.max(...TREE_BR.map(b=>TREE[b].length)),H=top+rows*RH+300;TPOS={};
  const colX=b=>(TREE_BR.indexOf(b)*25+12.5)/100*W,rowY=i=>top+(rows-1-i)*RH;
  TPOS.ux={x:W/2,y:110,k:'ult'};TPOS.r0={x:W/2,y:H-95,k:'root'};
  for(const br of TREE_BR)TREE[br].forEach((n,i)=>{const y=rowY(i);if(Array.isArray(n)){const dx=W*.076,cx0=colX(br)+({tow:.035,abl:-.035}[br]||0)*W,yy=y+(TREE_BR.indexOf(br)%2?RH*.42:0);TPOS[n[0]]={x:cx0-dx,y:yy,k:'pair',p:br};TPOS[n[1]]={x:cx0+dx,y:yy,k:'pair',p:br}}else TPOS[n]={x:colX(br),y,k:'one'}});
@@ -134,7 +134,7 @@ function updateSpellBar(){if(!S)return;let k='';
   p=Math.max(0,Math.min(1,p||0));b.style.setProperty('--p',p.toFixed(3));{const left=s==='hero'?(S.hero&&S.hero.dead?S.hero.resp:0):(S.ch[s]>0?0:S.cd[s]),u=b.querySelector('.cdn'),tx=left>0?String(Math.ceil(left)):'';if(u&&u.textContent!==tx){u.textContent=tx;if(!tx&&b.dataset.was){b.classList.remove('ready');void b.offsetWidth;b.classList.add('ready')}b.dataset.was=tx}}b.classList.toggle('on',S.aim===s);b.disabled=S.over||S.paused||(s!=='hero'&&!canCast(s))||(s==='hero'&&S.hero&&S.hero.dead);k+=p;if(s!=='hero'&&M.charges()>1){let em=b.querySelector('em.chg');if(!em){em=document.createElement('em');em.className='chg';b.appendChild(em)}if(em.textContent!=String(S.ch[s]))em.textContent=S.ch[s]}}
  if(S.hero){const e=$('#hero-lv');if(e&&e.textContent!=String(S.hero.lvl))e.textContent=S.hero.lvl}}
 $('#spells').addEventListener('click',e=>{const b=e.target.closest('.sp');if(!b||b.disabled||!S||S.over)return;const k=b.dataset.sp;
- if(k==='boost'){if(!canCast('boost'))return;sfx('boost');S.boostT=6;useCharge('boost');S.fx.push({ring:1,col:'#ffd65a',x:COLS/2,y:ROWS/2,r:Math.max(COLS,ROWS)*.6,t:0,life:.6});return}
+ if(k==='boost'){if(!canCast('boost'))return;sfx('boost');S.boostT=6+SK('s7');useCharge('boost');S.fx.push({ring:1,col:'#ffd65a',x:COLS/2,y:ROWS/2,r:Math.max(COLS,ROWS)*.6,t:0,life:.6});return}
  S.aim=S.aim===k?null:k;S.sel=null;renderPanel()});
 // Célzott varázslat vagy hős-mozgatás egy koppintásra
 function castAt(x,y){const k=S.aim;S.aim=null;
