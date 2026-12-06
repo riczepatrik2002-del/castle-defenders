@@ -51,6 +51,9 @@ const TE={hu:['Kiképzés','Kiképzés teljesítve!','Mostantól te irányítasz
 const _te=tutEnd;tutEnd=function(){const was=TUT?TUT.step:-1;_te();if(was<0||CUR!==0||!S||S.over)return;
  if(was===6){const t=TE[lang]||TE.en;showCard({icon:'<span style="font-size:54px;line-height:1">🎓</span>',col:'#3f8f4a',kicker:t[0],title:t[1],text:t[2]});sfx('win')}
  for(const k of ORDER)if(TD[k].unlock===0&&!SAVE.seen['tower-'+k]){SAVE.seen['tower-'+k]=1;persist();towerCard(k)}};
+// az építőmenüben az ezen a pályán megnyílt torony „ÚJ” jelzést kap
+const NEWW={hu:'ÚJ',en:'NEW',de:'NEU',es:'NUEVO',fr:'NOUVEAU',it:'NUOVO',pt:'NOVO',nl:'NIEUW',pl:'NOWA',tr:'YENİ',ru:'НОВАЯ',ja:'NEW',ko:'NEW',zh:'新'};
+const _rp=renderPanel;renderPanel=function(){_rp.apply(this,arguments);document.querySelectorAll('#ctx .pick[data-k]').forEach(b=>{const d=TD[b.dataset.k],n=d&&d.unlock===CUR&&CUR>0;b.classList.toggle('nwt',!!n);if(n)b.dataset.nw=NEWW[lang]||'NEW'})};
 // Könyvtár: Szörnyek / Tornyok fül
 let tab='mon';
 const _rl=renderLex;renderLex=function(){_rl();const x=X();
