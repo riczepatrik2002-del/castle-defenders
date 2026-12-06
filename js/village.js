@@ -57,7 +57,7 @@ function bldCard(k,then){const T=V(),lk=isLocked(k);const wasOpen=!$('#bk').hidd
  if(then&&!wasOpen){const prev=bookClose;bookClose=()=>{prev&&prev();then()}}}
 function marketCard(){const T=V();showCard({icon:'<img src="assets/village/merchant.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">',col:'#c98f1c',kicker:T.mkK,title:T.mkT,text:stage('market')?T.mkX:T.mkLock})}
 $('#vilin').addEventListener('click',e=>{const b=e.target.closest('.vb');if(!b)return;const k=b.dataset.k;sfx('click');
- if(k==='market'){if(!isLocked(k)&&!SAVE.seen['vb-market']){SAVE.seen['vb-market']=1;persist();renderVillage()}return marketCard()}
+ if(k==='market'){if(isLocked(k))return marketCard();if(!SAVE.seen['vb-market']){SAVE.seen['vb-market']=1;persist();renderVillage();marketCard();const pv=bookClose;bookClose=()=>{pv&&pv();openMarket('vil')};return}return openMarket('vil')}
  if(isLocked(k))return bldCard(k);
  const go=()=>openBld(k);
  if(isNew(k)){SAVE.seen['vb-'+k]=1;persist();renderVillage();return bldCard(k,go)}

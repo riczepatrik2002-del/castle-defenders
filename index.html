@@ -862,6 +862,15 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 .wch small{font:700 11px system-ui;color:#e8d6a8;letter-spacing:.06em;text-transform:uppercase}.wch b{font:900 14px/1.1 Cinzel,serif;color:#ffe58a}.wch em{display:none;font:600 11px/1.2 system-ui;font-style:normal;color:#d8c8a0}.wch .wpr{font:800 12px system-ui;color:#fff3c4;margin-top:2px}
 .wch.lk .wmed{filter:grayscale(1) brightness(.7);animation:none}.wch.lk .wcard{filter:grayscale(.7) brightness(.8)}
 .wch:active,.wch:hover{transform:translate(-50%,-50%)!important}.wch:active .wmed{transform:scale(.92)}
+#mkt .mapbar h2{text-align:center}
+.mktscroll{background:linear-gradient(#2e1d10,#1a1008);overflow-y:auto;padding:10px 12px 24px}
+#mktl{display:grid;gap:9px;max-width:520px;margin:0 auto}
+.mktx{margin:2px 4px 4px;font-size:12.5px;line-height:1.35;color:#e8d6a8;text-align:center;font-style:italic}
+.mki{grid-template-columns:44px 1fr auto!important;cursor:default}.mki .own{color:#9dff7a!important;font-weight:700}
+.mkb{min-height:0;width:auto;padding:8px 10px;border-radius:10px;border:2px solid #c98f1c;background:linear-gradient(#ffe58a,#c98f1c);color:#3a2208;font:800 14px system-ui;display:grid;justify-items:center;gap:1px;box-shadow:0 3px 0 #5a3a0c}
+.mkb svg{width:14px;height:14px;vertical-align:-2px;margin-right:2px}.mkb:disabled{filter:grayscale(.8);opacity:.6}.mkb small{font:700 9.5px system-ui}
+.mki.pk{border-color:#7fb8ff;background:linear-gradient(#24365a,#141f36)}
+#bk-t{overflow:hidden}
 </style>
 </head>
 <body>
@@ -915,6 +924,11 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 <section id="wld" class="screen mapscr" hidden>
  <div class="mapbar"><button id="wld-back"><svg viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="wld-title"></h2><span id="wld-gems" class="chip"></span></div>
  <div class="mapscroll wldscroll"><div class="wldin" id="wldin"></div></div>
+</section>
+<section id="mkt" class="screen mapscr" hidden>
+ <div class="mapbar"><button id="mkt-back"><svg viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="mkt-title"></h2><span id="mkt-gems" class="chip"></span></div>
+ <div class="lextabs" id="mkttabs"></div>
+ <div class="mapscroll mktscroll"><div id="mktl"></div></div>
 </section>
 <section id="vil" class="screen mapscr" hidden>
  <div class="mapbar"><button id="vil-back"><svg viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="vil-title"></h2><span id="vil-gems" class="chip"></span></div>
@@ -985,7 +999,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 <script src="js/village.js"></script>
 <script src="js/keys.js"></script>
 <script src="js/tutorial.js"></script>
-<script src="js/game.js"></script><script src="js/juice.js"></script><script src="js/towerbook.js"></script><script src="js/runes.js"></script><script src="js/xp.js"></script><script src="js/skills2.js"></script><script src="js/intro.js"></script><script src="js/endless.js"></script><script src="js/world.js"></script><script src="js/app.js"></script>
+<script src="js/game.js"></script><script src="js/juice.js"></script><script src="js/towerbook.js"></script><script src="js/runes.js"></script><script src="js/xp.js"></script><script src="js/skills2.js"></script><script src="js/intro.js"></script><script src="js/endless.js"></script><script src="js/world.js"></script><script src="js/market.js"></script><script src="js/app.js"></script>
 <script>
 // Telepíthető app (saját weboldalon, pl. GitHub Pages): offline működés; a Claude-os előnézetben kimarad
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)&&!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()))navigator.serviceWorker.register('sw.js').catch(()=>{});

@@ -15,7 +15,7 @@ const click=id=>{const e=document.getElementById(id);if(e)e.click()};
 App.addListener('backButton',()=>{
  for(const id of ['bk','cf','io','lvc','mer'])if(vis(id)){const x=document.querySelector('#'+id+' [data-close],#'+id+' .xbtn');if(x)x.click();else document.getElementById(id).hidden=true;return}
  if(vis('ctx')&&typeof S!=='undefined'&&S&&S.sel){S.sel=null;if(typeof renderPanel==='function')renderPanel();return}
- const backs={map:'map-back',skills:'sk-back',shop:'sh-back',hero:'hr-back',lex:'lex-back',settings:'s-back',vil:'vil-back',wld:'wld-back'};
+ const backs={map:'map-back',skills:'sk-back',shop:'sh-back',hero:'hr-back',lex:'lex-back',settings:'s-back',vil:'vil-back',wld:'wld-back',mkt:'mkt-back'};
  if(typeof screen!=='undefined'){
   if(backs[screen]){click(backs[screen]);return}
   if(screen==='game'){if(vis('ov'))return;if(typeof openMenu==='function')openMenu();return}

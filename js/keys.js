@@ -8,7 +8,7 @@ document.addEventListener('keydown',e=>{
  if(k==='Escape'){
   for(const id of['mer','bk','cf','io','lvc'])if(vis(id)){const x=document.querySelector('#'+id+' [data-close],#'+id+' .xbtn,#'+id+'-no,#'+id+'-ok');if(x)x.click();else document.getElementById(id).hidden=true;e.preventDefault();return}
   if(typeof S!=='undefined'&&S&&S.sel&&screen==='game'){S.sel=null;renderPanel();e.preventDefault();return}
-  const backs={map:'map-back',skills:'sk-back',shop:'sh-back',hero:'hr-back',lex:'lex-back',settings:'s-back',vil:'vil-back',wld:'wld-back'};
+  const backs={map:'map-back',skills:'sk-back',shop:'sh-back',hero:'hr-back',lex:'lex-back',settings:'s-back',vil:'vil-back',wld:'wld-back',mkt:'mkt-back'};
   if(backs[screen]){click(backs[screen]);e.preventDefault()}else if(screen==='game'&&!vis('ov'))click('mnu');return}
  if(screen!=='game'||typeof S==='undefined'||!S||S.over)return;
  if(['mer','bk','cf','io','curtain','ov'].some(vis))return;
