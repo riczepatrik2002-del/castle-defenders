@@ -2,7 +2,12 @@
 import asyncio,subprocess,glob,sys,os
 from playwright.async_api import async_playwright
 SRC=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
-URL=sys.argv[2] if len(sys.argv)>2 else 'http://localhost:8765/index.html'
+import socket,time,atexit
+if len(sys.argv)>2:URL=sys.argv[2]
+else:
+  so=socket.socket();so.bind(('',0));PORT=so.getsockname()[1];so.close()
+  srv=subprocess.Popen([sys.executable,'-m','http.server',str(PORT),'--directory',SRC],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);atexit.register(srv.kill);time.sleep(1)
+  URL=f'http://localhost:{PORT}/index.html'
 bad=0
 for f in sorted(glob.glob(SRC+'/js/**/*.js',recursive=True)):
   r=subprocess.run(['node','--check',f],capture_output=True,text=True)
