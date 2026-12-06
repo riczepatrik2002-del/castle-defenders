@@ -851,18 +851,18 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 .endrec{display:grid;gap:4px;margin-bottom:8px}.endrec b{font:800 17px Cinzel,serif}.endrec.up b{color:#2f8f3a}
 .mapnav:has(#map-end) #mb-vils{display:none}
 #wld .mapbar h2{text-align:center}
-.wldscroll{background:#1d2a3a;overflow-y:auto;overflow-x:hidden}
-.wldin{position:relative;width:min(100%,calc((100dvh - 70px)*.6667));margin:0 auto;aspect-ratio:2/3}
+.wldscroll{background:#1d4a7a;overflow:hidden;position:relative}
+.wldin{position:absolute;left:50%;top:0;height:100%;aspect-ratio:2/3;transform:translateX(-50%)}
 .wldin .wbg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wbg.fake{background:radial-gradient(38% 26% at 30% 78%,#6f9a3a 0,#4f7a2a 55%,#0000 72%),radial-gradient(34% 22% at 68% 48%,#5a5a3a 0,#3e4a2e 50%,#0000 70%),radial-gradient(30% 20% at 38% 18%,#4a3a5e 0,#2e2440 55%,#0000 72%),repeating-radial-gradient(circle at 50% 50%,#2a5a7a 0 10px,#285676 10px 20px);filter:saturate(1.1)}
 .wbg.fake::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#0000 55%,#000a)}
 .wch{position:absolute!important;z-index:2;transform:translate(-50%,-50%);display:grid;justify-items:center;padding:0;border:0;background:none;box-shadow:none;min-height:0;width:auto;color:#fff3c4}
-.wch .wmed{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffe58a,#c98f1c 60%,#7a4e0c);border:3px solid #fff3c4;box-shadow:0 0 0 3px #5a3a0c,0 6px 14px #000c,0 0 22px #ffd65a88;font:900 24px/1 Cinzel,serif;color:#3a2208;animation:wmp 2.4s ease-in-out infinite}
+.wch .wmed{pointer-events:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffe58a,#c98f1c 60%,#7a4e0c);border:3px solid #fff3c4;box-shadow:0 0 0 3px #5a3a0c,0 6px 14px #000c,0 0 22px #ffd65a88;font:900 24px/1 Cinzel,serif;color:#3a2208;animation:wmp 2.4s ease-in-out infinite}
 @keyframes wmp{50%{box-shadow:0 0 0 3px #5a3a0c,0 6px 14px #000c,0 0 34px #ffd65aee}}
-.wch .wcard{margin-top:-8px;display:grid;justify-items:center;gap:2px;padding:10px 14px 8px;border-radius:12px;border:2px solid #c98f1c;background:linear-gradient(#4a3220f2,#2a1a0ef2);box-shadow:0 4px 10px #000b;max-width:62vw;text-align:center}
-.wch small{font:700 11px system-ui;color:#e8d6a8;letter-spacing:.06em;text-transform:uppercase}.wch b{font:900 16px/1.1 Cinzel,serif;color:#ffe58a}.wch em{font:600 11px/1.2 system-ui;font-style:normal;color:#d8c8a0}.wch .wpr{font:800 12px system-ui;color:#fff3c4;margin-top:2px}
+.wch .wcard{margin-top:-6px;pointer-events:none;display:grid;justify-items:center;gap:1px;padding:6px 10px 5px;border-radius:12px;border:2px solid #c98f1c;background:linear-gradient(#4a3220f2,#2a1a0ef2);box-shadow:0 4px 10px #000b;max-width:44vw;text-align:center}
+.wch small{font:700 11px system-ui;color:#e8d6a8;letter-spacing:.06em;text-transform:uppercase}.wch b{font:900 14px/1.1 Cinzel,serif;color:#ffe58a}.wch em{display:none;font:600 11px/1.2 system-ui;font-style:normal;color:#d8c8a0}.wch .wpr{font:800 12px system-ui;color:#fff3c4;margin-top:2px}
 .wch.lk .wmed{filter:grayscale(1) brightness(.7);animation:none}.wch.lk .wcard{filter:grayscale(.7) brightness(.8)}
-.wch:active{transform:translate(-50%,-50%) scale(.96)}
+.wch:active,.wch:hover{transform:translate(-50%,-50%)!important}.wch:active .wmed{transform:scale(.92)}
 </style>
 </head>
 <body>
@@ -953,40 +953,40 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
   <button id="s-back" class="primary big"></button>
  </div>
 </section>
-<script src="js/levels.js?b=1796570675"></script>
-<script src="js/map.js?b=1796570675"></script>
-<script src="js/data.js?b=1796570675"></script>
-<script src="js/save.js?b=1796570675"></script>
+<script src="js/levels.js?b=1796573668"></script>
+<script src="js/map.js?b=1796573668"></script>
+<script src="js/data.js?b=1796573668"></script>
+<script src="js/save.js?b=1796573668"></script>
 <script>var cloudState="off",cloudForce=false;function cloudQueue(){}</script>
-<script src="js/i18n.js?b=1796570675"></script>
-<script src="js/lang/fr.js?b=1796570675"></script>
-<script src="js/lang/it.js?b=1796570675"></script>
-<script src="js/lang/pt.js?b=1796570675"></script>
-<script src="js/lang/nl.js?b=1796570675"></script>
-<script src="js/lang/pl.js?b=1796570675"></script>
-<script src="js/lang/tr.js?b=1796570675"></script>
-<script src="js/lang/ru.js?b=1796570675"></script>
-<script src="js/lang/ja.js?b=1796570675"></script>
-<script src="js/lang/ko.js?b=1796570675"></script>
-<script src="js/lang/zh.js?b=1796570675"></script>
-<script src="js/lang/v11.js?b=1796570675"></script>
-<script src="js/lang/forge.js?b=1796570675"></script>
-<script src="js/lang/levels2.js?b=1796570675"></script>
-<script src="js/lang/levels3.js?b=1796570675"></script>
-<script src="js/lang/enemies2.js?b=1796570675"></script>
-<script src="js/lang/index.js?b=1796570675"></script><script src="js/lang/hero.js?b=1796570675"></script><script src="js/lang/crown.js?b=1796570675"></script><script src="js/lang/branch.js?b=1796570675"></script><script src="js/lang/golem.js?b=1796570675"></script>
-<script src="js/lang/frost.js?b=1796570675"></script>
-<script src="js/lang/story.js?b=1796570675"></script><script src="js/lang/story2.js?b=1796570675"></script>
-<script src="js/lang/unique.js?b=1796570675"></script><script src="js/lang/unique2.js?b=1796570675"></script>
-<script src="js/render.js?b=1796570675"></script>
-<script src="js/fx.js?b=1796570675"></script>
-<script src="js/audio.js?b=1796570675"></script>
-<script src="js/powers.js?b=1796570675"></script>
-<script src="js/worldmap.js?b=1796570675"></script>
-<script src="js/village.js?b=1796570675"></script>
-<script src="js/keys.js?b=1796570675"></script>
-<script src="js/tutorial.js?b=1796570675"></script>
-<script src="js/game.js?b=1796570675"></script><script src="js/juice.js?b=1796570675"></script><script src="js/towerbook.js?b=1796570675"></script><script src="js/runes.js?b=1796570675"></script><script src="js/xp.js?b=1796570675"></script><script src="js/skills2.js?b=1796570675"></script><script src="js/intro.js?b=1796570675"></script><script src="js/endless.js?b=1796570675"></script><script src="js/world.js?b=1796570675"></script><script src="js/app.js?b=1796570675"></script>
+<script src="js/i18n.js?b=1796573668"></script>
+<script src="js/lang/fr.js?b=1796573668"></script>
+<script src="js/lang/it.js?b=1796573668"></script>
+<script src="js/lang/pt.js?b=1796573668"></script>
+<script src="js/lang/nl.js?b=1796573668"></script>
+<script src="js/lang/pl.js?b=1796573668"></script>
+<script src="js/lang/tr.js?b=1796573668"></script>
+<script src="js/lang/ru.js?b=1796573668"></script>
+<script src="js/lang/ja.js?b=1796573668"></script>
+<script src="js/lang/ko.js?b=1796573668"></script>
+<script src="js/lang/zh.js?b=1796573668"></script>
+<script src="js/lang/v11.js?b=1796573668"></script>
+<script src="js/lang/forge.js?b=1796573668"></script>
+<script src="js/lang/levels2.js?b=1796573668"></script>
+<script src="js/lang/levels3.js?b=1796573668"></script>
+<script src="js/lang/enemies2.js?b=1796573668"></script>
+<script src="js/lang/index.js?b=1796573668"></script><script src="js/lang/hero.js?b=1796573668"></script><script src="js/lang/crown.js?b=1796573668"></script><script src="js/lang/branch.js?b=1796573668"></script><script src="js/lang/golem.js?b=1796573668"></script>
+<script src="js/lang/frost.js?b=1796573668"></script>
+<script src="js/lang/story.js?b=1796573668"></script><script src="js/lang/story2.js?b=1796573668"></script>
+<script src="js/lang/unique.js?b=1796573668"></script><script src="js/lang/unique2.js?b=1796573668"></script>
+<script src="js/render.js?b=1796573668"></script>
+<script src="js/fx.js?b=1796573668"></script>
+<script src="js/audio.js?b=1796573668"></script>
+<script src="js/powers.js?b=1796573668"></script>
+<script src="js/worldmap.js?b=1796573668"></script>
+<script src="js/village.js?b=1796573668"></script>
+<script src="js/keys.js?b=1796573668"></script>
+<script src="js/tutorial.js?b=1796573668"></script>
+<script src="js/game.js?b=1796573668"></script><script src="js/juice.js?b=1796573668"></script><script src="js/towerbook.js?b=1796573668"></script><script src="js/runes.js?b=1796573668"></script><script src="js/xp.js?b=1796573668"></script><script src="js/skills2.js?b=1796573668"></script><script src="js/intro.js?b=1796573668"></script><script src="js/endless.js?b=1796573668"></script><script src="js/world.js?b=1796573668"></script><script src="js/app.js?b=1796573668"></script>
 <script>
 // Telepíthető app (saját weboldalon, pl. GitHub Pages): offline működés; a Claude-os előnézetben kimarad
 
