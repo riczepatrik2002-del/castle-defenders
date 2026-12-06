@@ -767,9 +767,9 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 .mapnav #map-vil{grid-auto-flow:column;justify-content:center;align-items:center;gap:10px;min-height:58px;font:800 19px/1 Cinzel,serif;letter-spacing:.04em;color:#ffe58a}.mapnav #map-vil svg{width:28px;height:28px}.mapnav #map-vil span{overflow:visible}
 .mapnav #map-vil.badge::after{top:-8px!important;right:calc(50% - 90px)!important}
 #vil .mapbar h2{text-align:center}
-.vilscroll{background:linear-gradient(#7f9a2a,#5d7a1e);overflow:hidden;position:relative}
-.vilin{position:absolute;left:50%;top:0;transform:translateX(-50%);aspect-ratio:1024/1260;width:min(100%,calc((100dvh - 70px)*.8127))}
-.vilin::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:8%;background:linear-gradient(#0000,#6f8b24);pointer-events:none}
+.vilscroll{background:linear-gradient(#7f9a2a,#5d7a1e);overflow-x:hidden;overflow-y:auto;position:relative}
+.vilin{position:relative;left:50%;transform:translateX(-50%);aspect-ratio:941/1672;width:calc((100dvh - 70px)*.5628);min-width:min(100%,560px)}
+.vilin::after{content:none}
 .vilin .vbg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vb{position:absolute;transform:translate(-50%,-100%);padding:0;border:0;background:none;box-shadow:none;min-height:0;border-radius:0;transition:transform .15s}
 .vb img{width:100%;display:block;filter:drop-shadow(0 6px 6px #0008)}
