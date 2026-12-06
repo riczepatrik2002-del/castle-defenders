@@ -60,7 +60,7 @@ const _ds=drawSoldier;drawSoldier=function(s,arm,kind){if(s.tk&&hsReady('s_tknig
 // toronymenü: rúnák ráhelyezése a zsákból
 const _rp=renderPanel;renderPanel=function(){_rp.apply(this,arguments);const s=S&&S.sel;if(!s||!s.t||S.over)return;const t=s.t,c=$('#ctx');if(c.hidden)return;
  const inv=EL.filter(el=>S.runes&&S.runes[el]>0),has=t.ru&&t.ru.length;if(!inv.length&&!has)return;
- let h='<div class="runerow">';if(has)h+=`<span class="ron">${R().on} ${t.ru.map(e=>runeImg(e)).join('')}${t.leg?' ★':''}</span>`;
+ let h='<div class="runerow">';if(!t.leg&&LEG[t.k])h+=`<span class="rleg">★ ${runeImg(LEG[t.k])}${runeImg(LEG[t.k])} = ${R().leg[t.k]}</span>`;if(has)h+=`<span class="ron">${R().on} ${t.ru.map(e=>runeImg(e)).join('')}${t.leg?' ★':''}</span>`;
  if(inv.length&&(!t.ru||t.ru.length<2))h+=`<span class="rput">${R().put}</span>`+inv.map(el=>`<button class="rbtn" data-rune="${el}" style="--rc:${COL[el]}">${runeImg(el)}<small>${S.runes[el]}</small></button>`).join('');
  h+='</div>';c.insertAdjacentHTML('beforeend',h);placePop()};
 $('#ctx').addEventListener('click',e=>{const b=e.target.closest('.rbtn');if(!b)return;e.stopPropagation();const s=S.sel;if(s&&s.t)socket(s.t,b.dataset.rune)},true);
