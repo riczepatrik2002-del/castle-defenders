@@ -17,7 +17,7 @@ window.RUNE_ICON=ICON;
 const LEG={archer:'fire',ballista:'fire',cannon:'frost',mage:'frost',lightning:'storm',barracks:'storm'};
 window.RUNE_LEG=LEG;
 // legendás képek: amelyik elkészült, ide kerül a neve (assets/towers/<k>_L.png)
-const LEG_ART=['archer','ballista','mage','cannon'];const LIMG={};for(const k of LEG_ART){const i=new Image();i.onload=()=>measure(i);i.src=`assets/towers/${k}_L.png`;LIMG[k]=i}
+const LEG_ART=['archer','ballista','mage','cannon','lightning','barracks'];const LIMG={};for(const k of LEG_ART){const i=new Image();i.onload=()=>measure(i);i.src=`assets/towers/${k}_L.png`;LIMG[k]=i}
 const cnt=(t,el)=>(t.ru||[]).filter(x=>x===el).length;
 // rúna a zsákba (a kereskedő hívja)
 window.runeGain=function(el){S.runes=S.runes||{};S.runes[el]=(S.runes[el]||0)+1;setTimeout(()=>mtoast(ICON[el]+' '+R().got(R().n[el])),300);S.runePulse=6};
