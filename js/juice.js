@@ -3,7 +3,7 @@
 const JT={hu:{s:['Tripla!','Mészárlás!','Megállíthatatlan!','Legendás!'],w:n=>`${n}. hullám`},
  en:{s:['Triple!','Massacre!','Unstoppable!','Legendary!'],w:n=>`Wave ${n}`},
  de:{s:['Dreifach!','Gemetzel!','Unaufhaltsam!','Legendär!'],w:n=>`Welle ${n}`}};
-const J=()=>JT[lang]||JT.en;
+v11merge(JT,'JT');const J=()=>JT[lang]||JT.en;
 const STREAK=[[3,3,'#ffe58a'],[5,6,'#ffb347'],[8,10,'#ff7a4a'],[12,15,'#ff5ad6']];
 // ölési sorozat: 1,6 mp-en belüli ölések
 const _kill=kill;

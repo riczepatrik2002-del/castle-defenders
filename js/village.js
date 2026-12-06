@@ -19,7 +19,7 @@ de:{title:'Dorf',role:{council:'Fähigkeitspunkte (✦)',forge:'Türme verbesser
  mer:'Wanderhändler',merSub:'Nur jetzt, nur für dich! Nach der nächsten Welle ziehe ich weiter.',later:'Später',arr:'Der Händler ist da!',free:'Gratis',bought:'Gekauft',left:'Der Händler ist weitergezogen.',
  o:{sharp:['Wetzstein','Alle Türme +25% Schaden für 2 Wellen.'],haste:['Eiltrank','Alle Türme +25% Feuerrate für 2 Wellen.'],mana:['Manarolle','Jeder Zauber erhält +1 Ladung.'],heal:['Heiltrank','+3 Leben.'],blood:['Blutpakt',g=>`−3 Leben, dafür +${g} Gold.`],chest:['Geheimnisvolle Truhe','Viel Gold, Leben und Zauber… oder nichts.'],loot:['Goldrausch','2 Wellen lang gibt jeder Kill 1,5× Gold.']},
  res:{gold:g=>`+${g} Gold!`,lives:'+2 Leben und Zauber!',none:'Leere Truhe… 😅'}}};
-const V=()=>VT[lang]||VT.en;
+v11merge(VT,'VT');const V=()=>VT[lang]||VT.en;
 window.MARKET_AT=8;
 
 /* ---------- Falu ---------- */
@@ -69,8 +69,8 @@ window.vilLabel=()=>{txt('#mb-vil',V().title);const fs=menuOpen('sk')?freeStars(
 
 /* ---------- Vándorkereskedő ---------- */
 const OFF={rfire:{c:90,ok:()=>S.towers.length>0,rune:'fire'},rfrost:{c:90,ok:()=>S.towers.length>0,rune:'frost'},rstorm:{c:90,ok:()=>S.towers.length>0,rune:'storm'},sharp:{c:70},haste:{c:70},mana:{c:60,ok:()=>Object.keys(SPELLS).some(k=>SPELLS[k].unlock<=CUR)},heal:{c:80,ok:()=>S.lives<S.maxLives},blood:{c:0,ok:()=>S.lives>5},chest:{c:50},loot:{c:50}};
-const RD={hu:(e,n,ts)=>`Tedd egy toronyra: ${e}. 2 db ugyanarra (${ts}) = LEGENDÁS torony!`,en:(e,n,ts)=>`Socket it in a tower: ${e}. 2 on the same tower (${ts}) = LEGENDARY tower!`,de:(e,n,ts)=>`In einen Turm einsetzen: ${e}. 2 im selben Turm (${ts}) = LEGENDÄRER Turm!`};
-function runeOffer(el){const R=RUNE_R(),ts=Object.keys(RUNE_LEG).filter(k=>RUNE_LEG[k]===el).map(k=>L.tw[k][0]).join(lang==='hu'?' vagy ':lang==='de'?' oder ':' or ');return[R.n[el],(RD[lang]||RD.en)(R.e[el],R.n[el],ts)]}
+const RD={hu:(e,n,ts)=>`Tedd egy toronyra: ${e}. 2 db ugyanarra (${ts}) = LEGENDÁS torony!`,en:(e,n,ts)=>`Socket it in a tower: ${e}. 2 on the same tower (${ts}) = LEGENDARY tower!`,de:(e,n,ts)=>`In einen Turm einsetzen: ${e}. 2 im selben Turm (${ts}) = LEGENDÄRER Turm!`};for(const lg in V11.RD)RD[lg]=V11.RD[lg];
+function runeOffer(el){const R=RUNE_R(),ts=Object.keys(RUNE_LEG).filter(k=>RUNE_LEG[k]===el).map(k=>L.tw[k][0]).join(lang==='hu'?' vagy ':lang==='de'?' oder ':lang==='en'?' or ':' / ');return[R.n[el],(RD[lang]||RD.en)(R.e[el],R.n[el],ts)]}
 const bloodGold=()=>120+12*S.wave;
 const price=k=>{const b=OFF[k].c;if(!b)return 0;return Math.round(b*(1+CUR*.03)*(stage('market')>=2?.85:1)/5)*5};
 // módosítók a meglévő szorzókra
