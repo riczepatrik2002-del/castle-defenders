@@ -14,6 +14,9 @@ const R=()=>RT[lang]||RT.en;
 window.RUNE_R=R;
 const EL=['fire','frost','storm'],ICON={fire:'🔥',frost:'❄️',storm:'⚡'},COL={fire:'#ff7a2a',frost:'#7fd8ff',storm:'#b48aff'};
 window.RUNE_ICON=ICON;
+const RIMG={};for(const el of EL){const i=new Image();i.src=`assets/ui/rune_${el}.png`;RIMG[el]=i}
+window.runeImg=el=>`<img class="rimg" src="assets/ui/rune_${el}.png" alt="">`;
+HSHEETS.s_tknight={src:'assets/units/ss_tknight.png',fw:254,fh:176,fig:148};
 const LEG={archer:'fire',ballista:'fire',cannon:'frost',mage:'frost',lightning:'storm',barracks:'storm'};
 window.RUNE_LEG=LEG;
 // legendás képek: amelyik elkészült, ide kerül a neve (assets/towers/<k>_L.png)
@@ -45,19 +48,20 @@ window.runeHit=function(t,e,dmg){if(!t||!t.ru||!t.ru.length)return;const L2=t.le
  // Sárkányíj / Tűzszigony: kis robbanás a találat helyén
  if(t.leg&&LEG[t.k]==='fire'){for(const o of S.enemies)if(o!==e&&!o.gone&&Math.hypot(o.x-e.x,o.y-e.y)<.75){hit(o,dmg*.4,'phys');o.burn=Math.max(o.burn||0,2);o.bd=Math.max(o.bd||0,dmg*.2)}puff(e.x,e.y-.2,'#ff8a3a',6,1.6,.07,.35)}};
 // tornyon: aura + rúnakövek; legendás képe, ha már elkészült
-const _dt=drawTower;drawTower=function(t,now){if(t.ru&&t.ru.length){const X=(t.x+.5)*T,Y=(t.y+.5)*T,g=cx,p=.5+.5*Math.sin(now/260+t.x);
+const _dt=drawTower;drawTower=function(t,now){if(t.k==='barracks'&&t.sold)for(const so of t.sold)so.tk=!!t.leg;if(t.ru&&t.ru.length){const X=(t.x+.5)*T,Y=(t.y+.5)*T,g=cx,p=.5+.5*Math.sin(now/260+t.x);
   if(t.leg){const c=COL[LEG[t.k]];g.save();g.globalAlpha=.35+.25*p;g.fillStyle=c;g.beginPath();g.ellipse(X,Y+T*.3,T*(.62+.06*p),T*(.24+.03*p),0,0,7);g.fill();g.restore()}}
  if(t.leg&&LIMG[t.k]&&LIMG[t.k].complete&&LIMG[t.k].naturalWidth){const ks=['1','2','3','A','B'].map(x=>t.k+x),sv=ks.map(k=>SPR[k]);ks.forEach(k=>SPR[k]=LIMG[t.k]);_dt(t,now);ks.forEach((k,i)=>SPR[k]=sv[i])}
  else _dt(t,now);
  if(t.ru&&t.ru.length){const X=(t.x+.5)*T,Y=(t.y+.5)*T,g=cx;
   if(t.leg&&!(LIMG[t.k]&&LIMG[t.k].naturalWidth)){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.18+.1*Math.sin(now/200);g.fillStyle=COL[LEG[t.k]];g.beginPath();g.ellipse(X,Y-T*.2,T*.45,T*.7,0,0,7);g.fill();g.restore();
    if(Math.random()<.25)puff(t.x+.5+(Math.random()-.5)*.6,t.y-.1,COL[LEG[t.k]],1,.4,.04,.7,-1.2)}
-  t.ru.forEach((el,i)=>{const gx=X+(i-(t.ru.length-1)/2)*T*.3,gy=Y+T*.42;g.fillStyle='#1a120b';g.beginPath();g.arc(gx,gy,T*.13,0,7);g.fill();g.fillStyle=COL[el];g.beginPath();g.arc(gx,gy,T*.1,0,7);g.fill();g.fillStyle='#fff8';g.beginPath();g.arc(gx-T*.03,gy-T*.03,T*.035,0,7);g.fill()})}};
+  t.ru.forEach((el,i)=>{const gx=X+(i-(t.ru.length-1)/2)*T*.3,gy=Y+T*.42,ri=RIMG[el];if(ri.complete&&ri.naturalWidth){const z=T*.3;g.drawImage(ri,gx-z/2,gy-z/2,z,z);return}g.fillStyle='#1a120b';g.beginPath();g.arc(gx,gy,T*.13,0,7);g.fill();g.fillStyle=COL[el];g.beginPath();g.arc(gx,gy,T*.1,0,7);g.fill();g.fillStyle='#fff8';g.beginPath();g.arc(gx-T*.03,gy-T*.03,T*.035,0,7);g.fill()})}};
+const _ds=drawSoldier;drawSoldier=function(s,arm,kind){if(s.tk&&hsReady('s_tknight')){_ds(s,arm,'tknight');if(Math.random()<.08)puff(s.x+(Math.random()-.5)*.3,s.y-.25,'#bfe8ff',1,.8,.035,.3,-.5)}else _ds(s,arm,kind)};
 // toronymenü: rúnák ráhelyezése a zsákból
 const _rp=renderPanel;renderPanel=function(){_rp.apply(this,arguments);const s=S&&S.sel;if(!s||!s.t||S.over)return;const t=s.t,c=$('#ctx');if(c.hidden)return;
  const inv=EL.filter(el=>S.runes&&S.runes[el]>0),has=t.ru&&t.ru.length;if(!inv.length&&!has)return;
- let h='<div class="runerow">';if(has)h+=`<span class="ron">${R().on} ${t.ru.map(e=>ICON[e]).join('')}${t.leg?' ★':''}</span>`;
- if(inv.length&&(!t.ru||t.ru.length<2))h+=`<span class="rput">${R().put}</span>`+inv.map(el=>`<button class="rbtn" data-rune="${el}" style="--rc:${COL[el]}">${ICON[el]}<small>${S.runes[el]}</small></button>`).join('');
+ let h='<div class="runerow">';if(has)h+=`<span class="ron">${R().on} ${t.ru.map(e=>runeImg(e)).join('')}${t.leg?' ★':''}</span>`;
+ if(inv.length&&(!t.ru||t.ru.length<2))h+=`<span class="rput">${R().put}</span>`+inv.map(el=>`<button class="rbtn" data-rune="${el}" style="--rc:${COL[el]}">${runeImg(el)}<small>${S.runes[el]}</small></button>`).join('');
  h+='</div>';c.insertAdjacentHTML('beforeend',h);placePop()};
 $('#ctx').addEventListener('click',e=>{const b=e.target.closest('.rbtn');if(!b)return;e.stopPropagation();const s=S.sel;if(s&&s.t)socket(s.t,b.dataset.rune)},true);
 })();

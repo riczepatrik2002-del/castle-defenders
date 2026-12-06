@@ -98,7 +98,7 @@ let merWas=false;
 function renderMer(){const T=V(),m=S.mer;
  $('#mer-t').textContent=T.mer;$('#mer-s').textContent=T.merSub;$('#mer-x').textContent=T.later;
  $('#mer-l').innerHTML=m.offers.map(k=>{const p=price(k),o=OFF[k].rune?runeOffer(OFF[k].rune):T.o[k],got=m.got[k],ok=!got&&S.gold>=p&&(!OFF[k].ok||OFF[k].ok());const d=typeof o[1]==='function'?o[1](bloodGold()):o[1];
-  return `<button class="mo${got?' got':''}" data-k="${k}" ${ok?'':'disabled'}><i class="moi">${({sharp:'⚔️',haste:'🏹',mana:'✨',heal:'❤️',blood:'🩸',chest:'🎁',loot:'💰'})[k]||RUNE_ICON[OFF[k].rune]}</i><span><b>${o[0]}</b><small>${d}</small></span><em>${got?T.bought:p?`<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#ffd65a" stroke="#a8781a" stroke-width="2"/></svg>${p}`:T.free}</em></button>`}).join('')}
+  return `<button class="mo${got?' got':''}" data-k="${k}" ${ok?'':'disabled'}><i class="moi">${({sharp:'⚔️',haste:'🏹',mana:'✨',heal:'❤️',blood:'🩸',chest:'🎁',loot:'💰'})[k]||runeImg(OFF[k].rune)}</i><span><b>${o[0]}</b><small>${d}</small></span><em>${got?T.bought:p?`<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#ffd65a" stroke="#a8781a" stroke-width="2"/></svg>${p}`:T.free}</em></button>`}).join('')}
 function openMer(){if(!S||!S.mer||S.over)return;merWas=S.paused;S.paused=true;setPauseBtn();renderMer();$('#mer').hidden=false;sfx('click')}
 function closeMer(){$('#mer').hidden=true;if(S){S.paused=merWas;setPauseBtn()}}
 $('#merw').addEventListener('click',e=>{e.stopPropagation();openMer()});
