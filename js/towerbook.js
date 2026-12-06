@@ -34,8 +34,23 @@ window.towerCard=function(k,full,kicker){showCard({icon:img(k),col:TD[k].col,kic
 // új torony megnyílásakor ez a kártya jön (a régi egymondatos helyett)
 introTowers=function(){for(const k of ORDER){const d=TD[k];if(d.unlock===CUR&&CUR>0&&!SAVE.seen['tower-'+k]){SAVE.seen['tower-'+k]=1;persist();towerCard(k)}}};
 // Íjász és Ágyú: a tutorial végén (vagy átugrásakor) mutatkoznak be
-const _te=tutEnd;tutEnd=function(){const was=!!TUT;_te();if(!was||CUR!==0||!S||S.over)return;
- for(const k of['archer','cannon'])if(!SAVE.seen['tower-'+k]){SAVE.seen['tower-'+k]=1;persist();towerCard(k)}};
+const TE={hu:['Kiképzés','Kiképzés teljesítve!','Mostantól te irányítasz! Építs, fejlessz, és ne engedd a szörnyeket a várhoz.\n\nHa elakadsz: a Könyvtárban minden tornyot és szörnyet megtalálsz.'],
+ en:['Training','Training complete!','From now on you are in command! Build, upgrade, and keep the monsters away from the castle.\n\nStuck? The Library has every tower and monster.'],
+ de:['Ausbildung','Ausbildung abgeschlossen!','Ab jetzt hast du das Kommando! Baue, verbessere und halte die Monster von der Burg fern.\n\nNicht weiter? In der Bibliothek findest du alle Türme und Monster.'],
+ es:['Entrenamiento','¡Entrenamiento completado!','¡Desde ahora tú mandas! Construye, mejora y mantén a los monstruos lejos del castillo.\n\n¿Atascado? En la Biblioteca están todas las torres y monstruos.'],
+ fr:['Entraînement','Entraînement terminé !','Désormais, c\'est toi qui commandes ! Construis, améliore et tiens les monstres loin du château.\n\nBloqué ? La Bibliothèque contient toutes les tours et tous les monstres.'],
+ it:['Addestramento','Addestramento completato!','D\'ora in poi comandi tu! Costruisci, potenzia e tieni i mostri lontani dal castello.\n\nBloccato? In Biblioteca trovi tutte le torri e i mostri.'],
+ pt:['Treinamento','Treinamento concluído!','A partir de agora você comanda! Construa, melhore e mantenha os monstros longe do castelo.\n\nTravou? Na Biblioteca estão todas as torres e monstros.'],
+ nl:['Training','Training voltooid!','Vanaf nu heb jij het bevel! Bouw, verbeter en houd de monsters weg van het kasteel.\n\nVast? In de Bibliotheek vind je alle torens en monsters.'],
+ pl:['Szkolenie','Szkolenie ukończone!','Od teraz ty dowodzisz! Buduj, ulepszaj i nie dopuść potworów do zamku.\n\nUtknąłeś? W Bibliotece znajdziesz wszystkie wieże i potwory.'],
+ tr:['Eğitim','Eğitim tamamlandı!','Artık komuta sende! İnşa et, geliştir ve canavarları kaleden uzak tut.\n\nTakıldın mı? Kütüphanede tüm kuleler ve canavarlar var.'],
+ ru:['Обучение','Обучение пройдено!','Теперь командуешь ты! Строй, улучшай и не подпускай монстров к замку.\n\nЗастрял? В Библиотеке есть все башни и монстры.'],
+ ja:['訓練','訓練完了！','ここからはあなたが指揮官！建てて、強化して、モンスターを城に近づけるな。\n\n困ったら図書館で塔とモンスターを確認しよう。'],
+ ko:['훈련','훈련 완료!','이제 당신이 지휘합니다! 짓고, 강화하고, 몬스터가 성에 닿지 못하게 하세요.\n\n막히면 도서관에서 모든 탑과 몬스터를 볼 수 있어요.'],
+ zh:['训练','训练完成！','从现在起由你指挥！建造、升级，别让怪物靠近城堡。\n\n卡关了？图书馆里有所有塔和怪物的资料。']};
+const _te=tutEnd;tutEnd=function(){const was=TUT?TUT.step:-1;_te();if(was<0||CUR!==0||!S||S.over)return;
+ if(was===6){const t=TE[lang]||TE.en;showCard({icon:'<span style="font-size:54px;line-height:1">🎓</span>',col:'#3f8f4a',kicker:t[0],title:t[1],text:t[2]});sfx('win')}
+ for(const k of ORDER)if(TD[k].unlock===0&&!SAVE.seen['tower-'+k]){SAVE.seen['tower-'+k]=1;persist();towerCard(k)}};
 // Könyvtár: Szörnyek / Tornyok fül
 let tab='mon';
 const _rl=renderLex;renderLex=function(){_rl();const x=X();
