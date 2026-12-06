@@ -23,5 +23,5 @@ function flyCoin(e){if(live>=8||typeof cvR!=='function')return;const tg=$('#cg')
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=`translate(${t.left+16-x}px,${t.top+t.height/2-y}px) scale(.7)`;c.style.opacity='.9'}));
  setTimeout(()=>{c.remove();live--;tg.classList.remove('bump');void tg.offsetWidth;tg.classList.add('bump')},620)}
 // hullám-felirat indításkor
-const _sw=startWave;startWave=function(){_sw.apply(this,arguments);if(S&&!S.over)S.fx.push({x:COLS/2,y:Math.max(1.2,ROWS*.2),txt:J().w(S.wave)+' / '+MAXW,col:'#fff3c4',t:0,life:1.3,big:1})};
+const _sw=startWave;startWave=function(){_sw.apply(this,arguments);if(S&&!S.over)S.fx.push({x:COLS/2,y:Math.max(1.2,ROWS*.2),txt:J().w(S.wave)+(MAXW>999?'':' / '+MAXW),col:'#fff3c4',t:0,life:1.3,big:1})};
 })();
