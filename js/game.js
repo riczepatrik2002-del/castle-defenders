@@ -281,7 +281,7 @@ function placePop(){const c=$('#ctx'),s=S&&S.sel;c.style.left=c.style.top=c.styl
 let last='';
 function refresh(){updWaves();const k=[S.gold,S.lives,S.wave,S.running,S.over,canEarly(),Math.ceil(S.autoT||0),S.paused].join();if(k==last)return;last=k;
  {const gEl=$('#gold'),old=+gEl.textContent;if(S.gold>old&&old>0){const c=$('#cg');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}}
- $('#gold').textContent=S.gold;$('#lives').textContent=S.lives;$('#wave').textContent=`${S.wave}/${MAXW}`;
+ $('#gold').textContent=S.gold;$('#lives').textContent=S.lives;$('#wave').textContent=MAXW>999?`${S.wave} ♾️`:`${S.wave}/${MAXW}`;
  const go=$('#go'),early=canEarly();go.disabled=(S.running&&!early)||S.over||(!S.running&&S.wave>=MAXW);go.classList.toggle('pulse',early);go.innerHTML=early?ICO.play+L.wv(S.wave+1)+` <small>${S.autoT>0?Math.ceil(S.autoT)+L.secs+' · ':''}+${earlyBonus()}</small>`:S.running?L.wv(S.wave)+'…':ICO.play+L.wv(Math.min(MAXW,S.wave+1));go.title=early?L.earlyT:'';go.setAttribute('aria-label',S.running?L.wv(S.wave):L.start(Math.min(MAXW,S.wave+1)));
  document.querySelectorAll('[data-cost]').forEach(b=>b.disabled=S.gold<+b.dataset.cost||S.over||S.paused);
  document.querySelectorAll('#ctx [data-act=sell],#ctx [data-act=mode]').forEach(b=>b.disabled=S.paused);if(S.paused)go.disabled=true;$('#ctx').classList.toggle('locked',!!S.paused)}
