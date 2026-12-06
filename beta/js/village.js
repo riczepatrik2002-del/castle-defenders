@@ -24,7 +24,7 @@ window.MARKET_AT=8;
 
 /* ---------- Falu ---------- */
 // telkek a háttérképen (1024×1536): x közép, y talppont (%), szélesség (%)
-const PLOT=[[28.3,44.4,23],[70.8,44.4,23],[20.2,62.2,23],[79.3,62.2,23],[25.9,81.2,24],[73.4,81.2,24]];
+const PLOT=[[25.3,35.4,30],[73.9,35.4,30],[21.6,54,30],[78.9,54,30],[22.8,76.4,31],[76.5,76.4,31]];
 const BLD=['council','forge','tavern','market','library','watch'];
 const spentStars=()=>Object.entries(SAVE.skills||{}).reduce((a,[k,n])=>a+n*((SKD(k)||{}).cost||1),0);
 function stage(k){const m=CUR_MAX();
