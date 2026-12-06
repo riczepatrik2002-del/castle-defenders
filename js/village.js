@@ -48,6 +48,7 @@ function renderVillage(){const T=V();SAVE.vil=SAVE.vil||{};let grew=null;
   const nw=isNew(k),badge=nw?'<i class="vbd vnew">!</i>':k==='council'&&!lk&&fs>0?`<i class="vbd">${fs}</i>`:'';
   return `<button class="vb${lk?' lk':''}${g?' grow':''}${nw?' nw':''}" data-k="${k}" style="left:${x}%;top:${y}%;width:${k==='watch'?w*.62:w}%"><img src="assets/village/${k}${s}.webp" alt="">${badge}<span class="vbn">${lk?'🔒 ':''}${T.b[k]}<small>${lk?T.lock(lockAt(k)):T.role[k]}</small></span></button>`}).join('');
  for(const k of BLD)SAVE.vil[k]=stage(k);persist();
+ requestAnimationFrame(()=>{const R=$('#vil .mapscroll').getBoundingClientRect();document.querySelectorAll('#vilin .vbn').forEach(n=>{n.style.marginLeft='0';const r=n.getBoundingClientRect();let d=0;if(r.right>R.right-4)d=R.right-4-r.right;if(r.left<R.left+4)d=R.left+4-r.left;n.style.marginLeft=d+'px'})});
  if(grew){sfx('rank');setTimeout(()=>mtoast('✨ '+T.up(T.b[grew])),350)}}
 window.openVillage=function(from){if(from)vilFrom=from;renderVillage();show('vil');const sc=$('#vil .mapscroll');sc.scrollTop=0;
  if(!SAVE.seen.vilIntro){SAVE.seen.vilIntro=1;persist();const T=V();setTimeout(()=>showCard({icon:'<img src="assets/village/council2.webp" alt="" style="width:86%;height:86%;object-fit:contain">',col:'#3f6fb0',kicker:T.title,title:T.welT,text:T.welX}),400)}};

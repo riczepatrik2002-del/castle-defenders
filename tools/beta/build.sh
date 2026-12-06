@@ -13,7 +13,7 @@ s=s.replace('<link rel="manifest" href="manifest.webmanifest">','')
 s=s.replace('<script src="js/cloud.js"></script>','<script>var cloudState="off",cloudForce=false;function cloudQueue(){}</script>')
 s=re.sub(r"if\('serviceWorker' in navigator.*?\n",'\n',s)
 s=re.sub(r'<title>(.*?)</title>',r'<title>\1 – BÉTA</title>',s,1)
-s=s.replace('</body>','<div style="position:fixed;left:50%;top:2px;transform:translateX(-50%);opacity:.75;z-index:9999;pointer-events:none;padding:2px 8px;border-radius:8px;background:#c0392bdd;color:#fff;font:800 11px system-ui;letter-spacing:.08em">BÉTA</div>\n</body>')
+s=s.replace('</body>','<div style="position:fixed;left:50%;top:0;transform:translateX(-50%);opacity:.7;font-size:8px!important;padding:0 6px!important;border-radius:0 0 6px 6px!important;z-index:9999;pointer-events:none;padding:2px 8px;border-radius:8px;background:#c0392bdd;color:#fff;font:800 11px system-ui;letter-spacing:.08em">BÉTA</div>\n</body>')
 import time
 st=str(int(time.time()))
 s=re.sub(r'(src|href)="(js/[^"?]+)"',lambda m:f'{m.group(1)}="{m.group(2)}?b={st}"',s)
