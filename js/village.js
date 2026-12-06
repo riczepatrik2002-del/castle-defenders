@@ -68,7 +68,9 @@ $('#map-vil').addEventListener('click',()=>openVillage('map'));
 window.vilLabel=()=>{txt('#mb-vil',V().title);const fs=menuOpen('sk')?freeStars():0;$('#map-vil').dataset.n=vilHasNew()?'!':fs>0?fs:''};
 
 /* ---------- Vándorkereskedő ---------- */
-const OFF={sharp:{c:70},haste:{c:70},mana:{c:60,ok:()=>Object.keys(SPELLS).some(k=>SPELLS[k].unlock<=CUR)},heal:{c:80,ok:()=>S.lives<S.maxLives},blood:{c:0,ok:()=>S.lives>5},chest:{c:50},loot:{c:50}};
+const OFF={rfire:{c:90,ok:()=>S.towers.length>0,rune:'fire'},rfrost:{c:90,ok:()=>S.towers.length>0,rune:'frost'},rstorm:{c:90,ok:()=>S.towers.length>0,rune:'storm'},sharp:{c:70},haste:{c:70},mana:{c:60,ok:()=>Object.keys(SPELLS).some(k=>SPELLS[k].unlock<=CUR)},heal:{c:80,ok:()=>S.lives<S.maxLives},blood:{c:0,ok:()=>S.lives>5},chest:{c:50},loot:{c:50}};
+const RD={hu:(e,n,ts)=>`Tedd egy toronyra: ${e}. 2 db ugyanarra (${ts}) = LEGENDÁS torony!`,en:(e,n,ts)=>`Socket it in a tower: ${e}. 2 on the same tower (${ts}) = LEGENDARY tower!`,de:(e,n,ts)=>`In einen Turm einsetzen: ${e}. 2 im selben Turm (${ts}) = LEGENDÄRER Turm!`};
+function runeOffer(el){const R=RUNE_R(),ts=Object.keys(RUNE_LEG).filter(k=>RUNE_LEG[k]===el).map(k=>L.tw[k][0]).join(lang==='hu'?' vagy ':lang==='de'?' oder ':' or ');return[R.n[el],(RD[lang]||RD.en)(R.e[el],R.n[el],ts)]}
 const bloodGold=()=>120+12*S.wave;
 const price=k=>{const b=OFF[k].c;if(!b)return 0;return Math.round(b*(1+CUR*.03)*(stage('market')>=2?.85:1)/5)*5};
 // módosítók a meglévő szorzókra
@@ -84,8 +86,10 @@ function wagonSpot(){let best=null,bs=1e9;const cx=COLS/2,cy=ROWS/2;
 window.merWaveDone=function(){if(!S||S.over)return;
  if(S.mer&&S.wave>S.mer.w){S.mer=null;S.fx.push({x:COLS/2,y:ROWS/2+1,txt:V().left,col:'#ffe7a0',t:0,life:1.6})}
  if(CUR_MAX()<MARKET_AT||S.wave%3||S.wave>=MAXW)return;
- const pool=Object.keys(OFF).filter(k=>!OFF[k].ok||OFF[k].ok());for(let i=pool.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]]}
- S.mer={w:S.wave,...wagonSpot(),offers:pool.slice(0,stage('market')>=2?4:3),got:{}};
+ const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+ const okk=k=>!OFF[k].ok||OFF[k].ok(),runes=shuf(Object.keys(OFF).filter(k=>OFF[k].rune&&okk(k))),rest=shuf(Object.keys(OFF).filter(k=>!OFF[k].rune&&okk(k)));
+ const n=stage('market')>=2?4:3,nr=Math.min(runes.length,n>=4?2:1);
+ S.mer={w:S.wave,...wagonSpot(),offers:shuf(runes.slice(0,nr).concat(rest.slice(0,n-nr))),got:{}};
  S.fx.push({x:COLS/2,y:ROWS/2-.6,txt:'🛒 '+V().arr,col:'#ffd65a',t:0,life:2.2,big:1});sfx('coin');merSync()};
 window.merSync=function(){const b=$('#merw');if(!b)return;const m=S&&!S.over&&S.mer;b.hidden=!m||screen!=='game';if(!m)return;
  const r=cvR(),w=wrap.getBoundingClientRect(),sz=1.7*T*ZM.z;b.style.width=sz+'px';
@@ -93,8 +97,8 @@ window.merSync=function(){const b=$('#merw');if(!b)return;const m=S&&!S.over&&S.
 let merWas=false;
 function renderMer(){const T=V(),m=S.mer;
  $('#mer-t').textContent=T.mer;$('#mer-s').textContent=T.merSub;$('#mer-x').textContent=T.later;
- $('#mer-l').innerHTML=m.offers.map(k=>{const p=price(k),o=T.o[k],got=m.got[k],ok=!got&&S.gold>=p&&(!OFF[k].ok||OFF[k].ok());const d=typeof o[1]==='function'?o[1](bloodGold()):o[1];
-  return `<button class="mo${got?' got':''}" data-k="${k}" ${ok?'':'disabled'}><i class="moi">${{sharp:'⚔️',haste:'🏹',mana:'✨',heal:'❤️',blood:'🩸',chest:'🎁',loot:'💰'}[k]}</i><span><b>${o[0]}</b><small>${d}</small></span><em>${got?T.bought:p?`<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#ffd65a" stroke="#a8781a" stroke-width="2"/></svg>${p}`:T.free}</em></button>`}).join('')}
+ $('#mer-l').innerHTML=m.offers.map(k=>{const p=price(k),o=OFF[k].rune?runeOffer(OFF[k].rune):T.o[k],got=m.got[k],ok=!got&&S.gold>=p&&(!OFF[k].ok||OFF[k].ok());const d=typeof o[1]==='function'?o[1](bloodGold()):o[1];
+  return `<button class="mo${got?' got':''}" data-k="${k}" ${ok?'':'disabled'}><i class="moi">${({sharp:'⚔️',haste:'🏹',mana:'✨',heal:'❤️',blood:'🩸',chest:'🎁',loot:'💰'})[k]||RUNE_ICON[OFF[k].rune]}</i><span><b>${o[0]}</b><small>${d}</small></span><em>${got?T.bought:p?`<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#ffd65a" stroke="#a8781a" stroke-width="2"/></svg>${p}`:T.free}</em></button>`}).join('')}
 function openMer(){if(!S||!S.mer||S.over)return;merWas=S.paused;S.paused=true;setPauseBtn();renderMer();$('#mer').hidden=false;sfx('click')}
 function closeMer(){$('#mer').hidden=true;if(S){S.paused=merWas;setPauseBtn()}}
 $('#merw').addEventListener('click',e=>{e.stopPropagation();openMer()});
@@ -104,6 +108,7 @@ $('#mer').addEventListener('click',e=>{if(e.target.id==='mer')return closeMer();
  if(k==='sharp')S.mb.dmg=S.wave+2;else if(k==='haste')S.mb.rate=S.wave+2;else if(k==='loot')S.mb.loot=S.wave+2;
  else if(k==='mana'){for(const s of['meteor','freeze','boost'])S.ch[s]=Math.min(M.charges(),S.ch[s]+1)}
  else if(k==='heal')S.lives=Math.min(S.maxLives,S.lives+3);
+ else if(OFF[k].rune)runeGain(OFF[k].rune);
  else if(k==='blood'){S.lives-=3;const g=bloodGold();S.gold+=g;msg=T.res.gold(g)}
  else if(k==='chest'){const r=Math.random();if(r<.55){const g=130+CUR*4;S.gold+=g;msg=T.res.gold(g)}else if(r<.8){S.lives=Math.min(S.maxLives+2,S.lives+2);for(const s of['meteor','freeze','boost'])S.ch[s]=Math.min(M.charges(),S.ch[s]+1);msg=T.res.lives}else msg=T.res.none}
  sfx(k==='blood'?'hit':'coin');buzz(20);if(msg)mtoast(msg);renderMer();refresh&&refresh()});
