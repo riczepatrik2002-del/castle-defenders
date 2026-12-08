@@ -95,7 +95,11 @@ function makeWave(w){const q=[],groups=parseWave(LV.waves[w-1]||[]),np=PATHS.len
  groups.forEach(([k,n,gap,p],gi)=>{const pa=p===undefined?gi%np:Math.min(p,np-1);
   for(let i=0;i<n;i++)q.push({k,t:gap||GAP[k]||.8,p:pa});
   if(q.length&&gi<groups.length-1)q[q.length-1].t+=GROUP_PAUSE});
- return q}
+ return spreadHealers(q)}
+// a gyógyítók (sámán, pap) ne egy kupacban jöjjenek: egyenletesen szétszórva a többiek közé, azok útvonalán
+function spreadHealers(q){const hl=q.filter(i=>ED[i.k].heal),rest=q.filter(i=>!ED[i.k].heal);if(!hl.length||rest.length<2)return q;
+ const out=rest.slice();hl.forEach((h,i)=>{const at=Math.min(out.length,Math.round((i+1)*rest.length/(hl.length+1))+i),nb=out[Math.max(0,at-1)];
+  out.splice(at,0,{k:h.k,t:Math.max(h.t,.6),p:nb?nb.p:h.p})});return out}
 const hpMul=w=>1+.22*(w-1)+.012*(w-1)**2;
 // A főellenségek életereje lassabban nő a hullámokkal
 const SPOT_HP=.92; // építési helyek miatt kicsit gyengébb ellenségek

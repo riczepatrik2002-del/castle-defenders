@@ -84,8 +84,11 @@ function wagonSpot(){let best=null,bs=1e9;const cx=COLS/2,cy=ROWS/2;
   let nd=9;for(const p of ROADPTS)nd=Math.min(nd,Math.hypot(p.x-x-.5,p.y-y-.5));if(nd<.8)continue;
   const s=Math.abs(nd-1.1)*3+Math.hypot(x+.5-cx,y+.5-cy)*.25;if(s<bs){bs=s;best={x:x+.5,y:y+.5}}}
  return best||{x:1.2,y:1.2}}
+function merLeave(){if(!S||!S.mer)return;S.mer=null;$('#mer').hidden=true;S.fx.push({x:COLS/2,y:ROWS/2+1,txt:V().left,col:'#ffe7a0',t:0,life:1.6});merSync()}
+// biztonsági háló: ha a játékos korán hívja a következő hullámot (nincs „tiszta” hullámvég), a kereskedő akkor is továbbáll
+setInterval(()=>{if(S&&S.mer&&!S.over&&S.wave>S.mer.w+1&&$('#mer').hidden)merLeave();const b=$('#merw');if(b&&!b.hidden&&!(S&&S.mer))b.hidden=true},400);
 window.merWaveDone=function(){if(!S||S.over)return;
- if(S.mer&&S.wave>S.mer.w){S.mer=null;S.fx.push({x:COLS/2,y:ROWS/2+1,txt:V().left,col:'#ffe7a0',t:0,life:1.6})}
+ if(S.mer&&S.wave>S.mer.w)merLeave();
  if(CUR_MAX()<MARKET_AT||CUR<MARKET_AT||S.wave%3||S.wave>=MAXW)return;
  const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
  const okk=k=>!OFF[k].ok||OFF[k].ok(),runes=shuf(Object.keys(OFF).filter(k=>OFF[k].rune&&okk(k))),rest=shuf(Object.keys(OFF).filter(k=>!OFF[k].rune&&okk(k)));
