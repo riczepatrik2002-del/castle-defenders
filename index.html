@@ -890,12 +890,15 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
   </div>
 </header>
 <script>
-/* Pályacím: a doboz magassága fix (2 sor), a betűméret addig csökken, amíg a cím belefér. */
+/* Pályacím: a doboz magassága fix (2 sor). Előbb egy sorba próbál beleférni (legfeljebb ~22%-kal kisebb betűvel), különben két sorba tör, és a betűméret addig csökken, amíg belefér. */
 (function(){var el=document.getElementById('ttl');if(!el)return;var busy=0;
-function fit(){if(busy)return;busy=1;el.style.fontSize='';var s=parseFloat(getComputedStyle(el).fontSize)||20;
-while(el.scrollHeight>el.clientHeight+1&&s>9){s-=.5;el.style.fontSize=s+'px'}busy=0}
+function fs(v){el.style.fontSize=v+'px'}
+function fit(){if(busy)return;busy=1;el.style.fontSize='';el.style.whiteSpace='';var base=parseFloat(getComputedStyle(el).fontSize)||20,s=base;
+el.style.whiteSpace='nowrap';var m1=base*.78;while(el.scrollWidth>el.clientWidth+1&&s>m1){s-=.5;fs(s)}
+if(el.scrollWidth>el.clientWidth+1){el.style.whiteSpace='';s=base;fs(s);while(el.scrollHeight>el.clientHeight+1&&s>9){s-=.5;fs(s)}}
+busy=0}
 new MutationObserver(fit).observe(el,{childList:true,characterData:true,subtree:true});
-addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit()})();
+addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(el);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit()})();
 </script>
 <div id="wrap">
   <canvas id="cv" aria-label="Játéktábla"></canvas>
