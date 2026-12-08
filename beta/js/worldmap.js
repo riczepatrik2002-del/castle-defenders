@@ -9,7 +9,7 @@ function totalStars(){return LEVELS.reduce((a,l)=>a+(levelSave(l.id).stars||0),0
 function currentNode(){for(let i=0;i<LEVELS.length;i++)if(levelUnlocked(i)&&!levelSave(LEVELS[i].id).cleared)return i;return -1}
 function starsFor(lives,max){return lives>=Math.ceil(max*.9)?3:lives>=Math.ceil(max*.5)?2:1}
 
-function mapSVG(){return `<img class="mapimg" src="assets/ui/worldmap.jpg?b=1796733886" alt="">`}
+function mapSVG(){return `<img class="mapimg" src="assets/ui/worldmap.jpg?b=1796734276" alt="">`}
 
 function renderMap(){
  const cur=currentNode();
