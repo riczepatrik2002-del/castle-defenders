@@ -205,7 +205,7 @@ function drawEnemySprite(e,d,g,U,now,X,Y,Y0,r,im){const WI=EWI[e.k],anim=!!(WI&&
   bottom=d.fly?Y+box*.45:Y0+r*.9-(Y0-Y),flip=anim?((e.vx||0)<-.05?-1:1):k==='wolf'||k==='thief'?(e.vx>.2?-1:1):1;
  const lb=e.sw>0&&e.block?Math.sin((1-e.sw/.3)*Math.PI):0,lx=lb?(e.block.x-e.x):0,ly=lb?(e.block.y-e.y):0,lL=Math.hypot(lx,ly)||1;
  const hk=e.hf>0?e.hf/.12:0,rcx=hk&&e.rc?-(e.vx||0)*e.rc*T*hk:0,rcy=hk&&e.rc?-(e.vy||0)*e.rc*T*hk:0;g.save();g.translate(X+lx/lL*lb*T*.13+rcx,bottom+ly/lL*lb*T*.13+rcy);g.rotate(rot+lb*.18*(lx<0?-1:1));g.scale(flip*(1+.1*hk),sy*(1-.08*hk));
- const wu=k==='worm'&&WUP.ok?wormUpFrame(e):-1;
+ const wu=k==='worm'&&ED.worm.burrow&&WUP.ok?wormUpFrame(e):-1;
  if(wu>=0){const [fw,fh,fg]=WUPD,sc=box*(im.hf||.9)*1.15/fg,w=fw*sc,h=fh*sc;g.drawImage(WUP,wu*fw,0,fw,fh,-w/2,-h,w,h)}
  else if(anim){const [fw,fh,fg]=EWALK[k],sc=d.fly&&im.wf?box*im.wf/(fw*.92):box*(im.hf||.9)/fg,w=fw*sc,h=fh*sc,f=d.fly?Math.floor(now/90+(e.d||0)*3)%(WI.n||6):still?0:Math.floor((e.d||0)*(d.boss?4:7))%(WI.n||6),dr=src=>g.drawImage(src,f*fw,0,fw,fh,-w/2,-h,w,h);dr(WI);
   if(e.frz>0){g.globalAlpha*=.55;dr(WI.ice)}if(e.hf>0){g.globalAlpha=Math.min(1,e.hf*7)*.8*(e._fa??1);dr(WI.white)}}
