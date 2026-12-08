@@ -24,7 +24,7 @@ const _k=kill;kill=function(e){const was=e.gone;_k(e);if(!was&&S)S.glo=(S.glo||0
 const _end=end;end=function(win){if(S.over)return _end(win);const ls=levelSave(LV.id),rep=!!ls.cleared,l0=cmdLevel().l;_end(win);
  const waves=win?MAXW:Math.max(0,S.wave-1);let n=(S.glo||0)+waves*2;
  if(win){let b=(30+CUR*3)*(1+.25*(S.stars||1))*(diff()==='hard'?1.5:1);if(rep)b*=.6;n+=b}
- n=Math.round(n);SAVE.glory=(SAVE.glory||0)+n;const l1=cmdLevel().l;S.cmdR={n,l0,l1,p:ptsAt(l1)-ptsAt(l0)};persist();if(!$('#ov').hidden)addEnd()};
+ if(window.isEndless&&isEndless())n*=.25;n=Math.round(n);SAVE.glory=(SAVE.glory||0)+n;const l1=cmdLevel().l;S.cmdR={n,l0,l1,p:ptsAt(l1)-ptsAt(l0)};persist();if(!$('#ov').hidden)addEnd()};
 function bar(){const c=cmdLevel();return `<div class="cxbar"><i style="width:${Math.round(100*c.g/c.n)}%"></i></div><small>${c.max?'MAX':c.g+'/'+c.n}</small>`}
 function addEnd(){const R=S.cmdR;if(!R||!R.n||$('#ovg .ovcmd'))return;const c=C(),up=R.l1>R.l0;
  $('#ovg').insertAdjacentHTML('beforeend',`<div class="ovcmd${up?' up':''}"><span class="cxlv">${R.l1}</span><div><b>+${R.n} ${c.g}</b><span>${up?c.up(R.l1)+' · '+c.pt(R.p):c.lv(R.l1)}</span>${bar()}</div></div>`);

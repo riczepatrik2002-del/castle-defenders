@@ -38,6 +38,8 @@ const _sh=show;show=function(id){if(id)leave();return _sh.apply(this,arguments)}
 const _rs=reset;reset=function(){for(const id of['ovch','ovchp'])if($('#'+id))$('#'+id).style.display='';const r=_rs.apply(this,arguments);if(isE()){MAXW=9999;S.eb={};txt('#ttl',E().name)}return r};
 const _sw=startWave;startWave=function(){if(isE())ensure(S.wave+3);return _sw.apply(this,arguments)};
 // tartós menet-bónuszok
+// arany: minél későbbi a hullám, annál kevesebbet ér egy ölés – így a tornyok fokozatosan, nem egyből maxolódnak
+{const lo=M.loot;M.loot=r=>isE()&&S?Math.max(1,Math.round(lo(r)/(1+.06*Math.max(0,S.wave-1)))):lo(r)}
 {const d=M.dmg,r=M.rate;M.dmg=t=>d(t)*(isE()&&S&&S.eb?1+.12*(S.eb.dmg||0):1);M.rate=t=>r(t)*(isE()&&S&&S.eb?1+.1*(S.eb.rate||0):1)}
 // hullám vége: bónuszok és választás
 const _mw=merWaveDone;merWaveDone=function(){const r=_mw.apply(this,arguments);if(!isE()||!S||S.over)return r;const eb=S.eb||(S.eb={});
@@ -56,7 +58,7 @@ function pick(){if(!S||S.over||!isE())return;const keys=['gold','lives','dmg','r
   sfx('coin');buzz(20);$('#rch').hidden=true;S.paused=was;setPauseBtn();renderSpells();renderPanel()}}
 // a menet vége: rekord és jutalom
 const _end=end;end=function(win){if(!isE()||S.over)return _end(win);const w=Math.max(0,S.wave-1),prev=SAVE.endBest||0;
- _end(false);const gems=Math.round(w*1.5+Math.max(0,w-10)*1.5);SAVE.gems+=gems;const rec=w>prev;if(rec)SAVE.endBest=w;SAVE.glory=(SAVE.glory||0)+w*8;persist();
+ _end(false);const gems=Math.round(w*1.5+Math.max(0,w-10)*1.5);SAVE.gems+=gems;const rec=w>prev;if(rec)SAVE.endBest=w;persist();
  const T=E();$('#ovt').textContent=rec?T.rec:T.name;$('#ov').className=rec?'win':'lose';$('#ovp').innerHTML=`<b class="endrec${rec?' up':''}">${T.over(w)}</b>${prev&&!rec?`<br>${T.bestL(prev)}`:''}`;
  for(const id of['ovch','ovchp'])if($('#'+id)){$('#'+id).hidden=true;$('#'+id).style.display='none'}
  const gb=$('#ovg > b'),R0=(S.gemR&&S.gemR.n)||0;if(gb&&gb.nextElementSibling&&gb.nextElementSibling.tagName==='SPAN'){gb.innerHTML=`${GEMICON} +${gems+R0}`;gb.nextElementSibling.textContent=T.gems(gems+R0)}else $('#ovg').insertAdjacentHTML('afterbegin',`<b>${GEMICON} +${gems}</b><span>${T.gems(gems)}</span>`);
