@@ -75,11 +75,14 @@ const _dt=drawTower;drawTower=function(t,now){if(t.k==='barracks'&&t.sold)for(co
 const _ds=drawSoldier;drawSoldier=function(s,arm,kind){if(s.tk&&hsReady('s_tknight')){_ds(s,arm,'tknight');if(Math.random()<.08)puff(s.x+(Math.random()-.5)*.3,s.y-.25,'#bfe8ff',1,.8,.035,.3,-.5)}else _ds(s,arm,kind)};
 // toronymenü: egyetlen gomb – „Legendássá: <név>”
 const _rp=renderPanel;renderPanel=function(){_rp.apply(this,arguments);const s=S&&S.sel;if(!s||!s.t||S.over)return;const t=s.t,c=$('#ctx');if(c.hidden||!LEG[t.k])return;
-  const n=nRunes();if(!t.leg&&!n)return;
+  const n=nRunes(),rn=t.rn||0,B=window.RUNE_B?RUNE_B():null,N=window.RUNE_NEED||1;if(!t.leg&&!n&&!rn)return;
+  const bk=`<button class="rleg rbkb" onclick="event.stopPropagation();runeRules()" aria-label="?">📖</button>`;
   let h='<div class="runerow">';
   if(t.leg)h+=`<span class="ron">${runeImg()} ★ ${R().leg[t.k]}</span>`;
-  else if(t.l<3)h+=`<span class="ron roff">${runeImg()} ${U()[6]}</span><span class="rleg" onclick="runeRules()">?</span>`;
-  else h+=`<button class="rbtn rone" data-rune="any">${runeImg()}<span>${U()[5]} <b>${R().leg[t.k]}</b></span><small>${n}</small></button><span class="rleg" onclick="runeRules()">?</span>`;
+  else if(t.l<3)h+=`<span class="ron roff">${runeImg()} ${B?B.off:U()[6]}</span>`+bk;
+  else if(!n)h+=`<span class="ron roff">${runeImg()} ${B?B.need(N-rn):''} · ${R().leg[t.k]}</span>`+bk;
+  else h+=`<button class="rbtn rone" data-rune="any">${runeImg()}<span>${B?B.put:U()[5]} <b>${rn}/${N}</b> → <b>${R().leg[t.k]}</b></span><small>${n}</small></button>`+bk;
   h+='</div>';c.insertAdjacentHTML('beforeend',h);placePop()};
-$('#ctx').addEventListener('click',e=>{const b=e.target.closest('.rbtn');if(!b)return;e.stopPropagation();const s=S.sel;if(s&&s.t)socket(s.t)},true);
+$('#ctx').addEventListener('click',e=>{const b=e.target.closest('.rbtn');if(!b)return;e.stopPropagation();const s=S.sel;if(s&&s.t)(window.socketRune||socket)(s.t)},true);
+window.socketRune=socket;window.RUNE_R=R;
 })();
