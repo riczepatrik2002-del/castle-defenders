@@ -1,8 +1,9 @@
-// Várvédők – toronyeffektek képekből (6 kockás, animált). A gyűrű alakúaknak a hátsó fele a torony MÖGÉ, az elülső fele ELÉ kerül,
+// Várvédők – effektek képekből (6 kockás, animált). 12-08: a toronyeffektek képei kikerültek (nem illettek a stílushoz), a tornyokon a régi kódrajzok maradnak; csak a hős köre használ képet.
+// A gyűrű alakúaknak a hátsó fele a torony MÖGÉ, az elülső fele ELÉ kerül,
 // így a torony benne áll a jégben/lángban/méregben. A lávakő a torony tetejére, a hős aurája a földre (a tornyok alá) kerül.
 // Képek: assets/fx/<név>_b.png (hátsó réteg) és <név>_f.png (elülső réteg). Fekete hátterű (fény) effektek: összeadó keverés.
 (function(){
-const META={"freeze":{"fw":200,"fh":187,"add":false,"cx":101.2,"cy":113.2,"w":97.9,"h":62.2},"colfreeze":{"fw":200,"fh":181,"add":false,"cx":99.7,"cy":93.6,"w":92.8,"h":43.9},"chill":{"fw":200,"fh":148,"add":true,"cx":100.3,"cy":76.9,"w":97.7,"h":50.9},"icebolt":{"fw":200,"fh":189,"add":false,"cx":96.9,"cy":113.7,"w":134.2,"h":93.2},"scorch":{"fw":200,"fh":172,"add":true,"cx":100.0,"cy":99.4,"w":84.1,"h":61.4},"venom":{"fw":200,"fh":189,"add":true,"cx":96.9,"cy":112.0,"w":108.1,"h":62.4},"venom2":{"fw":200,"fh":216,"add":true,"cx":98.5,"cy":134.8,"w":95.3,"h":70.8},"lava":{"fw":200,"fh":217,"add":false},"horn":{"fw":200,"fh":209,"add":true,"cx":100.0,"cy":154.4,"w":118.5,"h":47.4},"aura":{"fw":200,"fh":165,"add":true}};
+const META={"aura":{"fw":200,"fh":165,"add":true}};
 const IMG={};
 for(const n in META)for(const l of['b','f']){if(l==='b'&&!('cx' in META[n]))continue;const im=new Image();im.onload=()=>{im.ok=1};im.src=`assets/fx/${n}_${l}.png`;IMG[n+'_'+l]=im}
 // a hős-aura szürke változata (kijelölés nélkül): betöltéskor egyszer előállítva (a ctx.filter nem mindenhol működik)
