@@ -58,5 +58,7 @@ const MAP={goblin:'frogwar',frostgob:'frogwar',wolf:'frogwar',rider:'frogwar',bo
  bat:'mosquito',imp:'mosquito',shaman:'swampwitch',priest:'swampwitch',icemage:'swampwitch',necro:'swampwitch',thief:'wisp',icedrake:'crocwar',dragon:'crocwar',treant:'crocwar',worm:'crocwar',frostwyrm:'hydra',entlord:'hydra',scorpqueen:'hydra'};
 for(const lv of LEVELS)if(lv.world==='swamp'){lv.waves=lv.waves.map(w=>parseWave(w).map(g=>[MAP[g[0]]||g[0],...g.slice(1)]));
  if(lv.id==='swamp-5'){const L=lv.waves.at(-1);if(!L.some(g=>g[0]==='crocwar'))L.push(['crocwar',1,0])}}
+// a sima (nem fő-) bossok erősebbek: több életerő, nagyobb ütés; a kezdő pályák mini-bossai csak kicsit
+for(const k in ED){const E=ED[k];if(!E.boss||E.lord)continue;const m=(k==='gobchief'||k==='warboar'||k==='worm')?1.15:1.4;E.hp=Math.round(E.hp*m);if(E.atk)E.atk=Math.round(E.atk*1.25)}
 try{if(typeof _packs!=='undefined')for(const k in _packs)delete _packs[k];applyLang()}catch(e){}
 })();
