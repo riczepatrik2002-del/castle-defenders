@@ -18,7 +18,7 @@ Object.assign(ED,{
 const WK={lavaelem:[160,154,150],salamander:[254,154,150],ashgolem:[155,154,150],babydragon:[193,154,150],volctroll:[182,154,150],firegiant:[125,154,150],lavadragon:[220,154,150]};
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};im.src=src;return im}
-for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.png?b=1796762540`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.png?b=1796762540`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
+for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.png?b=1796764282`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.png?b=1796764282`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
 // a parázs ugyanazt a képet használja, mint a lávaelementál (kisebb méretben)
 EWALK.ember=EWALK.lavaelem;ESPR.ember=ESPR.lavaelem;EWI.ember=EWI.lavaelem;
 BOSS_WARN.push('firegiant','lavadragon');
@@ -74,7 +74,7 @@ const _u=update;update=function(dt){if(S)for(const t of S.towers)if(t.lava>0)t.c
    for(const t of S.towers)if(t.sold)for(const s of t.sold)if(!s.dead&&Math.hypot(s.x-e.x,s.y-e.y)<.6){hurtSoldier(s,E.trail,stat(t).arm);hitAny=true}
    puff(e.x,e.y+.1,Math.random()<.5?'#ff6a1a':'#ffb347',hitAny?6:2,.5,.05,.5,-.4)}}}};
 // a kikapcsolt torony: izzó lávakő rajta
-const _dt=drawTower;drawTower=function(t,now){_dt.apply(this,arguments);if(t.lava>0){const g=cx,X0=(t.x+.5)*T,Y0=(t.y+.5)*T,a=Math.min(1,t.lava/.4);g.save();g.globalAlpha=.85*a;
+const _dt=drawTower;drawTower=function(t,now){_dt.apply(this,arguments);if(t.lava>0&&!(window.TFX&&TFX.ok('lava'))){const g=cx,X0=(t.x+.5)*T,Y0=(t.y+.5)*T,a=Math.min(1,t.lava/.4);g.save();g.globalAlpha=.85*a;
  g.fillStyle='#3a1a0a';g.beginPath();g.ellipse(X0,Y0-T*.05,T*.28,T*.22,0,0,7);g.fill();
  g.fillStyle='#ff6a1a';for(let i=0;i<4;i++){const an=i*1.6+now/300;g.beginPath();g.arc(X0+Math.cos(an)*T*.14,Y0-T*.05+Math.sin(an)*T*.1,T*.045,0,7);g.fill()}
  g.globalAlpha=.35*a*(.6+.4*Math.sin(now/120));g.fillStyle='#ffb347';g.beginPath();g.ellipse(X0,Y0-T*.05,T*.42,T*.34,0,0,7);g.fill();g.restore()}};

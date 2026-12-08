@@ -25,7 +25,7 @@ for(const T of[typeof COUNTER!=='undefined'?COUNTER:null,typeof COUNTER_BR!=='un
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){top=Math.floor(i/48);break}im.hf=(48-top)/48;let l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const x=i%48;if(x<l)l=x;if(x>r)r=x}im.wf=(r-l+1)/48}catch(e){}}im.ok=1};im.src=src;return im}
 const LWALK={entlord:[159,154,150],scorpqueen:[153,154,150],frostwyrm:[131,154,150]};
-for(const k in LORDS){const s=LORDS[k];EWALK[k]=LWALK[k];ESPR[k]=ld(`assets/enemies/${k}.png?b=1796762540`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.png?b=1796762540`,1,k);if(typeof EBOX!=='undefined'&&EBOX[s])EBOX[k]=EBOX[s];BOSS_WARN.push(k)}
+for(const k in LORDS){const s=LORDS[k];EWALK[k]=LWALK[k];ESPR[k]=ld(`assets/enemies/${k}.png?b=1796764282`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.png?b=1796764282`,1,k);if(typeof EBOX!=='undefined'&&EBOX[s])EBOX[k]=EBOX[s];BOSS_WARN.push(k)}
 // nevek és figyelmeztetés minden nyelven
 for(const lg in I18N){const o=I18N[lg],t=LT[lg]||LT.en;if(!o)continue;o.en=o.en||{};o.bossW=o.bossW||{};
  for(const k in LORDS){o.en[k]=Array.isArray(o.en[LORDS[k]])?[t[k],...o.en[LORDS[k]].slice(1)]:t[k];o.bossW[k]=`${t.k}: ${t.come(t[k])}`}}
@@ -105,7 +105,7 @@ const _upd=update;update=function(dt){_upd(dt);if(!S)return;for(const t of S.tow
   for(const t of S.towers)if(t.sold)for(const o of t.sold)if(!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<.75){hurtSoldier(o,(E.atk||30)*2.5,stat(t).arm*.3);o.hf=.15;hitAny=true}
   const H=S.hero;if(H&&!H.dead&&Math.hypot(H.x-e.x,H.y-e.y)<.75){hurtSoldier(H,(E.atk||30)*1.5,0);hitAny=true}
   if(hitAny){e.trT=.9;e.sw=.3;shake(.1,.06)}}};
-const _dtw=drawTower;drawTower=function(t,now){_dtw.apply(this,arguments);if(t.psn>0){const g=cx,X=(t.x+.5)*T,Y=(t.y+.5)*T;g.save();g.globalAlpha=.32*Math.min(1,t.psn);g.fillStyle='#5cff3a';g.beginPath();g.ellipse(X,Y+T*.3,T*.55,T*.2,0,0,7);g.fill();g.globalAlpha=Math.min(1,t.psn);g.font=`700 ${Math.round(T*.32)}px system-ui`;g.textAlign='center';g.fillText('☠',X+T*.38,Y-T*.32);g.restore()}};
+const _dtw=drawTower;drawTower=function(t,now){_dtw.apply(this,arguments);if(t.psn>0&&!(window.TFX&&TFX.ok((t.psnM||.65)<=.5?'venom2':'venom'))){const g=cx,X=(t.x+.5)*T,Y=(t.y+.5)*T;g.save();g.globalAlpha=.32*Math.min(1,t.psn);g.fillStyle='#5cff3a';g.beginPath();g.ellipse(X,Y+T*.3,T*.55,T*.2,0,0,7);g.fill();g.globalAlpha=Math.min(1,t.psn);g.font=`700 ${Math.round(T*.32)}px system-ui`;g.textAlign='center';g.fillText('☠',X+T*.38,Y-T*.32);g.restore()}};
 for(const k of['entlord','scorpqueen','frostwyrm'])if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k);
 
 const _bt=bossTick;bossTick=function(e,E,dt){if(!E.lord)return _bt(e,E,dt);
