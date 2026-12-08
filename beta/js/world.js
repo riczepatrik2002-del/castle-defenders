@@ -16,17 +16,17 @@ const WT={hu:{title:'Világtérkép',ch:['I. fejezet','II. fejezet','III. fejeze
  zh:{title:'世界地图',ch:['第一章','第二章','第三章'],name:['符文之主','散落的符文','暗影王国'],land:['森林之地 · 沙漠 · 冰封北境','沼泽 · 火焰山脉 · 水晶洞窟','暗影之地 · 浮空群岛 · ???'],soon:'即将推出',lockI:'完成上一章后解锁',play:'进入'}};
 const W=()=>WT[lang]||WT.en;
 // a fejezetek helye a világtérkép képén (%): x, y; a kép assets/ui/world.jpg (ha van), különben festett tartalék
-const CH=[{x:35,y:68,open:()=>true,levels:30},{x:63,y:39,open:()=>false},{x:31,y:18,open:()=>false}];
-const IMG=new Image();let hasImg=false;IMG.onload=()=>{hasImg=true;if(screen==='wld')render()};IMG.src='assets/ui/world.jpg?b=1796737314';
-function prog(){let s=0,c=0;for(const l of LEVELS){if(l.id==='endless')continue;const v=SAVE.levels&&SAVE.levels[l.id];if(v){s+=v.stars||0;if(v.cleared)c++}}return{s,c}}
-function render(){const T=W(),p=prog();txt('#wld-title',T.title);$('#wld-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;
+const CH=[{x:35,y:68,open:()=>true,levels:30,from:0},{x:63,y:39,open:()=>!!(window.CH2_ON&&LEVELS[29]&&levelSave(LEVELS[29].id).cleared),levels:30,from:30},{x:31,y:18,open:()=>false}];
+const IMG=new Image();let hasImg=false;IMG.onload=()=>{hasImg=true;if(screen==='wld')render()};IMG.src='assets/ui/world.jpg?b=1796740542';
+function prog(ch){let s=0,c=0;const C=CH[ch||0];for(const l of LEVELS.slice(C.from||0,(C.from||0)+(C.levels||30))){if(l.id==='endless')continue;const v=SAVE.levels&&SAVE.levels[l.id];if(v){s+=v.stars||0;if(v.cleared)c++}}return{s,c}}
+function render(){const T=W();txt('#wld-title',T.title);$('#wld-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;
  $('#wldin').classList.toggle('noimg',!hasImg);
- $('#wldin').innerHTML=(hasImg?`<img class="wbg" src="assets/ui/world.jpg?b=1796737314" alt="">`:`<div class="wbg fake"></div>`)+CH.map((c,i)=>{const o=c.open();
-  const sub=o?`<span class="wpr">★ ${p.s}/${c.levels*3} · ${p.c}/${c.levels}</span>`:`<span class="wpr">🔒 ${i===1?T.soon:T.soon}</span>`;
+ $('#wldin').innerHTML=(hasImg?`<img class="wbg" src="assets/ui/world.jpg?b=1796740542" alt="">`:`<div class="wbg fake"></div>`)+CH.map((c,i)=>{const o=c.open(),p=prog(i);
+  const sub=o?`<span class="wpr">★ ${p.s}/${c.levels*3} · ${p.c}/${c.levels}</span>`:`<span class="wpr">🔒 ${i===1&&window.CH2_ON?T.lockI:T.soon}</span>`;
   return `<button class="wch${o?'':' lk'}" data-i="${i}" style="left:${c.x}%;top:${c.y}%"><span class="wmed">${['I','II','III'][i]}</span><span class="wcard"><small>${T.ch[i]}</small><b>${T.name[i]}</b><em>${T.land[i]}</em>${sub}</span></button>`}).join('')}
 window.openWorld=function(){render();show('wld');persist()};
 $('#wldin').addEventListener('click',e=>{const b=e.target.closest('.wch');if(!b)return;sfx('click');const i=+b.dataset.i;
- if(!CH[i].open())return mtoast('🔒 '+W().name[i]+': '+W().soon);openMap()});
+ if(!CH[i].open())return mtoast('🔒 '+W().name[i]+': '+(i===1&&window.CH2_ON?W().lockI:W().soon));window.MAP_CH=i;openMap()});
 $('#wld-back').addEventListener('click',()=>{renderMenu();show('menu')});
 // a fejezet térképéről vissza a világtérképre
 const mb=$('#map-back'),nb=mb.cloneNode(true);mb.replaceWith(nb);nb.addEventListener('click',()=>{sfx('click');openWorld()});
