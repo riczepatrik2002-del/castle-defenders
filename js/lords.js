@@ -15,7 +15,7 @@ const LT={hu:{k:'FŐBOSS',entlord:'Az Entpásztor',scorpqueen:'A Skorpiókirály
  ja:{k:'ラスボス',entlord:'エントの羊飼い',scorpqueen:'サソリの女王',frostwyrm:'マルゴルの氷竜',come:n=>`${n}が来る！`},
  ko:{k:'최종 보스',entlord:'엔트 목자',scorpqueen:'전갈 여왕',frostwyrm:'말고르의 얼음 용',come:n=>`${n}이(가) 다가옵니다!`},
  zh:{k:'最终首领',entlord:'树人牧者',scorpqueen:'蝎后',frostwyrm:'马尔戈的冰霜巨龙',come:n=>`${n}来了！`}};
-const X=()=>LT[lang]||LT.en;
+const X=()=>LT[lang]||LT.en;window.LORD_LT=LT;
 const LORDS={entlord:'treant',scorpqueen:'worm',frostwyrm:'icedrake'};
 ED.worm.burrow=0;ED.worm.hp=2300;
 ED.entlord={...ED.treant,hp:1700,sp:.3,rw:450,sz:.66,dmg:20,armor:.15,abT:6,lord:1,base:'treant',minion:'wolf'};
