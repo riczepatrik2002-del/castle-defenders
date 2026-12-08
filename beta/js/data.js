@@ -46,7 +46,7 @@ const ED={
  slime:{hp:90,sp:.7,rw:8,sz:.3,col:'#5fd07f',dk:'#2f8a4c',dmg:1,atk:6,split:1},
  mini:{hp:30,sp:1,rw:2,sz:.18,col:'#7fe39a',dk:'#2f8a4c',dmg:1,atk:3},
  thief:{hp:45,sp:1.5,rw:10,sz:.24,col:'#3f4257',dk:'#1f2030',dmg:2,atk:6,stealth:1},
- dragon:{abT:6,hp:1150,sp:.45,rw:150,sz:.5,col:'#c4462f',dk:'#6e1f14',dmg:8,atk:0,fly:1,boss:1},
+ dragon:{abT:6,hp:1350,sp:.45,rw:150,sz:.5,col:'#c4462f',dk:'#6e1f14',dmg:8,atk:0,fly:1,boss:1},
  worm:{abT:11,hp:2100,sp:.5,rw:180,sz:.48,col:'#b58552',dk:'#6b4520',dmg:8,atk:40,burrow:1,boss:1},
  priest:{hp:110,sp:.75,rw:16,sz:.27,col:'#4caf50',dk:'#1f5a24',dmg:1,atk:5,heal:2},
  necro:{hp:160,sp:.6,rw:22,sz:.29,col:'#7e3ff2',dk:'#3a1a6e',dmg:2,atk:8,summon:1,armor:.15},
@@ -63,7 +63,7 @@ const ED={
  icebear:{hp:560,sp:.55,rw:50,sz:.4,col:'#e8f4ff',dk:'#6fb7e8',dmg:4,atk:26,armor:.2,rage:1},
  yeti:{hp:640,sp:.5,rw:55,sz:.42,col:'#eef6ff',dk:'#7fa9d6',dmg:5,atk:22,smash:1},
  icemage:{hp:95,sp:.7,rw:18,sz:.28,col:'#4f8fd6',dk:'#1d3f7a',dmg:2,atk:6,icebolt:1},
- icedrake:{abT:6,hp:1500,sp:.45,rw:180,sz:.5,col:'#9fd4ff',dk:'#2f6fa8',dmg:8,atk:0,fly:1,boss:1,freeze2:1}
+ icedrake:{abT:6,hp:1750,sp:.45,rw:180,sz:.5,col:'#9fd4ff',dk:'#2f6fa8',dmg:8,atk:0,fly:1,boss:1,freeze2:1}
 };
 // Ezekről első találkozáskor bemutatókártya jön, és ezek kerülnek a szörnylexikonba (a kis nyálka a nyálkához tartozik)
 // Figyelmeztetés a főellenség érkezése előtt
