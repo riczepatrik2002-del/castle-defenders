@@ -6,7 +6,14 @@ name: Android build
 on:
   push:
     branches: [main]
+    tags: ['beta-apk-*']   # tag-push = BÉTA APK (a /beta/ mappából)
   workflow_dispatch:
+    inputs:
+      variant:
+        description: 'live = élő játék, beta = a /beta/ mappa tartalma'
+        default: live
+        type: choice
+        options: [live, beta]
 
 permissions:
   contents: write
@@ -16,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       KS: ${{ secrets.KEYSTORE_B64 }}
+      VARIANT: ${{ github.event.inputs.variant || (startsWith(github.ref, 'refs/tags/beta-apk-') && 'beta') || 'live' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -31,8 +39,13 @@ jobs:
       - name: Web files to www/
         run: |
           mkdir -p www
-          cp -r index.html manifest.webmanifest js assets www/
-          [ -f privacy.html ] && cp privacy.html www/ || true
+          if [ "$VARIANT" = "beta" ]; then
+            cp -r beta/index.html beta/js beta/assets www/
+            [ -f beta/privacy.html ] && cp beta/privacy.html www/ || true
+          else
+            cp -r index.html manifest.webmanifest js assets www/
+            [ -f privacy.html ] && cp privacy.html www/ || true
+          fi
 
       - name: Bundle fonts offline
         run: |
@@ -65,6 +78,8 @@ jobs:
            "android":{"adjustMarginsForEdgeToEdge":"force","backgroundColor":"#1a120a"},
            "plugins":{"StatusBar":{"overlaysWebView":false,"backgroundColor":"#1a120a","style":"DARK"}}}
           JSON
+          # a bétának más a neve, de ugyanaz a csomagazonosító és aláírás: a régi app fölé települ, a mentés megmarad
+          if [ "$VARIANT" = "beta" ]; then sed -i 's/"appName":"Castle Defenders"/"appName":"Castle Defenders BETA"/' capacitor.config.json; fi
           npx cap add android
           mkdir -p resources
           cp app-res/*.png resources/
@@ -72,6 +87,7 @@ jobs:
           # álló képernyő, verziószám
           sed -i 's/<activity/<activity android:screenOrientation="portrait"/' android/app/src/main/AndroidManifest.xml
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"0.9.${{ github.run_number }}\"/" android/app/build.gradle
+          if [ "$VARIANT" = "beta" ]; then sed -i 's/versionName "0.9.\([0-9]*\)"/versionName "0.9.\1-beta"/' android/app/build.gradle; fi
           npx cap sync android
 
       - name: Build debug APK
@@ -88,11 +104,11 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Public download link (GitHub Release)
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && env.VARIANT != 'beta'
         run: cp android/app/build/outputs/apk/debug/app-debug.apk castle-defenders.apk
 
       - uses: softprops/action-gh-release@v2
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && env.VARIANT != 'beta'
         with:
           tag_name: test-apk
           name: Castle Defenders – Android test build
@@ -101,8 +117,22 @@ jobs:
           files: castle-defenders.apk
           make_latest: false
 
+      - name: BETA download link (GitHub Release)
+        if: env.VARIANT == 'beta'
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk castle-defenders-beta.apk
+
+      - uses: softprops/action-gh-release@v2
+        if: env.VARIANT == 'beta'
+        with:
+          tag_name: beta-apk
+          name: Castle Defenders – Android BETA build
+          body: "BETA APK (build ${{ github.run_number }}). Install it OVER the existing test app (do not uninstall): same signature, the saved game is kept - the beta works on its own copy of the save."
+          prerelease: true
+          files: castle-defenders-beta.apk
+          make_latest: false
+
       - name: Build signed AAB (Google Play)
-        if: ${{ env.KS != '' }}
+        if: ${{ env.KS != '' && env.VARIANT != 'beta' }}
         env:
           KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
