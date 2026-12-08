@@ -29,8 +29,8 @@ const _dt=drawTower;drawTower=function(t,now){const g=cx,L=S?list(t):[];
  if(t.lava>0&&ok('lava')){const m=META.lava,im=sprOf(t),sz=im?Math.min(T*1.08/(im.wf||.7),T*1.6):T*.9,X=(t.x+.5)*T,top=(t.y+.5)*T+T*.46-sz,
    w=T*.78,s=w/m.fw,p=Math.min(1,(3-t.lava)/.3),cy=top+sz*.28-(1-p)*T*2.2;blit(g,'lava','f',frame(now,t.x+t.y),X-w/2,cy-m.fh*s*.55,s,Math.min(1,t.lava*3))}
  return r};
-// a hős aurája: a földön, a tornyok és a szörnyek alatt
-function ground(now){const h=S&&S.hero;if(!h||h.dead||!ok('aura')||typeof heroRank!=='function'||typeof HAB==='undefined'||heroRank()<HAB.aura)return;
- const m=META.aura,w=AURA_R*T*2.15,s=w/m.fw,X=h.x*T,Y=h.y*T+T*.18;blit(cx,'aura','f',frame(now,0),X-w/2,Y-m.fh*s*.62,s,.9)}
+// a hős aurája: csak ha a hős ki van jelölve (a hős gombja aktív), kicsi kör a lába alatt, a tornyok és a szörnyek alatt
+function ground(now){const h=S&&S.hero;if(!h||h.dead||S.aim!=='hero'||!ok('aura'))return;
+ const m=META.aura,w=T*1.25,s=w/m.fw,X=h.x*T,Y=h.y*T+T*.2;blit(cx,'aura','f',frame(now,0),X-w/2,Y-m.fh*s*.62,s,.9)}
 window.TFX={ok,ground};
 })();
