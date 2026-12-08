@@ -17,14 +17,14 @@ base.forEach((src,i)=>{const b=Math.floor(i/10),n=i%10+1,lv=JSON.parse(JSON.stri
 for(const lg in I18N){const o=I18N[lg],t=BN[lg]||BN.en;if(!o)continue;o.lv=o.lv||{};BI.forEach((w,b)=>{for(let n=1;n<=10;n++)o.lv[`${w}-${n}`]=`${t[b]} ${n}`})}
 // megjelenés: ideiglenes talaj (átszínezett), a díszek, a vár és a barlang az I. fejezet megfelelő biomjáéi
 GROUND.swamp=['swamp'];GROUND.crystal=['crystal'];GROUND.volcano=['volcano'];
-for(const k of BI){const im=new Image();im.onload=()=>{im.ok=1;if(typeof LV!=='undefined'&&LV&&LV.ch2&&cv.width)bg=drawBg()};im.src=`assets/ground/${k}.jpg?b=1796742591`;SCN[k]=im}
+for(const k of BI){const im=new Image();im.onload=()=>{im.ok=1;if(typeof LV!=='undefined'&&LV&&LV.ch2&&cv.width)bg=drawBg()};im.src=`assets/ground/${k}.jpg?b=1796742727`;SCN[k]=im}
 const DS={swamp:'forest',crystal:'snow',volcano:'desert'};
 BI.forEach((w,b)=>{const s=DS[w];DECOR[w]=DECOR[s];THEMES[w]={...THEMES[s]};SCN['castle_'+w]=SCN['castle_'+s];SCN['cave_'+w]=SCN['cave_'+s];if(typeof MTRK!=='undefined'&&MTRK[s]!==undefined&&MTRK[w]===undefined)MTRK[w]=MTRK[s]});
 THEMES.swamp={...THEMES.forest,g1:'#3f5a2c',g2:'#465f31',tuft:'#2f4a22',road:'#8a7650',lite:'#a8936a'};
 THEMES.crystal={...THEMES.snow,g1:'#4a4f78',g2:'#535880',tuft:'#3c4068',road:'#8f8aa8',lite:'#b0abc8',flowers:['#7fe8ff','#c9b8ff']};
 THEMES.volcano={...THEMES.desert,g1:'#4a2c26',g2:'#52312a',tuft:'#3a221e',road:'#7a5a48',lite:'#9a7560',flowers:['#ff8a3a','#ffcf5a']};
 // pályatérkép: ideiglenesen az I. fejezet térképe, átszínezve
-window.CH_MAPIMG=['assets/ui/worldmap.jpg?b=1796742591','assets/ui/worldmap2.jpg?b=1796742591'];
+window.CH_MAPIMG=['assets/ui/worldmap.jpg?b=1796742727','assets/ui/worldmap2.jpg?b=1796742727'];
 window.CH2_H=3048;window.CH2_NODES=[{x: 461, y: 2986}, {x: 428, y: 2859}, {x: 458, y: 2731}, {x: 404, y: 2611}, {x: 485, y: 2537}, {x: 600, y: 2473}, {x: 716, y: 2407}, {x: 599, y: 2354}, {x: 470, y: 2328}, {x: 345, y: 2292}, {x: 299, y: 2200}, {x: 452, y: 2117}, {x: 603, y: 2031}, {x: 606, y: 1956}, {x: 442, y: 1897}, {x: 296, y: 1809}, {x: 338, y: 1738}, {x: 490, y: 1665}, {x: 551, y: 1523}, {x: 454, y: 1380}, {x: 476, y: 1148}, {x: 673, y: 1027}, {x: 579, y: 948}, {x: 359, y: 876}, {x: 362, y: 773}, {x: 547, y: 692}, {x: 339, y: 587}, {x: 389, y: 462}, {x: 603, y: 373}, {x: 747, y: 197}];
 // a térkép mindig annak a fejezetnek a pályáit mutatja, amelyikben utoljára játszottál
 const _sg=startGame;startGame=function(i){if(LEVELS[i]&&LEVELS[i].id!=='endless')window.MAP_CH=i>=30?1:0;return _sg.apply(this,arguments)};
