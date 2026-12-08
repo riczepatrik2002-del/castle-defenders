@@ -15,7 +15,7 @@ Object.assign(ED,{
 const WK={hydra:[173,154,150],crocwar:[181,154,150],swampwitch:[147,154,150],boggiant:[144,154,150],mosquito:[151,154,150],mushman:[126,154,150],wisp:[136,154,150],frogwar:[140,154,150]};
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};im.src=src;return im}
-for(const k of MK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.png?b=1796745980`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.png?b=1796745980`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
+for(const k of MK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.png?b=1796746537`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.png?b=1796746537`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
 BOSS_WARN.push('crocwar','hydra');
 // szövegek: név, leírás, figyelmeztetés
 const T={
@@ -58,5 +58,7 @@ const MAP={goblin:'frogwar',frostgob:'frogwar',wolf:'frogwar',rider:'frogwar',bo
  bat:'mosquito',imp:'mosquito',shaman:'swampwitch',priest:'swampwitch',icemage:'swampwitch',necro:'swampwitch',thief:'wisp',icedrake:'crocwar',dragon:'crocwar',treant:'crocwar',worm:'crocwar',frostwyrm:'hydra',entlord:'hydra',scorpqueen:'hydra'};
 for(const lv of LEVELS)if(lv.world==='swamp'){lv.waves=lv.waves.map(w=>parseWave(w).map(g=>[MAP[g[0]]||g[0],...g.slice(1)]));
  if(lv.id==='swamp-5'){const L=lv.waves.at(-1);if(!L.some(g=>g[0]==='crocwar'))L.push(['crocwar',1,0])}}
+// a sima (nem fő-) bossok erősebbek: több életerő, nagyobb ütés; a kezdő pályák mini-bossai csak kicsit
+for(const k in ED){const E=ED[k];if(!E.boss||E.lord)continue;const m=(k==='gobchief'||k==='warboar'||k==='worm')?1.15:1.4;E.hp=Math.round(E.hp*m);if(E.atk)E.atk=Math.round(E.atk*1.25)}
 try{if(typeof _packs!=='undefined')for(const k in _packs)delete _packs[k];applyLang()}catch(e){}
 })();
