@@ -17,11 +17,11 @@ const WT={hu:{title:'Világtérkép',ch:['I. fejezet','II. fejezet','III. fejeze
 const W=()=>WT[lang]||WT.en;
 // a fejezetek helye a világtérkép képén (%): x, y; a kép assets/ui/world.jpg (ha van), különben festett tartalék
 const CH=[{x:35,y:68,open:()=>true,levels:30},{x:63,y:39,open:()=>false},{x:31,y:18,open:()=>false}];
-const IMG=new Image();let hasImg=false;IMG.onload=()=>{hasImg=true;if(screen==='wld')render()};IMG.src='assets/ui/world.jpg?b=1796735537';
+const IMG=new Image();let hasImg=false;IMG.onload=()=>{hasImg=true;if(screen==='wld')render()};IMG.src='assets/ui/world.jpg?b=1796735936';
 function prog(){let s=0,c=0;for(const l of LEVELS){if(l.id==='endless')continue;const v=SAVE.levels&&SAVE.levels[l.id];if(v){s+=v.stars||0;if(v.cleared)c++}}return{s,c}}
 function render(){const T=W(),p=prog();txt('#wld-title',T.title);$('#wld-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;
  $('#wldin').classList.toggle('noimg',!hasImg);
- $('#wldin').innerHTML=(hasImg?`<img class="wbg" src="assets/ui/world.jpg?b=1796735537" alt="">`:`<div class="wbg fake"></div>`)+CH.map((c,i)=>{const o=c.open();
+ $('#wldin').innerHTML=(hasImg?`<img class="wbg" src="assets/ui/world.jpg?b=1796735936" alt="">`:`<div class="wbg fake"></div>`)+CH.map((c,i)=>{const o=c.open();
   const sub=o?`<span class="wpr">★ ${p.s}/${c.levels*3} · ${p.c}/${c.levels}</span>`:`<span class="wpr">🔒 ${i===1?T.soon:T.soon}</span>`;
   return `<button class="wch${o?'':' lk'}" data-i="${i}" style="left:${c.x}%;top:${c.y}%"><span class="wmed">${['I','II','III'][i]}</span><span class="wcard"><small>${T.ch[i]}</small><b>${T.name[i]}</b><em>${T.land[i]}</em>${sub}</span></button>`}).join('')}
 window.openWorld=function(){render();show('wld');persist()};

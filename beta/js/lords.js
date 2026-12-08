@@ -18,14 +18,14 @@ const LT={hu:{k:'FŐBOSS',entlord:'Az Entpásztor',scorpqueen:'A Skorpiókirály
 const X=()=>LT[lang]||LT.en;
 const LORDS={entlord:'treant',scorpqueen:'worm',frostwyrm:'icedrake'};
 ED.worm.burrow=0;ED.worm.hp=2300;
-ED.entlord={...ED.treant,hp:2900,sp:.3,rw:450,sz:.74,dmg:20,armor:.15,abT:6,lord:1,base:'treant',minion:'wolf'};
+ED.entlord={...ED.treant,hp:2900,sp:.3,rw:450,sz:.66,dmg:20,armor:.15,abT:6,lord:1,base:'treant',minion:'wolf'};
 ED.scorpqueen={...ED.worm,burrow:0,hp:3400,sp:.34,rw:500,sz:.7,dmg:20,armor:.15,abT:9,lord:1,base:'worm',minion:'ork',col:'#8a3a22',dk:'#4a1a0e'};
 ED.frostwyrm={...ED.icedrake,hp:3600,sp:.34,rw:550,sz:.72,dmg:20,abT:4.5,lord:1,base:'icedrake',minion:'bat',col:'#5a5ab8',dk:'#2a2a6a'};
 for(const T of[typeof COUNTER!=='undefined'?COUNTER:null,typeof COUNTER_BR!=='undefined'?COUNTER_BR:null,GAP])if(T)for(const k in LORDS)if(T[LORDS[k]]!==undefined&&T[k]===undefined)T[k]=T[LORDS[k]];
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){top=Math.floor(i/48);break}im.hf=(48-top)/48;let l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const x=i%48;if(x<l)l=x;if(x>r)r=x}im.wf=(r-l+1)/48}catch(e){}}im.ok=1};im.src=src;return im}
 const LWALK={entlord:[159,154,150],scorpqueen:[153,154,150],frostwyrm:[131,154,150]};
-for(const k in LORDS){const s=LORDS[k];EWALK[k]=LWALK[k];ESPR[k]=ld(`assets/enemies/${k}.png?b=1796735537`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.png?b=1796735537`,1,k);if(typeof EBOX!=='undefined'&&EBOX[s])EBOX[k]=EBOX[s];BOSS_WARN.push(k)}
+for(const k in LORDS){const s=LORDS[k];EWALK[k]=LWALK[k];ESPR[k]=ld(`assets/enemies/${k}.png?b=1796735936`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.png?b=1796735936`,1,k);if(typeof EBOX!=='undefined'&&EBOX[s])EBOX[k]=EBOX[s];BOSS_WARN.push(k)}
 // nevek és figyelmeztetés minden nyelven
 for(const lg in I18N){const o=I18N[lg],t=LT[lg]||LT.en;if(!o)continue;o.en=o.en||{};o.bossW=o.bossW||{};
  for(const k in LORDS){o.en[k]=Array.isArray(o.en[LORDS[k]])?[t[k],...o.en[LORDS[k]].slice(1)]:t[k];o.bossW[k]=`${t.k}: ${t.come(t[k])}`}}
@@ -76,4 +76,6 @@ setInterval(()=>{const e=lordE,on=!!(e&&S&&S.enemies.includes(e)&&!e.gone&&scree
 const st=document.createElement('style');st.textContent=`#lordbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 54px);left:50%;transform:translateX(-50%);width:min(78vw,420px);z-index:40;pointer-events:none;text-align:center;font:800 13px system-ui;color:#ffe58a;text-shadow:0 2px 3px #000}
 #lordbar i{display:block;height:12px;margin-top:3px;border-radius:7px;background:#2a0d08;border:2px solid #c98f1c;overflow:hidden;box-shadow:0 0 10px #ff3a2a88}#lordbar u{display:block;height:100%;background:linear-gradient(#ff7a5a,#b3160c);transition:width .15s}
 .lordban{color:#ffd65a}.lordban small{display:block;font-size:.45em;letter-spacing:.2em;color:#ff8a6a}`;document.head.appendChild(st);
+// a nyelvi csomag már a betöltéskor elkészült – frissítjük, hogy a főbossok és a skorpió szövegei benne legyenek
+try{if(typeof _packs!=='undefined')for(const k in _packs)delete _packs[k];applyLang()}catch(e){}
 })();
