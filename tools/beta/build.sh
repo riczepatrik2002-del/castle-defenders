@@ -18,6 +18,8 @@ import time
 st=str(int(time.time()))
 s=re.sub(r'(src|href)="(js/[^"?]+)"',lambda m:f'{m.group(1)}="{m.group(2)}?b={st}"',s)
 s=s.replace('<head>','<head>\n<meta http-equiv="Cache-Control" content="no-cache">',1)
+s=s.replace('</body>','''<script>window.BETA_ERR=function(m){var d=document.getElementById('betaerr');if(!d){d=document.createElement('div');d.id='betaerr';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#8a1010ee;color:#fff;font:12px/1.35 monospace;padding:8px 10px;border-radius:8px;white-space:pre-wrap;word-break:break-all';d.onclick=function(){d.remove()};document.body.appendChild(d)}d.textContent='HIBA (fotózd le és küldd el):\\n'+m};
+addEventListener('error',function(e){window.gameErr&&gameErr('js',e.error||e.message)});addEventListener('unhandledrejection',function(e){window.gameErr&&gameErr('promise',e.reason)});</script></body>''',1)
 open(p,'w',encoding='utf-8').write(s)
 v=open('js/village.js',encoding='utf-8').read().replace('assets/village/bg.jpg','assets/village/bg.jpg?b='+st).replace('.webp"','.webp?b='+st+'"').replace(".webp`",".webp?b="+st+"`")
 open('js/village.js','w',encoding='utf-8').write(v)

@@ -353,9 +353,15 @@ $('#ovnext').addEventListener('click',()=>startGame(CUR+1));
 $('#rst').addEventListener('click',()=>{if(S.over||(!S.wave&&!S.towers.length))return reset();const was=S.paused;S.paused=true;setPauseBtn();
  ask(L.cfT,L.cfP,L.yes,reset,()=>{S.paused=was;setPauseBtn()})});
 
-let prev=0;function loop(now){const dt=Math.min(.05,(now-prev)/1000||0);prev=now;
- if(screen==='game'&&!S.paused&&!S.over){let d=dt;if(S.slowmo>0){S.slowmo-=dt;d=dt*.35}for(let i=0;i<S.speed;i++)update(d)}if(S&&S.flash>0)S.flash-=dt;
- draw(now);refresh();updateSpellBar();if(screen==='game')tutTick(dt);if(screen==='game')updateUndo(dt);requestAnimationFrame(loop)}
+// a fő ciklus: egy hiba sem állíthatja le a játékot – a hibát feljegyezzük (és a bétában kiírjuk)
+function gameErr(where,e){try{const m=where+': '+(e&&e.message||e)+' @ '+((e&&e.stack||'').split('\n')[1]||'').trim().replace(/^.*\//,'');
+ const k='vv-errs',a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(m)){a.push(m);localStorage.setItem(k,JSON.stringify(a.slice(-10)));if(window.BETA_ERR)BETA_ERR(m)}}catch(_){}}
+window.gameErr=gameErr;
+let prev=0;function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/1000||0);prev=now;
+ try{if(screen==='game'&&!S.paused&&!S.over){let d=dt;if(S.slowmo>0){S.slowmo-=dt;d=dt*.35}for(let i=0;i<S.speed;i++)update(d)}if(S&&S.flash>0)S.flash-=dt}catch(e){gameErr('update',e)}
+ try{draw(now)}catch(e){gameErr('draw',e)}
+ try{refresh()}catch(e){gameErr('hud',e)}
+ try{updateSpellBar();if(screen==='game')tutTick(dt);if(screen==='game')updateUndo(dt)}catch(e){gameErr('ui',e)}}
 loadLevel(0);reset();applyLang();fit();show('menu');{const sp=$('#splash');if(sp){sp.classList.add('out');setTimeout(()=>sp.remove(),450)}}requestAnimationFrame(loop);
 
 // Halk koppanás minden gombnyomásra
