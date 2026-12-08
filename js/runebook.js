@@ -35,7 +35,7 @@ const _so=window.socketRune;window.socketRune=function(t){if(t.leg||!LEG[t.k]||t
  t.rn=(t.rn||0)+1;if(t.rn>=NEED){S.runes={any:n};return _so(t)}
  S.runes={any:n-1};const x=t.x+.5,y=t.y+.1,c=COL[LEG[t.k]];for(let i=0;i<14;i++)puff(x,y,i%2?c:'#fff3c4',1,1.8,.06,.6,-.5);
  S.fx.push({x,y:y-.8,txt:`${t.rn}/${NEED}`,col:'#ffe58a',t:0,life:1.4,big:1});sfx('up');buzz(20);renderPanel()};
-const st=document.createElement('style');st.textContent=`#rbook{position:fixed;inset:0;z-index:90;background:#0009;display:grid;place-items:center;padding:16px}
+const st=document.createElement('style');st.textContent=`#rbook[hidden]{display:none!important}#rbook{position:fixed;inset:0;z-index:90;background:#0009;display:grid;place-items:center;padding:16px}
 #rbook .rbk{width:min(92vw,400px);max-height:88vh;overflow:auto;background:linear-gradient(#f6e7c4,#e8d19c);border:3px solid #7a4e1c;border-radius:14px;box-shadow:inset 0 0 0 3px #c9a05a,0 12px 40px #000a;padding:12px 16px 12px;color:#3a2410;font:500 15px/1.45 system-ui;position:relative}
 #rbook .rbk::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:7px;border-radius:0 4px 4px 0;background:#7a4e1c}
 #rbook .rbhd{display:flex;align-items:center;gap:8px;border-bottom:2px solid #b88a44;padding-bottom:6px}#rbook .rbhd .rimg{width:30px;height:30px}#rbook .rbhd b{flex:1;font:800 17px Georgia,serif;letter-spacing:.04em}
