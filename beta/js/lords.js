@@ -15,7 +15,7 @@ const LT={hu:{k:'FŐBOSS',entlord:'Az Entpásztor',scorpqueen:'A Skorpiókirály
  ja:{k:'ラスボス',entlord:'エントの羊飼い',scorpqueen:'サソリの女王',frostwyrm:'マルゴルの氷竜',come:n=>`${n}が来る！`},
  ko:{k:'최종 보스',entlord:'엔트 목자',scorpqueen:'전갈 여왕',frostwyrm:'말고르의 얼음 용',come:n=>`${n}이(가) 다가옵니다!`},
  zh:{k:'最终首领',entlord:'树人牧者',scorpqueen:'蝎后',frostwyrm:'马尔戈的冰霜巨龙',come:n=>`${n}来了！`}};
-const X=()=>LT[lang]||LT.en;
+const X=()=>LT[lang]||LT.en;window.LORD_LT=LT;
 const LORDS={entlord:'treant',scorpqueen:'worm',frostwyrm:'icedrake'};
 ED.worm.burrow=0;ED.worm.hp=2300;
 ED.entlord={...ED.treant,hp:1700,sp:.3,rw:450,sz:.66,dmg:20,armor:.15,abT:6,lord:1,base:'treant',minion:'wolf'};
@@ -25,7 +25,7 @@ for(const T of[typeof COUNTER!=='undefined'?COUNTER:null,typeof COUNTER_BR!=='un
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){top=Math.floor(i/48);break}im.hf=(48-top)/48;let l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const x=i%48;if(x<l)l=x;if(x>r)r=x}im.wf=(r-l+1)/48}catch(e){}}im.ok=1};im.src=src;return im}
 const LWALK={entlord:[159,154,150],scorpqueen:[153,154,150],frostwyrm:[131,154,150]};
-for(const k in LORDS){const s=LORDS[k];EWALK[k]=LWALK[k];ESPR[k]=ld(`assets/enemies/${k}.png?b=1796744344`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.png?b=1796744344`,1,k);if(typeof EBOX!=='undefined'&&EBOX[s])EBOX[k]=EBOX[s];BOSS_WARN.push(k)}
+for(const k in LORDS){const s=LORDS[k];EWALK[k]=LWALK[k];ESPR[k]=ld(`assets/enemies/${k}.png?b=1796745980`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.png?b=1796745980`,1,k);if(typeof EBOX!=='undefined'&&EBOX[s])EBOX[k]=EBOX[s];BOSS_WARN.push(k)}
 // nevek és figyelmeztetés minden nyelven
 for(const lg in I18N){const o=I18N[lg],t=LT[lg]||LT.en;if(!o)continue;o.en=o.en||{};o.bossW=o.bossW||{};
  for(const k in LORDS){o.en[k]=Array.isArray(o.en[LORDS[k]])?[t[k],...o.en[LORDS[k]].slice(1)]:t[k];o.bossW[k]=`${t.k}: ${t.come(t[k])}`}}

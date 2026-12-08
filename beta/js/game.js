@@ -89,7 +89,7 @@ function cloudRestored(){if(I18N[SAVE.lang])lang=SAVE.lang;applyLang();renderMen
 // ---------- Harc ----------
 // Eltalálható-e az ellenség ettől a toronytól (repülő/földi, föld alatt, láthatatlan)
 function canHit(t,e){const d=TD[t.k],L=stat(t),E=ED[e.k];
- if(e.under>0||e.cv)return false;if(E.stealth&&!e.seen)return false;
+ if(e.under>0||e.cv||e.spore>0)return false;if(E.stealth&&!e.seen)return false;
  return E.fly?!!(L.air??d.air):!!(L.ground??d.ground)}
 function hit(e,amount,type){if(e.gone||e.under>0||e.cv)return;const E=ED[e.k];if(type!=='dot')e.rc=E.boss?.06:.14;e.hf=.12;sfx('hit');
  const a=type==='phys'&&E.armor?amount*(1-E.armor):amount;e.hp-=a;if(type!=='dot')e.dn=(e.dn||0)+a;if(e.hp<=0)kill(e)}
@@ -153,7 +153,7 @@ function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>
   if(E.rage&&!e.rg&&e.hp<e.max*.5){e.rg=1;S.fx.push({x:e.x,y:e.y-.7,txt:'!!',col:'#ff6a5a',t:0,life:1,big:1});puff(e.x,e.y,'#ff8a7a',10,1.4,.07,.5)}
   if(E.icebolt&&!(e.stun>0)&&!(e.frz>0)){e.ict=(e.ict??2)-dt;if(e.ict<=0){e.ict=5;let best=null,bd=2.6;for(const t of S.towers){const d=Math.hypot(t.x+.5-e.x,t.y+.5-e.y);if(d<bd&&!(t.icy>0)){bd=d;best=t}}
    if(best){best.icy=3;S.fx.push({bolt:[{x:e.x,y:e.y-.4},{x:best.x+.5,y:best.y+.2}],col:'#bfe9ff',t:0,life:.25});puff(best.x+.5,best.y+.3,'#dff6ff',10,1.2,.06,.6);sfx('freeze')}}}
-  const b=e.block,blocked=b&&!b.dead&&b.tg===e&&!E.lord;if(!blocked)e.block=null;
+  const b=e.block,blocked=b&&!b.dead&&b.tg===e&&!E.lord&&!E.noblock;if(!blocked)e.block=null;
   if(e.sw>0)e.sw-=dt;if(blocked){e.at-=dt;if(e.at<=0){e.at=1;e.sw=.3;b.hf=.15;const tw=S.towers.find(t=>t.sold&&t.sold.includes(b));hurtSoldier(b,(E.atk||4)*(E.boss?2.2:1),tw?stat(tw).arm*(E.boss?.5:1):0);
    // jeti: földre csap, a körülötte álló összes katonát (és a hőst) eltalálja
    if(E.smash){for(const t of S.towers)if(t.sold)for(const o of t.sold)if(o!==b&&!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<.9)hurtSoldier(o,E.atk*.7,stat(t).arm);
@@ -233,7 +233,7 @@ $('#bk-ok').addEventListener('click',()=>{$('#bk').hidden=true;if(bookClose)book
 function end(win){if(S.over)return;S.over=true;S.win=win;S.running=false;S.sel=null;const ls=levelSave(LV.id),w=win?MAXW:S.wave;if(w>ls.best)ls.best=w;if(win){ls.cleared=true;S.stars=Math.min(starsFor(S.lives,S.maxLives),S.usedChance?2:3);ls.stars=Math.max(ls.stars||0,S.stars)}S.xpR=awardXp(win);S.gemR=awardGems(win);persist();sfx(win?'win':'lose');if(!win)buzz([60,40,60]);
  showEnd();$('#ov').hidden=false;renderPanel()}
 function awardXp(win){const dk=diff(),ls=levelSave(LV.id),rep=win&&(ls.xpd||{})[dk],r0=heroRank(),n=heroXpFor(CUR,win,dk,rep);SAVE.heroXp=(SAVE.heroXp||0)+n;if(win){ls.xpd=ls.xpd||{};ls.xpd[dk]=1}const r=heroRank();if(r>r0)loadU('hr'+r);return{n,up:r>r0?r:-1}}
-function xpEndHTML(){const X=S.xpR;if(!X||!X.n)return'';const x=SAVE.heroXp,r=heroRank(),a=HXP[r],b=HXP[r+1],p=b?(x-a)/(b-a):1;return `<div class="ovxp${X.up>=0?' up':''}">${X.up>=0?`<img src="assets/units/hr${X.up}.png?b=1796744344" alt="">`:''}<div><b>+${X.n} XP</b>${X.up>=0?`<span>${L.newRank} ${L.ranks[X.up]}</span>`:`<span>${L.ranks[r]}</span>`}<i class="xpbar"><u style="width:${Math.round(p*100)}%"></u></i></div></div>`}
+function xpEndHTML(){const X=S.xpR;if(!X||!X.n)return'';const x=SAVE.heroXp,r=heroRank(),a=HXP[r],b=HXP[r+1],p=b?(x-a)/(b-a):1;return `<div class="ovxp${X.up>=0?' up':''}">${X.up>=0?`<img src="assets/units/hr${X.up}.png?b=1796745980" alt="">`:''}<div><b>+${X.n} XP</b>${X.up>=0?`<span>${L.newRank} ${L.ranks[X.up]}</span>`:`<span>${L.ranks[r]}</span>`}<i class="xpbar"><u style="width:${Math.round(p*100)}%"></u></i></div></div>`}
 function showEnd(){if(S.win&&CUR===29&&!SAVE.seen['st-end']){SAVE.seen['st-end']=1;persist();const T=storyL();setTimeout(()=>showCard({icon:STICON,col:'#d9a52b',kicker:T.endK,title:T.endT,text:T.end}),600)}$('#ov').className=S.win?'win':'lose';if(S.win)for(let i=0;i<60;i++)puff(COLS*Math.random(),ROWS*.3*Math.random(),['#ffd65a','#e0503c','#7dc6ff','#9dff7a'][i%4],1,2,.06,1.6,1.2);$('#ovt').textContent=S.win?L.win:L.lose;const R=S.gemR||{n:0};$('#ovg').innerHTML=(R.n?`<b>${GEMICON} +${R.n}</b><span>${R.lose?L.consol:L.gemsWhy(R.base,R.st,R.m,R.rep)}</span>`:'')+(S.win&&S.crownB?`<span class="ovcr">👑 ${L.crownB(S.crownB+' '+GEMICON+' · +60 XP')}</span>`:'')+xpEndHTML();if(S.xpR&&S.xpR.up>=0&&!S.xpR.shown){S.xpR.shown=1;setTimeout(()=>sfx('rank'),700)}$('#ovs').innerHTML=S.win?starsHTML(S.stars):'';$('#ovnext').hidden=!(S.win&&LEVELS[CUR+1]);$('#ovch').innerHTML=chanceHTML();$('#ovchp').textContent=S.win||S.usedChance?'':L.chanceT;$('#ovp').textContent=S.win?L.winT(MAXW,S.lives):L.loseT(S.wave,levelSave(LV.id).best)}
 
 function preview(w){const c={};makeWave(w).forEach(i=>c[i.k]=(c[i.k]||0)+1);return Object.entries(c).map(([k,n])=>`${L.en[k]} ×${n}`).join(', ')}
@@ -448,4 +448,4 @@ function bossTick(e,E,dt){e.ab=(e.ab??(E.abT||6)*.6)-dt;if(e.ab>0||e.under>0||e.
 function bossDeath(e){for(let i=0;i<40;i++)puff(e.x,e.y,['#ffd65a','#ff8a2a','#fff3c4'][i%3],1,3.2,.09,.9);S.fx.push({ring:1,col:'#ffd65a',x:e.x,y:e.y,r:2.6,t:0,life:.7});S.fx.push({ring:1,col:'#fff3c4',x:e.x,y:e.y,r:4,t:0,life:1});S.fx.push({x:e.x,y:e.y-.8,txt:L.bossDown,col:'#ffd65a',t:0,life:2,big:1});sfx('bossdie');S.slowmo=1.1;S.flash=.35}
 
 // képek előtöltése a háttérben, hogy a térkép és a hős menü azonnal megjelenjen
-setTimeout(()=>{for(const u of['assets/ui/worldmap.jpg?b=1796744344','assets/ui/hero_bg.jpg?b=1796744344','assets/ui/skills_bg.jpg?b=1796744344','assets/ui/forge_bg.jpg?b=1796744344','assets/ui/lex_bg.jpg?b=1796744344','assets/units/hr'+heroRank()+'.png','assets/units/hr'+Math.min(9,heroRank()+1)+'.png'])new Image().src=u},1200);
+setTimeout(()=>{for(const u of['assets/ui/worldmap.jpg?b=1796745980','assets/ui/hero_bg.jpg?b=1796745980','assets/ui/skills_bg.jpg?b=1796745980','assets/ui/forge_bg.jpg?b=1796745980','assets/ui/lex_bg.jpg?b=1796745980','assets/units/hr'+heroRank()+'.png','assets/units/hr'+Math.min(9,heroRank()+1)+'.png'])new Image().src=u},1200);
