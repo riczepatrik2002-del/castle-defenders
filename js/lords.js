@@ -105,7 +105,7 @@ const _upd=update;update=function(dt){_upd(dt);if(!S)return;for(const t of S.tow
   for(const t of S.towers)if(t.sold)for(const o of t.sold)if(!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<.75){hurtSoldier(o,(E.atk||30)*2.5,stat(t).arm*.3);o.hf=.15;hitAny=true}
   const H=S.hero;if(H&&!H.dead&&Math.hypot(H.x-e.x,H.y-e.y)<.75){hurtSoldier(H,(E.atk||30)*1.5,0);hitAny=true}
   if(hitAny){e.trT=.9;e.sw=.3;shake(.1,.06)}}};
-const _dtw=drawTower;drawTower=function(t,now){_dtw.apply(this,arguments);if(t.psn>0){const g=cx,X=(t.x+.5)*T,Y=(t.y+.5)*T;g.save();g.globalAlpha=.32*Math.min(1,t.psn);g.fillStyle='#5cff3a';g.beginPath();g.ellipse(X,Y+T*.3,T*.55,T*.2,0,0,7);g.fill();g.globalAlpha=Math.min(1,t.psn);g.font=`700 ${Math.round(T*.32)}px system-ui`;g.textAlign='center';g.fillText('☠',X+T*.38,Y-T*.32);g.restore()}};
+const _dtw=drawTower;drawTower=function(t,now){_dtw.apply(this,arguments);if(t.psn>0&&!(window.TFX&&TFX.ok((t.psnM||.65)<=.5?'venom2':'venom'))){const g=cx,X=(t.x+.5)*T,Y=(t.y+.5)*T;g.save();g.globalAlpha=.32*Math.min(1,t.psn);g.fillStyle='#5cff3a';g.beginPath();g.ellipse(X,Y+T*.3,T*.55,T*.2,0,0,7);g.fill();g.globalAlpha=Math.min(1,t.psn);g.font=`700 ${Math.round(T*.32)}px system-ui`;g.textAlign='center';g.fillText('☠',X+T*.38,Y-T*.32);g.restore()}};
 for(const k of['entlord','scorpqueen','frostwyrm'])if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k);
 
 const _bt=bossTick;bossTick=function(e,E,dt){if(!E.lord)return _bt(e,E,dt);

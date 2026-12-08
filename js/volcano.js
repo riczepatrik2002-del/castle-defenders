@@ -74,7 +74,7 @@ const _u=update;update=function(dt){if(S)for(const t of S.towers)if(t.lava>0)t.c
    for(const t of S.towers)if(t.sold)for(const s of t.sold)if(!s.dead&&Math.hypot(s.x-e.x,s.y-e.y)<.6){hurtSoldier(s,E.trail,stat(t).arm);hitAny=true}
    puff(e.x,e.y+.1,Math.random()<.5?'#ff6a1a':'#ffb347',hitAny?6:2,.5,.05,.5,-.4)}}}};
 // a kikapcsolt torony: izzó lávakő rajta
-const _dt=drawTower;drawTower=function(t,now){_dt.apply(this,arguments);if(t.lava>0){const g=cx,X0=(t.x+.5)*T,Y0=(t.y+.5)*T,a=Math.min(1,t.lava/.4);g.save();g.globalAlpha=.85*a;
+const _dt=drawTower;drawTower=function(t,now){_dt.apply(this,arguments);if(t.lava>0&&!(window.TFX&&TFX.ok('lava'))){const g=cx,X0=(t.x+.5)*T,Y0=(t.y+.5)*T,a=Math.min(1,t.lava/.4);g.save();g.globalAlpha=.85*a;
  g.fillStyle='#3a1a0a';g.beginPath();g.ellipse(X0,Y0-T*.05,T*.28,T*.22,0,0,7);g.fill();
  g.fillStyle='#ff6a1a';for(let i=0;i<4;i++){const an=i*1.6+now/300;g.beginPath();g.arc(X0+Math.cos(an)*T*.14,Y0-T*.05+Math.sin(an)*T*.1,T*.045,0,7);g.fill()}
  g.globalAlpha=.35*a*(.6+.4*Math.sin(now/120));g.fillStyle='#ffb347';g.beginPath();g.ellipse(X0,Y0-T*.05,T*.42,T*.34,0,0,7);g.fill();g.restore()}};

@@ -193,9 +193,14 @@ function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>
 // ---------- Ellenségkönyv ----------
 // Bemutatókártya (új ellenség vagy új torony); egyszerre egy látszik, a többi sorban vár
 const cardQueue=[];let bookClose=null;
+function fitBkTitle(){const h=$('#bk-t'),card=h.closest('.card');if(!card)return;const fit=()=>{h.style.fontSize='';h.style.whiteSpace='nowrap';
+ const cs=getComputedStyle(card),avail=card.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;let f=parseFloat(getComputedStyle(h).fontSize),n=0;
+ while(h.offsetWidth>avail&&f>15&&n++<40){f-=1;h.style.fontSize=f+'px'}if(h.offsetWidth>avail)h.style.whiteSpace='normal'};fit();requestAnimationFrame(fit)}
+// a szörnylexikon csempéin a nevek: ha egy szó nem fér ki, kisebb betű
+function fitLexNames(){document.querySelectorAll('#lexgrid .lexi b').forEach(b=>{b.style.fontSize='';let f=parseFloat(getComputedStyle(b).fontSize),n=0;while(b.scrollWidth>b.clientWidth+1&&f>10&&n++<20){f-=.5;b.style.fontSize=f+'px'}})}
 function showCard(c){if(!$('#bk').hidden){cardQueue.push(c);return}
  const was=S?S.paused:false;if(S){S.paused=true;setPauseBtn()}
- txt('#bk-k',c.kicker);txt('#bk-t',c.title);{const h=$('#bk-t');h.style.fontSize='';requestAnimationFrame(()=>{let f=parseFloat(getComputedStyle(h).fontSize),n=0;while(h.scrollWidth>h.clientWidth+2&&f>12&&n++<30){f-=1;h.style.fontSize=f+'px'}})}txt('#bk-p',c.text);txt('#bk-ok',L.ok);
+ txt('#bk-k',c.kicker);txt('#bk-t',c.title);fitBkTitle();txt('#bk-p',c.text);txt('#bk-ok',L.ok);
  fillMore(c.enemy&&!c.unknown?c.enemy:null);
  const cv2=$('#bk-cv'),ic=$('#bk-ic');cv2.hidden=!c.enemy;ic.hidden=!!c.enemy;
  if(c.enemy){const k=c.enemy,dpr=Math.min(3,window.devicePixelRatio||1),U=64;cv2.width=120*dpr;cv2.height=110*dpr;const gg=cv2.getContext('2d');gg.setTransform(dpr,0,0,dpr,0,0);gg.clearRect(0,0,120,110);
@@ -218,7 +223,7 @@ function renderLex(){const seen=BOOK_TYPES.filter(k=>SAVE.seen[k]).length;
  txt('#lex-title',L.lex);txt('#lex-count',L.found(seen,BOOK_TYPES.length));$('#lex-back').setAttribute('aria-label',L.back);
  $('#lexgrid').innerHTML=BOOK_TYPES.map(k=>{const ok=!!SAVE.seen[k];return `<button class="lexi${ok?'':' unk'}" data-k="${k}"><canvas width="120" height="110"></canvas><b>${ok?L.en[k]:L.unk}</b></button>`}).join('');
  const dpr=Math.min(3,window.devicePixelRatio||1);
- document.querySelectorAll('#lexgrid .lexi').forEach(b=>{const c=b.querySelector('canvas');c.width=120*dpr;c.height=110*dpr;const gg=c.getContext('2d');gg.setTransform(dpr,0,0,dpr,0,0);drawEnemyIcon(gg,b.dataset.k,!SAVE.seen[b.dataset.k])})}
+ document.querySelectorAll('#lexgrid .lexi').forEach(b=>{const c=b.querySelector('canvas');c.width=120*dpr;c.height=110*dpr;const gg=c.getContext('2d');gg.setTransform(dpr,0,0,dpr,0,0);drawEnemyIcon(gg,b.dataset.k,!SAVE.seen[b.dataset.k])});fitLexNames();requestAnimationFrame(fitLexNames)}
 $('#lexgrid').addEventListener('click',e=>{const b=e.target.closest('.lexi');if(!b)return;const k=b.dataset.k,ok=!!SAVE.seen[k];
  showCard(ok?{enemy:k,kicker:L.lex,title:L.en[k],text:L.ed[k]}:{enemy:k,unknown:true,kicker:L.lex,title:L.unk,text:L.unkT})});
 $('#lex-back').addEventListener('click',()=>{if(lexFrom==='vil')openVillage();else if(lexFrom==='map')openMap();else{renderMenu();show('menu')}});
@@ -439,10 +444,10 @@ function bossTick(e,E,dt){e.ab=(e.ab??(E.abT||6)*.6)-dt;if(e.ab>0||e.under>0||e.
   if(hitT.length)S.fx.push({x:e.x,y:e.y-.6,txt:L.bossA.dragon,col:'#ffb347',t:0,life:1.4})}
  else if(e.k==='worm'){S.storm=3.5;shake(.3,.6);S.fx.push({x:COLS/2,y:ROWS*.35,txt:L.bossA.worm,col:'#ffd08a',t:0,life:1.8,big:1});sfx('boom')}
  else if(e.k==='colossus'){let best=null,bd=9;for(const t of S.towers){const d=Math.hypot(t.x+.5-e.x,t.y+.5-e.y);if(d<bd&&!(t.frz>0)){bd=d;best=t}}
-  if(best&&bd<3.5){best.frz=3.5;puff(best.x+.5,best.y+.3,'#dff6ff',14,1.6,.07,.6);S.fx.push({x:best.x+.5,y:best.y-.3,txt:L.bossA.colossus,col:'#9fe0ff',t:0,life:1.4});sfx('freeze')}}
+  if(best&&bd<3.5){best.frz=3.5;best.frzK='col';puff(best.x+.5,best.y+.3,'#dff6ff',14,1.6,.07,.6);S.fx.push({x:best.x+.5,y:best.y-.3,txt:L.bossA.colossus,col:'#9fe0ff',t:0,life:1.4});sfx('freeze')}}
  else if(e.k==='icedrake'){// jégsárkány: a két legközelebbi tornyot befagyasztja – a tűzmágust (mágus 2. ág) nem
   const fire=t=>t.k==='mage'&&t.l===3&&t.br===1;const ts=S.towers.filter(t=>!fire(t)&&!(t.frz>0)&&Math.hypot(t.x+.5-e.x,t.y+.5-e.y)<2.8).sort((a,b)=>Math.hypot(a.x+.5-e.x,a.y+.5-e.y)-Math.hypot(b.x+.5-e.x,b.y+.5-e.y)).slice(0,2);
-  for(const t of ts){t.frz=3;puff(t.x+.5,t.y+.3,'#dff6ff',14,1.6,.07,.6)}for(let i=0;i<14;i++)puff(e.x,e.y,Math.random()<.5?'#bfe9ff':'#ffffff',1,2.2,.07,.5);
+  for(const t of ts){t.frz=3;t.frzK='drake';puff(t.x+.5,t.y+.3,'#dff6ff',14,1.6,.07,.6)}for(let i=0;i<14;i++)puff(e.x,e.y,Math.random()<.5?'#bfe9ff':'#ffffff',1,2.2,.07,.5);
   S.fx.push({ring:1,col:'#9fe0ff',x:e.x,y:e.y,r:2.8,t:0,life:.5});if(ts.length){S.fx.push({x:e.x,y:e.y-.6,txt:L.bossA.icedrake,col:'#9fe0ff',t:0,life:1.4});sfx('freeze')}}
  else if(e.k==='treant'){if(e.hp<e.max){e.hp=Math.min(e.max,e.hp+e.max*.08);S.fx.push({ring:1,col:'#7dff9a',x:e.x,y:e.y,r:1,t:0,life:.6});S.fx.push({x:e.x,y:e.y-.6,txt:L.bossA.treant,col:'#7dff9a',t:0,life:1.2});for(let i=0;i<10;i++)puff(e.x,e.y,'#9dff7a',1,1.2,.05,.6,-.6)}}}
 function bossDeath(e){for(let i=0;i<40;i++)puff(e.x,e.y,['#ffd65a','#ff8a2a','#fff3c4'][i%3],1,3.2,.09,.9);S.fx.push({ring:1,col:'#ffd65a',x:e.x,y:e.y,r:2.6,t:0,life:.7});S.fx.push({ring:1,col:'#fff3c4',x:e.x,y:e.y,r:4,t:0,life:1});S.fx.push({x:e.x,y:e.y-.8,txt:L.bossDown,col:'#ffd65a',t:0,life:2,big:1});sfx('bossdie');S.slowmo=1.1;S.flash=.35}

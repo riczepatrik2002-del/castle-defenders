@@ -112,11 +112,11 @@ const stat=t=>t.l<3?TD[t.k].lv[t.l]:TD[t.k].b[t.br];
 
 function drawTower(t,now){const X=(t.x+.5)*T,Y=(t.y+.5)*T,g=cx,br=t.l===3,im=sprOf(t);
  if(im){g.fillStyle='#0005';ell(g,X+T*.04,Y+T*.36,T*.46,T*.15);
-  if(S.boostT>0){g.strokeStyle='#ffd65acc';g.lineWidth=T*.05;g.beginPath();g.ellipse(X,Y+T*.3,T*.5,T*.2,0,0,7);g.stroke()}
-  if(t.chilled>0){g.strokeStyle='#9fe0ffaa';g.lineWidth=T*.06;g.beginPath();g.ellipse(X,Y+T*.3,T*.48,T*.18,0,0,7);g.stroke()}
+  if(S.boostT>0&&!(window.TFX&&TFX.ok('horn'))){g.strokeStyle='#ffd65acc';g.lineWidth=T*.05;g.beginPath();g.ellipse(X,Y+T*.3,T*.5,T*.2,0,0,7);g.stroke()}
+  if(t.chilled>0&&!(window.TFX&&TFX.ok('chill'))){g.strokeStyle='#9fe0ffaa';g.lineWidth=T*.06;g.beginPath();g.ellipse(X,Y+T*.3,T*.48,T*.18,0,0,7);g.stroke()}
   const k2=t.kick>0?t.kick:0,sz=Math.min(T*1.08/(im.wf||.7),T*1.6),sy=sz*(1-k2*.25),sx=sz*(1+k2*.12);g.drawImage(im,X-sx/2,Y+T*.46-sy,sx,sy);
-  if(t.frz>0){g.globalAlpha=.55;g.fillStyle='#bfefff';g.beginPath();g.ellipse(X,Y-T*.1,T*.42,T*.55,0,0,7);g.fill();g.globalAlpha=1;g.strokeStyle='#ffffff';g.lineWidth=2;g.beginPath();g.ellipse(X,Y-T*.1,T*.42,T*.55,0,0,7);g.stroke()}
-  if(t.scorch>0){g.fillStyle='#ff6a1a';for(let i=0;i<3;i++){const a=now/200+i*2.1;circ(g,X+Math.cos(a)*T*.3,Y-T*.2+Math.sin(a*1.3)*T*.15,T*.06)}}
+  if(t.frz>0&&!(window.TFX&&TFX.ok(t.frzK==='col'?'colfreeze':'freeze'))){g.globalAlpha=.55;g.fillStyle='#bfefff';g.beginPath();g.ellipse(X,Y-T*.1,T*.42,T*.55,0,0,7);g.fill();g.globalAlpha=1;g.strokeStyle='#ffffff';g.lineWidth=2;g.beginPath();g.ellipse(X,Y-T*.1,T*.42,T*.55,0,0,7);g.stroke()}
+  if(t.scorch>0&&!(window.TFX&&TFX.ok('scorch'))){g.fillStyle='#ff6a1a';for(let i=0;i<3;i++){const a=now/200+i*2.1;circ(g,X+Math.cos(a)*T*.3,Y-T*.2+Math.sin(a*1.3)*T*.15,T*.06)}}
   if(k2>0){g.globalAlpha=Math.min(1,k2*5);g.fillStyle='#fff6c8';circ(g,X+Math.cos(t.a)*T*.25,Y-T*.35+Math.sin(t.a)*T*.15,T*.07);g.globalAlpha=1}
   return}
  g.fillStyle='#0004';ell(g,X,Y+T*.3,T*.4,T*.14);g.fillStyle='#6e695f';circ(g,X,Y+T*.06,T*.4);
@@ -278,6 +278,7 @@ function draw(now){const zz0=typeof ZM!=='undefined'?ZM:{z:1,x:0,y:0},sk=S&&S.sh
  if(s&&!s.t){const X=(s.x+.5)*T,Y=(s.y+.58)*T,p=.5+.5*Math.sin(now/170);cx.fillStyle=`rgba(255,214,90,${.18+.12*p})`;ell(cx,X,Y,T*.46,T*.32);cx.strokeStyle='#ffd65a';cx.lineWidth=2.5+p*1.5;cx.beginPath();cx.ellipse(X,Y,T*.48,T*.34,0,0,7);cx.stroke()}
  if(s&&s.t){cx.fillStyle='#ffffff1c';cx.strokeStyle='#ffffffaa';cx.lineWidth=2;cx.beginPath();cx.arc((s.t.x+.5)*T,(s.t.y+.5)*T,range(s.t)*T,0,7);cx.fill();cx.stroke();
   if(s.t.rally){cx.strokeStyle='#ffd65a';cx.setLineDash([4,4]);cx.beginPath();cx.arc(s.t.rally.x*T,s.t.rally.y*T,T*.45,0,7);cx.stroke();cx.setLineDash([])}}
+ if(window.TFX)TFX.ground(now);
  const items=[];
  for(const t of S.towers){items.push({y:t.y+.5,f:()=>drawTower(t,now)});if(t.sold)for(const so of t.sold)if(!so.dead)items.push({y:so.y,f:()=>drawSoldier(so,stat(t).arm,t.l===3?(t.br?'berserker':'knight'):'soldier')})}
  if(S.hero&&!S.hero.dead)items.push({y:S.hero.y,f:()=>drawHero(now)});
