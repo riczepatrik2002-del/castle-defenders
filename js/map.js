@@ -45,7 +45,7 @@ function loadLevel(i){
  {const circ=PATHS.map(pa=>{const p=pa.P[0],q=pa.P[1]||p,l=Math.hypot(q.x-p.x,q.y-p.y)||1;return{x:Math.max(.75,Math.min(COLS-.75,Math.max(0,Math.min(COLS,p.x))+(q.x-p.x)/l*.9)),y:Math.max(.75,Math.min(ROWS-.75,Math.max(0,Math.min(ROWS,p.y))+(q.y-p.y)/l*.9))}});
   const hh=4,c=[0,ROWS-hh,(ROWS-hh)/2];LV.hudY=ROWS-hh}
  const hudCell=(x,y)=>(x===0&&y>=ROWS-5.5)||(x===COLS-1&&y+1>LV.hudY&&y<LV.hudY+4);
- SPOTS=[];{const cand=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){if(B[y][x]||hudCell(x,y))continue;{const C=LV.castle;if(y>=C.y-2&&x>=C.x&&x<C.x+C.w)continue}let n=0,near=9;for(const p of ROADPTS){const d=Math.hypot(p.x-x-.5,p.y-y-.5);if(d<=2.6)n++;if(d<near)near=d}if(near<=1.8&&n>=6)cand.push({x,y,n})}
+ SPOTS=[];{const ENT=PATHS.filter(r=>r.caveD>0).map(r=>posAt(r,r.caveD)),cand=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){if(B[y][x]||hudCell(x,y))continue;if(ENT.some(e=>Math.hypot(x+.5-e.x,y+.5-e.y)<1.75))continue;{const C=LV.castle;if(y>=C.y-2&&x>=C.x&&x<C.x+C.w)continue}let n=0,near=9;for(const p of ROADPTS){const d=Math.hypot(p.x-x-.5,p.y-y-.5);if(d<=2.6)n++;if(d<near)near=d}if(near<=1.8&&n>=6)cand.push({x,y,n})}
   cand.sort((a,b)=>b.n-a.n||a.y-b.y||a.x-b.x);const max=LV.spots||Math.round(11+MAXW*.4);
   for(const c of cand){if(SPOTS.length>=max)break;if(SPOTS.every(o=>Math.abs(o.x-c.x)+Math.abs(o.y-c.y)>=2))SPOTS.push({x:c.x,y:c.y})}}
  let seed=11+i*7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
