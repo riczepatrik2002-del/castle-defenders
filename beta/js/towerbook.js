@@ -24,7 +24,7 @@ de:{mon:'Monster',tow:'Türme',newT:'Neuer Turm',lock:n=>`Nach Level ${n}`,air:'
   lightning:['Schießt Kettenblitze, die von Monster zu Monster springen. Enthüllt auch Diebe.','Horden, Gepanzerte','ein einzelnes sehr starkes Monster']}}};
 v11merge(TT,'TT');const X=()=>TT[lang]||TT.en;
 const ORDER=['archer','cannon','mage','barracks','ballista','lightning'];
-const img=k=>`<img src="assets/towers/${k}_2.png?b=1796740542" alt="" style="width:92%;height:92%;object-fit:contain;margin-top:-6%">`;
+const img=k=>`<img src="assets/towers/${k}_2.png?b=1796741184" alt="" style="width:92%;height:92%;object-fit:contain;margin-top:-6%">`;
 function towerText(k,full){const x=X(),d=TD[k],[desc,good,weak]=x.t[k];
  const tg=[(d.air&&d.ground)?'🎯 '+x.air:d.air?'🦅 '+x.airOnly:'🛡️ '+x.ground,(d.dt==='magic'?'✨ ':'⚔️ ')+(d.dt==='magic'?x.magic:x.phys)].join('\n');
  let s=`${desc}\n\n${tg}\n💪 ${x.good}: ${good}\n⚠️ ${x.weak}: ${weak}`;
@@ -60,7 +60,7 @@ const _rl=renderLex;renderLex=function(){_rl();const x=X();
  $('#lextabs').innerHTML=`<button data-t="mon" class="${tab==='mon'?'on':''}">${x.mon}</button><button data-t="tow" class="${tab==='tow'?'on':''}">${x.tow}</button>`;
  if(tab!=='tow')return;txt('#lex-title',x.tow);const mx=CUR_MAX(),open=ORDER.filter(k=>TD[k].unlock<=mx).length;
  txt('#lex-count',`${open}/${ORDER.length}`);
- $('#lexgrid').innerHTML=ORDER.map(k=>{const ok=TD[k].unlock<=mx;return `<button class="lexi lexT${ok?'':' unk'}" data-tw="${k}"><span class="ltimg"><img src="assets/towers/${k}_2.png?b=1796740542" alt=""></span><b>${ok?L.tw[k][0]:'🔒 '+x.lock(TD[k].unlock+1)}</b></button>`}).join('')};
+ $('#lexgrid').innerHTML=ORDER.map(k=>{const ok=TD[k].unlock<=mx;return `<button class="lexi lexT${ok?'':' unk'}" data-tw="${k}"><span class="ltimg"><img src="assets/towers/${k}_2.png?b=1796741184" alt=""></span><b>${ok?L.tw[k][0]:'🔒 '+x.lock(TD[k].unlock+1)}</b></button>`}).join('')};
 $('#lextabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;tab=b.dataset.t;sfx('click');renderLex()});
 $('#lexgrid').addEventListener('click',e=>{const b=e.target.closest('.lexT');if(!b)return;e.stopImmediatePropagation();const k=b.dataset.tw;
  if(TD[k].unlock>CUR_MAX())return mtoast('🔒 '+X().lock(TD[k].unlock+1));towerCard(k,true,X().tow)},true);

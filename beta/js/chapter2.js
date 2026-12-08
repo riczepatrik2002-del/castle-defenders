@@ -17,15 +17,15 @@ base.forEach((src,i)=>{const b=Math.floor(i/10),n=i%10+1,lv=JSON.parse(JSON.stri
 for(const lg in I18N){const o=I18N[lg],t=BN[lg]||BN.en;if(!o)continue;o.lv=o.lv||{};BI.forEach((w,b)=>{for(let n=1;n<=10;n++)o.lv[`${w}-${n}`]=`${t[b]} ${n}`})}
 // megjelenés: ideiglenes talaj (átszínezett), a díszek, a vár és a barlang az I. fejezet megfelelő biomjáéi
 GROUND.swamp=['swamp'];GROUND.crystal=['crystal'];GROUND.volcano=['volcano'];
-for(const k of BI){const im=new Image();im.onload=()=>{im.ok=1;if(typeof LV!=='undefined'&&LV&&LV.ch2&&cv.width)bg=drawBg()};im.src=`assets/ground/${k}.jpg?b=1796740542`;SCN[k]=im}
+for(const k of BI){const im=new Image();im.onload=()=>{im.ok=1;if(typeof LV!=='undefined'&&LV&&LV.ch2&&cv.width)bg=drawBg()};im.src=`assets/ground/${k}.jpg?b=1796741184`;SCN[k]=im}
 const DS={swamp:'forest',crystal:'snow',volcano:'desert'};
 BI.forEach((w,b)=>{const s=DS[w];DECOR[w]=DECOR[s];THEMES[w]={...THEMES[s]};SCN['castle_'+w]=SCN['castle_'+s];SCN['cave_'+w]=SCN['cave_'+s];if(typeof MTRK!=='undefined'&&MTRK[s]!==undefined&&MTRK[w]===undefined)MTRK[w]=MTRK[s]});
 THEMES.swamp={...THEMES.forest,g1:'#3f5a2c',g2:'#465f31',tuft:'#2f4a22',road:'#8a7650',lite:'#a8936a'};
 THEMES.crystal={...THEMES.snow,g1:'#4a4f78',g2:'#535880',tuft:'#3c4068',road:'#8f8aa8',lite:'#b0abc8',flowers:['#7fe8ff','#c9b8ff']};
 THEMES.volcano={...THEMES.desert,g1:'#4a2c26',g2:'#52312a',tuft:'#3a221e',road:'#7a5a48',lite:'#9a7560',flowers:['#ff8a3a','#ffcf5a']};
 // pályatérkép: ideiglenesen az I. fejezet térképe, átszínezve
-window.CH_MAPIMG=['assets/ui/worldmap.jpg?b=1796740542','assets/ui/worldmap.jpg?b=1796740542'];
-const st=document.createElement('style');st.textContent='.mapimg.ch1{filter:hue-rotate(95deg) saturate(.8) brightness(.8)}';document.head.appendChild(st);
+window.CH_MAPIMG=['assets/ui/worldmap.jpg?b=1796741184','assets/ui/worldmap2.jpg?b=1796741184'];
+window.CH2_H=4328;window.CH2_NODES=[{x: 460, y: 4192}, {x: 580, y: 4032}, {x: 360, y: 3912}, {x: 480, y: 3812}, {x: 600, y: 3672}, {x: 460, y: 3592}, {x: 340, y: 3482}, {x: 580, y: 3312}, {x: 320, y: 3182}, {x: 500, y: 3012}, {x: 420, y: 2796}, {x: 460, y: 2546}, {x: 700, y: 2386}, {x: 380, y: 2296}, {x: 480, y: 2136}, {x: 260, y: 1996}, {x: 480, y: 1920}, {x: 260, y: 1776}, {x: 440, y: 1720}, {x: 500, y: 1546}, {x: 480, y: 1400}, {x: 500, y: 1200}, {x: 720, y: 1020}, {x: 300, y: 860}, {x: 600, y: 720}, {x: 260, y: 600}, {x: 520, y: 480}, {x: 640, y: 390}, {x: 590, y: 290}, {x: 740, y: 140}];
 // a térkép mindig annak a fejezetnek a pályáit mutatja, amelyikben utoljára játszottál
 const _sg=startGame;startGame=function(i){if(LEVELS[i]&&LEVELS[i].id!=='endless')window.MAP_CH=i>=30?1:0;return _sg.apply(this,arguments)};
 // a nyelvi csomag frissítése (a pályanevek miatt)
