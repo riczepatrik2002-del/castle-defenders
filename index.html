@@ -26,7 +26,7 @@
 html,body{height:100%}
 body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 50% 0%,#1f3a2a 0%,var(--bg) 70%);color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 header{display:flex;align-items:center;gap:10px;padding:10px 14px 6px;max-width:680px;width:100%;margin:0 auto}
-h1{font:900 22px/1.05 Cinzel,serif;color:var(--gold);margin:0;letter-spacing:.5px;flex:1;text-shadow:0 2px 0 #0007}
+h1{--th:46px;font:900 22px/1.05 Cinzel,serif;color:var(--gold);margin:0;letter-spacing:.5px;flex:1;text-shadow:0 2px 0 #0007;height:var(--th);overflow:hidden;display:flex;align-items:center}
 .stats{display:flex;gap:6px}
 .chip{display:flex;align-items:center;gap:5px;background:#0e1a13;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 6px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .chip svg{width:18px;height:18px;flex:none}
@@ -37,7 +37,7 @@ canvas{display:block;border-radius:12px;box-shadow:0 0 0 3px #3b2915,0 0 0 7px #
 .ctrl{display:grid;grid-template-columns:minmax(0,1fr) 50px 50px 50px 50px;gap:6px}
 #go{display:flex;align-items:center;justify-content:center;gap:7px}#go svg{width:15px;height:15px;margin:0;flex:none}
 .ctrl svg{width:20px;height:20px;display:block;margin:auto}
-@media(max-width:440px){h1{font-size:17px}.chip{font-size:14px;padding:4px 8px 4px 5px}}
+@media(max-width:440px){h1{font-size:17px;--th:36px}.chip{font-size:14px;padding:4px 8px 4px 5px}}
 button{font:800 15px/1.1 Nunito,sans-serif;color:var(--ink);background:var(--card);border:1px solid #3a5c45;border-radius:11px;min-height:46px;padding:8px 10px;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button:active:not(:disabled){transform:translateY(1px)}
@@ -889,6 +889,14 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
     <div class="chip" id="cw" title="Hullám"><svg viewBox="0 0 20 20"><path d="M3 3v14M3 4h11l-2.5 3.5L14 11H3" fill="#c9d6b8" stroke="#c9d6b8" stroke-width="1.6" stroke-linejoin="round"/></svg><span id="wave">0</span></div>
   </div>
 </header>
+<script>
+/* Pályacím: a doboz magassága fix (2 sor), a betűméret addig csökken, amíg a cím belefér. */
+(function(){var el=document.getElementById('ttl');if(!el)return;var busy=0;
+function fit(){if(busy)return;busy=1;el.style.fontSize='';var s=parseFloat(getComputedStyle(el).fontSize)||20;
+while(el.scrollHeight>el.clientHeight+1&&s>9){s-=.5;el.style.fontSize=s+'px'}busy=0}
+new MutationObserver(fit).observe(el,{childList:true,characterData:true,subtree:true});
+addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit()})();
+</script>
 <div id="wrap">
   <canvas id="cv" aria-label="Játéktábla"></canvas>
   <div id="spells" class="spells" hidden></div>
