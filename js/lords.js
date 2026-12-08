@@ -19,7 +19,7 @@ const X=()=>LT[lang]||LT.en;
 const LORDS={entlord:'treant',scorpqueen:'worm',frostwyrm:'icedrake'};
 ED.worm.burrow=0;ED.worm.hp=2300;
 ED.entlord={...ED.treant,hp:2900,sp:.3,rw:450,sz:.66,dmg:20,armor:.15,abT:6,lord:1,base:'treant',minion:'wolf'};
-ED.scorpqueen={...ED.worm,burrow:0,hp:4000,sp:.34,rw:500,sz:.7,dmg:20,armor:.15,abT:7,lord:1,base:'worm',minion:'ork',col:'#8a3a22',dk:'#4a1a0e'};
+ED.scorpqueen={...ED.worm,burrow:0,hp:3500,sp:.34,rw:500,sz:.7,dmg:20,armor:.15,abT:7,lord:1,base:'worm',minion:'ork',col:'#8a3a22',dk:'#4a1a0e'};
 ED.frostwyrm={...ED.icedrake,hp:3600,sp:.34,rw:550,sz:.72,dmg:20,abT:4.5,lord:1,base:'icedrake',minion:'bat',col:'#5a5ab8',dk:'#2a2a6a'};
 for(const T of[typeof COUNTER!=='undefined'?COUNTER:null,typeof COUNTER_BR!=='undefined'?COUNTER_BR:null,GAP])if(T)for(const k in LORDS)if(T[LORDS[k]]!==undefined&&T[k]===undefined)T[k]=T[LORDS[k]];
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');

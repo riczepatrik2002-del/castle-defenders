@@ -84,5 +84,5 @@ const _rp=renderPanel;renderPanel=function(){_rp.apply(this,arguments);const s=S
   else h+=`<button class="rbtn rone" data-rune="any">${runeImg()}<span>${B?B.put:U()[5]} <b>${rn}/${N}</b> → <b>${R().leg[t.k]}</b></span><small>${n}</small></button>`+bk;
   h+='</div>';c.insertAdjacentHTML('beforeend',h);placePop()};
 $('#ctx').addEventListener('click',e=>{const b=e.target.closest('.rbtn');if(!b)return;e.stopPropagation();const s=S.sel;if(s&&s.t)(window.socketRune||socket)(s.t)},true);
-window.socketRune=socket;window.RUNE_R=R;
+window.socketRune=socket;window.RUNE_R=R;window.RUNE_LEG=LEG;window.RUNE_COL=COL;
 })();
