@@ -44,15 +44,15 @@ const _mw=merWaveDone;merWaveDone=function(){const r=_mw.apply(this,arguments);i
  if(eb.regen){S.lives+=eb.regen}if(eb.income){S.gold+=20*eb.income;S.fx.push({x:COLS/2,y:ROWS/2+1,txt:'+'+20*eb.income,col:'#ffd65a',t:0,life:1.2})}
  if(S.wave%5===0)setTimeout(()=>pick(),600);return r};
 const BICON={gold:'💰',lives:'🛡️',dmg:'⚔️',rate:'🏹',mana:'✨',regen:'🧱',income:'🪙'};
-function pick(){if(!S||S.over||!isE())return;const keys=['gold','lives','dmg','rate','mana','regen','income','rfire','rfrost','rstorm'];
+function pick(){if(!S||S.over||!isE())return;const keys=['gold','lives','dmg','rate','mana','regen','income','rune'];
  for(let i=keys.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[keys[i],keys[j]]=[keys[j],keys[i]]}const ch=keys.slice(0,3),T=E();
  const was=S.paused;S.paused=true;setPauseBtn();
  $('#rch-t').textContent=T.pickT;$('#rch-s').textContent=T.pickS(S.wave);
- $('#rch-l').innerHTML=ch.map(k=>{const b=T.b[k],ic=k[0]==='r'&&k.length>4?runeImg(k.slice(1)):BICON[k];return `<button class="mo" data-b="${k}"><i class="moi">${ic}</i><span><b>${b[0]}</b><small>${b[1]}</small></span></button>`}).join('');
+ $('#rch-l').innerHTML=ch.map(k=>{const b=k==='rune'?[RUNE_U()[0],RUNE_U()[1]]:T.b[k],ic=k==='rune'?runeImg():BICON[k];return `<button class="mo" data-b="${k}"><i class="moi">${ic}</i><span><b>${b[0]}</b><small>${b[1]}</small></span></button>`}).join('');
  $('#rch').hidden=false;sfx('rank');
  $('#rch-l').onclick=e=>{const bt=e.target.closest('.mo');if(!bt)return;const k=bt.dataset.b,eb=S.eb;
   if(k==='gold')S.gold+=150;else if(k==='lives'){S.lives+=5;S.maxLives=Math.max(S.maxLives,S.lives)}else if(k==='mana'){for(const s of['meteor','freeze','boost'])S.ch[s]=Math.min(M.charges()+3,S.ch[s]+1)}
-  else if(k[0]==='r'&&k.length>4)runeGain(k.slice(1));else eb[k]=(eb[k]||0)+1;
+  else if(k==='rune')runeGain();else eb[k]=(eb[k]||0)+1;
   sfx('coin');buzz(20);$('#rch').hidden=true;S.paused=was;setPauseBtn();renderSpells();renderPanel()}}
 // a menet vége: rekord és jutalom
 const _end=end;end=function(win){if(!isE()||S.over)return _end(win);const w=Math.max(0,S.wave-1),prev=SAVE.endBest||0;
