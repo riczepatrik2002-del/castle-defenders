@@ -69,9 +69,9 @@ $('#map-vil').addEventListener('click',()=>openVillage('map'));
 window.vilLabel=()=>{txt('#mb-vil',V().title);txt('#mb-vils',[V().b.council,V().b.forge,V().b.tavern].join(' · '));const fs=menuOpen('sk')?freeStars():0;$('#map-vil').dataset.n=vilHasNew()?'!':fs>0?fs:''};
 
 /* ---------- Vándorkereskedő ---------- */
-const OFF={rfire:{c:90,ok:()=>S.towers.length>0,rune:'fire'},rfrost:{c:90,ok:()=>S.towers.length>0,rune:'frost'},rstorm:{c:90,ok:()=>S.towers.length>0,rune:'storm'},sharp:{c:70},haste:{c:70},mana:{c:60,ok:()=>Object.keys(SPELLS).some(k=>SPELLS[k].unlock<=CUR)},heal:{c:80,ok:()=>S.lives<S.maxLives},blood:{c:0,ok:()=>S.lives>5},chest:{c:50},loot:{c:50}};
+const OFF={rune:{c:100,ok:()=>S.towers.length>0,rune:'any'},sharp:{c:70},haste:{c:70},mana:{c:60,ok:()=>Object.keys(SPELLS).some(k=>SPELLS[k].unlock<=CUR)},heal:{c:80,ok:()=>S.lives<S.maxLives},blood:{c:0,ok:()=>S.lives>5},chest:{c:50},loot:{c:50}};
 const RD={hu:(e,n,ts)=>`Tedd egy toronyra: ${e}. 2 db ugyanarra (${ts}) = LEGENDÁS torony!`,en:(e,n,ts)=>`Socket it in a tower: ${e}. 2 on the same tower (${ts}) = LEGENDARY tower!`,de:(e,n,ts)=>`In einen Turm einsetzen: ${e}. 2 im selben Turm (${ts}) = LEGENDÄRER Turm!`};for(const lg in V11.RD)RD[lg]=V11.RD[lg];
-function runeOffer(el){const R=RUNE_R(),ts=Object.keys(RUNE_LEG).filter(k=>RUNE_LEG[k]===el).map(k=>L.tw[k][0]).join(lang==='hu'?' vagy ':lang==='de'?' oder ':lang==='en'?' or ':' / ');return[R.n[el],(RD[lang]||RD.en)(R.e[el],R.n[el],ts)]}
+function runeOffer(el){const U=RUNE_U();return[U[0],U[1]];const R=RUNE_R(),ts=Object.keys(RUNE_LEG).filter(k=>RUNE_LEG[k]===el).map(k=>L.tw[k][0]).join(lang==='hu'?' vagy ':lang==='de'?' oder ':lang==='en'?' or ':' / ');return[R.n[el],(RD[lang]||RD.en)(R.e[el],R.n[el],ts)]}
 const bloodGold=()=>120+12*S.wave;
 const price=k=>{const b=OFF[k].c;if(!b)return 0;return Math.round(b*(1+CUR*.03)*(stage('market')>=2?.85:1)/5)*5};
 // módosítók a meglévő szorzókra
@@ -89,7 +89,7 @@ window.merWaveDone=function(){if(!S||S.over)return;
  if(CUR_MAX()<MARKET_AT||CUR<MARKET_AT||S.wave%3||S.wave>=MAXW)return;
  const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
  const okk=k=>!OFF[k].ok||OFF[k].ok(),runes=shuf(Object.keys(OFF).filter(k=>OFF[k].rune&&okk(k))),rest=shuf(Object.keys(OFF).filter(k=>!OFF[k].rune&&okk(k)));
- const n=stage('market')>=2?4:3,nr=Math.min(runes.length,n>=4?2:1);
+ const n=stage('market')>=2?4:3,nr=Math.min(runes.length,1);
  S.mer={w:S.wave,...wagonSpot(),offers:shuf(runes.slice(0,nr).concat(rest.slice(0,n-nr))),got:{}};
  S.fx.push({x:COLS/2,y:ROWS/2-.6,txt:'🛒 '+V().arr,col:'#ffd65a',t:0,life:2.2,big:1});sfx('coin');merSync()};
 window.merSync=function(){const b=$('#merw');if(!b)return;const m=S&&!S.over&&S.mer;b.hidden=!m||screen!=='game';if(!m)return;
