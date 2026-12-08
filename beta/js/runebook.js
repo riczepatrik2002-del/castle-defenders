@@ -22,7 +22,7 @@ const _U=RUNE_U;window.RUNE_U=()=>{const u=_U().slice();u[1]=B().short;return u}
 // a könyv
 const ov=document.createElement('div');ov.id='rbook';ov.hidden=true;document.body.appendChild(ov);let pg=0,wasP=false;
 function draw(){const b=B(),P=b.p,last=pg===P.length-1;
- const body=last?`<div class="rbgrid">${['archer','ballista','cannon','mage','lightning','barracks'].map(k=>`<div><img src="assets/towers/${k}_L.png?b=1796741184" alt=""><b>${RUNE_R().leg[k]}</b></div>`).join('')}</div>`:`<p>${P[pg][1].replace(/\n/g,'<br>')}</p>`;
+ const body=last?`<div class="rbgrid">${['archer','ballista','cannon','mage','lightning','barracks'].map(k=>`<div><img src="assets/towers/${k}_L.png?b=1796742148" alt=""><b>${RUNE_R().leg[k]}</b></div>`).join('')}</div>`:`<p>${P[pg][1].replace(/\n/g,'<br>')}</p>`;
  ov.innerHTML=`<div class="rbk"><div class="rbhd">${runeImg()}<b>${b.t}</b><button class="rbx" aria-label="${b.close}">✕</button></div>
   <h3>${P[pg][0]}</h3>${body}
   <div class="rbft"><button class="rbp"${pg?'':' disabled'}>‹</button><span>${P.map((_,i)=>`<i${i===pg?' class="on"':''}></i>`).join('')}</span><button class="rbn"${last?' disabled':''}>›</button></div></div>`}
