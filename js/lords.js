@@ -18,8 +18,8 @@ const LT={hu:{k:'FŐBOSS',entlord:'Az Entpásztor',scorpqueen:'A Skorpiókirály
 const X=()=>LT[lang]||LT.en;
 const LORDS={entlord:'treant',scorpqueen:'worm',frostwyrm:'icedrake'};
 ED.worm.burrow=0;ED.worm.hp=2300;
-ED.entlord={...ED.treant,hp:2900,sp:.3,rw:450,sz:.66,dmg:20,armor:.15,abT:6,lord:1,base:'treant',minion:'wolf'};
-ED.scorpqueen={...ED.worm,burrow:0,hp:3500,sp:.34,rw:500,sz:.7,dmg:20,armor:.15,abT:7,lord:1,base:'worm',minion:'ork',col:'#8a3a22',dk:'#4a1a0e'};
+ED.entlord={...ED.treant,hp:1700,sp:.3,rw:450,sz:.66,dmg:20,armor:.15,abT:6,lord:1,base:'treant',minion:'wolf'};
+ED.scorpqueen={...ED.worm,burrow:0,hp:2200,sp:.34,rw:500,sz:.7,dmg:20,armor:.15,abT:7,lord:1,base:'worm',minion:'ork',col:'#8a3a22',dk:'#4a1a0e'};
 ED.frostwyrm={...ED.icedrake,hp:3600,sp:.34,rw:550,sz:.72,dmg:20,abT:4.5,lord:1,base:'icedrake',minion:'bat',col:'#5a5ab8',dk:'#2a2a6a'};
 for(const T of[typeof COUNTER!=='undefined'?COUNTER:null,typeof COUNTER_BR!=='undefined'?COUNTER_BR:null,GAP])if(T)for(const k in LORDS)if(T[LORDS[k]]!==undefined&&T[k]===undefined)T[k]=T[LORDS[k]];
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');
@@ -99,7 +99,12 @@ const _btp=bossTick;bossTick=function(e,E,dt){if(e.k!=='worm')return _btp(e,E,dt
  S.fx.push({ring:1,col:'#7cff4a',x:e.x,y:e.y,r:R,t:0,life:.7});
  if(n)S.fx.push({x:COLS/2,y:ROWS*.3,txt:L.bossA.worm||'',col:'#9dff6a',t:0,life:2.2,big:1,wrap:1});sfx('boom')};
 {const d=M.dmg;M.dmg=t=>d(t)*(t&&t.psn>0?(t.psnM||.65):1)}
-const _upd=update;update=function(dt){_upd(dt);if(S)for(const t of S.towers)if(t.psn>0)t.psn-=dt};
+const _upd=update;update=function(dt){_upd(dt);if(!S)return;for(const t of S.towers)if(t.psn>0)t.psn-=dt;
+ // a főbosst nem lehet feltartani: átgázol a katonákon, és keményen megüti őket
+ for(const e of S.enemies){const E=ED[e.k];if(!E.lord||e.gone||E.fly)continue;e.trT=(e.trT||0)-dt;if(e.trT>0)continue;let hitAny=false;
+  for(const t of S.towers)if(t.sold)for(const o of t.sold)if(!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<.75){hurtSoldier(o,(E.atk||30)*2.5,stat(t).arm*.3);o.hf=.15;hitAny=true}
+  const H=S.hero;if(H&&!H.dead&&Math.hypot(H.x-e.x,H.y-e.y)<.75){hurtSoldier(H,(E.atk||30)*1.5,0);hitAny=true}
+  if(hitAny){e.trT=.9;e.sw=.3;shake(.1,.06)}}};
 const _dtw=drawTower;drawTower=function(t,now){_dtw.apply(this,arguments);if(t.psn>0){const g=cx,X=(t.x+.5)*T,Y=(t.y+.5)*T;g.save();g.globalAlpha=.32*Math.min(1,t.psn);g.fillStyle='#5cff3a';g.beginPath();g.ellipse(X,Y+T*.3,T*.55,T*.2,0,0,7);g.fill();g.globalAlpha=Math.min(1,t.psn);g.font=`700 ${Math.round(T*.32)}px system-ui`;g.textAlign='center';g.fillText('☠',X+T*.38,Y-T*.32);g.restore()}};
 for(const k of['entlord','scorpqueen','frostwyrm'])if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k);
 

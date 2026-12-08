@@ -153,8 +153,8 @@ function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>
   if(E.rage&&!e.rg&&e.hp<e.max*.5){e.rg=1;S.fx.push({x:e.x,y:e.y-.7,txt:'!!',col:'#ff6a5a',t:0,life:1,big:1});puff(e.x,e.y,'#ff8a7a',10,1.4,.07,.5)}
   if(E.icebolt&&!(e.stun>0)&&!(e.frz>0)){e.ict=(e.ict??2)-dt;if(e.ict<=0){e.ict=5;let best=null,bd=2.6;for(const t of S.towers){const d=Math.hypot(t.x+.5-e.x,t.y+.5-e.y);if(d<bd&&!(t.icy>0)){bd=d;best=t}}
    if(best){best.icy=3;S.fx.push({bolt:[{x:e.x,y:e.y-.4},{x:best.x+.5,y:best.y+.2}],col:'#bfe9ff',t:0,life:.25});puff(best.x+.5,best.y+.3,'#dff6ff',10,1.2,.06,.6);sfx('freeze')}}}
-  const b=e.block,blocked=b&&!b.dead&&b.tg===e;if(!blocked)e.block=null;
-  if(e.sw>0)e.sw-=dt;if(blocked){e.at-=dt;if(e.at<=0){e.at=1;e.sw=.3;b.hf=.15;const tw=S.towers.find(t=>t.sold&&t.sold.includes(b));hurtSoldier(b,E.atk||4,tw?stat(tw).arm:0);
+  const b=e.block,blocked=b&&!b.dead&&b.tg===e&&!E.lord;if(!blocked)e.block=null;
+  if(e.sw>0)e.sw-=dt;if(blocked){e.at-=dt;if(e.at<=0){e.at=1;e.sw=.3;b.hf=.15;const tw=S.towers.find(t=>t.sold&&t.sold.includes(b));hurtSoldier(b,(E.atk||4)*(E.boss?2.2:1),tw?stat(tw).arm*(E.boss?.5:1):0);
    // jeti: földre csap, a körülötte álló összes katonát (és a hőst) eltalálja
    if(E.smash){for(const t of S.towers)if(t.sold)for(const o of t.sold)if(o!==b&&!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<.9)hurtSoldier(o,E.atk*.7,stat(t).arm);
     const H=S.hero;if(H&&H!==b&&!H.dead&&Math.hypot(H.x-e.x,H.y-e.y)<.9)hurtSoldier(H,E.atk*.7,0);S.fx.push({ring:1,col:'#dff6ff',x:e.x,y:e.y,r:.9,t:0,life:.35});shake(.12,.08)}}}
