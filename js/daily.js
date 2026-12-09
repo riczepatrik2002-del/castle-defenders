@@ -53,10 +53,10 @@ if(window.VIL_VT)for(const l in VIL_VT){const d=DT[l]||DT.en;VIL_VT[l].b.pub=d.b
 
 // ---- küldetés-sablonok: [azonosító, nehézség, darabszám(m), feltétel(m)] – m = megnyert pályák száma
 const r=(v,s)=>Math.max(s,Math.round(v/s)*s);
-const POOL=[
- ['win',0,()=>1],['kill',0,m=>r(40+m*3,10)],['gold',0,m=>r(300+m*25,50)],['build',0,()=>8],['spell',0,()=>3],
- ['win',1,()=>2],['kill',1,m=>r(120+m*6,10)],['up',1,()=>6],['boss',1,()=>2,m=>m>=3],['fly',1,m=>r(15+m,5),m=>m>=4],['star3',1,()=>1],['spell',1,()=>8],
- ['flaw',2,()=>1],['hard',2,()=>1,m=>m>=5],['ch2',2,()=>1,m=>m>=30],['endl',2,()=>15,m=>m>=(window.ENDLESS_AT||10)],['few',2,()=>5,m=>m>=3],['kill',2,m=>r(300+m*10,10)],['win',2,()=>3]];
+const POOL=[ // könnyű ≈ 1 pálya, közepes ≈ 2–3 pálya, nehéz ≈ 4 pálya vagy egy kemény feltétel (12-09: a felhasználó szerint túl könnyűek voltak)
+ ['win',0,()=>1],['kill',0,m=>r(150+m*5,10)],['gold',0,m=>r(1200+m*50,100)],['build',0,()=>15],['spell',0,()=>6],
+ ['win',1,()=>3],['kill',1,m=>r(400+m*10,10)],['up',1,()=>15],['boss',1,()=>3,m=>m>=3],['fly',1,m=>r(30+m*1.5,5),m=>m>=4],['star3',1,()=>1],['spell',1,()=>15],['gold',1,m=>r(3000+m*120,100)],
+ ['flaw',2,()=>1],['hard',2,()=>1,m=>m>=5],['ch2',2,()=>1,m=>m>=30],['endl',2,()=>20,m=>m>=(window.ENDLESS_AT||10)],['few',2,()=>5,m=>m>=3],['kill',2,m=>r(900+m*20,10)],['win',2,()=>5]];
 const REW=[5,10,20],ONE={star3:1,flaw:1,hard:1,ch2:1,few:1};
 const bonus=s=>15+5*Math.min(6,Math.max(0,s-1))+(s>=7?20:0);
 // ---- dátum és sorsolás
@@ -88,15 +88,15 @@ const _end=end;end=function(win){const over=S&&S.over;const r=_end.apply(this,ar
 // ---- jutalom
 function claimable(){if(!unlocked())return 0;const d=D();let n=d.q.filter(q=>!q.c&&q.g>=q.n).length;if(!d.ab&&d.q.every(q=>q.c))n++;return n}
 function give(n){SAVE.gems=(SAVE.gems||0)+n;try{sfx('coin')}catch(e){}}
-function claim(i){const d=D(),q=d.q[i];if(!q||q.c||q.g<q.n)return;q.c=1;give(REW[q.t]);persist();render()}
-function claimAll(){const d=D();if(d.ab||!d.q.every(q=>q.c))return;d.ab=1;const y=SAVE.daily.last===day(-1)?(SAVE.daily.st||0)+1:1;SAVE.daily.st=y;SAVE.daily.last=day();give(bonus(y));try{sfx('rank')}catch(e){}persist();render()}
+function claim(i){const d=D(),q=d.q[i];if(!q||q.c||q.g<q.n)return;q.c=1;give(REW[q.t]);persist();render();try{placeBtn()}catch(e){}}
+function claimAll(){const d=D();if(d.ab||!d.q.every(q=>q.c))return;d.ab=1;const y=SAVE.daily.last===day(-1)?(SAVE.daily.st||0)+1:1;SAVE.daily.st=y;SAVE.daily.last=day();give(bonus(y));try{sfx('rank')}catch(e){}persist();render();try{placeBtn()}catch(e){}}
 function swap(i){const d=D(),q=d.q[i];if(!q||d.sw||q.c||q.g>=q.n)return;const R=rng('vv-dq-sw-'+day()+i);const nq=pick(q.t,R,d.q.map(x=>x.id));d.q[i]=nq;d.sw=1;persist();render()}
 // ---- ablak
 const box=document.createElement('div');box.id='dq';box.hidden=true;box.innerHTML='<div class="card dqc"><button class="dqx" aria-label="x">✕</button><h2 id="dq-t"></h2><p class="dqs" id="dq-s"></p><div id="dql"></div><div id="dqa"></div><p class="dqh" id="dq-h"></p></div>';
 document.body.appendChild(box);
 const css=document.createElement('style');css.textContent=`#dq{position:fixed;z-index:38;inset:0;display:grid;place-items:center;background:#000a;padding:16px}#dq[hidden]{display:none}
 #dq .dqc{width:min(420px,100%);max-height:92dvh;overflow:auto;position:relative;text-align:left;padding:18px 16px 14px}
-#dq h2{margin:0 26px 2px;text-align:center}#dq .dqs{margin:0 0 10px;text-align:center;font-size:13px;opacity:.8}
+#dq h2{margin:2px 40px 4px;text-align:center;font-size:clamp(19px,5.6vw,26px)}#dq .dqs{margin:0 0 10px;text-align:center;font-size:13px;opacity:.8}
 #dq .dqx{position:absolute;right:8px;top:8px;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;font:800 16px system-ui}
 .dqi{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px;margin:0 0 8px;border-radius:12px;background:#0000000f;border:1.5px solid #8a5f1055}
 .dqi.ok{background:#4f9a3a22;border-color:#4f9a3a99}.dqi.cl{opacity:.55}
@@ -121,5 +121,15 @@ function render(){if(box.hidden)return;const L2=T(),d=D();txt('#dq-t',L2.title);
 box.addEventListener('click',e=>{if(e.target===box||e.target.closest('.dqx')){box.hidden=true;try{sfx('click')}catch(x){}if(typeof renderVillage==='function')try{renderVillage()}catch(x){}return}
  const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i;if(b.dataset.a==='c')claim(i);else if(b.dataset.a==='s')swap(i);else claimAll();
  if(typeof $==='function'&&$('#vil-gems'))$('#vil-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`});
+// gomb a pályatérképen (jól látható helyen), csak ha a kocsma már nyitva van
+const mb=document.createElement('button');mb.id='map-dq';mb.innerHTML='<span>📜</span>';document.body.appendChild(mb);
+const mcss=document.createElement('style');mcss.textContent=`#map-dq{position:fixed;z-index:21;width:56px;height:56px;min-height:0;padding:0;border-radius:50%;display:none;place-items:center;background:radial-gradient(circle at 50% 35%,#7a5530,#2a1a0e);border:2.5px solid #e9b63b;box-shadow:0 0 0 2px #1c1108,0 5px 10px #000a;font-size:28px}
+#map-dq.on{display:grid}#map-dq[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#e0402c;border:2px solid #fff3c4;color:#fff;font:800 12px/18px system-ui;animation:vbp 1.4s ease-in-out infinite}
+#map-dq b{position:absolute;bottom:-17px;right:-2px;white-space:nowrap;font:800 11px/1 system-ui;color:#ffe7a0;text-shadow:0 1px 2px #000,0 0 4px #000}`;document.head.appendChild(mcss);
+function placeBtn(){const on=typeof screen!=='undefined'&&screen==='map'&&unlocked();mb.classList.toggle('on',on);if(!on)return;const sc=document.getElementById('mapscroll');if(!sc)return;const r=sc.getBoundingClientRect();
+ mb.style.left=(r.right-68)+'px';mb.style.top=(r.top+12)+'px';const n=claimable();mb.dataset.n=n?String(n):'';mb.innerHTML='<span>📜</span><b>'+T().role+'</b>'}
+mb.addEventListener('click',()=>{try{sfx('click')}catch(e){}window.DQ.open()});
+if(typeof show==='function'){const _sh=show;show=function(){const r=_sh.apply(this,arguments);try{placeBtn()}catch(e){}return r}}
+addEventListener('resize',()=>{try{placeBtn()}catch(e){}});
 window.DQ={claimable,open(){D();box.hidden=false;render();try{persist()}catch(e){}},add,_state:D};
 })();
