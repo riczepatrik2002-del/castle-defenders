@@ -23,20 +23,20 @@ const LVN={"hu":["Békák gázlója","Spóraliget","A krokodilok nádasa","Lidé
 for(const lg in I18N){const o=I18N[lg],t=LVN[lg]||LVN.en;if(!o)continue;o.lv=o.lv||{};BI.forEach((w,b)=>{for(let n=1;n<=10;n++)o.lv[`${w}-${n}`]=t[b*10+n-1]})}
 // megjelenés: ideiglenes talaj (átszínezett), a díszek, a vár és a barlang az I. fejezet megfelelő biomjáéi
 GROUND.swamp=['swamp'];GROUND.crystal=['crystal'];GROUND.volcano=['volcano'];
-for(const k of BI){const im=new Image();im.onload=()=>{im.ok=1;if(typeof LV!=='undefined'&&LV&&LV.ch2&&cv.width)bg=drawBg()};im.src=`assets/ground/${k}.jpg?b=1796841894`;SCN[k]=im}
+for(const k of BI){const im=new Image();im.onload=()=>{im.ok=1;if(typeof LV!=='undefined'&&LV&&LV.ch2&&cv.width)bg=drawBg()};im.src=`assets/ground/${k}.jpg?b=1796842056`;SCN[k]=im}
 // saját díszek, vár és barlang biomonként
 const DEC={swamp:{t:['swamp_tree','swamp_tree','swamp_reed','swamp_mush'],r:['swamp_pond','swamp_mush'],x:['swamp_reed','swamp_mush','swamp_pond']},
  crystal:{t:['crystal_cluster','crystal_stalag','crystal_shroom'],r:['crystal_cart','crystal_stalag'],x:['crystal_shroom','crystal_cluster','crystal_stalag']},
  volcano:{t:['volcano_tree','volcano_spikes','volcano_tree'],r:['volcano_rock','volcano_pool'],x:['volcano_spikes','volcano_rock','volcano_pool']}};
 const redraw=()=>{if(typeof LV!=='undefined'&&LV&&LV.ch2&&cv.width)bg=drawBg()};
-for(const w of BI){DECOR[w]=DEC[w];for(const n of new Set([...DEC[w].t,...DEC[w].r,...DEC[w].x])){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/decor/${n}.png?b=1796841894`;DSPR[n]=im}
- for(const t of['castle','cave']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/scene/${t}_${w}.png?b=1796841894`;SCN[t+'_'+w]=im}
+for(const w of BI){DECOR[w]=DEC[w];for(const n of new Set([...DEC[w].t,...DEC[w].r,...DEC[w].x])){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/decor/${n}.png?b=1796842056`;DSPR[n]=im}
+ for(const t of['castle','cave']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/scene/${t}_${w}.png?b=1796842056`;SCN[t+'_'+w]=im}
  const s={swamp:'forest',crystal:'snow',volcano:'desert'}[w];if(typeof MTRK!=='undefined'&&MTRK[s]!==undefined&&MTRK[w]===undefined)MTRK[w]=MTRK[s]}
 THEMES.swamp={...THEMES.forest,flowers:['#f6e27e','#c9a2e8'],g1:'#3f5a2c',g2:'#465f31',tuft:'#2f4a22',road:'#8a7650',lite:'#a8936a'};
 THEMES.crystal={...THEMES.snow,g1:'#3a4a5c',g2:'#425466',tuft:'#2f3c4c',road:'#8a8278',lite:'#a89e90',flowers:['#7fe8ff','#c9b8ff']};
 THEMES.volcano={...THEMES.desert,g1:'#3a2c28',g2:'#42322c',tuft:'#2e221e',road:'#8a7058',lite:'#a88a6c',flowers:['#ff8a3a','#ffcf5a']};
 // pályatérkép: a II. fejezet saját térképe (worldmap2.jpg); az állomások az út mentén, vidékenként egyenletesen (12-09)
-window.CH_MAPIMG=['assets/ui/worldmap.jpg?b=1796841894','assets/ui/worldmap2.jpg?b=1796841894'];
+window.CH_MAPIMG=['assets/ui/worldmap.jpg?b=1796842056','assets/ui/worldmap2.jpg?b=1796842056'];
 window.CH2_H=4072;window.CH2_NODES=[{"x":450,"y":4018},{"x":430,"y":3847},{"x":590,"y":3730},{"x":432,"y":3601},{"x":325,"y":3477},{"x":508,"y":3367},{"x":506,"y":3203},{"x":390,"y":3043},{"x":437,"y":2839},{"x":473,"y":2654},{"x":473,"y":2487},{"x":720,"y":2371},{"x":592,"y":2307},{"x":307,"y":2239},{"x":439,"y":2112},{"x":597,"y":2067},{"x":425,"y":1914},{"x":333,"y":1747},{"x":497,"y":1711},{"x":436,"y":1460},{"x":536,"y":1348},{"x":359,"y":1142},{"x":673,"y":1054},{"x":558,"y":922},{"x":261,"y":801},{"x":513,"y":748},{"x":685,"y":626},{"x":368,"y":547},{"x":353,"y":435},{"x":752,"y":247}];
 // a térkép mindig annak a fejezetnek a pályáit mutatja, amelyikben utoljára játszottál
 const _sg=startGame;startGame=function(i){if(LEVELS[i]&&LEVELS[i].id!=='endless')window.MAP_CH=i>=30?1:0;return _sg.apply(this,arguments)};
