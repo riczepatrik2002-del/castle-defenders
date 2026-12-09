@@ -29,9 +29,9 @@ for(const w of BI){DECOR[w]=DEC[w];for(const n of new Set([...DEC[w].t,...DEC[w]
 THEMES.swamp={...THEMES.forest,flowers:['#f6e27e','#c9a2e8'],g1:'#3f5a2c',g2:'#465f31',tuft:'#2f4a22',road:'#8a7650',lite:'#a8936a'};
 THEMES.crystal={...THEMES.snow,g1:'#3a4a5c',g2:'#425466',tuft:'#2f3c4c',road:'#8a8278',lite:'#a89e90',flowers:['#7fe8ff','#c9b8ff']};
 THEMES.volcano={...THEMES.desert,g1:'#3a2c28',g2:'#42322c',tuft:'#2e221e',road:'#8a7058',lite:'#a88a6c',flowers:['#ff8a3a','#ffcf5a']};
-// pályatérkép: ideiglenesen az I. fejezet térképe, átszínezve
+// pályatérkép: a II. fejezet saját térképe (worldmap2.jpg); az állomások az út mentén, vidékenként egyenletesen (12-09)
 window.CH_MAPIMG=['assets/ui/worldmap.jpg','assets/ui/worldmap2.jpg'];
-window.CH2_H=3048;window.CH2_NODES=[{x: 461, y: 2986}, {x: 428, y: 2859}, {x: 458, y: 2731}, {x: 404, y: 2611}, {x: 485, y: 2537}, {x: 600, y: 2473}, {x: 716, y: 2407}, {x: 599, y: 2354}, {x: 470, y: 2328}, {x: 345, y: 2292}, {x: 299, y: 2200}, {x: 452, y: 2117}, {x: 603, y: 2031}, {x: 606, y: 1956}, {x: 442, y: 1897}, {x: 296, y: 1809}, {x: 338, y: 1738}, {x: 490, y: 1665}, {x: 551, y: 1523}, {x: 454, y: 1380}, {x: 476, y: 1148}, {x: 673, y: 1027}, {x: 579, y: 948}, {x: 359, y: 876}, {x: 362, y: 773}, {x: 547, y: 692}, {x: 339, y: 587}, {x: 389, y: 462}, {x: 603, y: 373}, {x: 747, y: 197}];
+window.CH2_H=3048;window.CH2_NODES=[{"x":468,"y":2966},{"x":408,"y":2833},{"x":440,"y":2700},{"x":395,"y":2583},{"x":473,"y":2487},{"x":618,"y":2449},{"x":720,"y":2371},{"x":592,"y":2307},{"x":444,"y":2288},{"x":307,"y":2239},{"x":269,"y":2125},{"x":439,"y":2112},{"x":597,"y":2067},{"x":589,"y":1953},{"x":425,"y":1914},{"x":275,"y":1840},{"x":333,"y":1747},{"x":497,"y":1711},{"x":450,"y":1597},{"x":436,"y":1460},{"x":536,"y":1348},{"x":359,"y":1142},{"x":673,"y":1054},{"x":558,"y":922},{"x":261,"y":801},{"x":513,"y":748},{"x":685,"y":626},{"x":368,"y":547},{"x":353,"y":435},{"x":752,"y":247}];
 // a térkép mindig annak a fejezetnek a pályáit mutatja, amelyikben utoljára játszottál
 const _sg=startGame;startGame=function(i){if(LEVELS[i]&&LEVELS[i].id!=='endless')window.MAP_CH=i>=30?1:0;return _sg.apply(this,arguments)};
 // a nyelvi csomag frissítése (a pályanevek miatt)
