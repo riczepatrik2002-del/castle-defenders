@@ -12,7 +12,7 @@ function updateCurtain(){const c=$('#curtain');if(!c)return;const on=!!(S&&S.pau
 function setUserPause(p){if(!S)return;S.paused=p;S.userPause=p;setPauseBtn();renderPanel()}
 function applyLang(){L=langPack(lang);document.documentElement.lang=LANG_TAG[lang]||lang;document.title=L.title;txt('#ttl',L.lvn(CUR+1,L.lv[LV.id]));txt('#m-title',L.title);
  $('#cg').title=L.gold;$('#cl').title=L.lives;$('#cw').title=L.waveL;$('#cv').setAttribute('aria-label',L.board);txt('#again',L.retry);$('#map-lex').setAttribute('aria-label',L.lex);$('#map-lex').title=L.lex;document.querySelectorAll('.xbtn').forEach(b=>b.setAttribute('aria-label',L.close));txt('#ovmap',L.map);txt('#ovnext',L.nextL);$('#spd').setAttribute('aria-label',L.speed);
- $('#rst').setAttribute('aria-label',L.rst);$('#rst').title=L.rst;$('#mnu').setAttribute('aria-label',L.menu);$('#mnu').title=L.menu;
+ $('#rst').setAttribute('aria-label',L.rst);$('#rst').title=L.rst;$('#mnu').setAttribute('aria-label',L.menu);$('#hset').setAttribute('aria-label',L.set);$('#hset').title=L.set;$('#mnu').title=L.menu;
  setPauseBtn();renderMenu();renderSettings();if(screen==='map')renderMap();if(screen==='lex')renderLex();if(screen==='skills')renderSkills();if(screen==='shop')renderShop();if(S)renderSpells();if(S){if(S.over)showEnd();renderPanel()}}
 function setLang(l){lang=l;SAVE.lang=l;persist();applyLang()}
 
@@ -49,6 +49,7 @@ $('#m-cont').addEventListener('click',()=>{show(null);S.paused=menuPaused;setPau
 $('#m-rst').addEventListener('click',()=>{show(null);S.paused=menuPaused;setPauseBtn();$('#rst').click()});
 // Gyors kezdés: legelső indításkor a Play rögtön az 1. pályát indítja (Normál)
 $('#m-play').addEventListener('click',()=>{if(!inGame()&&!Object.values(SAVE.levels).some(l=>l&&(l.cleared||l.best||l.stars||l.rank))&&!SAVE.seen.qs){SAVE.seen.qs=1;SAVE.settings.diff='normal';persist();startGame(0)}else openMap()});
+$('#hset').addEventListener('click',e=>{e.stopPropagation();sfx('click');window.setFrom='game';renderSettings();show('settings');$('#s-back').focus()});
 $('#m-set').addEventListener('click',()=>{window.setFrom='';renderSettings();show('settings');$('#s-back').focus()});
 $('#mnu').addEventListener('click',openMenu);
 
@@ -69,7 +70,7 @@ $('#s-autoT').addEventListener('click',e=>{const b=e.target.closest('button');if
 $('#s-spd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SAVE.settings.speed=+b.dataset.v;persist();renderSettings()});
 $('#s-lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.v)});
 $('#s-wipe').addEventListener('click',()=>ask(L.wipeT,L.wipeP,L.wipeY,()=>{wipeSave();renderSettings();renderMenu()}));
-$('#s-back').addEventListener('click',()=>{if(window.setFrom==='vil'){window.setFrom='';return openVillage()}renderMenu();show('menu')});
+$('#s-back').addEventListener('click',()=>{if(window.setFrom==='game'){window.setFrom='';show(null);setPauseBtn();return}if(window.setFrom==='vil'){window.setFrom='';return openVillage()}renderMenu();show('menu')});
 // Mentési kód kimásolása és betöltése
 let ioMode='';
 function openIO(mode){ioMode=mode;const x=$('#io-x');txt('#io-m','');txt('#io-no',L.close);
