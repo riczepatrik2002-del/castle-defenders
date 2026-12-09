@@ -397,6 +397,8 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 .hudR button,.spells .sp{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center}
 .hudR button{background:radial-gradient(circle at 50% 35%,#6b4a2a,#2a1a0e);color:#ffe7a0;border:2px solid #c98f1c;box-shadow:0 0 0 2px #1c1108,0 4px 8px #000a;font:900 15px Cinzel,serif;opacity:.94}
 .hudR svg{width:20px;height:20px}
+/* menet közben csak a szünet és a gyorsítás látszik; az újrakezdés és a menü szünetben jelenik meg */
+#hudR:not(.up) #hrst,#hudR:not(.up) #mnu{display:none}
 .spells{flex-direction:column;gap:10px;transform:none!important;bottom:auto}
 .spells .sp svg{width:24px;height:24px}.spells .sp .cdn{font-size:15px}
 #waves{position:absolute;inset:0;pointer-events:none;z-index:6}

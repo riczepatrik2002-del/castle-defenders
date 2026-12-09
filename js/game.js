@@ -3,7 +3,7 @@ let lang=I18N[SAVE.lang]?SAVE.lang:detectLang();
 let L=langPack(lang);
 const ICO={pause:'<svg viewBox="0 0 20 20"><rect x="4" y="3" width="4.2" height="14" rx="1" fill="currentColor"/><rect x="11.8" y="3" width="4.2" height="14" rx="1" fill="currentColor"/></svg>',play:'<svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>'};
 const txt=(sel,t)=>{$(sel).textContent=t};
-function setPauseBtn(){const b=$('#pause');b.innerHTML=S&&S.paused?ICO.play:ICO.pause;b.setAttribute('aria-label',S&&S.paused?L.resume:L.pause);b.title=b.getAttribute('aria-label');updateCurtain()}
+function setPauseBtn(){const b=$('#pause');b.innerHTML=S&&S.paused?ICO.play:ICO.pause;b.setAttribute('aria-label',S&&S.paused?L.resume:L.pause);b.title=b.getAttribute('aria-label');updateCurtain();const hr=$('#hudR');if(hr)hr.classList.toggle('up',!!(S&&S.paused&&S.userPause&&!S.over))}
 // Nehéz fokozaton a szünet alatt függöny takarja a pályát, hogy ne lehessen tervezgetni
 let taunt=0;
 function updateCurtain(){const c=$('#curtain');if(!c)return;const on=!!(S&&S.paused&&S.userPause&&!S.over&&diff()==='hard');
@@ -273,7 +273,7 @@ function renderPanel(){const s=S.sel;let h='';
  else if(S.over)h=chanceHTML()+`<div class="acts"><button data-act="omap">${L.map}</button><button data-act="oretry">${L.retry}</button>${S.win&&LEVELS[CUR+1]?`<button class="primary" data-act="onext">${L.nextL}</button>`:''}</div>`;
  else if(S.running)h='';
  else h='';
- if(S.paused&&!S.over&&!S.aim)h=(s?`<p class="phint">${L.pausedHint}</p>`:'')+(s?h:`<p class="hint">${L.pausedHint}</p>`);
+ if(S.paused&&!S.over&&!S.aim&&!(S.userPause&&diff()==='hard'&&!s))h=(s?`<p class="phint">${L.pausedHint}</p>`:'')+(s?h:`<p class="hint">${L.pausedHint}</p>`);
  const c=$('#ctx');c.innerHTML=h;c.className=s&&!S.aim?'pop':'bar';c.hidden=!h||(!!TUT&&!s);placePop();last=''}
 // A választó buborék a kijelölt hely mellé kerül: jobb oldali helynél balra, bal oldalinál jobbra nyílik;
 // ha oldalt nincs hely, akkor alul lévő helynél fölfelé, fent lévőnél lefelé. Egy kis nyíl mutat a helyre.
