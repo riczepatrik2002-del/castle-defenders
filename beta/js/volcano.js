@@ -17,8 +17,8 @@ Object.assign(ED,{
 // képkocka-szélességek a járás-sorokhoz: [kocka szélessége, magasság, alap]
 const WK={lavaelem:[160,154,150],salamander:[254,154,150],ashgolem:[155,154,150],babydragon:[193,154,150],volctroll:[182,154,150],firegiant:[125,154,150],lavadragon:[220,154,150]};
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');
-  if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};im.src=src;return im}
-for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.png?b=1796766279`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.png?b=1796766279`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
+  if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};lazyE(im,src,k);return im}
+for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1796802539`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1796802539`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
 // a parázs ugyanazt a képet használja, mint a lávaelementál (kisebb méretben)
 EWALK.ember=EWALK.lavaelem;ESPR.ember=ESPR.lavaelem;EWI.ember=EWI.lavaelem;
 BOSS_WARN.push('firegiant','lavadragon');
@@ -62,6 +62,7 @@ const LAVA_T=3,ERUPT_EVERY=15;
 function erupt(){const ts=S.towers.filter(t=>!(t.lava>0));if(!ts.length)return;const t=ts[Math.floor(Math.random()*ts.length)];t.lava=LAVA_T;
  for(let i=0;i<16;i++)puff(t.x+.5,t.y+.3,Math.random()<.5?'#ff6a1a':'#ffd65a',1,1.8,.08,.7,-.6);S.fx.push({ring:1,col:'#ff6a1a',x:t.x+.5,y:t.y+.5,r:.9,t:0,life:.5});
  S.fx.push({x:t.x+.5,y:t.y-.4,txt:X().w[2],col:'#ffb347',t:0,life:1.4});if(typeof shake==='function')shake(.15,.35);sfx('boom')}
+window.VERUPT=erupt;
 const _u=update;update=function(dt){if(S)for(const t of S.towers)if(t.lava>0)t.cd=Math.max(t.cd,.12);
  _u(dt);if(!S||S.over)return;
  for(const t of S.towers)if(t.lava>0)t.lava-=dt;
