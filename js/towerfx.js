@@ -36,6 +36,6 @@ const _dt=drawTower;drawTower=function(t,now){const g=cx,L=S?list(t):[];
  return r};
 // a hős aurája: mindig a hős lába alatt (kicsi kör); kijelölve (a hős gombja aktív) arany, egyébként szürke
 function ground(now){const h=S&&S.hero;if(!h||h.dead||!ok('aura'))return;const sel=S.aim==='hero',l=sel||!(IMG.aura_g&&IMG.aura_g.ok)?'f':'g';
- const m=META.aura,w=T*1.25,s=w/m.fw,X=h.x*T,Y=h.y*T+T*.2;blit(cx,'aura',l,frame(now,0),X-w/2,Y-m.fh*s*.62,s,sel?.9:.55)}
+ const m=META.aura,w=T*1.25,s=w/m.fw,X=h.x*T,Y=h.y*T+T*.2;blit(cx,'aura',l,frame(now,0),X-w/2,Y-m.fh*s*.62,s,sel?.9:.7)}
 window.TFX={ok,ground};
 })();

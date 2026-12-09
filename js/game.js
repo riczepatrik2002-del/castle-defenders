@@ -213,8 +213,15 @@ function fillMore(k){$('#bk-more').hidden=!k;if(!k)return;
  txt('#bk-sl',L.strongL);txt('#bk-s',L.es[k]);txt('#bk-wl',L.weakL);txt('#bk-w',L.ew[k]);txt('#bk-rl',L.recL);
  $('#bk-rec').innerHTML=COUNTER[k].map((t,i)=>`<span><i style="--c:${TD[t].col}">${TICON[t]}</i>${L.tw[t][0]}${COUNTER_BR[k]?`<small class="recbr">${L.bn[t][COUNTER_BR[k][i]]}</small>`:''}</span>`).join('')}
 // Szörny kirajzolása 120×110-es vászonra; ismeretlennél csak sötét sziluett
+// a nagy (boss) szörnyek képe kicsinyítve, hogy teljesen beférjen a körbe
+let _iconCv=null;
 function drawEnemyIcon(gg,k,unknown){const U=64;gg.save();gg.clearRect(0,0,120,110);
- drawEnemy({k,x:60/U,y:(ED[k].fly?72:62)/U,vx:0,vy:1,hp:1,max:1,slow:0,burn:0,stun:0,under:0,seen:true,d:0},gg,U,0);
+ const en=(x,y)=>({k,x,y,vx:0,vy:1,hp:1,max:1,slow:0,burn:0,stun:0,under:0,seen:true,d:0});let done=false;
+ try{const c=_iconCv||(_iconCv=document.createElement('canvas'));c.width=360;c.height=330;const x=c.getContext('2d');
+  drawEnemy(en(180/U,(ED[k].fly?192:182)/U),x,U,0);const d=x.getImageData(0,0,360,330).data;let x0=360,y0=330,x1=-1,y1=-1;
+  for(let y=0;y<330;y+=2)for(let i=0;i<360;i+=2)if(d[(y*360+i)*4+3]>40){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1>0){const w=x1-x0+2,h=y1-y0+2,f=Math.min(1,104/w,98/h);if(f<1){gg.drawImage(c,x0,y0,w,h,60-w*f/2,57-h*f/2,w*f,h*f);done=true}}}catch(e){}
+ if(!done)drawEnemy(en(60/U,(ED[k].fly?72:62)/U),gg,U,0);
  if(unknown){gg.globalCompositeOperation='source-in';gg.fillStyle='#1d1a14';gg.fillRect(0,0,120,110)}gg.restore()}
 // Szörnylexikon: csak a már látott szörnyek részletei nyílnak meg
 let lexFrom='menu';
@@ -258,7 +265,7 @@ function renderPanel(){const s=S.sel;let h='';
   const cap=TOWER_CAP(CUR);
   if(t.l>=cap&&t.l<3){const at=TOWER_CAP_AT[t.l-1];acts=`<p class="phint">🔒 ${L.capAt(at+1)}</p><div class="acts"><button disabled>${L.max}</button>${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`}
   else if(t.l<2){const up=M.price(d.up[t.l]);acts=`<div class="acts"><button class="primary" data-act="up" data-cost="${up}">${L.up} · ${up}</button>${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`}
-  else if(t.l===2)acts=`<p class="phint">⇄ ${L.brHint}</p><div class="brs">${[0,1].map(b=>`<button class="br" data-act="br" data-b="${b}" data-cost="${M.price(d.br)}">${SPRITES[t.k]?`<img class="tspr" src="assets/towers/${t.k}_${'AB'[b]}.webp" alt="">`:''}<b>${L.bn[t.k][b]}</b><span>${L.bd[t.k][b]}</span><em><svg class="coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#e9b63b" stroke="#8a5f10" stroke-width="1.5"/><circle cx="10" cy="10" r="5" fill="none" stroke="#b07f15" stroke-width="1.3"/></svg>${M.price(d.br)}</em></button>`).join('')}</div><div class="acts two2">${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`;
+  else if(t.l===2)acts=`<p class="phint">⇄ ${L.brHint}</p><div class="brs">${[0,1].map(b=>{const bl='AB'[b];return `<button class="br" data-act="br" data-b="${b}" data-cost="${M.price(d.br)}">${SPRITES[t.k]?`<img class="tspr" src="assets/towers/${t.k}_${bl}.webp" alt="">`:''}<b>${L.bn[t.k][b]}</b><span>${L.bd[t.k][b]}</span><em><svg class="coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#e9b63b" stroke="#8a5f10" stroke-width="1.5"/><circle cx="10" cy="10" r="5" fill="none" stroke="#b07f15" stroke-width="1.3"/></svg>${M.price(d.br)}</em></button>`}).join('')}</div><div class="acts two2">${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`;
   else if(t.brT>0)acts=`<p class="phint">⏳ ${L.brTry(Math.ceil(t.brT))}</p><div class="acts"><button class="primary" data-act="swap">⇄ ${L.bn[t.k][1-t.br]}</button>${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`;
   else acts=`<div class="acts"><button disabled>${L.max}</button>${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`;
   h=`<div class="tinfo"><b>${name}</b><span class="lv">${lvl}</span>${mode}<div class="sub">${statLine(t)}</div></div>${acts}`}
