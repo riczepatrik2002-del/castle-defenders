@@ -297,6 +297,7 @@ function draw(now){const zz0=typeof ZM!=='undefined'?ZM:{z:1,x:0,y:0},sk=S&&S.sh
  drawParts();
  for(const o of S.shots)drawShot(o,now);
  if(S.storm>0){const a=Math.min(1,S.storm)*.28;cx.fillStyle=`rgba(214,170,100,${a})`;cx.fillRect(0,0,COLS*T,ROWS*T);cx.strokeStyle=`rgba(255,230,180,${a*1.6})`;cx.lineWidth=1.5;for(let i=0;i<30;i++){const y=((i*37+now/4)%(ROWS*T)),x=((i*91+now/2)%(COLS*T+80))-40;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+40,y+6);cx.stroke()}}
+ if(window.BFX)BFX.draw(now);
  tutDraw(now);
  drawWeather(now);
  if(S.bossIn>0){const a=Math.min(1,S.bossIn/.6)*(.4+.15*Math.sin(now/90)),gr=cx.createRadialGradient(COLS*T/2,ROWS*T/2,Math.max(COLS,ROWS)*T*.22,COLS*T/2,ROWS*T/2,Math.max(COLS,ROWS)*T*.5);gr.addColorStop(0,'rgba(200,30,20,0)');gr.addColorStop(1,`rgba(200,30,20,${a})`);cx.fillStyle=gr;cx.fillRect(0,0,COLS*T,ROWS*T)}
