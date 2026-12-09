@@ -62,6 +62,7 @@ const LAVA_T=3,ERUPT_EVERY=15;
 function erupt(){const ts=S.towers.filter(t=>!(t.lava>0));if(!ts.length)return;const t=ts[Math.floor(Math.random()*ts.length)];t.lava=LAVA_T;
  for(let i=0;i<16;i++)puff(t.x+.5,t.y+.3,Math.random()<.5?'#ff6a1a':'#ffd65a',1,1.8,.08,.7,-.6);S.fx.push({ring:1,col:'#ff6a1a',x:t.x+.5,y:t.y+.5,r:.9,t:0,life:.5});
  S.fx.push({x:t.x+.5,y:t.y-.4,txt:X().w[2],col:'#ffb347',t:0,life:1.4});if(typeof shake==='function')shake(.15,.35);sfx('boom')}
+window.VERUPT=erupt;
 const _u=update;update=function(dt){if(S)for(const t of S.towers)if(t.lava>0)t.cd=Math.max(t.cd,.12);
  _u(dt);if(!S||S.over)return;
  for(const t of S.towers)if(t.lava>0)t.lava-=dt;
