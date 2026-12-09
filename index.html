@@ -400,6 +400,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 /* menet közben csak a szünet és a gyorsítás látszik; az újrakezdés és a menü szünetben jelenik meg */
 #hudR:not(.up) #hrst,#hudR:not(.up) #mnu{display:none}
 #hudR #hrst,#hudR #mnu{order:-1}
+#hudR.up{z-index:8}
 #ctx.bar .hint{white-space:normal;text-overflow:clip;overflow:visible}#ctx.bar{white-space:normal;max-width:min(330px,86%)}
 .spells{flex-direction:column;gap:10px;transform:none!important;bottom:auto}
 .spells .sp svg{width:24px;height:24px}.spells .sp .cdn{font-size:15px}
