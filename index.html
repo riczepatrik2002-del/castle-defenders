@@ -773,7 +773,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 .mapnav #map-vil.badge::after{top:-8px!important;right:calc(50% - 90px)!important}
 #vil .mapbar h2{text-align:center}
 .vilscroll{background:linear-gradient(#7f9a2a,#5d7a1e);overflow-x:hidden;overflow-y:auto;position:relative}
-.vilin{position:relative;left:50%;transform:translateX(-50%);aspect-ratio:941/1672;width:calc((100dvh - 70px)*.5628);min-width:min(100%,560px)}
+.vilin{position:relative;left:50%;transform:translateX(-50%);aspect-ratio:941/2613;width:calc((100dvh - 70px)*.5628);min-width:min(100%,560px)}
 .vilin::after{content:none}
 .vilin .vbg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vb{position:absolute;transform:translate(-50%,-100%);padding:0;border:0;background:none;box-shadow:none;min-height:0;border-radius:0;transition:transform .15s}
@@ -1021,7 +1021,7 @@ addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).
 <script src="js/village.js"></script>
 <script src="js/keys.js"></script>
 <script src="js/tutorial.js"></script>
-<script src="js/game.js"></script><script src="js/juice.js"></script><script src="js/towerbook.js"></script><script src="js/runes.js"></script><script src="js/runebook.js"></script><script src="js/xp.js"></script><script src="js/skills2.js"></script><script src="js/intro.js"></script><script src="js/lords.js"></script><script src="js/chapter2.js"></script><script src="js/swamp.js"></script><script src="js/crystal.js"></script><script src="js/volcano.js"></script><script src="js/towerfx.js"></script><script src="js/story2ch.js"></script><script src="js/biomefx.js"></script><script src="js/bossphase.js"></script><script src="js/lang/es2.js"></script><script src="js/ch2balance.js"></script><script src="js/endless.js"></script><script src="js/world.js"></script><script src="js/quit.js"></script><script src="js/market.js"></script><script src="js/app.js"></script>
+<script src="js/game.js"></script><script src="js/juice.js"></script><script src="js/towerbook.js"></script><script src="js/runes.js"></script><script src="js/runebook.js"></script><script src="js/xp.js"></script><script src="js/skills2.js"></script><script src="js/intro.js"></script><script src="js/lords.js"></script><script src="js/chapter2.js"></script><script src="js/swamp.js"></script><script src="js/crystal.js"></script><script src="js/volcano.js"></script><script src="js/towerfx.js"></script><script src="js/story2ch.js"></script><script src="js/biomefx.js"></script><script src="js/bossphase.js"></script><script src="js/lang/es2.js"></script><script src="js/ch2balance.js"></script><script src="js/daily.js"></script><script src="js/endless.js"></script><script src="js/world.js"></script><script src="js/quit.js"></script><script src="js/market.js"></script><script src="js/app.js"></script>
 <script>
 // Telepíthető app (saját weboldalon, pl. GitHub Pages): offline működés; a Claude-os előnézetben kimarad
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)&&!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()))navigator.serviceWorker.register('sw.js').catch(()=>{});
