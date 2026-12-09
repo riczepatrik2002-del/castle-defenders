@@ -88,8 +88,8 @@ const _end=end;end=function(win){const over=S&&S.over;const r=_end.apply(this,ar
 // ---- jutalom
 function claimable(){if(!unlocked())return 0;const d=D();let n=d.q.filter(q=>!q.c&&q.g>=q.n).length;if(!d.ab&&d.q.every(q=>q.c))n++;return n}
 function give(n){SAVE.gems=(SAVE.gems||0)+n;try{sfx('coin')}catch(e){}}
-function claim(i){const d=D(),q=d.q[i];if(!q||q.c||q.g<q.n)return;q.c=1;give(REW[q.t]);persist();render();try{placeBtn()}catch(e){}}
-function claimAll(){const d=D();if(d.ab||!d.q.every(q=>q.c))return;d.ab=1;const y=SAVE.daily.last===day(-1)?(SAVE.daily.st||0)+1:1;SAVE.daily.st=y;SAVE.daily.last=day();give(bonus(y));try{sfx('rank')}catch(e){}persist();render();try{placeBtn()}catch(e){}}
+function claim(i){const d=D(),q=d.q[i];if(!q||q.c||q.g<q.n)return;q.c=1;give(REW[q.t]);try{window.ACH_Q&&ACH_Q()}catch(e){}persist();render();try{placeBtn()}catch(e){}}
+function claimAll(){const d=D();if(d.ab||!d.q.every(q=>q.c))return;d.ab=1;const y=SAVE.daily.last===day(-1)?(SAVE.daily.st||0)+1:1;SAVE.daily.st=y;SAVE.daily.last=day();give(bonus(y));try{window.ACH_Q&&ACH_Q(1)}catch(e){}try{sfx('rank')}catch(e){}persist();render();try{placeBtn()}catch(e){}}
 function swap(i){const d=D(),q=d.q[i];if(!q||d.sw||q.c||q.g>=q.n)return;const R=rng('vv-dq-sw-'+day()+i);const nq=pick(q.t,R,d.q.map(x=>x.id));d.q[i]=nq;d.sw=1;persist();render()}
 // ---- ablak
 const box=document.createElement('div');box.id='dq';box.hidden=true;box.innerHTML='<div class="card dqc"><button class="dqx" aria-label="x">✕</button><h2 id="dq-t"></h2><p class="dqs" id="dq-s"></p><div id="dql"></div><div id="dqa"></div><p class="dqh" id="dq-h"></p></div>';
