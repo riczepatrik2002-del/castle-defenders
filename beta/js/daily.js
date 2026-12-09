@@ -95,19 +95,20 @@ function swap(i){const d=D(),q=d.q[i];if(!q||d.sw||q.c||q.g>=q.n)return;const R=
 const box=document.createElement('div');box.id='dq';box.hidden=true;box.innerHTML='<div class="card dqc"><button class="dqx" aria-label="x">✕</button><h2 id="dq-t"></h2><p class="dqs" id="dq-s"></p><div id="dql"></div><div id="dqa"></div><p class="dqh" id="dq-h"></p></div>';
 document.body.appendChild(box);
 const css=document.createElement('style');css.textContent=`#dq{position:fixed;z-index:38;inset:0;display:grid;place-items:center;background:#000a;padding:16px}#dq[hidden]{display:none}
-#dq .dqc{width:min(420px,100%);max-height:92dvh;overflow:auto;position:relative;text-align:left;padding:18px 16px 14px}
+#dq .dqc{width:min(420px,100%);max-height:94dvh;overflow:auto;position:relative;text-align:left;padding:9% 7.8% 8% 7.5%;background:url(assets/ui/dqframe.webp) 0 0/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;filter:drop-shadow(0 10px 18px #000b)}
+#dq .dqc::before,#dq .dqc::after{content:none}
 #dq h2{margin:2px 40px 4px;text-align:center;font-size:clamp(19px,5.6vw,26px)}#dq .dqs{margin:0 0 10px;text-align:center;font-size:13px;opacity:.8}
-#dq .dqx{position:absolute;right:8px;top:8px;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;font:800 16px system-ui}
-.dqi{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px;margin:0 0 8px;border-radius:12px;background:#0000000f;border:1.5px solid #8a5f1055}
-.dqi.ok{background:#4f9a3a22;border-color:#4f9a3a99}.dqi.cl{opacity:.55}
+#dq .dqx{position:absolute;right:7%;top:3.2%;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;font:800 16px system-ui}
+.dqi{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 12px;margin:0 0 9px;border-radius:12px;background:linear-gradient(#fff8e2aa,#f1dfb2aa);border:2px dashed #b9924f;box-shadow:inset 0 0 0 3px #f6e9c8,inset 0 0 12px #c9a46533,0 2px 4px #6a4a1a33}
+.dqi.ok{border-color:#6aa04a;box-shadow:inset 0 0 0 3px #eef3d2,inset 0 0 12px #6aa04a33,0 2px 4px #6a4a1a33}.dqi.cl{opacity:.8}
 .dqi .tg{font:800 11px system-ui;text-transform:uppercase;letter-spacing:.05em;color:#8a5f10}.dqi.t1 .tg{color:#3f6fb0}.dqi.t2 .tg{color:#a0302a}
 .dqi b{display:block;font:700 15px/1.2 system-ui;color:#3a2610;margin:2px 0 6px}
-.dqi .bar{height:8px;border-radius:4px;background:#0002;overflow:hidden}.dqi .bar i{display:block;height:100%;background:linear-gradient(90deg,#e9b63b,#c98f1c)}.dqi.ok .bar i{background:#4f9a3a}
+.dqi .bar{height:9px;border-radius:5px;background:#0000001f;box-shadow:inset 0 1px 2px #0003;overflow:hidden}.dqi .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(#f5b73a,#d98a16)}.dqi.ok .bar i{background:linear-gradient(#6cbf4a,#3f8f2c)}
 .dqi .nn{font:700 12px system-ui;opacity:.75;margin-top:3px}
 .dqi .rw{display:grid;gap:5px;justify-items:center}.dqi .gm{font:800 15px system-ui;color:#2a6fa0;white-space:nowrap}
 .dqi button{min-height:0;padding:6px 12px;font-size:13px;border-radius:10px}
 .dqi .sw{background:none;border:1.5px solid #8a5f1088;color:#6a4f2c;padding:3px 9px;font-size:12px}
-#dqa .dqi{border-style:dashed}#dq .dqh{margin:6px 0 0;text-align:center;font-size:12px;opacity:.7}`;document.head.appendChild(css);
+#dqa .dqi{background:linear-gradient(#fff4d6aa,#ecd6a2aa)}#dq .dqh{margin:6px 0 0;text-align:center;font-size:12px;opacity:.7}`;document.head.appendChild(css);
 const GEM='💎';
 function render(){if(box.hidden)return;const L2=T(),d=D();txt('#dq-t',L2.title);
  const st=SAVE.daily.last===day()?SAVE.daily.st:SAVE.daily.last===day(-1)?SAVE.daily.st:0;
@@ -143,7 +144,7 @@ const IT={hu:['Új: napi küldetések!','Minden nap 3 új küldetés vár rád d
  zh:['新功能：每日任务！','每天有3个新任务等着你，完成可得宝石，三个全部完成还有额外奖励。在地图右上角点击📜卷轴按钮即可打开，也可以去村庄的酒馆查看。']};
 function intro(){if(SAVE.seen.dqIntro||typeof showCard!=='function')return;SAVE.seen.dqIntro=1;try{persist()}catch(e){}const t=IT[typeof lang!=='undefined'&&IT[lang]?lang:'en'];
  mb.classList.add('hl');setTimeout(()=>mb.classList.remove('hl'),9000);
- showCard({icon:'<img src="assets/village/pub1.webp?b=1796847971" alt="" style="width:88%;height:88%;object-fit:contain">',col:'#c98f1c',kicker:T().b,title:t[0],text:t[1]})}
+ showCard({icon:'<img src="assets/village/pub1.webp?b=1796848349" alt="" style="width:88%;height:88%;object-fit:contain">',col:'#c98f1c',kicker:T().b,title:t[0],text:t[1]})}
 function placeBtn(){const on=typeof screen!=='undefined'&&screen==='map'&&unlocked();mb.classList.toggle('on',on);if(!on)return;const sc=document.getElementById('mapscroll');if(!sc)return;const r=sc.getBoundingClientRect();
  let top=r.top;document.querySelectorAll('#map .cmdstrip,#map .mapbar').forEach(e=>{const q=e.getBoundingClientRect();if(q.height&&q.bottom>top&&q.top<r.top+80)top=q.bottom});mb.style.left=(r.right-68)+'px';mb.style.top=(top+10)+'px';const n=claimable();mb.dataset.n=n?String(n):'';mb.innerHTML='<span>📜</span>';mb.setAttribute('aria-label',T().role);mb.title=T().role;if(!SAVE.seen.dqIntro)setTimeout(()=>{if(screen==='map'&&mb.classList.contains('on'))intro()},500)}
 mb.addEventListener('click',()=>{try{sfx('click')}catch(e){}window.DQ.open()});
