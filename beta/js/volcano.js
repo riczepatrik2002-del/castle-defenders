@@ -18,7 +18,7 @@ Object.assign(ED,{
 const WK={lavaelem:[160,154,150],salamander:[254,154,150],ashgolem:[155,154,150],babydragon:[193,154,150],volctroll:[182,154,150],firegiant:[125,154,150],lavadragon:[220,154,150]};
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};lazyE(im,src,k);return im}
-for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1796848951`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1796848951`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
+for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1796849181`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1796849181`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
 // a parázs ugyanazt a képet használja, mint a lávaelementál (kisebb méretben)
 EWALK.ember=EWALK.lavaelem;ESPR.ember=ESPR.lavaelem;EWI.ember=EWI.lavaelem;
 BOSS_WARN.push('firegiant','lavadragon');
