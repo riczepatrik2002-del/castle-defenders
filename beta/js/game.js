@@ -213,8 +213,15 @@ function fillMore(k){$('#bk-more').hidden=!k;if(!k)return;
  txt('#bk-sl',L.strongL);txt('#bk-s',L.es[k]);txt('#bk-wl',L.weakL);txt('#bk-w',L.ew[k]);txt('#bk-rl',L.recL);
  $('#bk-rec').innerHTML=COUNTER[k].map((t,i)=>`<span><i style="--c:${TD[t].col}">${TICON[t]}</i>${L.tw[t][0]}${COUNTER_BR[k]?`<small class="recbr">${L.bn[t][COUNTER_BR[k][i]]}</small>`:''}</span>`).join('')}
 // Szörny kirajzolása 120×110-es vászonra; ismeretlennél csak sötét sziluett
+// a nagy (boss) szörnyek képe kicsinyítve, hogy teljesen beférjen a körbe
+let _iconCv=null;
 function drawEnemyIcon(gg,k,unknown){const U=64;gg.save();gg.clearRect(0,0,120,110);
- drawEnemy({k,x:60/U,y:(ED[k].fly?72:62)/U,vx:0,vy:1,hp:1,max:1,slow:0,burn:0,stun:0,under:0,seen:true,d:0},gg,U,0);
+ const en=(x,y)=>({k,x,y,vx:0,vy:1,hp:1,max:1,slow:0,burn:0,stun:0,under:0,seen:true,d:0});let done=false;
+ try{const c=_iconCv||(_iconCv=document.createElement('canvas'));c.width=360;c.height=330;const x=c.getContext('2d');
+  drawEnemy(en(180/U,(ED[k].fly?192:182)/U),x,U,0);const d=x.getImageData(0,0,360,330).data;let x0=360,y0=330,x1=-1,y1=-1;
+  for(let y=0;y<330;y+=2)for(let i=0;i<360;i+=2)if(d[(y*360+i)*4+3]>40){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1>0){const w=x1-x0+2,h=y1-y0+2,f=Math.min(1,104/w,98/h);if(f<1){gg.drawImage(c,x0,y0,w,h,60-w*f/2,57-h*f/2,w*f,h*f);done=true}}}catch(e){}
+ if(!done)drawEnemy(en(60/U,(ED[k].fly?72:62)/U),gg,U,0);
  if(unknown){gg.globalCompositeOperation='source-in';gg.fillStyle='#1d1a14';gg.fillRect(0,0,120,110)}gg.restore()}
 // Szörnylexikon: csak a már látott szörnyek részletei nyílnak meg
 let lexFrom='menu';
@@ -238,7 +245,7 @@ $('#bk-ok').addEventListener('click',()=>{$('#bk').hidden=true;if(bookClose)book
 function end(win){if(S.over)return;S.over=true;S.win=win;S.running=false;S.sel=null;const ls=levelSave(LV.id),w=win?MAXW:S.wave;if(w>ls.best)ls.best=w;if(win){ls.cleared=true;S.stars=Math.min(starsFor(S.lives,S.maxLives),S.usedChance?2:3);ls.stars=Math.max(ls.stars||0,S.stars)}S.xpR=awardXp(win);S.gemR=awardGems(win);persist();sfx(win?'win':'lose');if(!win)buzz([60,40,60]);
  showEnd();$('#ov').hidden=false;renderPanel()}
 function awardXp(win){const dk=diff(),ls=levelSave(LV.id),rep=win&&(ls.xpd||{})[dk],r0=heroRank(),n=heroXpFor(CUR,win,dk,rep);SAVE.heroXp=(SAVE.heroXp||0)+n;if(win){ls.xpd=ls.xpd||{};ls.xpd[dk]=1}const r=heroRank();if(r>r0)loadU('hr'+r);return{n,up:r>r0?r:-1}}
-function xpEndHTML(){const X=S.xpR;if(!X||!X.n)return'';const x=SAVE.heroXp,r=heroRank(),a=HXP[r],b=HXP[r+1],p=b?(x-a)/(b-a):1;return `<div class="ovxp${X.up>=0?' up':''}">${X.up>=0?`<img src="assets/units/hr${X.up}.png?b=1796816346" alt="">`:''}<div><b>+${X.n} XP</b>${X.up>=0?`<span>${L.newRank} ${L.ranks[X.up]}</span>`:`<span>${L.ranks[r]}</span>`}<i class="xpbar"><u style="width:${Math.round(p*100)}%"></u></i></div></div>`}
+function xpEndHTML(){const X=S.xpR;if(!X||!X.n)return'';const x=SAVE.heroXp,r=heroRank(),a=HXP[r],b=HXP[r+1],p=b?(x-a)/(b-a):1;return `<div class="ovxp${X.up>=0?' up':''}">${X.up>=0?`<img src="assets/units/hr${X.up}.png?b=1796834500" alt="">`:''}<div><b>+${X.n} XP</b>${X.up>=0?`<span>${L.newRank} ${L.ranks[X.up]}</span>`:`<span>${L.ranks[r]}</span>`}<i class="xpbar"><u style="width:${Math.round(p*100)}%"></u></i></div></div>`}
 function showEnd(){if(S.win&&CUR===29&&!SAVE.seen['st-end']){SAVE.seen['st-end']=1;persist();const T=storyL();setTimeout(()=>showCard({icon:STICON,col:'#d9a52b',kicker:T.endK,title:T.endT,text:T.end}),600)}$('#ov').className=S.win?'win':'lose';if(S.win)for(let i=0;i<60;i++)puff(COLS*Math.random(),ROWS*.3*Math.random(),['#ffd65a','#e0503c','#7dc6ff','#9dff7a'][i%4],1,2,.06,1.6,1.2);$('#ovt').textContent=S.win?L.win:L.lose;const R=S.gemR||{n:0};$('#ovg').innerHTML=(R.n?`<b>${GEMICON} +${R.n}</b><span>${R.lose?L.consol:L.gemsWhy(R.base,R.st,R.m,R.rep)}</span>`:'')+(S.win&&S.crownB?`<span class="ovcr">👑 ${L.crownB(S.crownB+' '+GEMICON+' · +60 XP')}</span>`:'')+xpEndHTML();if(S.xpR&&S.xpR.up>=0&&!S.xpR.shown){S.xpR.shown=1;setTimeout(()=>sfx('rank'),700)}$('#ovs').innerHTML=S.win?starsHTML(S.stars):'';$('#ovnext').hidden=!(S.win&&LEVELS[CUR+1]);$('#ovch').innerHTML=chanceHTML();$('#ovchp').textContent=S.win||S.usedChance?'':L.chanceT;$('#ovp').textContent=S.win?L.winT(MAXW,S.lives):L.loseT(S.wave,levelSave(LV.id).best)}
 
 function preview(w){const c={};makeWave(w).forEach(i=>c[i.k]=(c[i.k]||0)+1);return Object.entries(c).map(([k,n])=>`${L.en[k]} ×${n}`).join(', ')}
@@ -258,7 +265,7 @@ function renderPanel(){const s=S.sel;let h='';
   const cap=TOWER_CAP(CUR);
   if(t.l>=cap&&t.l<3){const at=TOWER_CAP_AT[t.l-1];acts=`<p class="phint">🔒 ${L.capAt(at+1)}</p><div class="acts"><button disabled>${L.max}</button>${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`}
   else if(t.l<2){const up=M.price(d.up[t.l]);acts=`<div class="acts"><button class="primary" data-act="up" data-cost="${up}">${L.up} · ${up}</button>${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`}
-  else if(t.l===2)acts=`<p class="phint">⇄ ${L.brHint}</p><div class="brs">${[0,1].map(b=>`<button class="br" data-act="br" data-b="${b}" data-cost="${M.price(d.br)}">${SPRITES[t.k]?`<img class="tspr" src="assets/towers/${t.k}_${'AB'[b]}.webp" alt="">`:''}<b>${L.bn[t.k][b]}</b><span>${L.bd[t.k][b]}</span><em><svg class="coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#e9b63b" stroke="#8a5f10" stroke-width="1.5"/><circle cx="10" cy="10" r="5" fill="none" stroke="#b07f15" stroke-width="1.3"/></svg>${M.price(d.br)}</em></button>`).join('')}</div><div class="acts two2">${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`;
+  else if(t.l===2)acts=`<p class="phint">⇄ ${L.brHint}</p><div class="brs">${[0,1].map(b=>{const bl='AB'[b];return `<button class="br" data-act="br" data-b="${b}" data-cost="${M.price(d.br)}">${SPRITES[t.k]?`<img class="tspr" src="assets/towers/${t.k}_${bl}.webp?b=1796834500" alt="">`:''}<b>${L.bn[t.k][b]}</b><span>${L.bd[t.k][b]}</span><em><svg class="coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#e9b63b" stroke="#8a5f10" stroke-width="1.5"/><circle cx="10" cy="10" r="5" fill="none" stroke="#b07f15" stroke-width="1.3"/></svg>${M.price(d.br)}</em></button>`}).join('')}</div><div class="acts two2">${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`;
   else if(t.brT>0)acts=`<p class="phint">⏳ ${L.brTry(Math.ceil(t.brT))}</p><div class="acts"><button class="primary" data-act="swap">⇄ ${L.bn[t.k][1-t.br]}</button>${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`;
   else acts=`<div class="acts"><button disabled>${L.max}</button>${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`;
   h=`<div class="tinfo"><b>${name}</b><span class="lv">${lvl}</span>${mode}<div class="sub">${statLine(t)}</div></div>${acts}`}
@@ -453,4 +460,4 @@ function bossTick(e,E,dt){e.ab=(e.ab??(E.abT||6)*.6)-dt;if(e.ab>0||e.under>0||e.
 function bossDeath(e){for(let i=0;i<40;i++)puff(e.x,e.y,['#ffd65a','#ff8a2a','#fff3c4'][i%3],1,3.2,.09,.9);S.fx.push({ring:1,col:'#ffd65a',x:e.x,y:e.y,r:2.6,t:0,life:.7});S.fx.push({ring:1,col:'#fff3c4',x:e.x,y:e.y,r:4,t:0,life:1});S.fx.push({x:e.x,y:e.y-.8,txt:L.bossDown,col:'#ffd65a',t:0,life:2,big:1});sfx('bossdie');S.slowmo=1.1;S.flash=.35}
 
 // képek előtöltése a háttérben, hogy a térkép és a hős menü azonnal megjelenjen
-setTimeout(()=>{for(const u of['assets/ui/worldmap.jpg?b=1796816346','assets/ui/hero_bg.jpg?b=1796816346','assets/ui/skills_bg.jpg?b=1796816346','assets/ui/forge_bg.jpg?b=1796816346','assets/ui/lex_bg.jpg?b=1796816346','assets/units/hr'+heroRank()+'.png','assets/units/hr'+Math.min(9,heroRank()+1)+'.png'])new Image().src=u},1200);
+setTimeout(()=>{for(const u of['assets/ui/worldmap.jpg?b=1796834500','assets/ui/hero_bg.jpg?b=1796834500','assets/ui/skills_bg.jpg?b=1796834500','assets/ui/forge_bg.jpg?b=1796834500','assets/ui/lex_bg.jpg?b=1796834500','assets/units/hr'+heroRank()+'.png','assets/units/hr'+Math.min(9,heroRank()+1)+'.png'])new Image().src=u},1200);
