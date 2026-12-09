@@ -87,10 +87,10 @@ function renderSkills(){
  for(const id of ids){for(const r of treeReq(id))for(const x of(Array.isArray(r)?r:[r]))link(id,x)}
  const bany=H-205;
  $('#skgrid').innerHTML=`<div id="sktree" style="height:${H}px"><svg width="${W}" height="${H}">${lines.join('')}</svg>
-  ${TREE_BR.map(br=>`<div class="tbr" style="left:${colX(br)}px;top:${bany}px"><img src="${{tow:'assets/towers/archer_3.png',eco:'assets/ui/sp_boost.png',army:'assets/towers/barracks_3.png',abl:'assets/ui/sp_meteor.png'}[br]}" alt=""><b>${L.skBr[br]}</b></div>`).join('')}
+  ${TREE_BR.map(br=>`<div class="tbr" style="left:${colX(br)}px;top:${bany}px"><img src="${{tow:'assets/towers/archer_3.webp',eco:'assets/ui/sp_boost.png',army:'assets/towers/barracks_3.webp',abl:'assets/ui/sp_meteor.png'}[br]}" alt=""><b>${L.skBr[br]}</b></div>`).join('')}
   ${TREE_BR.map(br=>TREE[br].filter(Array.isArray).map(p=>`<i class="vagy" style="left:${(TPOS[p[0]].x+TPOS[p[1]].x)/2}px;top:${TPOS[p[0]].y-6}px">${L.orL}</i>`).join('')).join('')}
   ${ids.map(id=>{const P=TPOS[id],s=SKD(id),st=nodeState(id),lv=SK(id);return `<button class="tn tn-${P.k}${s.uq?' uq':''}${s.ult?' ult':''} st-${st}" data-sk="${id}" style="left:${P.x}px;top:${P.y}px">
-   <i class="tic">${id==='ux'?'<img src="assets/emblem.svg" alt="">':id==='r0'?'<img src="assets/towers/archer_1.png" alt="">':MICON[SKICON[id]]||''}${st==='lock'||st==='excl'?'<u class="pad">🔒</u>':''}</i>
+   <i class="tic">${id==='ux'?'<img src="assets/emblem.svg" alt="">':id==='r0'?'<img src="assets/towers/archer_1.webp" alt="">':MICON[SKICON[id]]||''}${st==='lock'||st==='excl'?'<u class="pad">🔒</u>':''}</i>
    <b>${nodeName(id)}</b><small>${lv}/${s.max}</small></button>`}).join('')}</div>`;
  $('#sk-reset').disabled=spentStars()===0;
  // minitérkép
@@ -103,7 +103,7 @@ function openNode(id,flash){treePick=id;const s=SKD(id),st=nodeState(id),lv=SK(i
  else{const a=nodeVal(id,lv),b=nodeVal(id,Math.min(s.max,lv+1));if(a!==null)val=`<p class="pv"><span>${L.nowL}: <b>${a}</b></span>→<span>${lv>=s.max?'':L.afterL+': '}<b class="g">${lv>=s.max?L.maxed:b}</b></span></p>`}
  const rq=req.length?`<p class="prq ${req.some(r=>SK(r)>0)||id==='ux'&&req.every(r=>reqOk(r))?'ok':''}">${L.reqL}: ${id==='ux'?TREE_BR.map(b=>L.skBr[b]).join(', '):req.map(nodeName).join(` ${L.orL.toLowerCase()} `)} ${req.some(r=>SK(r)>0)&&(id!=='ux'||req.every(r=>reqOk(r)))?'✔':'✘'}</p>`:'';
  const ex=PAIR_OF[id]?`<p class="pex">⚠ ${st==='excl'?L.exTaken(nodeName(PAIR_OF[id])):L.exWarn(nodeName(PAIR_OF[id]))}</p>`:'';
- pop.innerHTML=`<div class="pcard${flash?' flash':''}${s.uq?' uq':''}"><button class="px" aria-label="${L.back}">✕</button><i class="pic">${id==='ux'?'<img src="assets/emblem.svg" alt="">':id==='r0'?'<img src="assets/towers/archer_1.png" alt="">':MICON[SKICON[id]]||''}</i>
+ pop.innerHTML=`<div class="pcard${flash?' flash':''}${s.uq?' uq':''}"><button class="px" aria-label="${L.back}">✕</button><i class="pic">${id==='ux'?'<img src="assets/emblem.svg" alt="">':id==='r0'?'<img src="assets/towers/archer_1.webp" alt="">':MICON[SKICON[id]]||''}</i>
   <h4>${nodeName(id)}</h4><em class="ptag">${tag}</em>${flash?`<strong class="pfl">${L.unlockedL}</strong>`:''}<p class="pd">${nodeDesc(id)}</p>${flash&&(s.uq||s.ult)?'':val}${flash?'':rq+ex}
   <i class="pips">${Array.from({length:s.max},(_,i)=>`<u class="${i<lv?'on':''}"></u>`).join('')}</i>
   ${flash||st==='max'?`<button class="pok primary">${L.okL}</button>`:`<div class="pbuy"><span class="pcost">${costAt(s,SK(s.id))} ✦</span><button class="plearn ${can?'primary':''}" ${can?'':'disabled'}>${st==='lock'?'🔒 '+L.lockedL:st==='excl'?'🔒':freeStars()<costAt(s,SK(s.id))?L.noStars:L.learnL}</button></div><button class="pno">${L.cancelL}</button>`}</div>`;
@@ -224,10 +224,10 @@ function renderShop(){
   return `<div class="fgtr">${miTile(STICONK[it.st])}<div class="fgt"><b>${shopName(it)}</b><span>${val(it,r)}${full?'':` <em>→</em> <strong>${val(it,r+1)}</strong>`}</span></div>
   <i class="fgem">${Array.from({length:it.max},(_,i)=>`<u class="${i<r?'on':i<fc?'':'cap'}"></u>`).join('')}</i>
   <button class="${can?'primary':''}" data-sh="${it.id}" ${can?'':'disabled'}>${full?L.maxed:lock?'🔒 '+L.capAt(nextAt+1):c+' '+GEMICON}</button></div>`};
- $('#shgrid').innerHTML=`<div class="fgtabs">${Object.keys(FORGE).map(t=>`<button class="fgtab${t===k?' on':''}${MAST(t)?' ms':''}" data-tab="${t}"><img src="assets/towers/${t}_3.png" alt=""><b>${L.tw[t][0]}</b></button>`).join('')}</div>
-  <div class="fgstage"><img class="fgtw" src="assets/towers/${k}_3.png" alt=""><i class="fgsp"></i></div>
+ $('#shgrid').innerHTML=`<div class="fgtabs">${Object.keys(FORGE).map(t=>`<button class="fgtab${t===k?' on':''}${MAST(t)?' ms':''}" data-tab="${t}"><img src="assets/towers/${t}_3.webp" alt=""><b>${L.tw[t][0]}</b></button>`).join('')}</div>
+  <div class="fgstage"><img class="fgtw" src="assets/towers/${k}_3.webp" alt=""><i class="fgsp"></i></div>
   <div class="fgtracks">${SHOP.filter(i=>i.tw===k).map(track).join('')}</div>
-  <div class="fgmast${ms?' on':''}"><i class="fgml">${ms?'★':'🔒'}</i><div><h4>${L.mastT}${ms?` <em>${L.mastOn}</em>`:''}</h4><p>${ms?'':`${L.mastReq} → `}<b>${M0[0]}:</b> ${M0[1]}</p></div><img src="assets/towers/${k}_3.png" alt=""></div>`}
+  <div class="fgmast${ms?' on':''}"><i class="fgml">${ms?'★':'🔒'}</i><div><h4>${L.mastT}${ms?` <em>${L.mastOn}</em>`:''}</h4><p>${ms?'':`${L.mastReq} → `}<b>${M0[0]}:</b> ${M0[1]}</p></div><img src="assets/towers/${k}_3.webp" alt=""></div>`}
 $('#shgrid').addEventListener('click',e=>{const tb=e.target.closest('[data-tab]');if(tb){fgTab=tb.dataset.tab;renderShop();return}
  const b=e.target.closest('[data-sh]');if(!b||b.disabled)return;const it=SHOP.find(x=>x.id===b.dataset.sh),c=shopPrice(it);
  if(SH(it.id)<it.max&&SAVE.gems>=c&&!(it.grp==='tow'&&SH(it.id)>=FORGE_CAP(LEVELS.filter(l=>levelSave(l.id).cleared).length))){const wasM=MAST(it.tw);SAVE.gems-=c;SAVE.shop[it.id]=SH(it.id)+1;persist();sfx('clash');renderShop();

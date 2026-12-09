@@ -32,7 +32,7 @@ function arc(a,b){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a
  const k=Math.min(2.5,len*.2),qx=mx+nx*k,qy=my+ny*k,pts=[];
  for(let i=0;i<=10;i++){const t=i/10,u=1-t;pts.push([u*u*a[0]+2*u*t*qx+t*t*b[0],u*u*a[1]+2*u*t*qy+t*t*b[1]])}return pts}
 function loadLevel(i){
- LV=LEVELS[i];COLS=LV.cols;ROWS=LV.rows;MAXW=LV.waves.length;
+ LV=LEVELS[i];if(typeof wantLevel==='function')wantLevel(LV);COLS=LV.cols;ROWS=LV.rows;MAXW=LV.waves.length;
  // Mellékút: ha a főút egy töréspontjánál ér véget, onnan a főúton folytatódik a várig.
  const raw=(LV.paths||[LV.path]).map((W,k,all)=>{if(k===0)return W;const e=W.at(-1).join(),j=all[0].findIndex(p=>p.join()===e);return j>=0?W.concat(all[0].slice(j+1)):W});
  PATHS=raw.map(W=>buildPath(W));

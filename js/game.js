@@ -100,7 +100,7 @@ function kill(e){e.gone=true;const d=ED[e.k];let rw=M.loot(d.rw);if(SK('u3')&&Ma
  if(d.drop){const n=d.dropN||1;for(let i=0;i<n;i++){spawn(d.drop,e.r,Math.max(0,e.d+(i-(n-1)/2)*.3),e.sc);const o=S.enemies.at(-1);o.vx=e.vx;o.vy=e.vy}puff(e.x,e.y,'#d8c8a8',8,1.2,.07,.5)}}
 // a főboss mindig a leghosszabb úton jön; a sárkányok (repülő bossok) az úton, csak a denevér vág át a pályán
 function longPath(){let b=0;PATHS.forEach((p,i)=>{if(p.TOTAL>PATHS[b].TOTAL)b=i});return b}
-function spawn(k,route,dist,sc){const E=ED[k],hp=Math.round(E.hp*sc),p=posAt(route,dist);
+function spawn(k,route,dist,sc){if(typeof wantE==='function')wantE(k);const E=ED[k],hp=Math.round(E.hp*sc),p=posAt(route,dist);
  S.enemies.push({k,r:route,sc,hp,max:hp,d:dist,x:p.x,y:p.y,vx:0,vy:1,slow:0,sf:0,burn:0,bd:0,stun:0,ht:2.5,bt:E.burrow?3:0,under:0,seen:false,block:null,at:0});
  if(E.boss){S.bossIn=2;puff(p.x,p.y+.2,'#c8b898',16,2.4,.14,.9,-.3);S.fx.push({ring:1,col:'#ff8a6a',x:p.x,y:p.y+.2,r:1.2,t:0,life:.5});shake(.5,.4);sfx('drum');setTimeout(()=>sfx('drum'),260)}
  if(BOOK_TYPES.includes(k)&&!SAVE.seen[k]){SAVE.seen[k]=1;persist();openBook(k)}}
@@ -202,9 +202,9 @@ function showCard(c){if(!$('#bk').hidden){cardQueue.push(c);return}
  const was=S?S.paused:false;if(S){S.paused=true;setPauseBtn()}
  txt('#bk-k',c.kicker);txt('#bk-t',c.title);fitBkTitle();txt('#bk-p',c.text);txt('#bk-ok',L.ok);
  fillMore(c.enemy&&!c.unknown?c.enemy:null);
- const cv2=$('#bk-cv'),ic=$('#bk-ic');cv2.hidden=!c.enemy;ic.hidden=!!c.enemy;
+ const cv2=$('#bk-cv'),ic=$('#bk-ic');cv2.hidden=!c.enemy;ic.hidden=!!c.enemy;window._bkE=null;
  if(c.enemy){const k=c.enemy,dpr=Math.min(3,window.devicePixelRatio||1),U=64;cv2.width=120*dpr;cv2.height=110*dpr;const gg=cv2.getContext('2d');gg.setTransform(dpr,0,0,dpr,0,0);gg.clearRect(0,0,120,110);
-  drawEnemyIcon(gg,k,c.unknown)}
+  drawEnemyIcon(gg,k,c.unknown);window._bkE={k,u:c.unknown,gg};if(typeof wantE==='function')wantE(k)}
  else{ic.style.setProperty('--c',c.col||TD[c.tower].col);ic.innerHTML=c.icon||TICON[c.tower]}
  $('#bk').hidden=false;$('#bk-ok').focus();bookClose=()=>{if(S){S.paused=was;setPauseBtn()}}}
 function openBook(k){showCard({enemy:k,kicker:L.newE,title:L.en[k],text:L.ed[k]})}
@@ -219,7 +219,7 @@ function drawEnemyIcon(gg,k,unknown){const U=64;gg.save();gg.clearRect(0,0,120,1
 // Szörnylexikon: csak a már látott szörnyek részletei nyílnak meg
 let lexFrom='menu';
 function openLex(from){lexFrom=from;renderLex();show('lex')}
-function renderLex(){const seen=BOOK_TYPES.filter(k=>SAVE.seen[k]).length;
+function renderLex(){if(typeof wantE==='function')for(const k of BOOK_TYPES)if(SAVE.seen[k])wantE(k);const seen=BOOK_TYPES.filter(k=>SAVE.seen[k]).length;
  txt('#lex-title',L.lex);txt('#lex-count',L.found(seen,BOOK_TYPES.length));$('#lex-back').setAttribute('aria-label',L.back);
  $('#lexgrid').innerHTML=BOOK_TYPES.map(k=>{const ok=!!SAVE.seen[k];return `<button class="lexi${ok?'':' unk'}" data-k="${k}"><canvas width="120" height="110"></canvas><b>${ok?L.en[k]:L.unk}</b></button>`}).join('');
  const dpr=Math.min(3,window.devicePixelRatio||1);
@@ -413,7 +413,7 @@ const WV={peek:0,key:''};
 function waveMain(w){const c={};makeWave(w).forEach(i=>c[i.k]=(c[i.k]||0)+ (ED[i.k].boss?50:ED[i.k].hp/40));return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]}
 function waveOn(){return S&&!S.over&&S.wave<MAXW&&(!S.running||canEarly())}
 function updWaves(){merSync();const box=$('#waves');if(!box||!S||!LV)return;const on=waveOn(),w=S.wave+1,key=LV.id+'|'+w+'|'+on;
- if(key!==WV.key){WV.key=key;WV.peek=0;box.innerHTML=on?PATHS.map((p,i)=>`<button class="wvc" data-i="${i}" aria-label="${L.wv(w)}"><svg class="ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="none" stroke="#0008" stroke-width="5"/><circle class="rf" cx="28" cy="28" r="25" fill="none" stroke="#e0402c" stroke-width="5" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="0"/></svg><span class="face"><img src="assets/enemies/${waveMain(w)}.png" alt=""></span>${makeWave(w).some(i=>ED[i.k].boss)?'<i class="skull">!</i>':''}</button>`).join(''):'';placeHud()}
+ if(key!==WV.key){WV.key=key;WV.peek=0;box.innerHTML=on?PATHS.map((p,i)=>`<button class="wvc" data-i="${i}" aria-label="${L.wv(w)}"><svg class="ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="none" stroke="#0008" stroke-width="5"/><circle class="rf" cx="28" cy="28" r="25" fill="none" stroke="#e0402c" stroke-width="5" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="0"/></svg><span class="face"><img src="assets/enemies/${waveMain(w)}.webp" alt=""></span>${makeWave(w).some(i=>ED[i.k].boss)?'<i class="skull">!</i>':''}</button>`).join(''):'';placeHud()}
  tickWaves()}
 function placeWaves(){merSync();const box=$('#waves');if(!box||!PATHS)return;const r=cvR(),w=wrap.getBoundingClientRect();
  box.querySelectorAll('.wvc').forEach(b=>{if(!PATHS[+b.dataset.i])return;const P=PATHS[+b.dataset.i].P;let p=P[0];const q=P[1]||p;
