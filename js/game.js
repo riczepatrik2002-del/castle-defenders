@@ -413,8 +413,9 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault
 function placeHud(){const r=cvR(),w=wrap.getBoundingClientRect(),L0=r.left-w.left,T0=r.top-w.top,hr=$('#hudR'),sp=$('#spells');
  sp.style.left=(L0+8)+'px';sp.style.top='';sp.style.bottom=(w.height-(T0+r.height)+8)+'px';placeWaves();
  // a vezérlők a jobb szélen a pályához számolt helyen (LV.hudY), ahol nincs hívókör és építési hely
- const x0=L0+r.width-52,top=T0+r.height-(hr.offsetHeight||150)-8;
- hr.style.left=x0+'px';hr.style.top=top+'px'}
+ // alulról rögzítve: szünetben a plusz gombok felfelé nyílnak
+ const x0=L0+r.width-52;
+ hr.style.left=x0+'px';hr.style.top='';hr.style.bottom=(w.height-(T0+r.height)+8)+'px'}
 // hívókörök minden barlangnál: a következő hullám fő szörnye, körülötte fogyó piros csík
 const WV={peek:0,key:''};
 function waveMain(w){const c={};makeWave(w).forEach(i=>c[i.k]=(c[i.k]||0)+ (ED[i.k].boss?50:ED[i.k].hp/40));return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]}
