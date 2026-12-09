@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>(function(){try{fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!=="1796842056"&&sessionStorage.getItem("vv-vr")!==v){sessionStorage.setItem("vv-vr",v);location.replace(location.pathname+"?v="+v)}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){try{fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!=="1796842229"&&sessionStorage.getItem("vv-vr")!==v){sessionStorage.setItem("vv-vr",v);location.replace(location.pathname+"?v="+v)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Várvédők – BÉTA</title>
@@ -400,8 +400,8 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 .hudR button{background:radial-gradient(circle at 50% 35%,#6b4a2a,#2a1a0e);color:#ffe7a0;border:2px solid #c98f1c;box-shadow:0 0 0 2px #1c1108,0 4px 8px #000a;font:900 15px Cinzel,serif;opacity:.94}
 .hudR svg{width:20px;height:20px}
 /* menet közben csak a szünet és a gyorsítás látszik; az újrakezdés és a menü szünetben jelenik meg */
-#hudR:not(.up) #hrst,#hudR:not(.up) #mnu{display:none}
-#hudR #hrst,#hudR #mnu{order:-1}
+#hudR:not(.up) #hrst,#hudR:not(.up) #mnu,#hudR:not(.up) #hset{display:none}
+#hudR #hrst,#hudR #mnu,#hudR #hset{order:-1}
 #hudR.up{z-index:8}
 #ctx.bar .hint{white-space:normal;text-overflow:clip;overflow:visible}#ctx.bar{white-space:normal;max-width:min(330px,86%)}
 .spells{flex-direction:column;gap:10px;transform:none!important;bottom:auto}
@@ -910,7 +910,7 @@ addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).
 <div id="wrap">
   <canvas id="cv" aria-label="Játéktábla"></canvas>
   <div id="spells" class="spells" hidden></div>
-  <div id="hudR" class="hudR"><button id="pause"></button><button id="spd">1×</button><button id="mnu"><svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+  <div id="hudR" class="hudR"><button id="pause"></button><button id="spd">1×</button><button id="hset"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.2v2.4M10 15.4v2.4M2.2 10h2.4M15.4 10h2.4M4.5 4.5l1.7 1.7M13.8 13.8l1.7 1.7M4.5 15.5l1.7-1.7M13.8 6.2l1.7-1.7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="10" cy="10" r="5.3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button id="mnu"><svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
   <div id="waves"></div>
   <button id="merw" hidden aria-label="Merchant"><img src="assets/village/wagon.webp" alt=""></button>
   <button id="undo" class="undo" hidden></button>
@@ -990,40 +990,40 @@ addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).
   <button id="s-back" class="primary big"></button>
  </div>
 </section>
-<script src="js/levels.js?b=1796842056"></script>
-<script src="js/map.js?b=1796842056"></script>
-<script src="js/data.js?b=1796842056"></script>
-<script src="js/save.js?b=1796842056"></script>
+<script src="js/levels.js?b=1796842229"></script>
+<script src="js/map.js?b=1796842229"></script>
+<script src="js/data.js?b=1796842229"></script>
+<script src="js/save.js?b=1796842229"></script>
 <script>var cloudState="off",cloudForce=false;function cloudQueue(){}</script>
-<script src="js/i18n.js?b=1796842056"></script>
-<script src="js/lang/fr.js?b=1796842056"></script>
-<script src="js/lang/it.js?b=1796842056"></script>
-<script src="js/lang/pt.js?b=1796842056"></script>
-<script src="js/lang/nl.js?b=1796842056"></script>
-<script src="js/lang/pl.js?b=1796842056"></script>
-<script src="js/lang/tr.js?b=1796842056"></script>
-<script src="js/lang/ru.js?b=1796842056"></script>
-<script src="js/lang/ja.js?b=1796842056"></script>
-<script src="js/lang/ko.js?b=1796842056"></script>
-<script src="js/lang/zh.js?b=1796842056"></script>
-<script src="js/lang/v11.js?b=1796842056"></script>
-<script src="js/lang/forge.js?b=1796842056"></script>
-<script src="js/lang/levels2.js?b=1796842056"></script>
-<script src="js/lang/levels3.js?b=1796842056"></script>
-<script src="js/lang/enemies2.js?b=1796842056"></script>
-<script src="js/lang/index.js?b=1796842056"></script><script src="js/lang/hero.js?b=1796842056"></script><script src="js/lang/crown.js?b=1796842056"></script><script src="js/lang/branch.js?b=1796842056"></script><script src="js/lang/golem.js?b=1796842056"></script>
-<script src="js/lang/frost.js?b=1796842056"></script>
-<script src="js/lang/story.js?b=1796842056"></script><script src="js/lang/story2.js?b=1796842056"></script>
-<script src="js/lang/unique.js?b=1796842056"></script><script src="js/lang/unique2.js?b=1796842056"></script>
-<script src="js/render.js?b=1796842056"></script>
-<script src="js/fx.js?b=1796842056"></script>
-<script src="js/audio.js?b=1796842056"></script>
-<script src="js/powers.js?b=1796842056"></script>
-<script src="js/worldmap.js?b=1796842056"></script>
-<script src="js/village.js?b=1796842056"></script>
-<script src="js/keys.js?b=1796842056"></script>
-<script src="js/tutorial.js?b=1796842056"></script>
-<script src="js/game.js?b=1796842056"></script><script src="js/juice.js?b=1796842056"></script><script src="js/towerbook.js?b=1796842056"></script><script src="js/runes.js?b=1796842056"></script><script src="js/runebook.js?b=1796842056"></script><script src="js/xp.js?b=1796842056"></script><script src="js/skills2.js?b=1796842056"></script><script src="js/intro.js?b=1796842056"></script><script src="js/lords.js?b=1796842056"></script><script src="js/chapter2.js?b=1796842056"></script><script src="js/swamp.js?b=1796842056"></script><script src="js/crystal.js?b=1796842056"></script><script src="js/volcano.js?b=1796842056"></script><script src="js/towerfx.js?b=1796842056"></script><script src="js/story2ch.js?b=1796842056"></script><script src="js/biomefx.js?b=1796842056"></script><script src="js/bossphase.js?b=1796842056"></script><script src="js/lang/es2.js?b=1796842056"></script><script src="js/ch2balance.js?b=1796842056"></script><script src="js/endless.js?b=1796842056"></script><script src="js/world.js?b=1796842056"></script><script src="js/quit.js?b=1796842056"></script><script src="js/market.js?b=1796842056"></script><script src="js/app.js?b=1796842056"></script>
+<script src="js/i18n.js?b=1796842229"></script>
+<script src="js/lang/fr.js?b=1796842229"></script>
+<script src="js/lang/it.js?b=1796842229"></script>
+<script src="js/lang/pt.js?b=1796842229"></script>
+<script src="js/lang/nl.js?b=1796842229"></script>
+<script src="js/lang/pl.js?b=1796842229"></script>
+<script src="js/lang/tr.js?b=1796842229"></script>
+<script src="js/lang/ru.js?b=1796842229"></script>
+<script src="js/lang/ja.js?b=1796842229"></script>
+<script src="js/lang/ko.js?b=1796842229"></script>
+<script src="js/lang/zh.js?b=1796842229"></script>
+<script src="js/lang/v11.js?b=1796842229"></script>
+<script src="js/lang/forge.js?b=1796842229"></script>
+<script src="js/lang/levels2.js?b=1796842229"></script>
+<script src="js/lang/levels3.js?b=1796842229"></script>
+<script src="js/lang/enemies2.js?b=1796842229"></script>
+<script src="js/lang/index.js?b=1796842229"></script><script src="js/lang/hero.js?b=1796842229"></script><script src="js/lang/crown.js?b=1796842229"></script><script src="js/lang/branch.js?b=1796842229"></script><script src="js/lang/golem.js?b=1796842229"></script>
+<script src="js/lang/frost.js?b=1796842229"></script>
+<script src="js/lang/story.js?b=1796842229"></script><script src="js/lang/story2.js?b=1796842229"></script>
+<script src="js/lang/unique.js?b=1796842229"></script><script src="js/lang/unique2.js?b=1796842229"></script>
+<script src="js/render.js?b=1796842229"></script>
+<script src="js/fx.js?b=1796842229"></script>
+<script src="js/audio.js?b=1796842229"></script>
+<script src="js/powers.js?b=1796842229"></script>
+<script src="js/worldmap.js?b=1796842229"></script>
+<script src="js/village.js?b=1796842229"></script>
+<script src="js/keys.js?b=1796842229"></script>
+<script src="js/tutorial.js?b=1796842229"></script>
+<script src="js/game.js?b=1796842229"></script><script src="js/juice.js?b=1796842229"></script><script src="js/towerbook.js?b=1796842229"></script><script src="js/runes.js?b=1796842229"></script><script src="js/runebook.js?b=1796842229"></script><script src="js/xp.js?b=1796842229"></script><script src="js/skills2.js?b=1796842229"></script><script src="js/intro.js?b=1796842229"></script><script src="js/lords.js?b=1796842229"></script><script src="js/chapter2.js?b=1796842229"></script><script src="js/swamp.js?b=1796842229"></script><script src="js/crystal.js?b=1796842229"></script><script src="js/volcano.js?b=1796842229"></script><script src="js/towerfx.js?b=1796842229"></script><script src="js/story2ch.js?b=1796842229"></script><script src="js/biomefx.js?b=1796842229"></script><script src="js/bossphase.js?b=1796842229"></script><script src="js/lang/es2.js?b=1796842229"></script><script src="js/ch2balance.js?b=1796842229"></script><script src="js/endless.js?b=1796842229"></script><script src="js/world.js?b=1796842229"></script><script src="js/quit.js?b=1796842229"></script><script src="js/market.js?b=1796842229"></script><script src="js/app.js?b=1796842229"></script>
 <script>
 // Telepíthető app (saját weboldalon, pl. GitHub Pages): offline működés; a Claude-os előnézetben kimarad
 
