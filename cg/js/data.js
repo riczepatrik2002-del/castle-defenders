@@ -11,19 +11,19 @@ const TD={
  archer:{unlock:0,cost:50,col:'#3f8f4a',dt:'phys',air:1,ground:1,up:[45,80],br:210,
   lv:[{d:8,r:2.6,f:1.7},{d:14,r:2.9,f:1.9},{d:24,r:3.2,f:2.2}],
   b:[{d:70,r:4.2,f:.8},{d:16,r:3.2,f:2.4,multi:3}]},
- cannon:{unlock:0,cost:90,col:'#5d6470',dt:'phys',air:0,ground:1,up:[80,130],br:250,
+ cannon:{unlock:1,cost:90,col:'#5d6470',dt:'phys',air:0,ground:1,up:[80,130],br:250,
   lv:[{d:20,r:2.2,f:.55,sp:.9},{d:36,r:2.4,f:.6,sp:1.05},{d:60,r:2.6,f:.65,sp:1.2}],
   b:[{d:130,r:2.8,f:.5,sp:1.45},{d:42,r:2.6,f:1.4,sp:1}]},
- mage:{unlock:1,cost:75,col:'#7b4fc4',dt:'magic',air:1,ground:1,up:[60,100],br:225,
+ mage:{unlock:2,cost:75,col:'#7b4fc4',dt:'magic',air:1,ground:1,up:[60,100],br:225,
   lv:[{d:7,r:2.4,f:1.1,sl:.45},{d:12,r:2.6,f:1.3,sl:.55},{d:20,r:2.9,f:1.5,sl:.65}],
   b:[{d:26,r:3,f:1.6,sl:.8,sd:2.6},{d:38,r:3,f:1.3,burn:24}]},
- lightning:{unlock:4,cost:110,col:'#3a8fd6',dt:'magic',air:1,ground:1,up:[90,140],br:240,
+ lightning:{unlock:5,cost:110,col:'#3a8fd6',dt:'magic',air:1,ground:1,up:[90,140],br:240,
   lv:[{d:12,r:2.4,f:.8,ch:3},{d:21,r:2.6,f:.9,ch:4},{d:33,r:2.8,f:1,ch:5}],
   b:[{d:38,r:3,f:1,ch:6},{d:110,r:3,f:.85,ch:1,stun:.5}]},
- barracks:{unlock:1,cost:70,col:'#b8322a',dt:'phys',air:0,ground:1,up:[60,100],br:210,
-  lv:[{r:2.2,n:2,hp:60,d:6},{r:2.4,n:3,hp:100,d:10},{r:2.6,n:3,hp:160,d:16}],
-  b:[{r:2.6,n:3,hp:320,d:24,arm:.5},{r:2.6,n:4,hp:150,d:34}]},
- ballista:{unlock:2,cost:100,col:'#8b6b3e',dt:'phys',air:1,ground:0,up:[80,130],br:240,
+ barracks:{unlock:3,cost:70,col:'#b8322a',dt:'phys',air:0,ground:1,up:[60,100],br:210,
+  lv:[{r:2.2,n:2,hp:60,d:6},{r:2.4,n:3,hp:95,d:9},{r:2.6,n:3,hp:135,d:13}],
+  b:[{r:2.6,n:3,hp:230,d:18,arm:.35},{r:2.6,n:4,hp:125,d:25}]},
+ ballista:{unlock:4,cost:100,col:'#8b6b3e',dt:'phys',air:1,ground:0,up:[80,130],br:240,
   lv:[{d:60,r:3.5,f:.7},{d:100,r:3.8,f:.8},{d:160,r:4.2,f:.9}],
   b:[{d:440,r:4.6,f:.6},{d:90,r:4.2,f:1.2,ground:1}]}
 };
@@ -46,7 +46,7 @@ const ED={
  slime:{hp:90,sp:.7,rw:8,sz:.3,col:'#5fd07f',dk:'#2f8a4c',dmg:1,atk:6,split:1},
  mini:{hp:30,sp:1,rw:2,sz:.18,col:'#7fe39a',dk:'#2f8a4c',dmg:1,atk:3},
  thief:{hp:45,sp:1.5,rw:10,sz:.24,col:'#3f4257',dk:'#1f2030',dmg:2,atk:6,stealth:1},
- dragon:{abT:6,hp:1150,sp:.45,rw:150,sz:.5,col:'#c4462f',dk:'#6e1f14',dmg:8,atk:0,fly:1,boss:1},
+ dragon:{abT:6,hp:1350,sp:.45,rw:150,sz:.5,col:'#c4462f',dk:'#6e1f14',dmg:8,atk:0,fly:1,boss:1},
  worm:{abT:11,hp:2100,sp:.5,rw:180,sz:.48,col:'#b58552',dk:'#6b4520',dmg:8,atk:40,burrow:1,boss:1},
  priest:{hp:110,sp:.75,rw:16,sz:.27,col:'#4caf50',dk:'#1f5a24',dmg:1,atk:5,heal:2},
  necro:{hp:160,sp:.6,rw:22,sz:.29,col:'#7e3ff2',dk:'#3a1a6e',dmg:2,atk:8,summon:1,armor:.15},
@@ -63,7 +63,7 @@ const ED={
  icebear:{hp:560,sp:.55,rw:50,sz:.4,col:'#e8f4ff',dk:'#6fb7e8',dmg:4,atk:26,armor:.2,rage:1},
  yeti:{hp:640,sp:.5,rw:55,sz:.42,col:'#eef6ff',dk:'#7fa9d6',dmg:5,atk:22,smash:1},
  icemage:{hp:95,sp:.7,rw:18,sz:.28,col:'#4f8fd6',dk:'#1d3f7a',dmg:2,atk:6,icebolt:1},
- icedrake:{abT:6,hp:1500,sp:.45,rw:180,sz:.5,col:'#9fd4ff',dk:'#2f6fa8',dmg:8,atk:0,fly:1,boss:1,freeze2:1}
+ icedrake:{abT:6,hp:1750,sp:.45,rw:180,sz:.5,col:'#9fd4ff',dk:'#2f6fa8',dmg:8,atk:0,fly:1,boss:1,freeze2:1}
 };
 // Ezekről első találkozáskor bemutatókártya jön, és ezek kerülnek a szörnylexikonba (a kis nyálka a nyálkához tartozik)
 // Figyelmeztetés a főellenség érkezése előtt
@@ -95,7 +95,11 @@ function makeWave(w){const q=[],groups=parseWave(LV.waves[w-1]||[]),np=PATHS.len
  groups.forEach(([k,n,gap,p],gi)=>{const pa=p===undefined?gi%np:Math.min(p,np-1);
   for(let i=0;i<n;i++)q.push({k,t:gap||GAP[k]||.8,p:pa});
   if(q.length&&gi<groups.length-1)q[q.length-1].t+=GROUP_PAUSE});
- return q}
+ return spreadHealers(q)}
+// a gyógyítók (sámán, pap) ne egy kupacban jöjjenek: egyenletesen szétszórva a többiek közé, azok útvonalán
+function spreadHealers(q){const hl=q.filter(i=>ED[i.k].heal),rest=q.filter(i=>!ED[i.k].heal);if(!hl.length||rest.length<2)return q;
+ const out=rest.slice();hl.forEach((h,i)=>{const at=Math.min(out.length,Math.round((i+1)*rest.length/(hl.length+1))+i),nb=out[Math.max(0,at-1)];
+  out.splice(at,0,{k:h.k,t:Math.max(h.t,.6),p:nb?nb.p:h.p})});return out}
 const hpMul=w=>1+.22*(w-1)+.012*(w-1)**2;
 // A főellenségek életereje lassabban nő a hullámokkal
 const SPOT_HP=.92; // építési helyek miatt kicsit gyengébb ellenségek

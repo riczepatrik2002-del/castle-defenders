@@ -25,12 +25,12 @@ $('#cfyes').addEventListener('click',()=>{$('#cf').hidden=true;if(cfYes)cfYes()}
 function buzz(ms){if(!SAVE.settings.vib||!navigator.vibrate)return;try{navigator.vibrate(ms)}catch(e){}}
 
 let S;
-function reset(){S={gold:M.gold(),lives:M.lives(),maxLives:M.lives(),cd:{meteor:0,freeze:0,boost:0},ch:{meteor:M.charges(),freeze:M.charges(),boost:M.charges()},boostT:0,parts:[],aim:null,hero:null,wave:0,running:false,towers:[],enemies:[],shots:[],fx:[],q:[],qt:0,sel:null,speed:SAVE.settings.speed,paused:false,over:false};$('#ov').hidden=true;$('#spd').textContent=S.speed+'×';if(spellOn('hero'))spawnHero();renderSpells();setPauseBtn();renderPanel()}
+function reset(){$('#mer').hidden=true;S={gold:M.gold(),lives:M.lives(),maxLives:M.lives(),cd:{meteor:0,freeze:0,boost:0},ch:{meteor:M.charges(),freeze:M.charges(),boost:M.charges()},boostT:0,parts:[],aim:null,hero:null,wave:0,running:false,towers:[],enemies:[],shots:[],fx:[],q:[],qt:0,sel:null,speed:SAVE.settings.speed,paused:false,over:false};$('#ov').hidden=true;$('#spd').textContent=S.speed+'×';if(spellOn('hero'))spawnHero();renderSpells();setPauseBtn();renderPanel()}
 
 // Képernyők: főmenü, beállítások, játék
 let screen='menu',menuPaused=false,CUR=0;
 const inGame=()=>S&&!S.over&&(S.wave>0||S.towers.length>0);
-function show(id){screen=id||'game';if(id)$('#ov').hidden=true;setTimeout(musicUpdate,0);for(const s of ['menu','settings','map','lex','skills','shop','hero'])$('#'+s).hidden=id!==s}
+function show(id){screen=id||'game';if(id)$('#ov').hidden=true;setTimeout(musicUpdate,0);for(const s of ['menu','settings','map','lex','skills','shop','hero','vil','wld','mkt'])$('#'+s).hidden=id!==s}
 function openMenu(){if(screen==='game'&&S){menuPaused=S.paused;S.paused=true;setPauseBtn()}renderMenu();show('menu');$('#m-play').focus()}
 function startGame(i){CUR=i;if(typeof ZM!=='undefined'){ZM.z=1;ZM.x=ZM.y=0;BGQ=1}loadLevel(i);mus.name=null;fit();reset();txt('#ttl',L.lvn(i+1,L.lv[LV.id]));show(null);storyStart(i);introTowers();introPowers();tutStart()}
 // Történet: pályánként egyszer, Elara szavaival (régió első pályáján a régió bevezetője is; az 1. pálya előtt a fejezet bevezetője)
@@ -49,7 +49,7 @@ $('#m-cont').addEventListener('click',()=>{show(null);S.paused=menuPaused;setPau
 $('#m-rst').addEventListener('click',()=>{show(null);S.paused=menuPaused;setPauseBtn();$('#rst').click()});
 // Gyors kezdés: legelső indításkor a Play rögtön az 1. pályát indítja (Normál)
 $('#m-play').addEventListener('click',()=>{if(!inGame()&&!Object.values(SAVE.levels).some(l=>l&&(l.cleared||l.best||l.stars||l.rank))&&!SAVE.seen.qs){SAVE.seen.qs=1;SAVE.settings.diff='normal';persist();startGame(0)}else openMap()});
-$('#m-set').addEventListener('click',()=>{renderSettings();show('settings');$('#s-back').focus()});
+$('#m-set').addEventListener('click',()=>{window.setFrom='';renderSettings();show('settings');$('#s-back').focus()});
 $('#mnu').addEventListener('click',openMenu);
 
 const canVibrate=typeof navigator.vibrate==='function';
@@ -69,7 +69,7 @@ $('#s-autoT').addEventListener('click',e=>{const b=e.target.closest('button');if
 $('#s-spd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SAVE.settings.speed=+b.dataset.v;persist();renderSettings()});
 $('#s-lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.v)});
 $('#s-wipe').addEventListener('click',()=>ask(L.wipeT,L.wipeP,L.wipeY,()=>{wipeSave();renderSettings();renderMenu()}));
-$('#s-back').addEventListener('click',()=>{renderMenu();show('menu')});
+$('#s-back').addEventListener('click',()=>{if(window.setFrom==='vil'){window.setFrom='';return openVillage()}renderMenu();show('menu')});
 // Mentési kód kimásolása és betöltése
 let ioMode='';
 function openIO(mode){ioMode=mode;const x=$('#io-x');txt('#io-m','');txt('#io-no',L.close);
@@ -89,7 +89,7 @@ function cloudRestored(){if(I18N[SAVE.lang])lang=SAVE.lang;applyLang();renderMen
 // ---------- Harc ----------
 // Eltalálható-e az ellenség ettől a toronytól (repülő/földi, föld alatt, láthatatlan)
 function canHit(t,e){const d=TD[t.k],L=stat(t),E=ED[e.k];
- if(e.under>0||e.cv)return false;if(E.stealth&&!e.seen)return false;
+ if(e.under>0||e.cv||e.spore>0)return false;if(E.stealth&&!e.seen)return false;
  return E.fly?!!(L.air??d.air):!!(L.ground??d.ground)}
 function hit(e,amount,type){if(e.gone||e.under>0||e.cv)return;const E=ED[e.k];if(type!=='dot')e.rc=E.boss?.06:.14;e.hf=.12;sfx('hit');
  const a=type==='phys'&&E.armor?amount*(1-E.armor):amount;e.hp-=a;if(type!=='dot')e.dn=(e.dn||0)+a;if(e.hp<=0)kill(e)}
@@ -98,7 +98,9 @@ function kill(e){e.gone=true;const d=ED[e.k];let rw=M.loot(d.rw);if(SK('u3')&&Ma
  if(d.split)for(const off of[-.3,.3])spawn('mini',e.r,Math.max(0,e.d+off),e.sc);
  // a lovas után a vaddisznó fut tovább; a szánból fagygoblinok szállnak le
  if(d.drop){const n=d.dropN||1;for(let i=0;i<n;i++){spawn(d.drop,e.r,Math.max(0,e.d+(i-(n-1)/2)*.3),e.sc);const o=S.enemies.at(-1);o.vx=e.vx;o.vy=e.vy}puff(e.x,e.y,'#d8c8a8',8,1.2,.07,.5)}}
-function spawn(k,route,dist,sc){const E=ED[k],hp=Math.round(E.hp*sc),p=posAt(route,dist);
+// a főboss mindig a leghosszabb úton jön; a sárkányok (repülő bossok) az úton, csak a denevér vág át a pályán
+function longPath(){let b=0;PATHS.forEach((p,i)=>{if(p.TOTAL>PATHS[b].TOTAL)b=i});return b}
+function spawn(k,route,dist,sc){if(typeof wantE==='function')wantE(k);const E=ED[k],hp=Math.round(E.hp*sc),p=posAt(route,dist);
  S.enemies.push({k,r:route,sc,hp,max:hp,d:dist,x:p.x,y:p.y,vx:0,vy:1,slow:0,sf:0,burn:0,bd:0,stun:0,ht:2.5,bt:E.burrow?3:0,under:0,seen:false,block:null,at:0});
  if(E.boss){S.bossIn=2;puff(p.x,p.y+.2,'#c8b898',16,2.4,.14,.9,-.3);S.fx.push({ring:1,col:'#ff8a6a',x:p.x,y:p.y+.2,r:1.2,t:0,life:.5});shake(.5,.4);sfx('drum');setTimeout(()=>sfx('drum'),260)}
  if(BOOK_TYPES.includes(k)&&!SAVE.seen[k]){SAVE.seen[k]=1;persist();openBook(k)}}
@@ -125,11 +127,11 @@ function updateBarracks(t,dt){const L=stat(t);if(!t.rally)return;
    // először a még fel nem tartott ellenségeket választja
    const taken=e.block&&!e.block.dead&&e.block.tg===e&&e.block!==s,score=dd+(taken?5:0);if(score<bd){bd=score;best=e}}s.tg=best}
   const goal=s.tg||home,dx=goal.x-s.x,dy=goal.y-s.y,dist=Math.hypot(dx,dy);
-  if(s.tg&&dist<.34){if(!s.tg.block||s.tg.block.dead||s.tg.block.tg!==s.tg)s.tg.block=s;s.arm=L.arm;s.cd-=dt;if(s.cd<=0){s.cd=1;s.sw=.28;meleeFx(s,s.tg);hit(s.tg,L.d*M.dmg(t),'phys')}}
+  if(s.tg&&dist<.34){if(!s.tg.block||s.tg.block.dead||s.tg.block.tg!==s.tg)s.tg.block=s;s.arm=L.arm;s.cd-=dt;if(s.cd<=0){s.cd=1;s.sw=.28;meleeFx(s,s.tg);const tg0=s.tg;hit(tg0,L.d*M.dmg(t),'phys');if(t.ru)runeHit(t,tg0,L.d*M.dmg(t))}}
   else if(dist>.02){const st=Math.min(dist,2.3*dt);s.x+=dx/dist*st;s.y+=dy/dist*st}})}
 // Láncvillám: a célponttól a legközelebbi még el nem talált ellenségekre ugrik
 function chain(t,L,first){const hitList=[first],pts=[{x:t.x+.5,y:t.y-.25},{x:first.x,y:first.y}];let cur=first,dmg=L.d*M.dmg(t);
- const stn=e=>{if(L.stun)e.stun=Math.max(e.stun,L.stun);else if(Math.random()<M.stun())e.stun=Math.max(e.stun,.5)};const gr=e=>ED[e.k].ground_rod;hit(first,gr(first)?dmg*.25:dmg,'magic');if(gr(first))sparkFx(first.x,first.y-.3,'#7fd8ff');else stn(first);
+ const stn=e=>{if(L.stun)e.stun=Math.max(e.stun,L.stun);else if(Math.random()<M.stun())e.stun=Math.max(e.stun,.5)};const gr=e=>ED[e.k].ground_rod;hit(first,gr(first)?dmg*.25:dmg,'magic');if(t.ru)runeHit(t,first,dmg);if(gr(first))sparkFx(first.x,first.y-.3,'#7fd8ff');else stn(first);
  for(let i=1;i<(gr(first)?1:(L.ch||1)+M.chain());i++){let nx=null,nd=1.7;for(const e of S.enemies){if(e.gone||hitList.includes(e)||e.under>0||e.cv||(ED[e.k].stealth&&!e.seen))continue;const d=Math.hypot(e.x-cur.x,e.y-cur.y);if(d<nd){nd=d;nx=e}}
   if(!nx)break;dmg*=.6;hitList.push(nx);pts.push({x:nx.x,y:nx.y});if(gr(nx)){hit(nx,dmg*.25,'magic');sparkFx(nx.x,nx.y-.3,'#7fd8ff');break}hit(nx,dmg,'magic');stn(nx);cur=nx}
  const zig=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];for(let k=0;k<4;k++){const f=k/4;zig.push({x:a.x+(b.x-a.x)*f+(k?(Math.random()-.5)*.25:0),y:a.y+(b.y-a.y)*f+(k?(Math.random()-.5)*.25:0)})}}
@@ -138,7 +140,7 @@ function chain(t,L,first){const hitList=[first],pts=[{x:t.x+.5,y:t.y-.25},{x:fir
 function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>0){const a=Math.ceil(t.brT);t.brT-=dt;if(S.sel&&S.sel.t===t&&Math.ceil(Math.max(0,t.brT))!==a)renderPanel()}
 
  updatePowers(dt);
- if(S.q.length){S.qt-=dt;if(S.qt<=0){const it=S.q.shift();spawn(it.k,ED[it.k].fly?FLY[it.p]:PATHS[it.p],0,hpScale(it.k,S.wave));S.qt=it.t}}
+ if(S.q.length){S.qt-=dt;if(S.qt<=0){const it=S.q.shift();spawn(it.k,ED[it.k].fly&&!ED[it.k].boss?FLY[it.p]:PATHS[ED[it.k].lord?longPath():it.p],0,hpScale(it.k,S.wave));S.qt=it.t}}
  for(const e of S.enemies){if(e.gone)continue;const E=ED[e.k];e.cv=e.d<(e.r.caveD||0);
   if(e.slow>0)e.slow-=dt;if(e.stun>0)e.stun-=dt;if(e.frz>0)e.frz-=dt;if(e.hf>0)e.hf-=dt;
   if(e.burn>0){e.burn-=dt;hit(e,e.bd*dt,'dot');if(e.gone)continue}
@@ -151,8 +153,8 @@ function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>
   if(E.rage&&!e.rg&&e.hp<e.max*.5){e.rg=1;S.fx.push({x:e.x,y:e.y-.7,txt:'!!',col:'#ff6a5a',t:0,life:1,big:1});puff(e.x,e.y,'#ff8a7a',10,1.4,.07,.5)}
   if(E.icebolt&&!(e.stun>0)&&!(e.frz>0)){e.ict=(e.ict??2)-dt;if(e.ict<=0){e.ict=5;let best=null,bd=2.6;for(const t of S.towers){const d=Math.hypot(t.x+.5-e.x,t.y+.5-e.y);if(d<bd&&!(t.icy>0)){bd=d;best=t}}
    if(best){best.icy=3;S.fx.push({bolt:[{x:e.x,y:e.y-.4},{x:best.x+.5,y:best.y+.2}],col:'#bfe9ff',t:0,life:.25});puff(best.x+.5,best.y+.3,'#dff6ff',10,1.2,.06,.6);sfx('freeze')}}}
-  const b=e.block,blocked=b&&!b.dead&&b.tg===e;if(!blocked)e.block=null;
-  if(e.sw>0)e.sw-=dt;if(blocked){e.at-=dt;if(e.at<=0){e.at=1;e.sw=.3;b.hf=.15;const tw=S.towers.find(t=>t.sold&&t.sold.includes(b));hurtSoldier(b,E.atk||4,tw?stat(tw).arm:0);
+  const b=e.block,blocked=b&&!b.dead&&b.tg===e&&!E.lord&&!E.noblock;if(!blocked)e.block=null;
+  if(e.sw>0)e.sw-=dt;if(blocked){e.at-=dt;if(e.at<=0){e.at=1;e.sw=.3;b.hf=.15;const tw=S.towers.find(t=>t.sold&&t.sold.includes(b));hurtSoldier(b,(E.atk||4)*(E.boss?2.2:1),tw?stat(tw).arm*(E.boss?.5:1):0);
    // jeti: földre csap, a körülötte álló összes katonát (és a hőst) eltalálja
    if(E.smash){for(const t of S.towers)if(t.sold)for(const o of t.sold)if(o!==b&&!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<.9)hurtSoldier(o,E.atk*.7,stat(t).arm);
     const H=S.hero;if(H&&H!==b&&!H.dead&&Math.hypot(H.x-e.x,H.y-e.y)<.9)hurtSoldier(H,E.atk*.7,0);S.fx.push({ring:1,col:'#dff6ff',x:e.x,y:e.y,r:.9,t:0,life:.35});shake(.12,.08)}}}
@@ -172,32 +174,37 @@ function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>
   if(t.k==='lightning'){chain(t,L,tg);continue}
   const targets=L.multi?[tg,...list.filter(e=>e!==tg).sort((a,b)=>left(a)-left(b))].slice(0,L.multi):[tg];
   let mm=1;if(t.k==='archer'&&MAST('archer')){t.n5=(t.n5||0)+1;if(t.n5%5===0)mm=3}
-  const oy={archer:-.62,cannon:-.12,mage:-.78,ballista:-.15}[t.k]||0;for(const e of targets){const sy=Y+oy;S.shots.push({k:t.k,x:X,y:sy,sx:X,sy,d0:Math.hypot(e.x-X,e.y-sy)||1,e,tx:e.x,ty:e.y,v:SHOT_SPEED[t.k],home:t.k!=='cannon',L,dm:mm*M.dmg(t)*(t.k==='ballista'&&ED[e.k].boss?M.pierce():1),crit:t.k==='cannon'&&Math.random()<M.crit(),dt:TD[t.k].dt,a:0,br:t.l===3?t.br:-1});
+  const oy={archer:-.62,cannon:-.12,mage:-.78,ballista:-.15}[t.k]||0;for(const e of targets){const sy=Y+oy;S.shots.push({k:t.k,tw:t,x:X,y:sy,sx:X,sy,d0:Math.hypot(e.x-X,e.y-sy)||1,e,tx:e.x,ty:e.y,v:SHOT_SPEED[t.k],home:t.k!=='cannon',L,dm:mm*M.dmg(t)*(t.k==='ballista'&&ED[e.k].boss?M.pierce():1),crit:t.k==='cannon'&&Math.random()<M.crit(),dt:TD[t.k].dt,a:0,br:t.l===3?t.br:-1});
    // u1 Kettős lövés: az íjász 20% eséllyel még egy nyilat lő
    if(t.k==='archer'&&SK('u1')&&Math.random()<.2){const o=S.shots.at(-1);S.shots.push({...o,x:o.x+.12,sx:o.sx+.12,y:o.y-.05})}}}
  for(const o of S.shots){if(o.home&&!o.e.gone){o.tx=o.e.x;o.ty=o.e.y-(ED[o.e.k].fly?.32:0)}const dx=o.tx-o.x,dy=o.ty-o.y,l=Math.hypot(dx,dy),st=o.v*dt;o.a=Math.atan2(dy,dx);
   if(l<=st){o.done=true;
-   if(o.k==='cannon'){const R=o.L.sp*M.splash(),dm=o.L.d*o.dm*(o.crit?2:1);for(const e of S.enemies)if(!ED[e.k].fly&&Math.hypot(e.x-o.tx,e.y-o.ty)<=R){hit(e,dm,'phys');if(MAST('cannon')&&!e.gone){e.sf=Math.max(e.slow>0?e.sf:0,.3);e.slow=Math.max(e.slow||0,2)}if(SK('u2')&&!e.gone){e.burn=Math.max(e.burn||0,2.5);e.bd=Math.max(e.bd||0,o.L.d*.18)}}S.fx.push({ring:1,x:o.tx,y:o.ty,r:R,t:0,life:.35,col:o.crit?'#ff5a2a':undefined});blastFx(o.tx,o.ty,R);if(o.crit){S.fx.push({x:o.tx,y:o.ty-.3,txt:L.critL,col:'#ff8a5a',t:0,life:.8,big:1});shake(.15,.08);sfx('crit')}sfx('boom')}
+   if(o.k==='cannon'){const R=o.L.sp*M.splash(),dm=o.L.d*o.dm*(o.crit?2:1);for(const e of S.enemies)if(!ED[e.k].fly&&Math.hypot(e.x-o.tx,e.y-o.ty)<=R){hit(e,dm,'phys');if(o.tw&&o.tw.ru)runeHit(o.tw,e,dm);if(MAST('cannon')&&!e.gone){e.sf=Math.max(e.slow>0?e.sf:0,.3);e.slow=Math.max(e.slow||0,2)}if(SK('u2')&&!e.gone){e.burn=Math.max(e.burn||0,2.5);e.bd=Math.max(e.bd||0,o.L.d*.18)}}S.fx.push({ring:1,x:o.tx,y:o.ty,r:R,t:0,life:.35,col:o.crit?'#ff5a2a':undefined});blastFx(o.tx,o.ty,R);if(o.crit){S.fx.push({x:o.tx,y:o.ty-.3,txt:L.critL,col:'#ff8a5a',t:0,life:.8,big:1});shake(.15,.08);sfx('crit')}sfx('boom')}
    else if(!o.e.gone){const e=o.e;
     if(o.k==='mage'){const fx=M.effect();const ml=MAST('mage')?1.5:1;if(o.L.burn){e.burn=3*ml;e.bd=o.L.burn*fx}else{const sl=Math.min(.85,o.L.sl*fx);e.sf=e.slow>0?Math.max(e.sf,sl):sl;e.slow=(o.L.sd||1.6)*ml}}
-    hit(e,o.L.d*o.dm,o.dt);const iy=e.y-(ED[e.k].fly?.32:0);if(o.k==='mage'){const c=o.L.burn?'#ff8a2a':o.L.sd?'#9fe8ff':'#c9a6ff';puff(e.x,iy,c,8,1.8,.06,.3);S.fx.push({ring:1,col:c,x:e.x,y:iy,r:.45,t:0,life:.25})}else{sparkFx(e.x,iy,o.k==='ballista'?'#ffe2a0':'#fff2c4');if(o.k==='ballista'){S.fx.push({ring:1,col:'#ffe2a0',x:e.x,y:iy,r:.35,t:0,life:.18})}}sfx(o.k==='mage'?'zap':o.k==='ballista'?'thunk':'thud')}}
+    hit(e,o.L.d*o.dm,o.dt);if(o.tw&&o.tw.ru)runeHit(o.tw,e,o.L.d*o.dm);const iy=e.y-(ED[e.k].fly?.32:0);if(o.k==='mage'){const c=o.L.burn?'#ff8a2a':o.L.sd?'#9fe8ff':'#c9a6ff';puff(e.x,iy,c,8,1.8,.06,.3);S.fx.push({ring:1,col:c,x:e.x,y:iy,r:.45,t:0,life:.25})}else{sparkFx(e.x,iy,o.k==='ballista'?'#ffe2a0':'#fff2c4');if(o.k==='ballista'){S.fx.push({ring:1,col:'#ffe2a0',x:e.x,y:iy,r:.35,t:0,life:.18})}}sfx(o.k==='mage'?'zap':o.k==='ballista'?'thunk':'thud')}}
   else{o.x+=dx/l*st;o.y+=dy/l*st}}
  S.shots=S.shots.filter(o=>!o.done);S.enemies=S.enemies.filter(e=>!e.gone);
  for(const f of S.fx)f.t+=dt;S.fx=S.fx.filter(f=>f.t<f.life);updateParts(dt);if(S.shk>0){S.shk-=dt;if(S.shk<=0)S.shkP=0}if(S.storm>0)S.storm-=dt;
  if(S.lives<=0)return end(false);
  if(!S.running&&S.autoT>0&&!S.over){S.autoT-=dt;if(S.autoT<=0){S.autoT=0;startWave()}}
- if(S.running&&!S.q.length&&!S.enemies.length){S.running=false;if(SAVE.settings.auto&&S.wave<MAXW)S.autoT=SAVE.settings.autoT;const bonus=15+S.wave*2+(SK('u4')?Math.min(25,Math.floor(S.gold*.04)):0);S.gold+=bonus;S.fx.push({x:COLS/2,y:ROWS/2,txt:L.done(bonus),col:'#ffd65a',t:0,life:1.8,big:1});if(S.wave>=MAXW)return end(true);if(!S.sel)renderPanel()}}
+ if(S.running&&!S.q.length&&!S.enemies.length){S.running=false;if(SAVE.settings.auto&&S.wave<MAXW)S.autoT=SAVE.settings.autoT;const bonus=15+S.wave*2+(SK('u4')?Math.min(25,Math.floor(S.gold*.04)):0);S.gold+=bonus;S.fx.push({x:COLS/2,y:ROWS/2,txt:L.done(bonus),col:'#ffd65a',t:0,life:1.8,big:1});merWaveDone();if(S.wave>=MAXW)return end(true);if(!S.sel)renderPanel()}}
 
 // ---------- Ellenségkönyv ----------
 // Bemutatókártya (új ellenség vagy új torony); egyszerre egy látszik, a többi sorban vár
 const cardQueue=[];let bookClose=null;
+function fitBkTitle(){const h=$('#bk-t'),card=h.closest('.card');if(!card)return;const fit=()=>{h.style.fontSize='';h.style.whiteSpace='nowrap';
+ const cs=getComputedStyle(card),avail=card.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;let f=parseFloat(getComputedStyle(h).fontSize),n=0;
+ while(h.offsetWidth>avail&&f>15&&n++<40){f-=1;h.style.fontSize=f+'px'}if(h.offsetWidth>avail)h.style.whiteSpace='normal'};fit();requestAnimationFrame(fit)}
+// a szörnylexikon csempéin a nevek: ha egy szó nem fér ki, kisebb betű
+function fitLexNames(){document.querySelectorAll('#lexgrid .lexi b').forEach(b=>{b.style.fontSize='';let f=parseFloat(getComputedStyle(b).fontSize),n=0;while(b.scrollWidth>b.clientWidth+1&&f>10&&n++<20){f-=.5;b.style.fontSize=f+'px'}})}
 function showCard(c){if(!$('#bk').hidden){cardQueue.push(c);return}
  const was=S?S.paused:false;if(S){S.paused=true;setPauseBtn()}
- txt('#bk-k',c.kicker);txt('#bk-t',c.title);txt('#bk-p',c.text);txt('#bk-ok',L.ok);
+ txt('#bk-k',c.kicker);txt('#bk-t',c.title);fitBkTitle();txt('#bk-p',c.text);txt('#bk-ok',L.ok);
  fillMore(c.enemy&&!c.unknown?c.enemy:null);
- const cv2=$('#bk-cv'),ic=$('#bk-ic');cv2.hidden=!c.enemy;ic.hidden=!!c.enemy;
+ const cv2=$('#bk-cv'),ic=$('#bk-ic');cv2.hidden=!c.enemy;ic.hidden=!!c.enemy;window._bkE=null;
  if(c.enemy){const k=c.enemy,dpr=Math.min(3,window.devicePixelRatio||1),U=64;cv2.width=120*dpr;cv2.height=110*dpr;const gg=cv2.getContext('2d');gg.setTransform(dpr,0,0,dpr,0,0);gg.clearRect(0,0,120,110);
-  drawEnemyIcon(gg,k,c.unknown)}
+  drawEnemyIcon(gg,k,c.unknown);window._bkE={k,u:c.unknown,gg};if(typeof wantE==='function')wantE(k)}
  else{ic.style.setProperty('--c',c.col||TD[c.tower].col);ic.innerHTML=c.icon||TICON[c.tower]}
  $('#bk').hidden=false;$('#bk-ok').focus();bookClose=()=>{if(S){S.paused=was;setPauseBtn()}}}
 function openBook(k){showCard({enemy:k,kicker:L.newE,title:L.en[k],text:L.ed[k]})}
@@ -206,20 +213,27 @@ function fillMore(k){$('#bk-more').hidden=!k;if(!k)return;
  txt('#bk-sl',L.strongL);txt('#bk-s',L.es[k]);txt('#bk-wl',L.weakL);txt('#bk-w',L.ew[k]);txt('#bk-rl',L.recL);
  $('#bk-rec').innerHTML=COUNTER[k].map((t,i)=>`<span><i style="--c:${TD[t].col}">${TICON[t]}</i>${L.tw[t][0]}${COUNTER_BR[k]?`<small class="recbr">${L.bn[t][COUNTER_BR[k][i]]}</small>`:''}</span>`).join('')}
 // Szörny kirajzolása 120×110-es vászonra; ismeretlennél csak sötét sziluett
+// a nagy (boss) szörnyek képe kicsinyítve, hogy teljesen beférjen a körbe
+let _iconCv=null;
 function drawEnemyIcon(gg,k,unknown){const U=64;gg.save();gg.clearRect(0,0,120,110);
- drawEnemy({k,x:60/U,y:(ED[k].fly?72:62)/U,vx:0,vy:1,hp:1,max:1,slow:0,burn:0,stun:0,under:0,seen:true,d:0},gg,U,0);
+ const en=(x,y)=>({k,x,y,vx:0,vy:1,hp:1,max:1,slow:0,burn:0,stun:0,under:0,seen:true,d:0});let done=false;
+ try{const c=_iconCv||(_iconCv=document.createElement('canvas'));c.width=360;c.height=330;const x=c.getContext('2d');
+  drawEnemy(en(180/U,(ED[k].fly?192:182)/U),x,U,0);const d=x.getImageData(0,0,360,330).data;let x0=360,y0=330,x1=-1,y1=-1;
+  for(let y=0;y<330;y+=2)for(let i=0;i<360;i+=2)if(d[(y*360+i)*4+3]>40){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1>0){const w=x1-x0+2,h=y1-y0+2,f=Math.min(1,104/w,98/h);if(f<1){gg.drawImage(c,x0,y0,w,h,60-w*f/2,57-h*f/2,w*f,h*f);done=true}}}catch(e){}
+ if(!done)drawEnemy(en(60/U,(ED[k].fly?72:62)/U),gg,U,0);
  if(unknown){gg.globalCompositeOperation='source-in';gg.fillStyle='#1d1a14';gg.fillRect(0,0,120,110)}gg.restore()}
 // Szörnylexikon: csak a már látott szörnyek részletei nyílnak meg
 let lexFrom='menu';
 function openLex(from){lexFrom=from;renderLex();show('lex')}
-function renderLex(){const seen=BOOK_TYPES.filter(k=>SAVE.seen[k]).length;
+function renderLex(){if(typeof wantE==='function')for(const k of BOOK_TYPES)if(SAVE.seen[k])wantE(k);const seen=BOOK_TYPES.filter(k=>SAVE.seen[k]).length;
  txt('#lex-title',L.lex);txt('#lex-count',L.found(seen,BOOK_TYPES.length));$('#lex-back').setAttribute('aria-label',L.back);
  $('#lexgrid').innerHTML=BOOK_TYPES.map(k=>{const ok=!!SAVE.seen[k];return `<button class="lexi${ok?'':' unk'}" data-k="${k}"><canvas width="120" height="110"></canvas><b>${ok?L.en[k]:L.unk}</b></button>`}).join('');
  const dpr=Math.min(3,window.devicePixelRatio||1);
- document.querySelectorAll('#lexgrid .lexi').forEach(b=>{const c=b.querySelector('canvas');c.width=120*dpr;c.height=110*dpr;const gg=c.getContext('2d');gg.setTransform(dpr,0,0,dpr,0,0);drawEnemyIcon(gg,b.dataset.k,!SAVE.seen[b.dataset.k])})}
+ document.querySelectorAll('#lexgrid .lexi').forEach(b=>{const c=b.querySelector('canvas');c.width=120*dpr;c.height=110*dpr;const gg=c.getContext('2d');gg.setTransform(dpr,0,0,dpr,0,0);drawEnemyIcon(gg,b.dataset.k,!SAVE.seen[b.dataset.k])});fitLexNames();requestAnimationFrame(fitLexNames)}
 $('#lexgrid').addEventListener('click',e=>{const b=e.target.closest('.lexi');if(!b)return;const k=b.dataset.k,ok=!!SAVE.seen[k];
  showCard(ok?{enemy:k,kicker:L.lex,title:L.en[k],text:L.ed[k]}:{enemy:k,unknown:true,kicker:L.lex,title:L.unk,text:L.unkT})});
-$('#lex-back').addEventListener('click',()=>{if(lexFrom==='map')openMap();else{renderMenu();show('menu')}});
+$('#lex-back').addEventListener('click',()=>{if(lexFrom==='vil')openVillage();else if(lexFrom==='map')openMap();else{renderMenu();show('menu')}});
 $('#m-lex').addEventListener('click',()=>openLex('menu'));
 $('#map-lex').addEventListener('click',()=>openLex('map'));
 // Bezáró X gombok (győzelem/vereség ablak)
@@ -232,7 +246,7 @@ function end(win){if(S.over)return;S.over=true;S.win=win;S.running=false;S.sel=n
  showEnd();$('#ov').hidden=false;renderPanel()}
 function awardXp(win){const dk=diff(),ls=levelSave(LV.id),rep=win&&(ls.xpd||{})[dk],r0=heroRank(),n=heroXpFor(CUR,win,dk,rep);SAVE.heroXp=(SAVE.heroXp||0)+n;if(win){ls.xpd=ls.xpd||{};ls.xpd[dk]=1}const r=heroRank();if(r>r0)loadU('hr'+r);return{n,up:r>r0?r:-1}}
 function xpEndHTML(){const X=S.xpR;if(!X||!X.n)return'';const x=SAVE.heroXp,r=heroRank(),a=HXP[r],b=HXP[r+1],p=b?(x-a)/(b-a):1;return `<div class="ovxp${X.up>=0?' up':''}">${X.up>=0?`<img src="assets/units/hr${X.up}.png" alt="">`:''}<div><b>+${X.n} XP</b>${X.up>=0?`<span>${L.newRank} ${L.ranks[X.up]}</span>`:`<span>${L.ranks[r]}</span>`}<i class="xpbar"><u style="width:${Math.round(p*100)}%"></u></i></div></div>`}
-function showEnd(){if(S.win&&CUR===LEVELS.length-1&&!SAVE.seen['st-end']){SAVE.seen['st-end']=1;persist();const T=storyL();setTimeout(()=>showCard({icon:STICON,col:'#d9a52b',kicker:T.endK,title:T.endT,text:T.end}),600)}$('#ov').className=S.win?'win':'lose';if(S.win)for(let i=0;i<60;i++)puff(COLS*Math.random(),ROWS*.3*Math.random(),['#ffd65a','#e0503c','#7dc6ff','#9dff7a'][i%4],1,2,.06,1.6,1.2);$('#ovt').textContent=S.win?L.win:L.lose;const R=S.gemR||{n:0};$('#ovg').innerHTML=(R.n?`<b>${GEMICON} +${R.n}</b><span>${R.lose?L.consol:L.gemsWhy(R.base,R.st,R.m,R.rep)}</span>`:'')+(S.win&&S.crownB?`<span class="ovcr">👑 ${L.crownB(S.crownB+' '+GEMICON+' · +60 XP')}</span>`:'')+xpEndHTML();if(S.xpR&&S.xpR.up>=0&&!S.xpR.shown){S.xpR.shown=1;setTimeout(()=>sfx('rank'),700)}$('#ovs').innerHTML=S.win?starsHTML(S.stars):'';$('#ovnext').hidden=!(S.win&&LEVELS[CUR+1]);$('#ovch').innerHTML=chanceHTML();$('#ovchp').textContent=S.win||S.usedChance?'':L.chanceT;$('#ovp').textContent=S.win?L.winT(MAXW,S.lives):L.loseT(S.wave,levelSave(LV.id).best)}
+function showEnd(){if(S.win&&CUR===29&&!SAVE.seen['st-end']){SAVE.seen['st-end']=1;persist();const T=storyL();setTimeout(()=>showCard({icon:STICON,col:'#d9a52b',kicker:T.endK,title:T.endT,text:T.end}),600)}$('#ov').className=S.win?'win':'lose';if(S.win)for(let i=0;i<60;i++)puff(COLS*Math.random(),ROWS*.3*Math.random(),['#ffd65a','#e0503c','#7dc6ff','#9dff7a'][i%4],1,2,.06,1.6,1.2);$('#ovt').textContent=S.win?L.win:L.lose;const R=S.gemR||{n:0};$('#ovg').innerHTML=(R.n?`<b>${GEMICON} +${R.n}</b><span>${R.lose?L.consol:L.gemsWhy(R.base,R.st,R.m,R.rep)}</span>`:'')+(S.win&&S.crownB?`<span class="ovcr">👑 ${L.crownB(S.crownB+' '+GEMICON+' · +60 XP')}</span>`:'')+xpEndHTML();if(S.xpR&&S.xpR.up>=0&&!S.xpR.shown){S.xpR.shown=1;setTimeout(()=>sfx('rank'),700)}$('#ovs').innerHTML=S.win?starsHTML(S.stars):'';$('#ovnext').hidden=!(S.win&&LEVELS[CUR+1]);$('#ovch').innerHTML=chanceHTML();$('#ovchp').textContent=S.win||S.usedChance?'':L.chanceT;$('#ovp').textContent=S.win?L.winT(MAXW,S.lives):L.loseT(S.wave,levelSave(LV.id).best)}
 
 function preview(w){const c={};makeWave(w).forEach(i=>c[i.k]=(c[i.k]||0)+1);return Object.entries(c).map(([k,n])=>`${L.en[k]} ×${n}`).join(', ')}
 function statLine(t){const k=t.k,V=stat(t),d=TD[k],p=[];
@@ -251,7 +265,7 @@ function renderPanel(){const s=S.sel;let h='';
   const cap=TOWER_CAP(CUR);
   if(t.l>=cap&&t.l<3){const at=TOWER_CAP_AT[t.l-1];acts=`<p class="phint">🔒 ${L.capAt(at+1)}</p><div class="acts"><button disabled>${L.max}</button>${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`}
   else if(t.l<2){const up=M.price(d.up[t.l]);acts=`<div class="acts"><button class="primary" data-act="up" data-cost="${up}">${L.up} · ${up}</button>${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`}
-  else if(t.l===2)acts=`<p class="phint">⇄ ${L.brHint}</p><div class="brs">${[0,1].map(b=>`<button class="br" data-act="br" data-b="${b}" data-cost="${M.price(d.br)}">${SPRITES[t.k]?`<img class="tspr" src="assets/towers/${t.k}_${'AB'[b]}.png" alt="">`:''}<b>${L.bn[t.k][b]}</b><span>${L.bd[t.k][b]}</span><em><svg class="coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#e9b63b" stroke="#8a5f10" stroke-width="1.5"/><circle cx="10" cy="10" r="5" fill="none" stroke="#b07f15" stroke-width="1.3"/></svg>${M.price(d.br)}</em></button>`).join('')}</div><div class="acts two2">${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`;
+  else if(t.l===2)acts=`<p class="phint">⇄ ${L.brHint}</p><div class="brs">${[0,1].map(b=>{const bl='AB'[b];return `<button class="br" data-act="br" data-b="${b}" data-cost="${M.price(d.br)}">${SPRITES[t.k]?`<img class="tspr" src="assets/towers/${t.k}_${bl}.webp" alt="">`:''}<b>${L.bn[t.k][b]}</b><span>${L.bd[t.k][b]}</span><em><svg class="coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#e9b63b" stroke="#8a5f10" stroke-width="1.5"/><circle cx="10" cy="10" r="5" fill="none" stroke="#b07f15" stroke-width="1.3"/></svg>${M.price(d.br)}</em></button>`}).join('')}</div><div class="acts two2">${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`;
   else if(t.brT>0)acts=`<p class="phint">⏳ ${L.brTry(Math.ceil(t.brT))}</p><div class="acts"><button class="primary" data-act="swap">⇄ ${L.bn[t.k][1-t.br]}</button>${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`;
   else acts=`<div class="acts"><button disabled>${L.max}</button>${sellBtn(t,sell)}<button data-act="x">${L.close}</button></div>`;
   h=`<div class="tinfo"><b>${name}</b><span class="lv">${lvl}</span>${mode}<div class="sub">${statLine(t)}</div></div>${acts}`}
@@ -281,7 +295,7 @@ function placePop(){const c=$('#ctx'),s=S&&S.sel;c.style.left=c.style.top=c.styl
 let last='';
 function refresh(){updWaves();const k=[S.gold,S.lives,S.wave,S.running,S.over,canEarly(),Math.ceil(S.autoT||0),S.paused].join();if(k==last)return;last=k;
  {const gEl=$('#gold'),old=+gEl.textContent;if(S.gold>old&&old>0){const c=$('#cg');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}}
- $('#gold').textContent=S.gold;$('#lives').textContent=S.lives;$('#wave').textContent=`${S.wave}/${MAXW}`;
+ $('#gold').textContent=S.gold;$('#lives').textContent=S.lives;$('#wave').textContent=MAXW>999?`${S.wave} ♾️`:`${S.wave}/${MAXW}`;
  const go=$('#go'),early=canEarly();go.disabled=(S.running&&!early)||S.over||(!S.running&&S.wave>=MAXW);go.classList.toggle('pulse',early);go.innerHTML=early?ICO.play+L.wv(S.wave+1)+` <small>${S.autoT>0?Math.ceil(S.autoT)+L.secs+' · ':''}+${earlyBonus()}</small>`:S.running?L.wv(S.wave)+'…':ICO.play+L.wv(Math.min(MAXW,S.wave+1));go.title=early?L.earlyT:'';go.setAttribute('aria-label',S.running?L.wv(S.wave):L.start(Math.min(MAXW,S.wave+1)));
  document.querySelectorAll('[data-cost]').forEach(b=>b.disabled=S.gold<+b.dataset.cost||S.over||S.paused);
  document.querySelectorAll('#ctx [data-act=sell],#ctx [data-act=mode]').forEach(b=>b.disabled=S.paused);if(S.paused)go.disabled=true;$('#ctx').classList.toggle('locked',!!S.paused)}
@@ -334,13 +348,13 @@ const autoLen=()=>SAVE.settings.autoT||15;
 const canEarly=()=>S.wave>0&&S.wave<MAXW&&!S.over&&((S.running&&!S.q.length)||(!S.running&&S.autoT>0));
 const earlyBonus=()=>Math.ceil((S.running?autoLen():S.autoT)*(1+S.wave*.1));
 function startWave(){S.wave++;S.autoT=0;const q=makeWave(S.wave);S.q=S.q.concat(q);if(!S.running)S.qt=0;S.running=true;
- const boss=q.find(i=>BOSS_WARN.includes(i.k));sfx(boss?'boss':'horn');if(boss){shake(.6,.25);}if(boss)S.fx.push({x:COLS/2,y:ROWS/2-1,txt:L.bossW[boss.k],col:'#ff8a6a',t:0,life:3.5,big:1,wrap:1});
+ const boss=q.find(i=>BOSS_WARN.includes(i.k));sfx(boss?'boss':'horn');if(boss){shake(.6,.25);}if(boss)S.fx.push({x:COLS/2,y:ROWS/2-1,txt:L.bossW[boss.k]||'',col:'#ff8a6a',t:0,life:3.5,big:1,wrap:1});
  if(!S.sel&&!S.aim)renderPanel()}
 $('#go').addEventListener('click',()=>{if(S.over||S.wave>=MAXW)return;
  if(S.running&&!canEarly())return;
  if(canEarly()){const b=earlyBonus();S.gold+=b;S.fx.push({x:COLS/2,y:1.2,txt:'+'+b,col:'#ffd65a',t:0,life:1.2,big:1})}
  startWave()});
-$('#spd').addEventListener('click',e=>{S.speed=S.speed==1?2:1;e.currentTarget.textContent=S.speed+'×'});
+$('#spd').addEventListener('click',e=>{S.speed=S.speed>=3?1:S.speed+1;e.currentTarget.textContent=S.speed+'×'});
 $('#pause').addEventListener('click',()=>setUserPause(!S.paused));
 $('#cur-go').addEventListener('click',()=>setUserPause(false));
 // Ha az app a háttérbe kerül (hívás, alkalmazásváltás), a játék megáll
@@ -351,9 +365,15 @@ $('#ovnext').addEventListener('click',()=>startGame(CUR+1));
 $('#rst').addEventListener('click',()=>{if(S.over||(!S.wave&&!S.towers.length))return reset();const was=S.paused;S.paused=true;setPauseBtn();
  ask(L.cfT,L.cfP,L.yes,reset,()=>{S.paused=was;setPauseBtn()})});
 
-let prev=0;function loop(now){const dt=Math.min(.05,(now-prev)/1000||0);prev=now;
- if(screen==='game'&&!S.paused&&!S.over){let d=dt;if(S.slowmo>0){S.slowmo-=dt;d=dt*.35}for(let i=0;i<S.speed;i++)update(d)}if(S&&S.flash>0)S.flash-=dt;
- draw(now);refresh();updateSpellBar();if(screen==='game')tutTick(dt);if(screen==='game')updateUndo(dt);requestAnimationFrame(loop)}
+// a fő ciklus: egy hiba sem állíthatja le a játékot – a hibát feljegyezzük (és a bétában kiírjuk)
+function gameErr(where,e){try{const m=where+': '+(e&&e.message||e)+' @ '+((e&&e.stack||'').split('\n')[1]||'').trim().replace(/^.*\//,'');
+ const k='vv-errs',a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(m)){a.push(m);localStorage.setItem(k,JSON.stringify(a.slice(-10)));if(window.BETA_ERR)BETA_ERR(m)}}catch(_){}}
+window.gameErr=gameErr;
+let prev=0;function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/1000||0);prev=now;
+ try{if(screen==='game'&&!S.paused&&!S.over){let d=dt;if(S.slowmo>0){S.slowmo-=dt;d=dt*.35}for(let i=0;i<S.speed;i++)update(d)}if(S&&S.flash>0)S.flash-=dt}catch(e){gameErr('update',e)}
+ try{draw(now)}catch(e){gameErr('draw',e)}
+ try{refresh()}catch(e){gameErr('hud',e)}
+ try{updateSpellBar();if(screen==='game')tutTick(dt);if(screen==='game')updateUndo(dt)}catch(e){gameErr('ui',e)}}
 loadLevel(0);reset();applyLang();fit();show('menu');{const sp=$('#splash');if(sp){sp.classList.add('out');setTimeout(()=>sp.remove(),450)}}requestAnimationFrame(loop);
 
 // Halk koppanás minden gombnyomásra
@@ -399,10 +419,10 @@ function placeHud(){const r=cvR(),w=wrap.getBoundingClientRect(),L0=r.left-w.lef
 const WV={peek:0,key:''};
 function waveMain(w){const c={};makeWave(w).forEach(i=>c[i.k]=(c[i.k]||0)+ (ED[i.k].boss?50:ED[i.k].hp/40));return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]}
 function waveOn(){return S&&!S.over&&S.wave<MAXW&&(!S.running||canEarly())}
-function updWaves(){const box=$('#waves');if(!box||!S||!LV)return;const on=waveOn(),w=S.wave+1,key=LV.id+'|'+w+'|'+on;
- if(key!==WV.key){WV.key=key;WV.peek=0;box.innerHTML=on?PATHS.map((p,i)=>`<button class="wvc" data-i="${i}" aria-label="${L.wv(w)}"><svg class="ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="none" stroke="#0008" stroke-width="5"/><circle class="rf" cx="28" cy="28" r="25" fill="none" stroke="#e0402c" stroke-width="5" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="0"/></svg><span class="face"><img src="assets/enemies/${waveMain(w)}.png" alt=""></span>${makeWave(w).some(i=>ED[i.k].boss)?'<i class="skull">!</i>':''}</button>`).join(''):'';placeHud()}
+function updWaves(){merSync();const box=$('#waves');if(!box||!S||!LV)return;const on=waveOn(),w=S.wave+1,key=LV.id+'|'+w+'|'+on;
+ if(key!==WV.key){WV.key=key;WV.peek=0;box.innerHTML=on?PATHS.map((p,i)=>`<button class="wvc" data-i="${i}" aria-label="${L.wv(w)}"><svg class="ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="none" stroke="#0008" stroke-width="5"/><circle class="rf" cx="28" cy="28" r="25" fill="none" stroke="#e0402c" stroke-width="5" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="0"/></svg><span class="face"><img src="assets/enemies/${waveMain(w)}.webp" alt=""></span>${makeWave(w).some(i=>ED[i.k].boss)?'<i class="skull">!</i>':''}</button>`).join(''):'';placeHud()}
  tickWaves()}
-function placeWaves(){const box=$('#waves');if(!box||!PATHS)return;const r=cvR(),w=wrap.getBoundingClientRect();
+function placeWaves(){merSync();const box=$('#waves');if(!box||!PATHS)return;const r=cvR(),w=wrap.getBoundingClientRect();
  box.querySelectorAll('.wvc').forEach(b=>{if(!PATHS[+b.dataset.i])return;const P=PATHS[+b.dataset.i].P;let p=P[0];const q=P[1]||p;
   // a körtől kissé beljebb az út mentén, hogy elérhető legyen
   let x=Math.max(.0,Math.min(COLS,p.x)),y=Math.max(0,Math.min(ROWS,p.y));const dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy)||1;x+=dx/l*.9;y+=dy/l*.9;
@@ -431,10 +451,10 @@ function bossTick(e,E,dt){e.ab=(e.ab??(E.abT||6)*.6)-dt;if(e.ab>0||e.under>0||e.
   if(hitT.length)S.fx.push({x:e.x,y:e.y-.6,txt:L.bossA.dragon,col:'#ffb347',t:0,life:1.4})}
  else if(e.k==='worm'){S.storm=3.5;shake(.3,.6);S.fx.push({x:COLS/2,y:ROWS*.35,txt:L.bossA.worm,col:'#ffd08a',t:0,life:1.8,big:1});sfx('boom')}
  else if(e.k==='colossus'){let best=null,bd=9;for(const t of S.towers){const d=Math.hypot(t.x+.5-e.x,t.y+.5-e.y);if(d<bd&&!(t.frz>0)){bd=d;best=t}}
-  if(best&&bd<3.5){best.frz=3.5;puff(best.x+.5,best.y+.3,'#dff6ff',14,1.6,.07,.6);S.fx.push({x:best.x+.5,y:best.y-.3,txt:L.bossA.colossus,col:'#9fe0ff',t:0,life:1.4});sfx('freeze')}}
+  if(best&&bd<3.5){best.frz=3.5;best.frzK='col';puff(best.x+.5,best.y+.3,'#dff6ff',14,1.6,.07,.6);S.fx.push({x:best.x+.5,y:best.y-.3,txt:L.bossA.colossus,col:'#9fe0ff',t:0,life:1.4});sfx('freeze')}}
  else if(e.k==='icedrake'){// jégsárkány: a két legközelebbi tornyot befagyasztja – a tűzmágust (mágus 2. ág) nem
   const fire=t=>t.k==='mage'&&t.l===3&&t.br===1;const ts=S.towers.filter(t=>!fire(t)&&!(t.frz>0)&&Math.hypot(t.x+.5-e.x,t.y+.5-e.y)<2.8).sort((a,b)=>Math.hypot(a.x+.5-e.x,a.y+.5-e.y)-Math.hypot(b.x+.5-e.x,b.y+.5-e.y)).slice(0,2);
-  for(const t of ts){t.frz=3;puff(t.x+.5,t.y+.3,'#dff6ff',14,1.6,.07,.6)}for(let i=0;i<14;i++)puff(e.x,e.y,Math.random()<.5?'#bfe9ff':'#ffffff',1,2.2,.07,.5);
+  for(const t of ts){t.frz=3;t.frzK='drake';puff(t.x+.5,t.y+.3,'#dff6ff',14,1.6,.07,.6)}for(let i=0;i<14;i++)puff(e.x,e.y,Math.random()<.5?'#bfe9ff':'#ffffff',1,2.2,.07,.5);
   S.fx.push({ring:1,col:'#9fe0ff',x:e.x,y:e.y,r:2.8,t:0,life:.5});if(ts.length){S.fx.push({x:e.x,y:e.y-.6,txt:L.bossA.icedrake,col:'#9fe0ff',t:0,life:1.4});sfx('freeze')}}
  else if(e.k==='treant'){if(e.hp<e.max){e.hp=Math.min(e.max,e.hp+e.max*.08);S.fx.push({ring:1,col:'#7dff9a',x:e.x,y:e.y,r:1,t:0,life:.6});S.fx.push({x:e.x,y:e.y-.6,txt:L.bossA.treant,col:'#7dff9a',t:0,life:1.2});for(let i=0;i<10;i++)puff(e.x,e.y,'#9dff7a',1,1.2,.05,.6,-.6)}}}
 function bossDeath(e){for(let i=0;i<40;i++)puff(e.x,e.y,['#ffd65a','#ff8a2a','#fff3c4'][i%3],1,3.2,.09,.9);S.fx.push({ring:1,col:'#ffd65a',x:e.x,y:e.y,r:2.6,t:0,life:.7});S.fx.push({ring:1,col:'#fff3c4',x:e.x,y:e.y,r:4,t:0,life:1});S.fx.push({x:e.x,y:e.y-.8,txt:L.bossDown,col:'#ffd65a',t:0,life:2,big:1});sfx('bossdie');S.slowmo=1.1;S.flash=.35}

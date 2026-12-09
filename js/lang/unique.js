@@ -16,7 +16,7 @@ hu:{r0:['Várvédő alapok','Minden torony +3% sebzés szintenként.'],ux:['A Ki
  u8:['Varázskút','Egyedi: minden legyőzött főellenség után mindhárom varázslat +1 töltést kap.'],
  uq:'Egyedi',
  fgK:'Kovácsműhely',fgT:'Tornyok tartós fejlesztése',
- fgX:'Itt drágakövekért fejlesztheted a tornyokat – minden toronytípusnak saját tulajdonságai vannak (sebzés, hatótáv, tüzelési sebesség…).\n\nDrágakövet minden megnyert pályáért kapsz, a nehezebb fokozatokon többet.\n\nA Fejlesztések (csillagok) minden toronyra hatnak, a Kovácsműhely egy-egy toronytípust erősít. A 4. szint 20 teljesített pálya után nyílik.'},
+ fgX:'Itt drágakövekért fejlesztheted a tornyokat – minden toronytípusnak saját tulajdonságai vannak (sebzés, hatótáv, tüzelési sebesség…).\n\nDrágakövet minden megnyert pályáért kapsz, a nehezebb fokozatokon többet.\n\nA Haditanács (képességpontok) minden toronyra hat, a Kovácsműhely egy-egy toronytípust erősít. Az újabb szintek 6, 12, 20 és 26 teljesített pálya után nyílnak.'},
 en:{r0:['Defender Basics','All towers +3% damage per level.'],ux:['Shield of the Realm','Ultimate: all towers +10% damage, +5% range and +5% fire rate.'],
  tr:{treeT:'War Council',orL:'OR',learnL:'Learn',cancelL:'Cancel',okL:'OK',unlockedL:'UNLOCKED!',nowL:'Now',afterL:'After',reqL:'Requires',activeL:'active',noneL:'none',lockedL:'Locked',noStars:'Need ★',
   uqTag:'UNIQUE ABILITY',upTag:'UPGRADE',ultTag:'ULTIMATE',exWarn:n=>`OR: if you pick this, ${n} won't be available.`,exTaken:n=>`${n} is already chosen. Reset your points at the bottom of the tree to switch.`,
@@ -32,7 +32,7 @@ en:{r0:['Defender Basics','All towers +3% damage per level.'],ux:['Shield of the
  u8:['Mana Well','Unique: every defeated boss gives +1 charge to all three spells.'],
  uq:'Unique',
  fgK:'Forge',fgT:'Permanent tower upgrades',
- fgX:'Spend gems here to upgrade your towers – each tower type has its own stats (damage, range, fire rate…).\n\nYou earn gems for every level you win, more on harder difficulties.\n\nUpgrades (stars) affect all towers; the Forge strengthens one tower type at a time. Level 4 unlocks after clearing 20 levels.'},
+ fgX:'Spend gems here to upgrade your towers – each tower type has its own stats (damage, range, fire rate…).\n\nYou earn gems for every level you win, more on harder difficulties.\n\nThe War Council (skill points) affects all towers; the Forge strengthens one tower type at a time. Higher tiers unlock after clearing 6, 12, 20 and 26 levels.'},
 de:{r0:['Verteidiger-Grundlagen','Alle Türme +3% Schaden pro Stufe.'],ux:['Schild des Reiches','Ultimativ: alle Türme +10% Schaden, +5% Reichweite und +5% Feuerrate.'],
  tr:{treeT:'Kriegsrat',orL:'ODER',learnL:'Lernen',cancelL:'Abbrechen',okL:'OK',unlockedL:'FREIGESCHALTET!',nowL:'Jetzt',afterL:'Danach',reqL:'Benötigt',activeL:'aktiv',noneL:'keins',lockedL:'Gesperrt',noStars:'Zu wenig ★',
   uqTag:'EINZIGARTIG',upTag:'VERBESSERUNG',ultTag:'ULTIMATIV',exWarn:n=>`ODER: Wählst du dies, ist ${n} nicht mehr verfügbar.`,exTaken:n=>`${n} ist bereits gewählt. Setze unten im Baum die Punkte zurück, um zu wechseln.`,
@@ -48,6 +48,6 @@ de:{r0:['Verteidiger-Grundlagen','Alle Türme +3% Schaden pro Stufe.'],ux:['Schi
  u8:['Manaquelle','Einzigartig: Jeder besiegte Boss gibt allen drei Zaubern +1 Ladung.'],
  uq:'Einzigartig',
  fgK:'Schmiede',fgT:'Dauerhafte Turm-Verbesserungen',
- fgX:'Hier verbesserst du deine Türme mit Edelsteinen – jeder Turmtyp hat eigene Werte (Schaden, Reichweite, Feuerrate…).\n\nEdelsteine gibt es für jedes gewonnene Level, auf höheren Stufen mehr.\n\nVerbesserungen (Sterne) wirken auf alle Türme, die Schmiede stärkt jeweils einen Turmtyp. Stufe 4 öffnet sich nach 20 geschafften Levels.'}};
+ fgX:'Hier verbesserst du deine Türme mit Edelsteinen – jeder Turmtyp hat eigene Werte (Schaden, Reichweite, Feuerrate…).\n\nEdelsteine gibt es für jedes gewonnene Level, auf höheren Stufen mehr.\n\nDer Kriegsrat (Fähigkeitspunkte) wirkt auf alle Türme, die Schmiede stärkt jeweils einen Turmtyp. Höhere Stufen öffnen sich nach 6, 12, 20 und 26 geschafften Levels.'}};
 for(const c in I18N){const d=I18N[c],v=U[c]||U.en;d.sk=d.sk||{};for(const k of ['u1','u2','u3','u4','u5','u6','u7','u8','r0','ux'])d.sk[k]=v[k];Object.assign(d,v.tr);d.uqL=v.uq;d.fgK=v.fgK;d.fgT=v.fgT;d.fgX=v.fgX}
 })();

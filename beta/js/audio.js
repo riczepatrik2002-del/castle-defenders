@@ -87,7 +87,7 @@ const hash=n=>((n*2654435761)>>>0)%9973;
 const mf=m=>440*2**((m-69)/12);
 function mtone(m,dur,o){tone(mf(m),dur,{...o,dest:MUSG})}
 // Felvett zene (assets/music): vidékenként más, főellenség alatt harci zene; lágy átúsztatás. Ha egy fájl nem tölt be, a régi generált dallam szól.
-const MTRK={},MLOAD={},MALIAS={swamp:'forest',crystal:'snow',volcano:'desert'};let mcur=null;
+const MTRK={},MLOAD={},MALIAS={};let mcur=null;
 function mload(n){if(MLOAD[n]||!AC)return;MLOAD[n]=fetch(`assets/music/${n}.mp3`).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=AC.decodeAudioData(b,ok,no);if(p&&p.catch)p.catch(()=>{})})).then(buf=>{MTRK[n]=buf;musicUpdate()}).catch(()=>{MTRK[n]=null})}
 function mwant(){if(typeof screen==='undefined'||!(SAVE.settings.music>0))return null;if(screen!=='game'||typeof LV==='undefined'||!LV)return'menu';
  return(typeof S!=='undefined'&&S&&!S.over&&S.enemies&&S.enemies.some(e=>!e.gone&&ED[e.k].boss))?'boss':(MALIAS[LV.world]||LV.world)}

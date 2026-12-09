@@ -2,8 +2,10 @@
 // ---------- Skill tree ----------
 const SK=id=>SAVE.skills[id]||0;
 const SH=id=>SAVE.shop[id]||0;
-const spentStars=()=>SKILLS.reduce((a,s)=>a+SK(s.id)*s.cost,0);
-const freeStars=()=>totalStars()-spentStars();
+// a magasabb szint fokozatosan drágább: minden harmadik szint után nő az ár
+const costAt=(s,lv)=>s.cost+Math.floor(lv/3)*Math.max(1,Math.round(s.cost/2));
+const spentStars=()=>SKILLS.reduce((a,s)=>{let c=0;for(let i=0;i<SK(s.id);i++)c+=costAt(s,i);return a+c},0);
+const freeStars=()=>Math.max(0,(typeof cmdPoints==='function'?cmdPoints():totalStars())-spentStars());
 const diff=()=>DIFF[SAVE.settings.diff]?SAVE.settings.diff:'normal';
 // Szorzók, amiket a játék a skillek és a varázslatok alapján használ
 const FL=(k,i)=>SH(`f_${k}_${i}`);
@@ -76,7 +78,7 @@ const nodeName=id=>(L.sk[id]||[id])[0],nodeDesc=id=>{const d=(L.sk[id]||['',''])
 let TPOS={},treePick=null;
 function renderSkills(){
  txt('#sk-title',L.treeT);txt('#sk-pts',L.ptsL(freeStars()));txt('#sk-reset',L.resetSk);$('#sk-back').setAttribute('aria-label',L.back);
- const W=Math.min(680,$('#skills .mapscroll').clientWidth||390),RH=190,top=240,rows=5,H=top+rows*RH+300;TPOS={};
+ const W=Math.min(680,$('#skills .mapscroll').clientWidth||390),RH=190,top=240,rows=Math.max(...TREE_BR.map(b=>TREE[b].length)),H=top+rows*RH+300;TPOS={};
  const colX=b=>(TREE_BR.indexOf(b)*25+12.5)/100*W,rowY=i=>top+(rows-1-i)*RH;
  TPOS.ux={x:W/2,y:110,k:'ult'};TPOS.r0={x:W/2,y:H-95,k:'root'};
  for(const br of TREE_BR)TREE[br].forEach((n,i)=>{const y=rowY(i);if(Array.isArray(n)){const dx=W*.076,cx0=colX(br)+({tow:.035,abl:-.035}[br]||0)*W,yy=y+(TREE_BR.indexOf(br)%2?RH*.42:0);TPOS[n[0]]={x:cx0-dx,y:yy,k:'pair',p:br};TPOS[n[1]]={x:cx0+dx,y:yy,k:'pair',p:br}}else TPOS[n]={x:colX(br),y,k:'one'}});
@@ -85,36 +87,36 @@ function renderSkills(){
  for(const id of ids){for(const r of treeReq(id))for(const x of(Array.isArray(r)?r:[r]))link(id,x)}
  const bany=H-205;
  $('#skgrid').innerHTML=`<div id="sktree" style="height:${H}px"><svg width="${W}" height="${H}">${lines.join('')}</svg>
-  ${TREE_BR.map(br=>`<div class="tbr" style="left:${colX(br)}px;top:${bany}px"><img src="${{tow:'assets/towers/archer_3.png',eco:'assets/ui/sp_boost.png',army:'assets/towers/barracks_3.png',abl:'assets/ui/sp_meteor.png'}[br]}" alt=""><b>${L.skBr[br]}</b></div>`).join('')}
+  ${TREE_BR.map(br=>`<div class="tbr" style="left:${colX(br)}px;top:${bany}px"><img src="${{tow:'assets/towers/archer_3.webp',eco:'assets/ui/sp_boost.png',army:'assets/towers/barracks_3.webp',abl:'assets/ui/sp_meteor.png'}[br]}" alt=""><b>${L.skBr[br]}</b></div>`).join('')}
   ${TREE_BR.map(br=>TREE[br].filter(Array.isArray).map(p=>`<i class="vagy" style="left:${(TPOS[p[0]].x+TPOS[p[1]].x)/2}px;top:${TPOS[p[0]].y-6}px">${L.orL}</i>`).join('')).join('')}
   ${ids.map(id=>{const P=TPOS[id],s=SKD(id),st=nodeState(id),lv=SK(id);return `<button class="tn tn-${P.k}${s.uq?' uq':''}${s.ult?' ult':''} st-${st}" data-sk="${id}" style="left:${P.x}px;top:${P.y}px">
-   <i class="tic">${id==='ux'?'<img src="assets/emblem.svg" alt="">':id==='r0'?'<img src="assets/towers/archer_1.png" alt="">':MICON[SKICON[id]]||''}${st==='lock'||st==='excl'?'<u class="pad">🔒</u>':''}</i>
+   <i class="tic">${id==='ux'?'<img src="assets/emblem.svg" alt="">':id==='r0'?'<img src="assets/towers/archer_1.webp" alt="">':MICON[SKICON[id]]||''}${st==='lock'||st==='excl'?'<u class="pad">🔒</u>':''}</i>
    <b>${nodeName(id)}</b><small>${lv}/${s.max}</small></button>`}).join('')}</div>`;
  $('#sk-reset').disabled=spentStars()===0;
  // minitérkép
  const mm=$('#skmini');if(mm){mm.innerHTML=`<i></i>`+ids.map(id=>`<u class="${SK(id)>0?'on':''}" style="left:${TPOS[id].x/W*100}%;top:${TPOS[id].y/H*100}%"></u>`).join('');syncMini()}}
 function syncMini(){const sc=$('#skills .mapscroll'),t=$('#sktree'),i=$('#skmini i');if(!sc||!t||!i)return;const H=t.offsetHeight;i.style.top=Math.max(0,(sc.scrollTop-t.offsetTop)/H*100)+'%';i.style.height=Math.min(100,sc.clientHeight/H*100)+'%'}
 function nodeVal(id,lv){const m=nodeDesc(id).match(/([+\-−]?)(\d+(?:[.,]\d+)?)\s*(%|mp|s\b)?/);if(!m)return null;const n=parseFloat(m[2].replace(',','.'))*lv;return (lv?(m[1]||'+'):'')+(Math.round(n*10)/10)+(m[3]||'')}
-function openNode(id,flash){treePick=id;const s=SKD(id),st=nodeState(id),lv=SK(id),pop=$('#skpop'),can=(st==='avail'||st==='own')&&freeStars()>=s.cost;
+function openNode(id,flash){treePick=id;const s=SKD(id),st=nodeState(id),lv=SK(id),pop=$('#skpop'),can=(st==='avail'||st==='own')&&freeStars()>=costAt(s,SK(id));
  const tag=s.ult?L.ultTag:s.uq?L.uqTag:L.upTag,req=treeReq(id).map(r=>Array.isArray(r)?r:[r]).flat();
  let val='';if(s.uq||s.ult)val=`<p class="pv"><span>${L.nowL}: <b>${lv?L.activeL:L.noneL}</b></span>→<span>${L.afterL}: <b class="g">${L.activeL}</b></span></p>`;
  else{const a=nodeVal(id,lv),b=nodeVal(id,Math.min(s.max,lv+1));if(a!==null)val=`<p class="pv"><span>${L.nowL}: <b>${a}</b></span>→<span>${lv>=s.max?'':L.afterL+': '}<b class="g">${lv>=s.max?L.maxed:b}</b></span></p>`}
  const rq=req.length?`<p class="prq ${req.some(r=>SK(r)>0)||id==='ux'&&req.every(r=>reqOk(r))?'ok':''}">${L.reqL}: ${id==='ux'?TREE_BR.map(b=>L.skBr[b]).join(', '):req.map(nodeName).join(` ${L.orL.toLowerCase()} `)} ${req.some(r=>SK(r)>0)&&(id!=='ux'||req.every(r=>reqOk(r)))?'✔':'✘'}</p>`:'';
  const ex=PAIR_OF[id]?`<p class="pex">⚠ ${st==='excl'?L.exTaken(nodeName(PAIR_OF[id])):L.exWarn(nodeName(PAIR_OF[id]))}</p>`:'';
- pop.innerHTML=`<div class="pcard${flash?' flash':''}${s.uq?' uq':''}"><button class="px" aria-label="${L.back}">✕</button><i class="pic">${id==='ux'?'<img src="assets/emblem.svg" alt="">':id==='r0'?'<img src="assets/towers/archer_1.png" alt="">':MICON[SKICON[id]]||''}</i>
+ pop.innerHTML=`<div class="pcard${flash?' flash':''}${s.uq?' uq':''}"><button class="px" aria-label="${L.back}">✕</button><i class="pic">${id==='ux'?'<img src="assets/emblem.svg" alt="">':id==='r0'?'<img src="assets/towers/archer_1.webp" alt="">':MICON[SKICON[id]]||''}</i>
   <h4>${nodeName(id)}</h4><em class="ptag">${tag}</em>${flash?`<strong class="pfl">${L.unlockedL}</strong>`:''}<p class="pd">${nodeDesc(id)}</p>${flash&&(s.uq||s.ult)?'':val}${flash?'':rq+ex}
   <i class="pips">${Array.from({length:s.max},(_,i)=>`<u class="${i<lv?'on':''}"></u>`).join('')}</i>
-  ${flash||st==='max'?`<button class="pok primary">${L.okL}</button>`:`<div class="pbuy"><span class="pcost">${s.cost} ★</span><button class="plearn ${can?'primary':''}" ${can?'':'disabled'}>${st==='lock'?'🔒 '+L.lockedL:st==='excl'?'🔒':freeStars()<s.cost?L.noStars:L.learnL}</button></div><button class="pno">${L.cancelL}</button>`}</div>`;
+  ${flash||st==='max'?`<button class="pok primary">${L.okL}</button>`:`<div class="pbuy"><span class="pcost">${costAt(s,SK(s.id))} ✦</span><button class="plearn ${can?'primary':''}" ${can?'':'disabled'}>${st==='lock'?'🔒 '+L.lockedL:st==='excl'?'🔒':freeStars()<costAt(s,SK(s.id))?L.noStars:L.learnL}</button></div><button class="pno">${L.cancelL}</button>`}</div>`;
  pop.hidden=false}
 $('#skgrid').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(b)openNode(b.dataset.sk)});
 $('#skpop').addEventListener('click',e=>{if(e.target.id==='skpop'||e.target.closest('.px,.pno,.pok')){$('#skpop').hidden=true;return}
- if(e.target.closest('.plearn')){const id=treePick,s=SKD(id),st=nodeState(id);if((st==='avail'||st==='own')&&freeStars()>=s.cost){SAVE.skills[id]=SK(id)+1;persist();sfx('build');renderSkills();openNode(id,true)}}});
+ if(e.target.closest('.plearn')){const id=treePick,s=SKD(id),st=nodeState(id);if((st==='avail'||st==='own')&&freeStars()>=costAt(s,SK(id))){SAVE.skills[id]=SK(id)+1;persist();sfx('build');renderSkills();openNode(id,true)}}});
 let skFrom='map';
 function openSkills(from){skFrom=from;$('#skpop').hidden=true;show('skills');renderSkills();const sc=$('#skills .mapscroll');requestAnimationFrame(()=>{sc.scrollTop=sc.scrollHeight;syncMini()})}
 $('#skills .mapscroll').addEventListener('scroll',syncMini,{passive:true});
 $('#skmini').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),t=$('#sktree'),sc=$('#skills .mapscroll');sc.scrollTo({top:t.offsetTop+(e.clientY-r.top)/r.height*t.offsetHeight-sc.clientHeight/2,behavior:'smooth'})});
 $('#sk-reset').addEventListener('click',()=>{SAVE.skills={};persist();renderSkills()});
-$('#sk-back').addEventListener('click',()=>{if(skFrom==='menu'){renderMenu();show('menu')}else openMap()});
+$('#sk-back').addEventListener('click',()=>{if(skFrom==='menu'){renderMenu();show('menu')}else if(skFrom==='vil')openVillage();else openMap()});
 
 // ---------- Varázslatok ----------
 // Töltési idő: alapérték, csökkenti a skill és a kovácsműhely varázskönyve
@@ -134,7 +136,7 @@ function updateSpellBar(){if(!S)return;let k='';
   p=Math.max(0,Math.min(1,p||0));b.style.setProperty('--p',p.toFixed(3));{const left=s==='hero'?(S.hero&&S.hero.dead?S.hero.resp:0):(S.ch[s]>0?0:S.cd[s]),u=b.querySelector('.cdn'),tx=left>0?String(Math.ceil(left)):'';if(u&&u.textContent!==tx){u.textContent=tx;if(!tx&&b.dataset.was){b.classList.remove('ready');void b.offsetWidth;b.classList.add('ready')}b.dataset.was=tx}}b.classList.toggle('on',S.aim===s);b.disabled=S.over||S.paused||(s!=='hero'&&!canCast(s))||(s==='hero'&&S.hero&&S.hero.dead);k+=p;if(s!=='hero'&&M.charges()>1){let em=b.querySelector('em.chg');if(!em){em=document.createElement('em');em.className='chg';b.appendChild(em)}if(em.textContent!=String(S.ch[s]))em.textContent=S.ch[s]}}
  if(S.hero){const e=$('#hero-lv');if(e&&e.textContent!=String(S.hero.lvl))e.textContent=S.hero.lvl}}
 $('#spells').addEventListener('click',e=>{const b=e.target.closest('.sp');if(!b||b.disabled||!S||S.over)return;const k=b.dataset.sp;
- if(k==='boost'){if(!canCast('boost'))return;sfx('boost');S.boostT=6;useCharge('boost');S.fx.push({ring:1,col:'#ffd65a',x:COLS/2,y:ROWS/2,r:Math.max(COLS,ROWS)*.6,t:0,life:.6});return}
+ if(k==='boost'){if(!canCast('boost'))return;sfx('boost');S.boostT=6+SK('s7');useCharge('boost');S.fx.push({ring:1,col:'#ffd65a',x:COLS/2,y:ROWS/2,r:Math.max(COLS,ROWS)*.6,t:0,life:.6});return}
  S.aim=S.aim===k?null:k;S.sel=null;renderPanel()});
 // Célzott varázslat vagy hős-mozgatás egy koppintásra
 function castAt(x,y){const k=S.aim;S.aim=null;
@@ -176,7 +178,7 @@ function drawHS(g,k,X,Y,box,flip,f,hf){const D=HSHEETS[k],im=HSIMG[D.src],s=box/
 function drawHero(now){const h=S.hero;if(!h||h.dead)return;const X=h.x*T,Y=h.y*T,r=T*.2,g=cx;
  {const hk=heroImgName();loadU(hk);USPR.cur=USPR[hk];USPR.curW=USPR.white[hk]}
  if(USPR.cur&&USPR.cur.ok){const dx=h.x-(h._lx??h.x),dy=h.y-(h._ly??h.y);h._lx=h.x;h._ly=h.y;if(Math.abs(dx)>.002)h._f=dx<0?-1:1;const im=USPR.cur,box=T*1.1,mv=Math.hypot(dx,dy)>.001?Math.abs(Math.sin(now/110))*T*.04:0;g.fillStyle='#0005';ell(g,X,Y+r*.95,r*1.2,r*.38);
-  if(heroRank()>=HAB.aura){g.save();const ap=.5+.15*Math.sin(now/400);g.beginPath();g.ellipse(X,Y+r*.9,AURA_R*T,AURA_R*T*.62,0,0,7);g.globalAlpha=ap*.25;g.fillStyle='#ffd65a';g.fill();g.globalAlpha=ap;g.strokeStyle='#ffe58a';g.lineWidth=Math.max(2,T*.06);g.setLineDash([T*.22,T*.14]);g.lineDashOffset=-now/50;g.stroke();g.restore()}
+  if(heroRank()>=HAB.aura&&!(window.TFX&&TFX.ok('aura'))){g.save();const ap=.5+.15*Math.sin(now/400);g.beginPath();g.ellipse(X,Y+r*.9,AURA_R*T,AURA_R*T*.62,0,0,7);g.globalAlpha=ap*.25;g.fillStyle='#ffd65a';g.fill();g.globalAlpha=ap;g.strokeStyle='#ffe58a';g.lineWidth=Math.max(2,T*.06);g.setLineDash([T*.22,T*.14]);g.lineDashOffset=-now/50;g.stroke();g.restore()}
   if(h.spin>0){g.strokeStyle=h.storm?'#fff3c4':'#ffe58acc';g.lineWidth=T*(h.storm?.08:.05);g.beginPath();g.arc(X,Y-r*.6,T*(h.storm?.8:.45),now/50,now/50+4.5);g.stroke();if(h.storm){g.beginPath();g.arc(X,Y-r*.6,T*.55,-now/45,-now/45+3.5);g.stroke()}}
   const eng=!!(h.tg&&!h.tg.gone&&Math.hypot(h.tg.x-h.x,h.tg.y-h.y)<.6);if(hsReady(heroImgName())){const fl=h.tg&&!h.tg.gone&&eng?(h.tg.x<h.x?-1:1):(h._f||1);drawHS(g,heroImgName(),X,Y+r*1.05,box,fl,hsFrame(h,Math.hypot(dx,dy)>.001,eng,now),h.hf)}else{const P=atkPose(h.cd||0,h.sw||0,.3,eng),tx=h.tg&&!h.tg.gone?h.tg.x-h.x:0,ty=h.tg&&!h.tg.gone?h.tg.y-h.y:0,tl=Math.hypot(tx,ty)||1;g.save();g.translate(X+tx/tl*P.off*T*.9,Y+r*1.05-mv+ty/tl*P.off*T*.9);if(h._f<0)g.scale(-1,1);g.rotate(P.rot);g.scale(2-P.sq,P.sq);g.drawImage(im,-box/2,-box,box,box);if(h.hf>0&&USPR.curW){g.globalAlpha=Math.min(1,h.hf*6)*.7;g.drawImage(USPR.curW,-box/2,-box,box,box);g.globalAlpha=1}g.restore();}
   g.font=`900 ${Math.round(T*.22)}px Nunito,sans-serif`;g.textAlign='center';g.fillStyle='#ffd65a';g.strokeStyle='#000a';g.lineWidth=3;g.strokeText(h.lvl,X+T*.3,Y+r*1.3);g.fillText(h.lvl,X+T*.3,Y+r*1.3);
@@ -222,10 +224,10 @@ function renderShop(){
   return `<div class="fgtr">${miTile(STICONK[it.st])}<div class="fgt"><b>${shopName(it)}</b><span>${val(it,r)}${full?'':` <em>→</em> <strong>${val(it,r+1)}</strong>`}</span></div>
   <i class="fgem">${Array.from({length:it.max},(_,i)=>`<u class="${i<r?'on':i<fc?'':'cap'}"></u>`).join('')}</i>
   <button class="${can?'primary':''}" data-sh="${it.id}" ${can?'':'disabled'}>${full?L.maxed:lock?'🔒 '+L.capAt(nextAt+1):c+' '+GEMICON}</button></div>`};
- $('#shgrid').innerHTML=`<div class="fgtabs">${Object.keys(FORGE).map(t=>`<button class="fgtab${t===k?' on':''}${MAST(t)?' ms':''}" data-tab="${t}"><img src="assets/towers/${t}_3.png" alt=""><b>${L.tw[t][0]}</b></button>`).join('')}</div>
-  <div class="fgstage"><img class="fgtw" src="assets/towers/${k}_3.png" alt=""><i class="fgsp"></i></div>
+ $('#shgrid').innerHTML=`<div class="fgtabs">${Object.keys(FORGE).map(t=>`<button class="fgtab${t===k?' on':''}${MAST(t)?' ms':''}" data-tab="${t}"><img src="assets/towers/${t}_3.webp" alt=""><b>${L.tw[t][0]}</b></button>`).join('')}</div>
+  <div class="fgstage"><img class="fgtw" src="assets/towers/${k}_3.webp" alt=""><i class="fgsp"></i></div>
   <div class="fgtracks">${SHOP.filter(i=>i.tw===k).map(track).join('')}</div>
-  <div class="fgmast${ms?' on':''}"><i class="fgml">${ms?'★':'🔒'}</i><div><h4>${L.mastT}${ms?` <em>${L.mastOn}</em>`:''}</h4><p>${ms?'':`${L.mastReq} → `}<b>${M0[0]}:</b> ${M0[1]}</p></div><img src="assets/towers/${k}_3.png" alt=""></div>`}
+  <div class="fgmast${ms?' on':''}"><i class="fgml">${ms?'★':'🔒'}</i><div><h4>${L.mastT}${ms?` <em>${L.mastOn}</em>`:''}</h4><p>${ms?'':`${L.mastReq} → `}<b>${M0[0]}:</b> ${M0[1]}</p></div><img src="assets/towers/${k}_3.webp" alt=""></div>`}
 $('#shgrid').addEventListener('click',e=>{const tb=e.target.closest('[data-tab]');if(tb){fgTab=tb.dataset.tab;renderShop();return}
  const b=e.target.closest('[data-sh]');if(!b||b.disabled)return;const it=SHOP.find(x=>x.id===b.dataset.sh),c=shopPrice(it);
  if(SH(it.id)<it.max&&SAVE.gems>=c&&!(it.grp==='tow'&&SH(it.id)>=FORGE_CAP(LEVELS.filter(l=>levelSave(l.id).cleared).length))){const wasM=MAST(it.tw);SAVE.gems-=c;SAVE.shop[it.id]=SH(it.id)+1;persist();sfx('clash');renderShop();
@@ -271,5 +273,5 @@ $('#hrwrap').addEventListener('click',e=>{const hb=e.target.closest('[data-hab]'
  const b=e.target.closest('[data-hg]');if(!b||b.disabled)return;const it=SHOP.find(x=>x.id===b.dataset.hg),c=shopPrice(it);
  if(SH(it.id)<it.max&&SAVE.gems>=c){SAVE.gems-=c;SAVE.shop[it.id]=SH(it.id)+1;persist();sfx('build');const sc=$('#hero .mapscroll'),y=sc.scrollTop;renderHeroScr();sc.scrollTop=y}});
 $('#hrpop').addEventListener('click',e=>{if(e.target.id==='hrpop'||e.target.closest('.px,.pok'))$('#hrpop').hidden=true});
-$('#hr-back').addEventListener('click',()=>{$('#hrpop').hidden=true;if(heroFrom==='menu'){renderMenu();show('menu')}else openMap()});
-$('#sh-back').addEventListener('click',()=>{if(shopFrom==='menu'){renderMenu();show('menu')}else openMap()});
+$('#hr-back').addEventListener('click',()=>{$('#hrpop').hidden=true;if(heroFrom==='menu'){renderMenu();show('menu')}else if(heroFrom==='vil')openVillage();else openMap()});
+$('#sh-back').addEventListener('click',()=>{if(shopFrom==='menu'){renderMenu();show('menu')}else if(shopFrom==='vil')openVillage();else openMap()});
