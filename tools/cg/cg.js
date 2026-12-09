@@ -7,6 +7,7 @@
   try{sdk.game.loadingStop()}catch(e){}}catch(e){sdk=null}}
  init();
  setInterval(()=>{if(!ok())return;
-  const now=typeof screen!=='undefined'&&screen==='game'&&typeof S!=='undefined'&&S&&!S.paused&&!S.over&&!document.hidden;
+  // a pályán töltött idő (az építési szünet is) játéknak számít; a menü, a térkép és a pálya vége nem
+  const now=typeof screen!=='undefined'&&screen==='game'&&typeof S!=='undefined'&&S&&!S.over&&!document.hidden;
   if(now!==playing){playing=now;try{now?sdk.game.gameplayStart():sdk.game.gameplayStop()}catch(e){}}},400);
 })();
