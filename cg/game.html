@@ -397,6 +397,11 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 .hudR button,.spells .sp{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center}
 .hudR button{background:radial-gradient(circle at 50% 35%,#6b4a2a,#2a1a0e);color:#ffe7a0;border:2px solid #c98f1c;box-shadow:0 0 0 2px #1c1108,0 4px 8px #000a;font:900 15px Cinzel,serif;opacity:.94}
 .hudR svg{width:20px;height:20px}
+/* menet közben csak a szünet és a gyorsítás látszik; az újrakezdés és a menü szünetben jelenik meg */
+#hudR:not(.up) #hrst,#hudR:not(.up) #mnu,#hudR:not(.up) #hset{display:none}
+#hudR #hrst,#hudR #mnu,#hudR #hset{order:-1}
+#hudR.up{z-index:8}
+#ctx.bar .hint{white-space:normal;text-overflow:clip;overflow:visible}#ctx.bar{white-space:normal;max-width:min(330px,86%)}
 .spells{flex-direction:column;gap:10px;transform:none!important;bottom:auto}
 .spells .sp svg{width:24px;height:24px}.spells .sp .cdn{font-size:15px}
 #waves{position:absolute;inset:0;pointer-events:none;z-index:6}
@@ -903,7 +908,7 @@ addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).
 <div id="wrap">
   <canvas id="cv" aria-label="Játéktábla"></canvas>
   <div id="spells" class="spells" hidden></div>
-  <div id="hudR" class="hudR"><button id="pause"></button><button id="spd">1×</button><button id="mnu"><svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+  <div id="hudR" class="hudR"><button id="pause"></button><button id="spd">1×</button><button id="hset"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.2v2.4M10 15.4v2.4M2.2 10h2.4M15.4 10h2.4M4.5 4.5l1.7 1.7M13.8 13.8l1.7 1.7M4.5 15.5l1.7-1.7M13.8 6.2l1.7-1.7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="10" cy="10" r="5.3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button id="mnu"><svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
   <div id="waves"></div>
   <button id="merw" hidden aria-label="Merchant"><img src="assets/village/wagon.webp" alt=""></button>
   <button id="undo" class="undo" hidden></button>

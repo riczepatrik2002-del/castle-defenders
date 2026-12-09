@@ -3,7 +3,7 @@ let lang=I18N[SAVE.lang]?SAVE.lang:detectLang();
 let L=langPack(lang);
 const ICO={pause:'<svg viewBox="0 0 20 20"><rect x="4" y="3" width="4.2" height="14" rx="1" fill="currentColor"/><rect x="11.8" y="3" width="4.2" height="14" rx="1" fill="currentColor"/></svg>',play:'<svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>'};
 const txt=(sel,t)=>{$(sel).textContent=t};
-function setPauseBtn(){const b=$('#pause');b.innerHTML=S&&S.paused?ICO.play:ICO.pause;b.setAttribute('aria-label',S&&S.paused?L.resume:L.pause);b.title=b.getAttribute('aria-label');updateCurtain()}
+function setPauseBtn(){const b=$('#pause');b.innerHTML=S&&S.paused?ICO.play:ICO.pause;b.setAttribute('aria-label',S&&S.paused?L.resume:L.pause);b.title=b.getAttribute('aria-label');updateCurtain();const hr=$('#hudR');if(hr)hr.classList.toggle('up',!!(S&&S.paused&&S.userPause&&!S.over))}
 // Nehéz fokozaton a szünet alatt függöny takarja a pályát, hogy ne lehessen tervezgetni
 let taunt=0;
 function updateCurtain(){const c=$('#curtain');if(!c)return;const on=!!(S&&S.paused&&S.userPause&&!S.over&&diff()==='hard');
@@ -12,7 +12,7 @@ function updateCurtain(){const c=$('#curtain');if(!c)return;const on=!!(S&&S.pau
 function setUserPause(p){if(!S)return;S.paused=p;S.userPause=p;setPauseBtn();renderPanel()}
 function applyLang(){L=langPack(lang);document.documentElement.lang=LANG_TAG[lang]||lang;document.title=L.title;txt('#ttl',L.lvn(CUR+1,L.lv[LV.id]));txt('#m-title',L.title);
  $('#cg').title=L.gold;$('#cl').title=L.lives;$('#cw').title=L.waveL;$('#cv').setAttribute('aria-label',L.board);txt('#again',L.retry);$('#map-lex').setAttribute('aria-label',L.lex);$('#map-lex').title=L.lex;document.querySelectorAll('.xbtn').forEach(b=>b.setAttribute('aria-label',L.close));txt('#ovmap',L.map);txt('#ovnext',L.nextL);$('#spd').setAttribute('aria-label',L.speed);
- $('#rst').setAttribute('aria-label',L.rst);$('#rst').title=L.rst;$('#mnu').setAttribute('aria-label',L.menu);$('#mnu').title=L.menu;
+ $('#rst').setAttribute('aria-label',L.rst);$('#rst').title=L.rst;$('#mnu').setAttribute('aria-label',L.menu);$('#hset').setAttribute('aria-label',L.set);$('#hset').title=L.set;$('#mnu').title=L.menu;
  setPauseBtn();renderMenu();renderSettings();if(screen==='map')renderMap();if(screen==='lex')renderLex();if(screen==='skills')renderSkills();if(screen==='shop')renderShop();if(S)renderSpells();if(S){if(S.over)showEnd();renderPanel()}}
 function setLang(l){lang=l;SAVE.lang=l;persist();applyLang()}
 
@@ -49,6 +49,7 @@ $('#m-cont').addEventListener('click',()=>{show(null);S.paused=menuPaused;setPau
 $('#m-rst').addEventListener('click',()=>{show(null);S.paused=menuPaused;setPauseBtn();$('#rst').click()});
 // Gyors kezdés: legelső indításkor a Play rögtön az 1. pályát indítja (Normál)
 $('#m-play').addEventListener('click',()=>{if(!inGame()&&!Object.values(SAVE.levels).some(l=>l&&(l.cleared||l.best||l.stars||l.rank))&&!SAVE.seen.qs){SAVE.seen.qs=1;SAVE.settings.diff='normal';persist();startGame(0)}else openMap()});
+$('#hset').addEventListener('click',e=>{e.stopPropagation();sfx('click');window.setFrom='game';renderSettings();show('settings');$('#s-back').focus()});
 $('#m-set').addEventListener('click',()=>{window.setFrom='';renderSettings();show('settings');$('#s-back').focus()});
 $('#mnu').addEventListener('click',openMenu);
 
@@ -69,7 +70,7 @@ $('#s-autoT').addEventListener('click',e=>{const b=e.target.closest('button');if
 $('#s-spd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SAVE.settings.speed=+b.dataset.v;persist();renderSettings()});
 $('#s-lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.v)});
 $('#s-wipe').addEventListener('click',()=>ask(L.wipeT,L.wipeP,L.wipeY,()=>{wipeSave();renderSettings();renderMenu()}));
-$('#s-back').addEventListener('click',()=>{if(window.setFrom==='vil'){window.setFrom='';return openVillage()}renderMenu();show('menu')});
+$('#s-back').addEventListener('click',()=>{if(window.setFrom==='game'){window.setFrom='';show(null);setPauseBtn();return}if(window.setFrom==='vil'){window.setFrom='';return openVillage()}renderMenu();show('menu')});
 // Mentési kód kimásolása és betöltése
 let ioMode='';
 function openIO(mode){ioMode=mode;const x=$('#io-x');txt('#io-m','');txt('#io-no',L.close);
@@ -273,7 +274,7 @@ function renderPanel(){const s=S.sel;let h='';
  else if(S.over)h=chanceHTML()+`<div class="acts"><button data-act="omap">${L.map}</button><button data-act="oretry">${L.retry}</button>${S.win&&LEVELS[CUR+1]?`<button class="primary" data-act="onext">${L.nextL}</button>`:''}</div>`;
  else if(S.running)h='';
  else h='';
- if(S.paused&&!S.over&&!S.aim)h=(s?`<p class="phint">${L.pausedHint}</p>`:'')+(s?h:`<p class="hint">${L.pausedHint}</p>`);
+ if(S.paused&&!S.over&&!S.aim&&!(S.userPause&&diff()==='hard'&&!s))h=(s?`<p class="phint">${L.pausedHint}</p>`:'')+(s?h:`<p class="hint">${L.pausedHint}</p>`);
  const c=$('#ctx');c.innerHTML=h;c.className=s&&!S.aim?'pop':'bar';c.hidden=!h||(!!TUT&&!s);placePop();last=''}
 // A választó buborék a kijelölt hely mellé kerül: jobb oldali helynél balra, bal oldalinál jobbra nyílik;
 // ha oldalt nincs hely, akkor alul lévő helynél fölfelé, fent lévőnél lefelé. Egy kis nyíl mutat a helyre.
@@ -413,8 +414,9 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault
 function placeHud(){const r=cvR(),w=wrap.getBoundingClientRect(),L0=r.left-w.left,T0=r.top-w.top,hr=$('#hudR'),sp=$('#spells');
  sp.style.left=(L0+8)+'px';sp.style.top='';sp.style.bottom=(w.height-(T0+r.height)+8)+'px';placeWaves();
  // a vezérlők a jobb szélen a pályához számolt helyen (LV.hudY), ahol nincs hívókör és építési hely
- const x0=L0+r.width-52,top=T0+r.height-(hr.offsetHeight||150)-8;
- hr.style.left=x0+'px';hr.style.top=top+'px'}
+ // alulról rögzítve: szünetben a plusz gombok felfelé nyílnak
+ const x0=L0+r.width-52;
+ hr.style.left=x0+'px';hr.style.top='';hr.style.bottom=(w.height-(T0+r.height)+8)+'px'}
 // hívókörök minden barlangnál: a következő hullám fő szörnye, körülötte fogyó piros csík
 const WV={peek:0,key:''};
 function waveMain(w){const c={};makeWave(w).forEach(i=>c[i.k]=(c[i.k]||0)+ (ED[i.k].boss?50:ED[i.k].hp/40));return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]}
