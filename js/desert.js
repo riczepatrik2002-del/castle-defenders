@@ -132,4 +132,19 @@ variant('goblin','sandgob',[133,135,131],['#9ab83a','#6a4a20'],{
  ja:['砂漠のゴブリン','ターバンを巻き、曲がった短剣を持つ砂漠のゴブリン。大群で砂丘を駆け抜ける。'],
  ko:['사막 고블린','터번을 두르고 굽은 단검을 든 사막 고블린. 큰 무리를 지어 모래언덕을 달린다.'],
  zh:['沙漠哥布林','头戴头巾、手持弯刀的沙漠哥布林。成群结队地冲过沙丘。']});
+variant('ork','nomadork',[137,153,149],['#6a8a3a','#5a3a1a'],{
+ hu:['Nomád ork','Fejkendős sivatagi ork széles szablyával és bőrpáncéllal. Lassú, de nagyon szívós.'],
+ en:['Nomad Orc','A desert orc with a head wrap, a wide scimitar and leather armor. Slow but very tough.'],
+ de:['Nomadenork','Ein Wüstenork mit Kopftuch, breitem Krummsäbel und Lederrüstung. Langsam, aber sehr zäh.'],
+ es:['Orco nómada','Un orco del desierto con pañuelo, cimitarra ancha y armadura de cuero. Lento pero muy resistente.'],
+ fr:['Orc nomade','Un orc du désert au foulard, armé d’un large cimeterre et vêtu de cuir. Lent mais très résistant.'],
+ it:['Orco nomade','Un orco del deserto con fascia sul capo, ampia scimitarra e armatura di cuoio. Lento ma molto resistente.'],
+ pt:['Orc nômade','Um orc do deserto com lenço na cabeça, cimitarra larga e armadura de couro. Lento, mas muito resistente.'],
+ nl:['Nomadenork','Een woestijnork met hoofddoek, brede kromzwaard en leren harnas. Traag maar erg taai.'],
+ pl:['Ork koczownik','Pustynny ork w chuście, z szerokim bułatem i w skórzanej zbroi. Powolny, ale bardzo wytrzymały.'],
+ tr:['Göçebe ork','Başı sarılı, geniş palalı ve deri zırhlı bir çöl orku. Yavaş ama çok dayanıklı.'],
+ ru:['Орк-кочевник','Пустынный орк в головном платке, с широким ятаганом и в кожаной броне. Медленный, но очень живучий.'],
+ ja:['遊牧のオーク','頭巾を巻き、幅広の曲刀と革鎧を身につけた砂漠のオーク。遅いがとてもタフ。'],
+ ko:['유목민 오크','머리 두건을 두르고 넓은 언월도와 가죽 갑옷을 갖춘 사막 오크. 느리지만 매우 질기다.'],
+ zh:['游牧兽人','头裹头巾、手持宽弯刀、身穿皮甲的沙漠兽人。行动缓慢但非常耐打。']});
 })();
