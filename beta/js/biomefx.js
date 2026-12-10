@@ -11,7 +11,7 @@ const TX={hu:['Mocsári köd!','Sötétség – építs a kristályok fényébe!
  pt:['Névoa do pântano!','Escuridão: construa na luz dos cristais!'],nl:['Moerasmist!','Duisternis – bouw in het licht van de kristallen!'],pl:['Bagienna mgła!','Ciemność – buduj w blasku kryształów!'],
  tr:['Bataklık sisi!','Karanlık – kristallerin ışığında inşa et!'],ru:['Болотный туман!','Тьма — строй в свете кристаллов!'],ja:['沼の霧！','暗闇――水晶の光の中に建てよう！'],ko:['늪 안개!','어둠 – 수정의 빛 안에 지으세요!'],zh:['沼泽迷雾！','黑暗——在水晶的光芒中建塔！']};
 const X=()=>TX[lang]||TX.en;
-const IM={};for(const n of['lamp','fog']){const im=new Image();im.onload=()=>{im.ok=1};im.src=`assets/fx/${n}.webp?b=1796879712`;IM[n]=im}
+const IM={};for(const n of['lamp','fog']){const im=new Image();im.onload=()=>{im.ok=1};im.src=`assets/fx/${n}.webp?b=1796879938`;IM[n]=im}
 let fogPat=null;
 const fogLevel=()=>typeof LV!=='undefined'&&LV&&LV.world==='swamp'&&CUR>=FOG_FROM&&CUR<40;
 const darkLevel=()=>typeof LV!=='undefined'&&LV&&LV.world==='crystal';
