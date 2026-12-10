@@ -135,6 +135,12 @@ const SPELLS={meteor:{unlock:1,cd:60,col:'#d9532b'},freeze:{unlock:3,cd:75,col:'
 // HŐS – a 3. pályától
 // Hős rangok: XP (pályák teljesítéséért), 10 rang, rangonként +6% élet és sebzés
 const HXP=[0,120,300,560,900,1350,1900,2600,3500,4600],HAB={strike:2,aura:5,storm:8};
+// 12-10: 20 hősszint (a felhasználó kérése: a kinézet lassabban változzon, minden második szinten); a 10 kinézet (rang) = floor(szint/2),
+// a kampányban egyenletesen: kb. a 4., 8., 13., 19., 26., 33., 41., 49., 57. pályánál jön új kinézet (HXP csak a régi mentés-átállításhoz kell)
+const HLV=[0,100,196,340,488,740,988,1380,1786,2380,2990,3740,4488,5520,6560,7790,9016,10500,12000,13500];
+const heroLvOf=x=>{let l=0;for(let i=0;i<HLV.length;i++)if(x>=HLV[i])l=i;return l};
+const LVT={hu:(a,b)=>`${a}. szint / ${b}`,en:(a,b)=>`Level ${a} / ${b}`,de:(a,b)=>`Stufe ${a} / ${b}`,es:(a,b)=>`Nivel ${a} / ${b}`,fr:(a,b)=>`Niveau ${a} / ${b}`,it:(a,b)=>`Livello ${a} / ${b}`,pt:(a,b)=>`Nível ${a} / ${b}`,nl:(a,b)=>`Niveau ${a} / ${b}`,pl:(a,b)=>`Poziom ${a} / ${b}`,tr:(a,b)=>`Seviye ${a} / ${b}`,ru:(a,b)=>`Уровень ${a} / ${b}`,ja:(a,b)=>`レベル ${a} / ${b}`,ko:(a,b)=>`레벨 ${a} / ${b}`,zh:(a,b)=>`等级 ${a} / ${b}`};
+const lvTxt=(a,b)=>(LVT[typeof lang!=='undefined'&&LVT[lang]?lang:'en'])(a,b);
 const heroXpFor=(i,win,dk,rep)=>Math.round((40+6*i)*(win?1:.15)*({easy:.7,normal:1,hard:1.5}[dk]||1)*(rep?.5:1));
 const HERO={unlock:2,hp:190,d:15,spd:2.5,col:'#7a2a8a',xp:[60,160,300,500]};
 // NEHÉZSÉG – ellenség életerő és kezdő arany szorzója
