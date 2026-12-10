@@ -163,4 +163,19 @@ variant('bat','vulture',[106,109,105],['#6a4a2a','#3a2410'],{
  ko:['독수리','사막 위를 맴도는 청소부 새. 성벽과 병사 위를 날아 넘는다.'],
  zh:['秃鹫','在沙漠上空盘旋的食腐鸟，会从城墙和士兵头顶飞过。']});
 ED.vulture.sz=.27;
+variant('troll','sandtroll',[135,142,138],['#c9a05a','#6a4a20'],{
+ hu:['Homoktroll','Homokkőbőrű óriás troll, buzogánya egy ledöntött oszlop. Lassú, de rengeteget bír.'],
+ en:['Sand Troll','A giant troll with sandstone skin, wielding a toppled pillar as a club. Slow, but it can take a huge beating.'],
+ de:['Sandtroll','Ein riesiger Troll mit Sandsteinhaut, der eine umgestürzte Säule als Keule schwingt. Langsam, aber enorm zäh.'],
+ es:['Trol de arena','Un trol gigante de piel de arenisca que usa una columna derribada como maza. Lento, pero aguanta muchísimo.'],
+ fr:['Troll des sables','Un troll géant à la peau de grès, armé d’une colonne renversée en guise de massue. Lent, mais il encaisse énormément.'],
+ it:['Troll delle sabbie','Un troll gigante dalla pelle d’arenaria che usa una colonna abbattuta come mazza. Lento, ma resistentissimo.'],
+ pt:['Troll da areia','Um troll gigante de pele de arenito que usa uma coluna derrubada como clava. Lento, mas aguenta muito.'],
+ nl:['Zandtrol','Een reusachtige trol met zandsteenhuid die een omgevallen zuil als knots gebruikt. Traag, maar enorm taai.'],
+ pl:['Piaskowy troll','Olbrzymi troll o skórze z piaskowca, który jako maczugi używa przewróconej kolumny. Powolny, ale bardzo wytrzymały.'],
+ tr:['Kum trolü','Kumtaşı derili, devrilmiş bir sütunu sopa gibi kullanan dev bir trol. Yavaş ama çok dayanıklı.'],
+ ru:['Песчаный тролль','Огромный тролль с кожей из песчаника, вместо дубины у него поваленная колонна. Медленный, но очень живучий.'],
+ ja:['砂のトロール','砂岩の肌を持ち、倒れた柱を棍棒にする巨大なトロール。遅いがとてもしぶとい。'],
+ ko:['모래 트롤','사암 피부를 지닌 거대한 트롤로, 쓰러진 기둥을 몽둥이로 쓴다. 느리지만 엄청나게 버틴다.'],
+ zh:['沙岩巨魔','砂岩皮肤的巨型巨魔，挥舞着一根倒塌的石柱当作大棒。行动缓慢，但极其耐打。']});
 })();
