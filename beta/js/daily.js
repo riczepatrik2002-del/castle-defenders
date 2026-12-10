@@ -144,7 +144,7 @@ const IT={hu:['Új: napi küldetések!','Minden nap 3 új küldetés vár rád d
  zh:['新功能：每日任务！','每天有3个新任务等着你，完成可得宝石，三个全部完成还有额外奖励。在地图右上角点击📜卷轴按钮即可打开，也可以去村庄的酒馆查看。']};
 function intro(){if(SAVE.seen.dqIntro||typeof showCard!=='function')return;SAVE.seen.dqIntro=1;try{persist()}catch(e){}const t=IT[typeof lang!=='undefined'&&IT[lang]?lang:'en'];
  mb.classList.add('hl');setTimeout(()=>mb.classList.remove('hl'),9000);
- showCard({icon:'<img src="assets/village/pub1.webp?b=1796879319" alt="" style="width:88%;height:88%;object-fit:contain">',col:'#c98f1c',kicker:T().b,title:t[0],text:t[1]})}
+ showCard({icon:'<img src="assets/village/pub1.webp?b=1796879447" alt="" style="width:88%;height:88%;object-fit:contain">',col:'#c98f1c',kicker:T().b,title:t[0],text:t[1]})}
 function placeBtn(){const on=typeof screen!=='undefined'&&screen==='map'&&unlocked();mb.classList.toggle('on',on);if(!on)return;const sc=document.getElementById('mapscroll');if(!sc)return;const r=sc.getBoundingClientRect();
  let top=r.top;document.querySelectorAll('#map .cmdstrip,#map .mapbar').forEach(e=>{const q=e.getBoundingClientRect();if(q.height&&q.bottom>top&&q.top<r.top+80)top=q.bottom});mb.style.left=(r.right-68)+'px';mb.style.top=(top+10)+'px';const n=claimable();mb.dataset.n=n?String(n):'';mb.innerHTML='<span>📜</span>';mb.setAttribute('aria-label',T().role);mb.title=T().role;if(!SAVE.seen.dqIntro)setTimeout(()=>{if(screen==='map'&&mb.classList.contains('on'))intro()},500)}
 mb.addEventListener('click',()=>{try{sfx('click')}catch(e){}window.DQ.open()});
