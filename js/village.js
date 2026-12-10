@@ -47,7 +47,7 @@ function renderVillage(){const T=V();SAVE.vil=SAVE.vil||{};let grew=null;
  const fs=freeStars();
  $('#vilin').innerHTML=`<img class="vbg" src="assets/village/bg.jpg" alt="">`+BLD.map((k,i)=>{const[x,y,w]=PLOT[i],s=stage(k),lk=isLocked(k),old=SAVE.vil[k];
   const g=old!==undefined&&s>old;if(g)grew=k;
-  const dqn=k==='pub'&&!lk&&window.DQ?DQ.claimable():k==='hall'&&!lk&&window.ACH?ACH.claimable():0;const nw=isNew(k),badge=nw?'<i class="vbd vnew">!</i>':k==='council'&&!lk&&fs>0?`<i class="vbd">${fs}</i>`:dqn?`<i class="vbd">${dqn}</i>`:'';
+  const dqn=k==='pub'&&!lk&&window.DQ?(DQ.claimable()||(DQ.isNewDay&&DQ.isNewDay()?'!':0)):k==='hall'&&!lk&&window.ACH?ACH.claimable():0;const nw=isNew(k),badge=nw?'<i class="vbd vnew">!</i>':k==='council'&&!lk&&fs>0?`<i class="vbd">${fs}</i>`:dqn?`<i class="vbd">${dqn}</i>`:'';
   return `<button class="vb${lk?' lk':''}${g?' grow':''}${nw?' nw':''}" data-k="${k}" style="left:${x}%;top:${y}%;width:${k==='watch'?w*.62:w}%"><img src="assets/village/${k}${s}.webp" alt="">${badge}<span class="vbn">${lk?'🔒 ':''}${T.b[k]}<small>${lk?T.lock(lockAt(k)):T.role[k]}</small></span></button>`}).join('');
  for(const k of BLD)SAVE.vil[k]=stage(k);persist();
  requestAnimationFrame(()=>{const R=$('#vil .mapscroll').getBoundingClientRect();document.querySelectorAll('#vilin .vbn').forEach(n=>{n.style.marginLeft='0';const r=n.getBoundingClientRect();let d=0;if(r.right>R.right-4)d=R.right-4-r.right;if(r.left<R.left+4)d=R.left+4-r.left;n.style.marginLeft=d+'px'})});
