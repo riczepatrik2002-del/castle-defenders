@@ -6,7 +6,7 @@ Object.assign(ED,{jackal:{hp:16,sp:2.4,rw:4,sz:.25,col:'#d9a04a',dk:'#6a4520',dm
 const WK={jackal:[160,118,114]};
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};lazyE(im,src,k);return im}
-for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1796893044`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1796893044`,1,k);if(!BOOK_TYPES.includes(k)){const i=BOOK_TYPES.indexOf('wolf');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,k)}}
+for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1796893256`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1796893256`,1,k);if(!BOOK_TYPES.includes(k)){const i=BOOK_TYPES.indexOf('wolf');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,k)}}
 if(typeof EBOX!=='undefined'&&EBOX.wolf)EBOX.jackal=EBOX.wolf;
 // hullámok: a sivatagi pályákon a farkas-csapatok felváltva farkas- vagy sakálfalkák (nem vegyesen); útvonaluk nem változik
 for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;let wi=0;
@@ -47,14 +47,14 @@ zh:['沙漠强盗','蒙着面的沙漠盗贼。在沙暴中隐身，悄无声息
 for(const lg in I18N){const o=I18N[lg],t=BT[lg]||BT.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};o.en.thief=t[0];o.ed.thief=t[1]}
 // múmiapap: a sivatagi pályákon a nekromanta helyett jön (a havas pályákon marad az eredeti nekromanta); szolgákat idéz
 ED.mummypriest=Object.assign({},ED.necro,{col:'#c9a64a',dk:'#5a4520'});
-EWALK.mummypriest=[118,151,147];ESPR.mummypriest=ld('assets/enemies/mummypriest.webp?b=1796893044',0,'mummypriest');EWI.mummypriest=ld('assets/enemies/mummypriest_w.webp?b=1796893044',1,'mummypriest');
+EWALK.mummypriest=[118,151,147];ESPR.mummypriest=ld('assets/enemies/mummypriest.webp?b=1796893256',0,'mummypriest');EWI.mummypriest=ld('assets/enemies/mummypriest_w.webp?b=1796893256',1,'mummypriest');
 if(!BOOK_TYPES.includes('mummypriest')){const i=BOOK_TYPES.indexOf('necro');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,'mummypriest')}
 if(typeof EBOX!=='undefined'&&EBOX.necro)EBOX.mummypriest=EBOX.necro;
 if(typeof COUNTER!=='undefined'&&COUNTER.necro)COUNTER.mummypriest=COUNTER.necro;
 for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;lv.waves=lv.waves.map(w=>parseWave(w).map(g=>{const a=g.slice();if(a[0]==='necro')a[0]='mummypriest';return a}))}
 // múmia: a múmiapap ezt idézi (a nekromanta csontváza helyett); ereje megegyezik a csontvázéval
 ED.mummy=Object.assign({},ED.imp,{col:'#d8bf86',dk:'#6a5428'});ED.mummypriest.summonK='mummy';
-EWALK.mummy=[147,148,144];ESPR.mummy=ld('assets/enemies/mummy.webp?b=1796893044',0,'mummy');EWI.mummy=ld('assets/enemies/mummy_w.webp?b=1796893044',1,'mummy');
+EWALK.mummy=[147,148,144];ESPR.mummy=ld('assets/enemies/mummy.webp?b=1796893256',0,'mummy');EWI.mummy=ld('assets/enemies/mummy_w.webp?b=1796893256',1,'mummy');
 if(!BOOK_TYPES.includes('mummy')){const i=BOOK_TYPES.indexOf('mummypriest');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,'mummy')}
 if(typeof EBOX!=='undefined'&&EBOX.imp)EBOX.mummy=EBOX.imp;
 if(typeof COUNTER!=='undefined')COUNTER.mummy=['archer','barracks','cannon'];
@@ -112,7 +112,7 @@ if(typeof COUNTER!=='undefined')COUNTER.jackal=['archer','barracks','lightning']
 
 // ---- sivatagi változatok: csak a sivatagi pályákon cserélik le az eredetit (erő és képesség ugyanaz)
 function variant(base,key,walk,col,txt){ED[key]=Object.assign({},ED[base],col?{col:col[0],dk:col[1]}:{});EWALK[key]=walk;
- ESPR[key]=ld(`assets/enemies/${key}.webp?b=1796893044`,0,key);EWI[key]=ld(`assets/enemies/${key}_w.webp?b=1796893044`,1,key);
+ ESPR[key]=ld(`assets/enemies/${key}.webp?b=1796893256`,0,key);EWI[key]=ld(`assets/enemies/${key}_w.webp?b=1796893256`,1,key);
  if(!BOOK_TYPES.includes(key)){const i=BOOK_TYPES.indexOf(base);BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,key)}
  if(typeof EBOX!=='undefined'&&EBOX[base])EBOX[key]=EBOX[base];if(typeof COUNTER!=='undefined'&&COUNTER[base])COUNTER[key]=COUNTER[base];
  for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;lv.waves=lv.waves.map(w=>parseWave(w).map(g=>{const a=g.slice();if(a[0]===base)a[0]=key;return a}))}
@@ -163,4 +163,19 @@ variant('bat','vulture',[106,109,105],['#6a4a2a','#3a2410'],{
  ko:['독수리','사막 위를 맴도는 청소부 새. 성벽과 병사 위를 날아 넘는다.'],
  zh:['秃鹫','在沙漠上空盘旋的食腐鸟，会从城墙和士兵头顶飞过。']});
 ED.vulture.sz=.27;
+variant('troll','sandtroll',[135,142,138],['#c9a05a','#6a4a20'],{
+ hu:['Homoktroll','Homokkőbőrű óriás troll, buzogánya egy ledöntött oszlop. Lassú, de rengeteget bír.'],
+ en:['Sand Troll','A giant troll with sandstone skin, wielding a toppled pillar as a club. Slow, but it can take a huge beating.'],
+ de:['Sandtroll','Ein riesiger Troll mit Sandsteinhaut, der eine umgestürzte Säule als Keule schwingt. Langsam, aber enorm zäh.'],
+ es:['Trol de arena','Un trol gigante de piel de arenisca que usa una columna derribada como maza. Lento, pero aguanta muchísimo.'],
+ fr:['Troll des sables','Un troll géant à la peau de grès, armé d’une colonne renversée en guise de massue. Lent, mais il encaisse énormément.'],
+ it:['Troll delle sabbie','Un troll gigante dalla pelle d’arenaria che usa una colonna abbattuta come mazza. Lento, ma resistentissimo.'],
+ pt:['Troll da areia','Um troll gigante de pele de arenito que usa uma coluna derrubada como clava. Lento, mas aguenta muito.'],
+ nl:['Zandtrol','Een reusachtige trol met zandsteenhuid die een omgevallen zuil als knots gebruikt. Traag, maar enorm taai.'],
+ pl:['Piaskowy troll','Olbrzymi troll o skórze z piaskowca, który jako maczugi używa przewróconej kolumny. Powolny, ale bardzo wytrzymały.'],
+ tr:['Kum trolü','Kumtaşı derili, devrilmiş bir sütunu sopa gibi kullanan dev bir trol. Yavaş ama çok dayanıklı.'],
+ ru:['Песчаный тролль','Огромный тролль с кожей из песчаника, вместо дубины у него поваленная колонна. Медленный, но очень живучий.'],
+ ja:['砂のトロール','砂岩の肌を持ち、倒れた柱を棍棒にする巨大なトロール。遅いがとてもしぶとい。'],
+ ko:['모래 트롤','사암 피부를 지닌 거대한 트롤로, 쓰러진 기둥을 몽둥이로 쓴다. 느리지만 엄청나게 버틴다.'],
+ zh:['沙岩巨魔','砂岩皮肤的巨型巨魔，挥舞着一根倒塌的石柱当作大棒。行动缓慢，但极其耐打。']});
 })();
