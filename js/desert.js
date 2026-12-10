@@ -147,4 +147,20 @@ variant('ork','nomadork',[137,153,149],['#6a8a3a','#5a3a1a'],{
  ja:['遊牧のオーク','頭巾を巻き、幅広の曲刀と革鎧を身につけた砂漠のオーク。遅いがとてもタフ。'],
  ko:['유목민 오크','머리 두건을 두르고 넓은 언월도와 가죽 갑옷을 갖춘 사막 오크. 느리지만 매우 질기다.'],
  zh:['游牧兽人','头裹头巾、手持宽弯刀、身穿皮甲的沙漠兽人。行动缓慢但非常耐打。']});
+variant('bat','vulture',[106,109,105],['#6a4a2a','#3a2410'],{
+ hu:['Keselyű','A sivatag fölött köröző dögevő madár. Átrepül a falak és a katonák fölött.'],
+ en:['Vulture','A scavenger bird circling above the desert. It flies over walls and soldiers.'],
+ de:['Geier','Ein Aasvogel, der über der Wüste kreist. Er fliegt über Mauern und Soldaten hinweg.'],
+ es:['Buitre','Un ave carroñera que vuela en círculos sobre el desierto. Pasa volando sobre muros y soldados.'],
+ fr:['Vautour','Un charognard qui tournoie au-dessus du désert. Il survole murs et soldats.'],
+ it:['Avvoltoio','Un uccello spazzino che volteggia sopra il deserto. Sorvola mura e soldati.'],
+ pt:['Abutre','Uma ave carniceira que circula sobre o deserto. Voa por cima de muros e soldados.'],
+ nl:['Gier','Een aaseter die boven de woestijn rondcirkelt. Hij vliegt over muren en soldaten heen.'],
+ pl:['Sęp','Padlinożerny ptak krążący nad pustynią. Przelatuje nad murami i żołnierzami.'],
+ tr:['Akbaba','Çölün üzerinde daireler çizen leşçil bir kuş. Duvarların ve askerlerin üzerinden uçar.'],
+ ru:['Стервятник','Падальщик, кружащий над пустыней. Пролетает над стенами и солдатами.'],
+ ja:['ハゲワシ','砂漠の上を旋回する腐肉食の鳥。壁や兵士の上を飛び越えていく。'],
+ ko:['독수리','사막 위를 맴도는 청소부 새. 성벽과 병사 위를 날아 넘는다.'],
+ zh:['秃鹫','在沙漠上空盘旋的食腐鸟，会从城墙和士兵头顶飞过。']});
+ED.vulture.sz=.27;
 })();
