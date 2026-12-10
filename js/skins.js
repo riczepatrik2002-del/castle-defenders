@@ -5,7 +5,7 @@
 // csak azok a skinek jelennek meg, amelyeknek már van képe (img:1)
 const SKINS=[
  {id:'ranger',need:10,img:1,sheet:{fw:208,fh:230,fig:171}},
- {id:'sultan',need:20},{id:'ice',need:30},{id:'night',need:45},{id:'sun',need:60}];
+ {id:'sultan',need:20,img:1,sheet:{fw:160,fh:195,fig:171}},{id:'ice',need:30},{id:'night',need:45},{id:'sun',need:60}];
 for(const s of SKINS)if(s.img)HSHEETS['sk_'+s.id]=Object.assign({src:`assets/units/hs_sk_${s.id}.png`},s.sheet);
 const crowns=()=>LEVELS.filter(l=>(levelSave(l.id).rank||0)>=3).length;
 const owned=s=>crowns()>=s.need;
