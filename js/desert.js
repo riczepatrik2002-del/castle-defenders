@@ -109,4 +109,27 @@ ko:[['스카라베','금색과 파란색 껍질을 가진 거대한 장갑 딱�
 zh:[['圣甲虫','金蓝甲壳的巨型装甲甲虫。被击败后会分裂成两只小甲虫。'],['小圣甲虫','从大圣甲虫身上挣脱出来的小甲虫。速度快但很弱。'],['沙漠萨满','戴着羽毛头巾的哥布林萨满。他的沙之魔法会不时治疗附近的同伴。先干掉他。']]};
 for(const lg in I18N){const o=I18N[lg],t=ST[lg]||ST.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};['slime','mini','shaman'].forEach((k,i)=>{o.en[k]=t[i][0];o.ed[k]=t[i][1]})}
 if(typeof COUNTER!=='undefined')COUNTER.jackal=['archer','barracks','lightning'];
+
+// ---- sivatagi változatok: csak a sivatagi pályákon cserélik le az eredetit (erő és képesség ugyanaz)
+function variant(base,key,walk,col,txt){ED[key]=Object.assign({},ED[base],col?{col:col[0],dk:col[1]}:{});EWALK[key]=walk;
+ ESPR[key]=ld(`assets/enemies/${key}.webp`,0,key);EWI[key]=ld(`assets/enemies/${key}_w.webp`,1,key);
+ if(!BOOK_TYPES.includes(key)){const i=BOOK_TYPES.indexOf(base);BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,key)}
+ if(typeof EBOX!=='undefined'&&EBOX[base])EBOX[key]=EBOX[base];if(typeof COUNTER!=='undefined'&&COUNTER[base])COUNTER[key]=COUNTER[base];
+ for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;lv.waves=lv.waves.map(w=>parseWave(w).map(g=>{const a=g.slice();if(a[0]===base)a[0]=key;return a}))}
+ for(const lg in I18N){const o=I18N[lg],t=txt[lg]||txt.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};o.es=o.es||{};o.ew=o.ew||{};o.en[key]=t[0];o.ed[key]=t[1];if(o.es[base])o.es[key]=o.es[base];if(o.ew[base])o.ew[key]=o.ew[base]}}
+variant('goblin','sandgob',[133,135,131],['#9ab83a','#6a4a20'],{
+ hu:['Homoki goblin','Turbános sivatagi goblin görbe tőrrel. Nagy csapatokban rohan át a dűnéken.'],
+ en:['Desert Goblin','A turbaned desert goblin with a curved dagger. It rushes across the dunes in big packs.'],
+ de:['Wüstengoblin','Ein Wüstengoblin mit Turban und Krummdolch. Er stürmt in großen Horden über die Dünen.'],
+ es:['Goblin del desierto','Un goblin del desierto con turbante y daga curva. Cruza las dunas en grandes grupos.'],
+ fr:['Gobelin du désert','Un gobelin du désert à turban et dague courbe. Il traverse les dunes en grandes bandes.'],
+ it:['Goblin del deserto','Un goblin del deserto con turbante e pugnale ricurvo. Attraversa le dune in grandi branchi.'],
+ pt:['Goblin do deserto','Um goblin do deserto de turbante e adaga curva. Atravessa as dunas em grandes bandos.'],
+ nl:['Woestijngoblin','Een woestijngoblin met tulband en kromme dolk. Hij rent in grote groepen over de duinen.'],
+ pl:['Pustynny goblin','Pustynny goblin w turbanie z zakrzywionym sztyletem. Pędzi przez wydmy w dużych gromadach.'],
+ tr:['Çöl goblini','Sarıklı, kıvrık hançerli bir çöl goblini. Kum tepelerini büyük sürüler halinde aşar.'],
+ ru:['Пустынный гоблин','Пустынный гоблин в тюрбане с кривым кинжалом. Мчится по дюнам большими толпами.'],
+ ja:['砂漠のゴブリン','ターバンを巻き、曲がった短剣を持つ砂漠のゴブリン。大群で砂丘を駆け抜ける。'],
+ ko:['사막 고블린','터번을 두르고 굽은 단검을 든 사막 고블린. 큰 무리를 지어 모래언덕을 달린다.'],
+ zh:['沙漠哥布林','头戴头巾、手持弯刀的沙漠哥布林。成群结队地冲过沙丘。']});
 })();
