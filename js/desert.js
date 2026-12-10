@@ -52,20 +52,44 @@ if(!BOOK_TYPES.includes('mummypriest')){const i=BOOK_TYPES.indexOf('necro');BOOK
 if(typeof EBOX!=='undefined'&&EBOX.necro)EBOX.mummypriest=EBOX.necro;
 if(typeof COUNTER!=='undefined'&&COUNTER.necro)COUNTER.mummypriest=COUNTER.necro;
 for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;lv.waves=lv.waves.map(w=>parseWave(w).map(g=>{const a=g.slice();if(a[0]==='necro')a[0]='mummypriest';return a}))}
-const MT={hu:['Múmiapap','Ősi pap, akit a sivatag homokja évszázadokig őrzött. Szkarabeuszos botjával pár másodpercenként két kis szolgát idéz maga mellé.'],
-en:['Mummy Priest','An ancient priest preserved for centuries by the desert sand. Every few seconds his scarab staff summons two small minions at his side.'],
-de:['Mumienpriester','Ein uralter Priester, jahrhundertelang vom Wüstensand bewahrt. Alle paar Sekunden ruft sein Skarabäusstab zwei kleine Diener an seine Seite.'],
-es:['Sacerdote momia','Un antiguo sacerdote conservado durante siglos por la arena del desierto. Cada pocos segundos su bastón de escarabajo invoca dos pequeños sirvientes a su lado.'],
-fr:['Prêtre momie','Un prêtre antique conservé pendant des siècles par le sable du désert. Toutes les quelques secondes, son bâton au scarabée invoque deux petits serviteurs à ses côtés.'],
-it:['Sacerdote mummia','Un antico sacerdote conservato per secoli dalla sabbia del deserto. Ogni pochi secondi il suo bastone con lo scarabeo evoca due piccoli servitori al suo fianco.'],
-pt:['Sacerdote múmia','Um antigo sacerdote preservado por séculos pela areia do deserto. A cada poucos segundos seu cajado de escaravelho invoca dois pequenos servos ao seu lado.'],
-nl:['Mummiepriester','Een oeroude priester, eeuwenlang bewaard door het woestijnzand. Om de paar seconden roept zijn scarabeestaf twee kleine dienaren aan zijn zijde op.'],
-pl:['Kapłan mumia','Starożytny kapłan zachowany przez wieki w piasku pustyni. Co kilka sekund jego laska ze skarabeuszem przyzywa u jego boku dwóch małych sług.'],
-tr:['Mumya rahip','Çöl kumunun yüzyıllarca koruduğu kadim bir rahip. Bok böceği asası birkaç saniyede bir yanına iki küçük hizmetkâr çağırır.'],
-ru:['Жрец-мумия','Древний жрец, веками хранимый песками пустыни. Каждые несколько секунд его посох со скарабеем призывает рядом двух маленьких слуг.'],
-ja:['ミイラの神官','砂漠の砂に何百年も守られてきた古代の神官。数秒ごとにスカラベの杖で小さな手下を2体呼び出す。'],
-ko:['미라 사제','수 세기 동안 사막의 모래에 보존된 고대 사제. 몇 초마다 스카라베 지팡이로 작은 하수인 둘을 곁에 불러낸다.'],
-zh:['木乃伊祭司','被沙漠之沙保存了数百年的古代祭司。他的圣甲虫法杖每隔几秒就在身旁召唤两个小仆从。']};
+// múmia: a múmiapap ezt idézi (a nekromanta csontváza helyett); ereje megegyezik a csontvázéval
+ED.mummy=Object.assign({},ED.imp,{col:'#d8bf86',dk:'#6a5428'});ED.mummypriest.summonK='mummy';
+EWALK.mummy=[147,148,144];ESPR.mummy=ld('assets/enemies/mummy.webp',0,'mummy');EWI.mummy=ld('assets/enemies/mummy_w.webp',1,'mummy');
+if(!BOOK_TYPES.includes('mummy')){const i=BOOK_TYPES.indexOf('mummypriest');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,'mummy')}
+if(typeof EBOX!=='undefined'&&EBOX.imp)EBOX.mummy=EBOX.imp;
+if(typeof COUNTER!=='undefined')COUNTER.mummy=['archer','barracks','cannon'];
+const MU={hu:['Múmia','A múmiapap által feltámasztott, bebugyolált szolga. Lassan csoszog előre, kinyújtott karokkal.','Folyamatosan jönnek, amíg a múmiapap él.','Gyenge: egy-két találat leszedi. Előbb a múmiapapot győzd le!'],
+en:['Mummy','A bandaged servant raised by the mummy priest. It shuffles forward with its arms stretched out.','They keep coming as long as the mummy priest lives.','Weak: one or two hits take it down. Defeat the mummy priest first!'],
+de:['Mumie','Ein bandagierter Diener, vom Mumienpriester erweckt. Er schlurft mit ausgestreckten Armen voran.','Sie kommen immer wieder, solange der Mumienpriester lebt.','Schwach: ein, zwei Treffer genügen. Besiege zuerst den Mumienpriester!'],
+es:['Momia','Un sirviente vendado alzado por el sacerdote momia. Avanza arrastrando los pies con los brazos extendidos.','Siguen llegando mientras viva el sacerdote momia.','Débil: uno o dos golpes la derriban. ¡Derrota primero al sacerdote momia!'],
+fr:['Momie','Un serviteur bandé relevé par le prêtre momie. Il avance en traînant les pieds, bras tendus.','Elles continuent d’arriver tant que le prêtre momie est en vie.','Faible : un ou deux coups suffisent. Vaincs d’abord le prêtre momie !'],
+it:['Mummia','Un servitore bendato risvegliato dal sacerdote mummia. Avanza strascicando i piedi con le braccia tese.','Continuano ad arrivare finché il sacerdote mummia è vivo.','Debole: uno o due colpi la abbattono. Sconfiggi prima il sacerdote mummia!'],
+pt:['Múmia','Um servo enfaixado reerguido pelo sacerdote múmia. Avança arrastando os pés, de braços estendidos.','Continuam vindo enquanto o sacerdote múmia viver.','Fraca: um ou dois golpes a derrubam. Derrote primeiro o sacerdote múmia!'],
+nl:['Mummie','Een ingezwachtelde dienaar, opgewekt door de mummiepriester. Hij schuifelt met uitgestrekte armen vooruit.','Ze blijven komen zolang de mummiepriester leeft.','Zwak: een of twee treffers zijn genoeg. Versla eerst de mummiepriester!'],
+pl:['Mumia','Owinięty bandażami sługa wskrzeszony przez kapłana mumię. Powłóczy nogami z wyciągniętymi rękami.','Pojawiają się, dopóki żyje kapłan mumia.','Słaba: jedno lub dwa trafienia ją powalą. Najpierw pokonaj kapłana mumię!'],
+tr:['Mumya','Mumya rahibin dirilttiği, sargılara sarılı bir hizmetkâr. Kollarını uzatarak ayaklarını sürüye sürüye ilerler.','Mumya rahip yaşadıkça gelmeye devam ederler.','Zayıf: bir iki vuruş yeter. Önce mumya rahibi yen!'],
+ru:['Мумия','Перебинтованный слуга, поднятый жрецом-мумией. Шаркает вперёд, вытянув руки.','Они приходят снова и снова, пока жив жрец-мумия.','Слабая: хватает одного-двух ударов. Сначала победи жреца-мумию!'],
+ja:['ミイラ','ミイラの神官がよみがえらせた包帯だらけの手下。腕を前に伸ばしてよろよろ歩く。','ミイラの神官が生きている限り次々と現れる。','弱い：1〜2発で倒せる。先にミイラの神官を倒そう！'],
+ko:['미라','미라 사제가 되살린 붕대 감긴 하수인. 팔을 앞으로 뻗은 채 비틀비틀 다가온다.','미라 사제가 살아 있는 한 계속 나온다.','약하다: 한두 방이면 쓰러진다. 미라 사제를 먼저 처치하자!'],
+zh:['木乃伊','被木乃伊祭司复活的缠满绷带的仆从。伸着双臂拖着脚步前进。','只要木乃伊祭司还活着，它们就会源源不断地出现。','很弱：一两下就能击倒。先打败木乃伊祭司！']};
+{const E2={hu:'Minél tovább él, annál több múmia jön.',en:'The longer it lives, the more mummies come.',de:'Je länger er lebt, desto mehr Mumien kommen.',es:'Cuanto más vive, más momias llegan.',fr:'Plus il vit longtemps, plus les momies arrivent.',it:'Più a lungo vive, più mummie arrivano.',pt:'Quanto mais tempo vive, mais múmias chegam.',nl:'Hoe langer hij leeft, hoe meer mummies er komen.',pl:'Im dłużej żyje, tym więcej mumii przybywa.',tr:'Ne kadar uzun yaşarsa o kadar çok mumya gelir.',ru:'Чем дольше он живёт, тем больше мумий приходит.',ja:'長く生きるほどミイラが増える。',ko:'오래 살아 있을수록 미라가 더 많이 나온다.',zh:'它活得越久，出现的木乃伊就越多。'};
+ for(const lg in I18N){const o=I18N[lg];if(o){o.es=o.es||{};o.es.mummypriest=E2[lg]||E2.en}}}
+for(const lg in I18N){const o=I18N[lg],t=MU[lg]||MU.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};o.es=o.es||{};o.ew=o.ew||{};o.en.mummy=t[0];o.ed.mummy=t[1];o.es.mummy=t[2];o.ew.mummy=t[3]}
+
+const MT={hu:['Múmiapap','Ősi pap, akit a sivatag homokja évszázadokig őrzött. Szkarabeuszos botjával pár másodpercenként két múmiát idéz maga mellé.'],
+en:['Mummy Priest','An ancient priest preserved for centuries by the desert sand. Every few seconds his scarab staff summons two mummies at his side.'],
+de:['Mumienpriester','Ein uralter Priester, jahrhundertelang vom Wüstensand bewahrt. Alle paar Sekunden ruft sein Skarabäusstab zwei Mumien an seine Seite.'],
+es:['Sacerdote momia','Un antiguo sacerdote conservado durante siglos por la arena del desierto. Cada pocos segundos su bastón de escarabajo invoca dos momias a su lado.'],
+fr:['Prêtre momie','Un prêtre antique conservé pendant des siècles par le sable du désert. Toutes les quelques secondes, son bâton au scarabée invoque deux momies à ses côtés.'],
+it:['Sacerdote mummia','Un antico sacerdote conservato per secoli dalla sabbia del deserto. Ogni pochi secondi il suo bastone con lo scarabeo evoca due mummie al suo fianco.'],
+pt:['Sacerdote múmia','Um antigo sacerdote preservado por séculos pela areia do deserto. A cada poucos segundos seu cajado de escaravelho invoca duas múmias ao seu lado.'],
+nl:['Mummiepriester','Een oeroude priester, eeuwenlang bewaard door het woestijnzand. Om de paar seconden roept zijn scarabeestaf twee mummies aan zijn zijde op.'],
+pl:['Kapłan mumia','Starożytny kapłan zachowany przez wieki w piasku pustyni. Co kilka sekund jego laska ze skarabeuszem przyzywa u jego boku dwie mumie.'],
+tr:['Mumya rahip','Çöl kumunun yüzyıllarca koruduğu kadim bir rahip. Bok böceği asası birkaç saniyede bir yanına iki mumya çağırır.'],
+ru:['Жрец-мумия','Древний жрец, веками хранимый песками пустыни. Каждые несколько секунд его посох со скарабеем призывает рядом двух мумий.'],
+ja:['ミイラの神官','砂漠の砂に何百年も守られてきた古代の神官。数秒ごとにスカラベの杖でミイラを2体呼び出す。'],
+ko:['미라 사제','수 세기 동안 사막의 모래에 보존된 고대 사제. 몇 초마다 스카라베 지팡이로 미라 둘을 곁에 불러낸다.'],
+zh:['木乃伊祭司','被沙漠之沙保存了数百年的古代祭司。他的圣甲虫法杖每隔几秒就在身旁召唤两具木乃伊。']};
 for(const lg in I18N){const o=I18N[lg],t=MT[lg]||MT.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};o.en.mummypriest=t[0];o.ed.mummypriest=t[1];o.es=o.es||{};o.ew=o.ew||{};if(o.es.necro)o.es.mummypriest=o.es.necro;if(o.ew.necro)o.ew.mummypriest=o.ew.necro}
 // a nyálkából skarabeusz lett (a kis nyálkából kis skarabeusz), a sámánból homoki sámán; képességük marad
 if(typeof EWALK!=='undefined'){EWALK.slime=[130,93,89];EWALK.mini=[154,110,106];EWALK.shaman=[133,150,146]}
