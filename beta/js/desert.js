@@ -6,7 +6,7 @@ Object.assign(ED,{jackal:{hp:16,sp:2.4,rw:4,sz:.25,col:'#d9a04a',dk:'#6a4520',dm
 const WK={jackal:[160,118,114]};
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};lazyE(im,src,k);return im}
-for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1796893256`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1796893256`,1,k);if(!BOOK_TYPES.includes(k)){const i=BOOK_TYPES.indexOf('wolf');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,k)}}
+for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1796893462`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1796893462`,1,k);if(!BOOK_TYPES.includes(k)){const i=BOOK_TYPES.indexOf('wolf');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,k)}}
 if(typeof EBOX!=='undefined'&&EBOX.wolf)EBOX.jackal=EBOX.wolf;
 // hullámok: a sivatagi pályákon a farkas-csapatok felváltva farkas- vagy sakálfalkák (nem vegyesen); útvonaluk nem változik
 for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;let wi=0;
@@ -47,14 +47,14 @@ zh:['沙漠强盗','蒙着面的沙漠盗贼。在沙暴中隐身，悄无声息
 for(const lg in I18N){const o=I18N[lg],t=BT[lg]||BT.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};o.en.thief=t[0];o.ed.thief=t[1]}
 // múmiapap: a sivatagi pályákon a nekromanta helyett jön (a havas pályákon marad az eredeti nekromanta); szolgákat idéz
 ED.mummypriest=Object.assign({},ED.necro,{col:'#c9a64a',dk:'#5a4520'});
-EWALK.mummypriest=[118,151,147];ESPR.mummypriest=ld('assets/enemies/mummypriest.webp?b=1796893256',0,'mummypriest');EWI.mummypriest=ld('assets/enemies/mummypriest_w.webp?b=1796893256',1,'mummypriest');
+EWALK.mummypriest=[118,151,147];ESPR.mummypriest=ld('assets/enemies/mummypriest.webp?b=1796893462',0,'mummypriest');EWI.mummypriest=ld('assets/enemies/mummypriest_w.webp?b=1796893462',1,'mummypriest');
 if(!BOOK_TYPES.includes('mummypriest')){const i=BOOK_TYPES.indexOf('necro');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,'mummypriest')}
 if(typeof EBOX!=='undefined'&&EBOX.necro)EBOX.mummypriest=EBOX.necro;
 if(typeof COUNTER!=='undefined'&&COUNTER.necro)COUNTER.mummypriest=COUNTER.necro;
 for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;lv.waves=lv.waves.map(w=>parseWave(w).map(g=>{const a=g.slice();if(a[0]==='necro')a[0]='mummypriest';return a}))}
 // múmia: a múmiapap ezt idézi (a nekromanta csontváza helyett); ereje megegyezik a csontvázéval
 ED.mummy=Object.assign({},ED.imp,{col:'#d8bf86',dk:'#6a5428'});ED.mummypriest.summonK='mummy';
-EWALK.mummy=[147,148,144];ESPR.mummy=ld('assets/enemies/mummy.webp?b=1796893256',0,'mummy');EWI.mummy=ld('assets/enemies/mummy_w.webp?b=1796893256',1,'mummy');
+EWALK.mummy=[147,148,144];ESPR.mummy=ld('assets/enemies/mummy.webp?b=1796893462',0,'mummy');EWI.mummy=ld('assets/enemies/mummy_w.webp?b=1796893462',1,'mummy');
 if(!BOOK_TYPES.includes('mummy')){const i=BOOK_TYPES.indexOf('mummypriest');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,'mummy')}
 if(typeof EBOX!=='undefined'&&EBOX.imp)EBOX.mummy=EBOX.imp;
 if(typeof COUNTER!=='undefined')COUNTER.mummy=['archer','barracks','cannon'];
@@ -112,7 +112,7 @@ if(typeof COUNTER!=='undefined')COUNTER.jackal=['archer','barracks','lightning']
 
 // ---- sivatagi változatok: csak a sivatagi pályákon cserélik le az eredetit (erő és képesség ugyanaz)
 function variant(base,key,walk,col,txt){ED[key]=Object.assign({},ED[base],col?{col:col[0],dk:col[1]}:{});EWALK[key]=walk;
- ESPR[key]=ld(`assets/enemies/${key}.webp?b=1796893256`,0,key);EWI[key]=ld(`assets/enemies/${key}_w.webp?b=1796893256`,1,key);
+ ESPR[key]=ld(`assets/enemies/${key}.webp?b=1796893462`,0,key);EWI[key]=ld(`assets/enemies/${key}_w.webp?b=1796893462`,1,key);
  if(!BOOK_TYPES.includes(key)){const i=BOOK_TYPES.indexOf(base);BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,key)}
  if(typeof EBOX!=='undefined'&&EBOX[base])EBOX[key]=EBOX[base];if(typeof COUNTER!=='undefined'&&COUNTER[base])COUNTER[key]=COUNTER[base];
  for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;lv.waves=lv.waves.map(w=>parseWave(w).map(g=>{const a=g.slice();if(a[0]===base)a[0]=key;return a}))}
@@ -178,4 +178,19 @@ variant('troll','sandtroll',[135,142,138],['#c9a05a','#6a4a20'],{
  ja:['砂のトロール','砂岩の肌を持ち、倒れた柱を棍棒にする巨大なトロール。遅いがとてもしぶとい。'],
  ko:['모래 트롤','사암 피부를 지닌 거대한 트롤로, 쓰러진 기둥을 몽둥이로 쓴다. 느리지만 엄청나게 버틴다.'],
  zh:['沙岩巨魔','砂岩皮肤的巨型巨魔，挥舞着一根倒塌的石柱当作大棒。行动缓慢，但极其耐打。']});
+variant('knight','guardian',[128,148,144],['#c9a24a','#6a4a1a'],{
+ hu:['Sivatagi testőr','Aranyozott pikkelypáncélos elitharcos napos pajzzsal és görbe karddal. Páncélja jól véd a nyilak ellen.'],
+ en:['Desert Guardian','An elite warrior in gilded scale armor with a sun shield and a curved sword. His armor guards well against arrows.'],
+ de:['Wüstenwächter','Ein Elitekrieger in vergoldeter Schuppenrüstung mit Sonnenschild und Krummschwert. Seine Rüstung schützt gut vor Pfeilen.'],
+ es:['Guardián del desierto','Un guerrero de élite con armadura de escamas dorada, escudo solar y espada curva. Su armadura lo protege bien de las flechas.'],
+ fr:['Gardien du désert','Un guerrier d’élite en armure d’écailles dorée, avec un bouclier solaire et une épée courbe. Son armure le protège bien des flèches.'],
+ it:['Guardiano del deserto','Un guerriero d’élite in armatura a scaglie dorata, con scudo solare e spada ricurva. L’armatura lo protegge bene dalle frecce.'],
+ pt:['Guardião do deserto','Um guerreiro de elite com armadura de escamas dourada, escudo solar e espada curva. Sua armadura o protege bem das flechas.'],
+ nl:['Woestijnwachter','Een elitestrijder in vergulde schubbenwapenrusting met zonneschild en kromzwaard. Zijn harnas beschermt goed tegen pijlen.'],
+ pl:['Pustynny strażnik','Elitarny wojownik w złoconej zbroi łuskowej, ze słonecznym tarczą i zakrzywionym mieczem. Zbroja dobrze chroni go przed strzałami.'],
+ tr:['Çöl muhafızı','Yaldızlı pullu zırhlı, güneş kalkanlı ve kıvrık kılıçlı seçkin bir savaşçı. Zırhı onu oklara karşı iyi korur.'],
+ ru:['Пустынный страж','Элитный воин в позолоченной чешуйчатой броне, с солнечным щитом и кривым мечом. Броня хорошо защищает его от стрел.'],
+ ja:['砂漠の守護兵','金色の鱗鎧に太陽の盾と曲刀を持つ精鋭戦士。鎧が矢をよく防ぐ。'],
+ ko:['사막 수호병','금빛 비늘 갑옷에 태양 방패와 곡도를 든 정예 전사. 갑옷이 화살을 잘 막아 낸다.'],
+ zh:['沙漠守卫','身穿镀金鳞甲、手持太阳盾和弯刀的精锐战士。他的盔甲能很好地抵挡箭矢。']});
 })();
