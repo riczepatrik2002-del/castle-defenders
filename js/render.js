@@ -175,7 +175,7 @@ function drawShot(o,now){const g=cx,X=o.x*T;let Y=o.y*T;
 // Hős rangja a kovácsműhelyben megvett felszerelés összesített szintje szerint (0 paraszt … 4 bajnok)
 const heroRankOf=x=>Math.floor(heroLvOf(x)/2);const heroLv=()=>heroLvOf(SAVE.heroXp||0);
 const heroRank=()=>heroRankOf(SAVE.heroXp||0);
-const heroImgName=()=>'hr'+heroRank();
+const heroImgName=()=>(window.heroSkin&&heroSkin())||('hr'+heroRank());
 // Hős, katonák és díszletek képei
 const USPR={},DSPR={};
 USPR.white={};function loadU(k){if(USPR[k])return;const im=new Image();im.onload=()=>{im.ok=1;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#ff6a5a';g.fillRect(0,0,c.width,c.height);USPR.white[k]=c};im.src=`assets/units/${k}.png`;USPR[k]=im}
