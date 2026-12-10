@@ -173,7 +173,7 @@ function drawShot(o,now){const g=cx,X=o.x*T;let Y=o.y*T;
   trail('#b77dff',T*.14);glow(T*.32,'#ffffff','#b77dff');g.fillStyle='#fff';circ(g,X,Y,T*.06);const sp=now/80;g.fillStyle='#f3e6ff';for(let i=0;i<3;i++){const a2=sp+i*2.1;circ(g,X+Math.cos(a2)*T*.16,Y+Math.sin(a2)*T*.16,T*.03)}return}}
 
 // Hős rangja a kovácsműhelyben megvett felszerelés összesített szintje szerint (0 paraszt … 4 bajnok)
-const heroRankOf=x=>{let r=0;for(let i=0;i<HXP.length;i++)if(x>=HXP[i])r=i;return r};
+const heroRankOf=x=>Math.floor(heroLvOf(x)/2);const heroLv=()=>heroLvOf(SAVE.heroXp||0);
 const heroRank=()=>heroRankOf(SAVE.heroXp||0);
 const heroImgName=()=>'hr'+heroRank();
 // Hős, katonák és díszletek képei
