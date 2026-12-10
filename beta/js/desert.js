@@ -6,7 +6,7 @@ Object.assign(ED,{jackal:{hp:16,sp:2.4,rw:4,sz:.25,col:'#d9a04a',dk:'#6a4520',dm
 const WK={jackal:[160,118,114]};
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};lazyE(im,src,k);return im}
-for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1796879447`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1796879447`,1,k);if(!BOOK_TYPES.includes(k)){const i=BOOK_TYPES.indexOf('wolf');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,k)}}
+for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1796879712`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1796879712`,1,k);if(!BOOK_TYPES.includes(k)){const i=BOOK_TYPES.indexOf('wolf');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,k)}}
 if(typeof EBOX!=='undefined'&&EBOX.wolf)EBOX.jackal=EBOX.wolf;
 // hullámok: a sivatagi pályákon a farkas-csapatok felváltva farkas- vagy sakálfalkák (nem vegyesen); útvonaluk nem változik
 for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;let wi=0;
@@ -45,5 +45,22 @@ ja:['砂漠の盗賊','顔を布で隠した砂漠の盗賊。砂嵐の中で姿
 ko:['사막 도적','얼굴을 천으로 가린 사막의 도둑. 모래폭풍 속에서 모습을 감추고 몰래 성으로 다가간다.'],
 zh:['沙漠强盗','蒙着面的沙漠盗贼。在沙暴中隐身，悄无声息地潜向城堡。']};
 for(const lg in I18N){const o=I18N[lg],t=BT[lg]||BT.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};o.en.thief=t[0];o.ed.thief=t[1]}
+// a nekromantából múmiapap lett (a sivatagban mutatkozik be); képesség marad: feltámasztja az elesetteket
+if(typeof EWALK!=='undefined')EWALK.necro=[118,151,147];
+const MT={hu:['Múmiapap','Ősi pap, akit a sivatag homokja évszázadokig őrzött. Szkarabeuszos botjával pár másodpercenként két kis szolgát idéz maga mellé.'],
+en:['Mummy Priest','An ancient priest preserved for centuries by the desert sand. Every few seconds his scarab staff summons two small minions at his side.'],
+de:['Mumienpriester','Ein uralter Priester, jahrhundertelang vom Wüstensand bewahrt. Alle paar Sekunden ruft sein Skarabäusstab zwei kleine Diener an seine Seite.'],
+es:['Sacerdote momia','Un antiguo sacerdote conservado durante siglos por la arena del desierto. Cada pocos segundos su bastón de escarabajo invoca dos pequeños sirvientes a su lado.'],
+fr:['Prêtre momie','Un prêtre antique conservé pendant des siècles par le sable du désert. Toutes les quelques secondes, son bâton au scarabée invoque deux petits serviteurs à ses côtés.'],
+it:['Sacerdote mummia','Un antico sacerdote conservato per secoli dalla sabbia del deserto. Ogni pochi secondi il suo bastone con lo scarabeo evoca due piccoli servitori al suo fianco.'],
+pt:['Sacerdote múmia','Um antigo sacerdote preservado por séculos pela areia do deserto. A cada poucos segundos seu cajado de escaravelho invoca dois pequenos servos ao seu lado.'],
+nl:['Mummiepriester','Een oeroude priester, eeuwenlang bewaard door het woestijnzand. Om de paar seconden roept zijn scarabeestaf twee kleine dienaren aan zijn zijde op.'],
+pl:['Kapłan mumia','Starożytny kapłan zachowany przez wieki w piasku pustyni. Co kilka sekund jego laska ze skarabeuszem przyzywa u jego boku dwóch małych sług.'],
+tr:['Mumya rahip','Çöl kumunun yüzyıllarca koruduğu kadim bir rahip. Bok böceği asası birkaç saniyede bir yanına iki küçük hizmetkâr çağırır.'],
+ru:['Жрец-мумия','Древний жрец, веками хранимый песками пустыни. Каждые несколько секунд его посох со скарабеем призывает рядом двух маленьких слуг.'],
+ja:['ミイラの神官','砂漠の砂に何百年も守られてきた古代の神官。数秒ごとにスカラベの杖で小さな手下を2体呼び出す。'],
+ko:['미라 사제','수 세기 동안 사막의 모래에 보존된 고대 사제. 몇 초마다 스카라베 지팡이로 작은 하수인 둘을 곁에 불러낸다.'],
+zh:['木乃伊祭司','被沙漠之沙保存了数百年的古代祭司。他的圣甲虫法杖每隔几秒就在身旁召唤两个小仆从。']};
+for(const lg in I18N){const o=I18N[lg],t=MT[lg]||MT.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};o.en.necro=t[0];o.ed.necro=t[1]}
 if(typeof COUNTER!=='undefined')COUNTER.jackal=['archer','barracks','lightning'];
 })();
