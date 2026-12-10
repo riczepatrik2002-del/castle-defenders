@@ -8,10 +8,9 @@ function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};lazyE(im,src,k);return im}
 for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp`,1,k);if(!BOOK_TYPES.includes(k)){const i=BOOK_TYPES.indexOf('wolf');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,k)}}
 if(typeof EBOX!=='undefined'&&EBOX.wolf)EBOX.jackal=EBOX.wolf;
-// hullámok: a sivatagi pályákon minden farkas-csoport fele sakál lesz (a sorrend és a szünetek maradnak)
-for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;
- lv.waves=lv.waves.map(w=>{const out=[];for(const g of parseWave(w)){const a=Array.isArray(g)?g.slice():[g.k,g.n,g.gap];
-  if(a[0]==='wolf'&&a[1]>=2){const j=Math.floor(a[1]/2);a[1]-=j;out.push(a);const b=a.slice();b[0]='jackal';b[1]=j;out.push(b)}else out.push(a)}return out})}
+// hullámok: a sivatagi pályákon a farkas-csapatok felváltva farkas- vagy sakálfalkák (nem vegyesen); útvonaluk nem változik
+for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;let wi=0;
+ lv.waves=lv.waves.map(w=>parseWave(w).map(g=>{const a=g.slice();if(a[0]==='wolf'){if(wi++%2===1)a[0]='jackal'}return a}))}
 // szövegek: név, leírás, erősség, gyengeség
 const T={
 hu:['Sakál','A sivatag gyors, sovány ragadozója. Falkában vadászik a farkasokkal együtt.','Nagyon gyors, könnyen átszalad a védelmen.','Kevés életerő: a nyilak és a katonák gyorsan leszedik.'],
