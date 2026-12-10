@@ -6,7 +6,7 @@ Object.assign(ED,{jackal:{hp:16,sp:2.4,rw:4,sz:.25,col:'#d9a04a',dk:'#6a4520',dm
 const WK={jackal:[160,118,114]};
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};lazyE(im,src,k);return im}
-for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1796883717`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1796883717`,1,k);if(!BOOK_TYPES.includes(k)){const i=BOOK_TYPES.indexOf('wolf');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,k)}}
+for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1796884081`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1796884081`,1,k);if(!BOOK_TYPES.includes(k)){const i=BOOK_TYPES.indexOf('wolf');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,k)}}
 if(typeof EBOX!=='undefined'&&EBOX.wolf)EBOX.jackal=EBOX.wolf;
 // hullámok: a sivatagi pályákon a farkas-csapatok felváltva farkas- vagy sakálfalkák (nem vegyesen); útvonaluk nem változik
 for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;let wi=0;
@@ -47,14 +47,14 @@ zh:['沙漠强盗','蒙着面的沙漠盗贼。在沙暴中隐身，悄无声息
 for(const lg in I18N){const o=I18N[lg],t=BT[lg]||BT.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};o.en.thief=t[0];o.ed.thief=t[1]}
 // múmiapap: a sivatagi pályákon a nekromanta helyett jön (a havas pályákon marad az eredeti nekromanta); szolgákat idéz
 ED.mummypriest=Object.assign({},ED.necro,{col:'#c9a64a',dk:'#5a4520'});
-EWALK.mummypriest=[118,151,147];ESPR.mummypriest=ld('assets/enemies/mummypriest.webp?b=1796883717',0,'mummypriest');EWI.mummypriest=ld('assets/enemies/mummypriest_w.webp?b=1796883717',1,'mummypriest');
+EWALK.mummypriest=[118,151,147];ESPR.mummypriest=ld('assets/enemies/mummypriest.webp?b=1796884081',0,'mummypriest');EWI.mummypriest=ld('assets/enemies/mummypriest_w.webp?b=1796884081',1,'mummypriest');
 if(!BOOK_TYPES.includes('mummypriest')){const i=BOOK_TYPES.indexOf('necro');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,'mummypriest')}
 if(typeof EBOX!=='undefined'&&EBOX.necro)EBOX.mummypriest=EBOX.necro;
 if(typeof COUNTER!=='undefined'&&COUNTER.necro)COUNTER.mummypriest=COUNTER.necro;
 for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;lv.waves=lv.waves.map(w=>parseWave(w).map(g=>{const a=g.slice();if(a[0]==='necro')a[0]='mummypriest';return a}))}
 // múmia: a múmiapap ezt idézi (a nekromanta csontváza helyett); ereje megegyezik a csontvázéval
 ED.mummy=Object.assign({},ED.imp,{col:'#d8bf86',dk:'#6a5428'});ED.mummypriest.summonK='mummy';
-EWALK.mummy=[147,148,144];ESPR.mummy=ld('assets/enemies/mummy.webp?b=1796883717',0,'mummy');EWI.mummy=ld('assets/enemies/mummy_w.webp?b=1796883717',1,'mummy');
+EWALK.mummy=[147,148,144];ESPR.mummy=ld('assets/enemies/mummy.webp?b=1796884081',0,'mummy');EWI.mummy=ld('assets/enemies/mummy_w.webp?b=1796884081',1,'mummy');
 if(!BOOK_TYPES.includes('mummy')){const i=BOOK_TYPES.indexOf('mummypriest');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,'mummy')}
 if(typeof EBOX!=='undefined'&&EBOX.imp)EBOX.mummy=EBOX.imp;
 if(typeof COUNTER!=='undefined')COUNTER.mummy=['archer','barracks','cannon'];
@@ -109,4 +109,27 @@ ko:[['스카라베','금색과 파란색 껍질을 가진 거대한 장갑 딱�
 zh:[['圣甲虫','金蓝甲壳的巨型装甲甲虫。被击败后会分裂成两只小甲虫。'],['小圣甲虫','从大圣甲虫身上挣脱出来的小甲虫。速度快但很弱。'],['沙漠萨满','戴着羽毛头巾的哥布林萨满。他的沙之魔法会不时治疗附近的同伴。先干掉他。']]};
 for(const lg in I18N){const o=I18N[lg],t=ST[lg]||ST.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};['slime','mini','shaman'].forEach((k,i)=>{o.en[k]=t[i][0];o.ed[k]=t[i][1]})}
 if(typeof COUNTER!=='undefined')COUNTER.jackal=['archer','barracks','lightning'];
+
+// ---- sivatagi változatok: csak a sivatagi pályákon cserélik le az eredetit (erő és képesség ugyanaz)
+function variant(base,key,walk,col,txt){ED[key]=Object.assign({},ED[base],col?{col:col[0],dk:col[1]}:{});EWALK[key]=walk;
+ ESPR[key]=ld(`assets/enemies/${key}.webp?b=1796884081`,0,key);EWI[key]=ld(`assets/enemies/${key}_w.webp?b=1796884081`,1,key);
+ if(!BOOK_TYPES.includes(key)){const i=BOOK_TYPES.indexOf(base);BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,key)}
+ if(typeof EBOX!=='undefined'&&EBOX[base])EBOX[key]=EBOX[base];if(typeof COUNTER!=='undefined'&&COUNTER[base])COUNTER[key]=COUNTER[base];
+ for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;lv.waves=lv.waves.map(w=>parseWave(w).map(g=>{const a=g.slice();if(a[0]===base)a[0]=key;return a}))}
+ for(const lg in I18N){const o=I18N[lg],t=txt[lg]||txt.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};o.es=o.es||{};o.ew=o.ew||{};o.en[key]=t[0];o.ed[key]=t[1];if(o.es[base])o.es[key]=o.es[base];if(o.ew[base])o.ew[key]=o.ew[base]}}
+variant('goblin','sandgob',[133,135,131],['#9ab83a','#6a4a20'],{
+ hu:['Homoki goblin','Turbános sivatagi goblin görbe tőrrel. Nagy csapatokban rohan át a dűnéken.'],
+ en:['Desert Goblin','A turbaned desert goblin with a curved dagger. It rushes across the dunes in big packs.'],
+ de:['Wüstengoblin','Ein Wüstengoblin mit Turban und Krummdolch. Er stürmt in großen Horden über die Dünen.'],
+ es:['Goblin del desierto','Un goblin del desierto con turbante y daga curva. Cruza las dunas en grandes grupos.'],
+ fr:['Gobelin du désert','Un gobelin du désert à turban et dague courbe. Il traverse les dunes en grandes bandes.'],
+ it:['Goblin del deserto','Un goblin del deserto con turbante e pugnale ricurvo. Attraversa le dune in grandi branchi.'],
+ pt:['Goblin do deserto','Um goblin do deserto de turbante e adaga curva. Atravessa as dunas em grandes bandos.'],
+ nl:['Woestijngoblin','Een woestijngoblin met tulband en kromme dolk. Hij rent in grote groepen over de duinen.'],
+ pl:['Pustynny goblin','Pustynny goblin w turbanie z zakrzywionym sztyletem. Pędzi przez wydmy w dużych gromadach.'],
+ tr:['Çöl goblini','Sarıklı, kıvrık hançerli bir çöl goblini. Kum tepelerini büyük sürüler halinde aşar.'],
+ ru:['Пустынный гоблин','Пустынный гоблин в тюрбане с кривым кинжалом. Мчится по дюнам большими толпами.'],
+ ja:['砂漠のゴブリン','ターバンを巻き、曲がった短剣を持つ砂漠のゴブリン。大群で砂丘を駆け抜ける。'],
+ ko:['사막 고블린','터번을 두르고 굽은 단검을 든 사막 고블린. 큰 무리를 지어 모래언덕을 달린다.'],
+ zh:['沙漠哥布林','头戴头巾、手持弯刀的沙漠哥布林。成群结队地冲过沙丘。']});
 })();
