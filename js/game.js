@@ -148,7 +148,7 @@ function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>
   if(e.dn>0){e.dt=(e.dt||0)-dt;if(e.dt<=0){e.dt=.35;if(SAVE.settings.dmgNum!==false&&e.dn>=1)S.fx.push({dmgn:1,x:e.x+(Math.random()-.5)*.3,y:e.y-.35-(ED[e.k].fly?.3:0),txt:String(Math.round(e.dn)),col:e.dn>=150?'#ffb347':'#ffffff',t:0,life:.6});e.dn=0}}
   if(E.boss)bossTick(e,E,dt);
   if(E.heal){e.ht-=dt;if(e.ht<=0){const R=E.heal>1?2.1:1.6;e.ht=E.heal>1?2.5:3;for(const o of S.enemies)if(!o.gone&&o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<R){o.hp=Math.min(o.max,o.hp+o.max*(E.heal>1?.2:.15));if(E.heal>1)puff(o.x,o.y-.2,'#9dff7a',2,.6,.04,.5,-.8)}S.fx.push({ring:1,col:'#7dff9a',x:e.x,y:e.y,r:R,t:0,life:.5})}}
-  if(E.summon&&!(e.stun>0)&&!(e.frz>0)){e.smt=(e.smt??2.5)-dt;if(e.smt<=0){e.smt=4;for(const off of[-.35,.35])spawn('imp',e.r,Math.max(0,e.d+off),e.sc*.9);S.fx.push({ring:1,col:'#b77dff',x:e.x,y:e.y,r:.9,t:0,life:.5});puff(e.x,e.y,'#b77dff',10,1.2,.06,.5)}}
+  if(E.summon&&!(e.stun>0)&&!(e.frz>0)){e.smt=(e.smt??2.5)-dt;if(e.smt<=0){e.smt=4;for(const off of[-.35,.35])spawn(E.summonK||'imp',e.r,Math.max(0,e.d+off),e.sc*.9);S.fx.push({ring:1,col:'#b77dff',x:e.x,y:e.y,r:.9,t:0,life:.5});puff(e.x,e.y,'#b77dff',10,1.2,.06,.5)}}
   if(E.burrow){if(e.under>0)e.under-=dt;else{e.bt-=dt;if(e.bt<=0){e.under=1.6;e.bt=4.5}}}
   if(E.stealth)e.seen=S.towers.some(t=>(t.k==='mage'||t.k==='lightning')&&Math.hypot(e.x-t.x-.5,e.y-t.y-.5)<=range(t));
   if(E.rage&&!e.rg&&e.hp<e.max*.5){e.rg=1;S.fx.push({x:e.x,y:e.y-.7,txt:'!!',col:'#ff6a5a',t:0,life:1,big:1});puff(e.x,e.y,'#ff8a7a',10,1.4,.07,.5)}

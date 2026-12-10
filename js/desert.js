@@ -45,8 +45,13 @@ ja:['砂漠の盗賊','顔を布で隠した砂漠の盗賊。砂嵐の中で姿
 ko:['사막 도적','얼굴을 천으로 가린 사막의 도둑. 모래폭풍 속에서 모습을 감추고 몰래 성으로 다가간다.'],
 zh:['沙漠强盗','蒙着面的沙漠盗贼。在沙暴中隐身，悄无声息地潜向城堡。']};
 for(const lg in I18N){const o=I18N[lg],t=BT[lg]||BT.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};o.en.thief=t[0];o.ed.thief=t[1]}
-// a nekromantából múmiapap lett (a sivatagban mutatkozik be); képesség marad: feltámasztja az elesetteket
-if(typeof EWALK!=='undefined')EWALK.necro=[118,151,147];
+// múmiapap: a sivatagi pályákon a nekromanta helyett jön (a havas pályákon marad az eredeti nekromanta); szolgákat idéz
+ED.mummypriest=Object.assign({},ED.necro,{col:'#c9a64a',dk:'#5a4520'});
+EWALK.mummypriest=[118,151,147];ESPR.mummypriest=ld('assets/enemies/mummypriest.webp',0,'mummypriest');EWI.mummypriest=ld('assets/enemies/mummypriest_w.webp',1,'mummypriest');
+if(!BOOK_TYPES.includes('mummypriest')){const i=BOOK_TYPES.indexOf('necro');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,'mummypriest')}
+if(typeof EBOX!=='undefined'&&EBOX.necro)EBOX.mummypriest=EBOX.necro;
+if(typeof COUNTER!=='undefined'&&COUNTER.necro)COUNTER.mummypriest=COUNTER.necro;
+for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;lv.waves=lv.waves.map(w=>parseWave(w).map(g=>{const a=g.slice();if(a[0]==='necro')a[0]='mummypriest';return a}))}
 const MT={hu:['Múmiapap','Ősi pap, akit a sivatag homokja évszázadokig őrzött. Szkarabeuszos botjával pár másodpercenként két kis szolgát idéz maga mellé.'],
 en:['Mummy Priest','An ancient priest preserved for centuries by the desert sand. Every few seconds his scarab staff summons two small minions at his side.'],
 de:['Mumienpriester','Ein uralter Priester, jahrhundertelang vom Wüstensand bewahrt. Alle paar Sekunden ruft sein Skarabäusstab zwei kleine Diener an seine Seite.'],
@@ -61,7 +66,7 @@ ru:['Жрец-мумия','Древний жрец, веками хранимы�
 ja:['ミイラの神官','砂漠の砂に何百年も守られてきた古代の神官。数秒ごとにスカラベの杖で小さな手下を2体呼び出す。'],
 ko:['미라 사제','수 세기 동안 사막의 모래에 보존된 고대 사제. 몇 초마다 스카라베 지팡이로 작은 하수인 둘을 곁에 불러낸다.'],
 zh:['木乃伊祭司','被沙漠之沙保存了数百年的古代祭司。他的圣甲虫法杖每隔几秒就在身旁召唤两个小仆从。']};
-for(const lg in I18N){const o=I18N[lg],t=MT[lg]||MT.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};o.en.necro=t[0];o.ed.necro=t[1]}
+for(const lg in I18N){const o=I18N[lg],t=MT[lg]||MT.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};o.en.mummypriest=t[0];o.ed.mummypriest=t[1];o.es=o.es||{};o.ew=o.ew||{};if(o.es.necro)o.es.mummypriest=o.es.necro;if(o.ew.necro)o.ew.mummypriest=o.ew.necro}
 // a nyálkából skarabeusz lett (a kis nyálkából kis skarabeusz), a sámánból homoki sámán; képességük marad
 if(typeof EWALK!=='undefined'){EWALK.slime=[130,93,89];EWALK.mini=[154,110,106];EWALK.shaman=[133,150,146]}
 const ST={hu:[['Skarabeusz','Páncélos óriásbogár arany és kék pajzzsal. Ha legyőzöd, két kisebb bogárra esik szét.'],['Kis skarabeusz','A nagy skarabeuszból kiszabaduló kis bogár. Gyors, de gyenge.'],['Homoki sámán','Tollas turbánt viselő goblin sámán. Homokvarázslattal időnként meggyógyítja a közelében lévő társait. Őt érdemes elsőként leszedni.']],
