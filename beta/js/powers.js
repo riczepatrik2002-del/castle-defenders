@@ -87,10 +87,10 @@ function renderSkills(){
  for(const id of ids){for(const r of treeReq(id))for(const x of(Array.isArray(r)?r:[r]))link(id,x)}
  const bany=H-205;
  $('#skgrid').innerHTML=`<div id="sktree" style="height:${H}px"><svg width="${W}" height="${H}">${lines.join('')}</svg>
-  ${TREE_BR.map(br=>`<div class="tbr" style="left:${colX(br)}px;top:${bany}px"><img src="${{tow:'assets/towers/archer_3.webp?b=1797015992',eco:'assets/ui/sp_boost.png?b=1797015992',army:'assets/towers/barracks_3.webp?b=1797015992',abl:'assets/ui/sp_meteor.png?b=1797015992'}[br]}" alt=""><b>${L.skBr[br]}</b></div>`).join('')}
+  ${TREE_BR.map(br=>`<div class="tbr" style="left:${colX(br)}px;top:${bany}px"><img src="${{tow:'assets/towers/archer_3.webp?b=1797016143',eco:'assets/ui/sp_boost.png?b=1797016143',army:'assets/towers/barracks_3.webp?b=1797016143',abl:'assets/ui/sp_meteor.png?b=1797016143'}[br]}" alt=""><b>${L.skBr[br]}</b></div>`).join('')}
   ${TREE_BR.map(br=>TREE[br].filter(Array.isArray).map(p=>`<i class="vagy" style="left:${(TPOS[p[0]].x+TPOS[p[1]].x)/2}px;top:${TPOS[p[0]].y-6}px">${L.orL}</i>`).join('')).join('')}
   ${ids.map(id=>{const P=TPOS[id],s=SKD(id),st=nodeState(id),lv=SK(id);return `<button class="tn tn-${P.k}${s.uq?' uq':''}${s.ult?' ult':''} st-${st}" data-sk="${id}" style="left:${P.x}px;top:${P.y}px">
-   <i class="tic">${id==='ux'?'<img src="assets/emblem.svg" alt="">':id==='r0'?'<img src="assets/towers/archer_1.webp?b=1797015992" alt="">':MICON[SKICON[id]]||''}${st==='lock'||st==='excl'?'<u class="pad">🔒</u>':''}</i>
+   <i class="tic">${id==='ux'?'<img src="assets/emblem.svg" alt="">':id==='r0'?'<img src="assets/towers/archer_1.webp?b=1797016143" alt="">':MICON[SKICON[id]]||''}${st==='lock'||st==='excl'?'<u class="pad">🔒</u>':''}</i>
    <b>${nodeName(id)}</b><small>${lv}/${s.max}</small></button>`}).join('')}</div>`;
  $('#sk-reset').disabled=spentStars()===0;
  // minitérkép
@@ -103,7 +103,7 @@ function openNode(id,flash){treePick=id;const s=SKD(id),st=nodeState(id),lv=SK(i
  else{const a=nodeVal(id,lv),b=nodeVal(id,Math.min(s.max,lv+1));if(a!==null)val=`<p class="pv"><span>${L.nowL}: <b>${a}</b></span>→<span>${lv>=s.max?'':L.afterL+': '}<b class="g">${lv>=s.max?L.maxed:b}</b></span></p>`}
  const rq=req.length?`<p class="prq ${req.some(r=>SK(r)>0)||id==='ux'&&req.every(r=>reqOk(r))?'ok':''}">${L.reqL}: ${id==='ux'?TREE_BR.map(b=>L.skBr[b]).join(', '):req.map(nodeName).join(` ${L.orL.toLowerCase()} `)} ${req.some(r=>SK(r)>0)&&(id!=='ux'||req.every(r=>reqOk(r)))?'✔':'✘'}</p>`:'';
  const ex=PAIR_OF[id]?`<p class="pex">⚠ ${st==='excl'?L.exTaken(nodeName(PAIR_OF[id])):L.exWarn(nodeName(PAIR_OF[id]))}</p>`:'';
- pop.innerHTML=`<div class="pcard${flash?' flash':''}${s.uq?' uq':''}"><button class="px" aria-label="${L.back}">✕</button><i class="pic">${id==='ux'?'<img src="assets/emblem.svg" alt="">':id==='r0'?'<img src="assets/towers/archer_1.webp?b=1797015992" alt="">':MICON[SKICON[id]]||''}</i>
+ pop.innerHTML=`<div class="pcard${flash?' flash':''}${s.uq?' uq':''}"><button class="px" aria-label="${L.back}">✕</button><i class="pic">${id==='ux'?'<img src="assets/emblem.svg" alt="">':id==='r0'?'<img src="assets/towers/archer_1.webp?b=1797016143" alt="">':MICON[SKICON[id]]||''}</i>
   <h4>${nodeName(id)}</h4><em class="ptag">${tag}</em>${flash?`<strong class="pfl">${L.unlockedL}</strong>`:''}<p class="pd">${nodeDesc(id)}</p>${flash&&(s.uq||s.ult)?'':val}${flash?'':rq+ex}
   <i class="pips">${Array.from({length:s.max},(_,i)=>`<u class="${i<lv?'on':''}"></u>`).join('')}</i>
   ${flash||st==='max'?`<button class="pok primary">${L.okL}</button>`:`<div class="pbuy"><span class="pcost">${costAt(s,SK(s.id))} ✦</span><button class="plearn ${can?'primary':''}" ${can?'':'disabled'}>${st==='lock'?'🔒 '+L.lockedL:st==='excl'?'🔒':freeStars()<costAt(s,SK(s.id))?L.noStars:L.learnL}</button></div><button class="pno">${L.cancelL}</button>`}</div>`;
@@ -126,7 +126,7 @@ const canCast=k=>S.ch&&S.ch[k]>0;
 function useCharge(k){S.ch[k]--;if(S.cd[k]<=0)S.cd[k]=cdOf(k)}
 const spellOn=k=>k==='hero'?CUR>=HERO.unlock:CUR>=SPELLS[k].unlock;
 function renderSpells(){const list=['meteor','freeze','boost','hero'].filter(spellOn);
- $('#spells').innerHTML=list.map(k=>`<button class="sp" data-sp="${k}" style="--c:${k==='hero'?HERO.col:SPELLS[k].col}" aria-label="${L.spn[k]}" title="${L.spn[k]}"><img class="spi${k==='hero'?' spih':''}" src="${k==='hero'?`assets/units/${heroImgName()}.png`:`assets/ui/sp_${k}.png?b=1797015992`}" alt=""><u class="cdn"></u>${k==='hero'?'<em id="hero-lv">1</em>':''}</button>`).join('');
+ $('#spells').innerHTML=list.map(k=>`<button class="sp" data-sp="${k}" style="--c:${k==='hero'?HERO.col:SPELLS[k].col}" aria-label="${L.spn[k]}" title="${L.spn[k]}"><img class="spi${k==='hero'?' spih':''}" src="${k==='hero'?`assets/units/${heroImgName()}.png`:`assets/ui/sp_${k}.png?b=1797016143`}" alt=""><u class="cdn"></u>${k==='hero'?'<em id="hero-lv">1</em>':''}</button>`).join('');
  $('#spells').hidden=!list.length;spellKey='';fit()}
 let spellKey='';
 function updateSpellBar(){if(!S)return;let k='';
@@ -169,9 +169,9 @@ function updateHero(dt){if(S.hero.sw>0)S.hero.sw-=dt;if(S.hero.hf>0)S.hero.hf-=d
  h.ab-=dt;if(h.ab<=0){const st=heroRank()>=HAB.storm,rr=st?1.8:1.2,list=S.enemies.filter(e=>near(e,rr));if(list.length){h.ab=st?8:10;h.spin=st?.7:.4;h.storm=st;sfx('swing');for(const e of list)heroHit(h,e,(st?75*M.heroRing():40)*heroMul(h)*M.heroDmg());S.fx.push({ring:1,col:st?'#ffe58a':'#e9b6ff',x:h.x,y:h.y,r:rr,t:0,life:st?.6:.4});if(st)S.fx.push({ring:1,col:'#fff3c4',x:h.x,y:h.y,r:rr*.6,t:0,life:.45})}else h.ab=.5}
  if(h.spin>0)h.spin-=dt}
 // Animált hős mozdulatsorból (sprite sheet): 0-5 séta, 6 harci állás, 7 felhúzás, 8 döfés, 9 visszaállás
-const HSHEETS={hr0:{src:'assets/units/hs0.png?b=1797015992',fw:271,fh:176,fig:171},hr1:{src:'assets/units/hs1.png?b=1797015992',fw:292,fh:192,fig:171},hr2:{src:'assets/units/hs2.png?b=1797015992',fw:334,fh:195,fig:171},hr3:{src:'assets/units/hs3.png?b=1797015992',fw:338,fh:197,fig:171},hr4:{src:'assets/units/hs4v.png?b=1797015992',fw:310,fh:186,fig:171},hr5:{src:'assets/units/hs3.png?b=1797015992',fw:338,fh:197,fig:171},hr6:{src:'assets/units/hs4.png?b=1797015992',fw:366,fh:203,fig:171},hr7:{src:'assets/units/hs5.png?b=1797015992',fw:368,fh:205,fig:171},hr8:{src:'assets/units/hs6.png?b=1797015992',fw:372,fh:208,fig:171},hr9:{src:'assets/units/hs7.png?b=1797015992',fw:384,fh:211,fig:171}};
+const HSHEETS={hr0:{src:'assets/units/hs0.png?b=1797016143',fw:271,fh:176,fig:171},hr1:{src:'assets/units/hs1.png?b=1797016143',fw:292,fh:192,fig:171},hr2:{src:'assets/units/hs2.png?b=1797016143',fw:334,fh:195,fig:171},hr3:{src:'assets/units/hs3.png?b=1797016143',fw:338,fh:197,fig:171},hr4:{src:'assets/units/hs4v.png?b=1797016143',fw:310,fh:186,fig:171},hr5:{src:'assets/units/hs3.png?b=1797016143',fw:338,fh:197,fig:171},hr6:{src:'assets/units/hs4.png?b=1797016143',fw:366,fh:203,fig:171},hr7:{src:'assets/units/hs5.png?b=1797016143',fw:368,fh:205,fig:171},hr8:{src:'assets/units/hs6.png?b=1797016143',fw:372,fh:208,fig:171},hr9:{src:'assets/units/hs7.png?b=1797016143',fw:384,fh:211,fig:171}};
 const HSIMG={};
-HSHEETS.s_soldier={src:'assets/units/ss_soldier.png?b=1797015992',fw:228,fh:175,fig:152};HSHEETS.s_knight={src:'assets/units/ss_knight.png?b=1797015992',fw:254,fh:176,fig:148};HSHEETS.s_berserker={src:'assets/units/ss_berserker.png?b=1797015992',fw:200,fh:173,fig:140};
+HSHEETS.s_soldier={src:'assets/units/ss_soldier.png?b=1797016143',fw:228,fh:175,fig:152};HSHEETS.s_knight={src:'assets/units/ss_knight.png?b=1797016143',fw:254,fh:176,fig:148};HSHEETS.s_berserker={src:'assets/units/ss_berserker.png?b=1797016143',fw:200,fh:173,fig:140};
 function hsReady(k){const D=HSHEETS[k];if(!D)return false;let im=HSIMG[D.src];if(!im){im=HSIMG[D.src]=new Image();im.onload=()=>{im.ok=1;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);im.white=c};im.src=D.src}return !!im.ok}
 function hsFrame(h,mv,eng,now){if(h.sw>0)return (1-h.sw/.3)<.45?8:9;if(eng&&h.cd<.25)return 7;if(eng)return 6;if(mv)return 1+Math.floor(now/120)%4;return 0}
 function drawHS(g,k,X,Y,box,flip,f,hf){const D=HSHEETS[k],im=HSIMG[D.src],s=box/D.fig,w=D.fw*s,hh=D.fh*s;g.save();g.translate(X,Y);g.scale(flip,1);g.drawImage(im,f*D.fw,0,D.fw,D.fh,-w/2,-hh,w,hh);if(hf>0&&im.white){g.globalAlpha=Math.min(1,hf*6)*.7;g.drawImage(im.white,f*D.fw,0,D.fw,D.fh,-w/2,-hh,w,hh);g.globalAlpha=1}g.restore()}
@@ -224,10 +224,10 @@ function renderShop(){
   return `<div class="fgtr">${miTile(STICONK[it.st])}<div class="fgt"><b>${shopName(it)}</b><span>${val(it,r)}${full?'':` <em>→</em> <strong>${val(it,r+1)}</strong>`}</span></div>
   <i class="fgem">${Array.from({length:it.max},(_,i)=>`<u class="${i<r?'on':i<fc?'':'cap'}"></u>`).join('')}</i>
   <button class="${can?'primary':''}" data-sh="${it.id}" ${can?'':'disabled'}>${full?L.maxed:lock?'🔒 '+L.capAt(nextAt+1):c+' '+GEMICON}</button></div>`};
- $('#shgrid').innerHTML=`<div class="fgtabs">${Object.keys(FORGE).map(t=>`<button class="fgtab${t===k?' on':''}${MAST(t)?' ms':''}" data-tab="${t}"><img src="assets/towers/${t}_3.webp?b=1797015992" alt=""><b>${L.tw[t][0]}</b></button>`).join('')}</div>
-  <div class="fgstage"><img class="fgtw" src="assets/towers/${k}_3.webp?b=1797015992" alt=""><i class="fgsp"></i></div>
+ $('#shgrid').innerHTML=`<div class="fgtabs">${Object.keys(FORGE).map(t=>`<button class="fgtab${t===k?' on':''}${MAST(t)?' ms':''}" data-tab="${t}"><img src="assets/towers/${t}_3.webp?b=1797016143" alt=""><b>${L.tw[t][0]}</b></button>`).join('')}</div>
+  <div class="fgstage"><img class="fgtw" src="assets/towers/${k}_3.webp?b=1797016143" alt=""><i class="fgsp"></i></div>
   <div class="fgtracks">${SHOP.filter(i=>i.tw===k).map(track).join('')}</div>
-  <div class="fgmast${ms?' on':''}"><i class="fgml">${ms?'★':'🔒'}</i><div><h4>${L.mastT}${ms?` <em>${L.mastOn}</em>`:''}</h4><p>${ms?'':`${L.mastReq} → `}<b>${M0[0]}:</b> ${M0[1]}</p></div><img src="assets/towers/${k}_3.webp?b=1797015992" alt=""></div>`}
+  <div class="fgmast${ms?' on':''}"><i class="fgml">${ms?'★':'🔒'}</i><div><h4>${L.mastT}${ms?` <em>${L.mastOn}</em>`:''}</h4><p>${ms?'':`${L.mastReq} → `}<b>${M0[0]}:</b> ${M0[1]}</p></div><img src="assets/towers/${k}_3.webp?b=1797016143" alt=""></div>`}
 $('#shgrid').addEventListener('click',e=>{const tb=e.target.closest('[data-tab]');if(tb){fgTab=tb.dataset.tab;renderShop();return}
  const b=e.target.closest('[data-sh]');if(!b||b.disabled)return;const it=SHOP.find(x=>x.id===b.dataset.sh),c=shopPrice(it);
  if(SH(it.id)<it.max&&SAVE.gems>=c&&!(it.grp==='tow'&&SH(it.id)>=FORGE_CAP(LEVELS.filter(l=>levelSave(l.id).cleared).length))){const wasM=MAST(it.tw);SAVE.gems-=c;SAVE.shop[it.id]=SH(it.id)+1;persist();sfx('clash');renderShop();
@@ -257,10 +257,10 @@ function renderHeroScr(){const H=L.hro,x=SAVE.heroXp||0,r=heroRank(),lv=heroLv()
   <button class="${can?'primary':''}" data-hg="${it.id}" ${can?'':'disabled'}>${full?L.maxed:c+' '+GEMICON}</button></div>`}).join('');
  const AB=[['spin',0],['strike',HAB.strike],['aura',HAB.aura],['storm',HAB.storm]];
  const ab=`<div class="hrabs">${AB.map(([k,at])=>{const on=r>=at;return `<button class="tn tn-one hab ${on?'st-max':'st-lock'}" data-hab="${k}"><i class="tic">${gsvg(k)}${on?'':'<u class="pad">🔒</u>'}</i><b>${H.ab[k][0]}</b><small>${on?L.activeL||'✔':L.ranks[at]}</small></button>`}).join('')}</div>`;
- $('#hrwrap').innerHTML=`<div class="hrstage"><img src="assets/units/hr${r}.png?b=1797015992" alt="">${nx?`<div class="hrnext"><img src="assets/units/hr${r+1}.png" alt=""><small>${H.next}<br>${L.ranks[r+1]}</small></div>`:''}</div>
+ $('#hrwrap').innerHTML=`<div class="hrstage"><img src="assets/units/hr${r}.png?b=1797016143" alt="">${nx?`<div class="hrnext"><img src="assets/units/hr${r+1}.png" alt=""><small>${H.next}<br>${L.ranks[r+1]}</small></div>`:''}</div>
  <div class="hrname"><b>${L.ranks[r]}</b><small>${lvTxt(lv+1,HLV.length)}</small></div>
  <div class="hrxp"><div class="row"><span>XP</span><span>${b?`${x} / ${b}`:`${x} · ${L.maxed}`}</span></div><i class="xpbar"><u style="width:${Math.round(p*100)}%"></u></i></div>
- <div class="hrranks">${L.ranks.slice(0,10).map((_,i)=>`<figure class="${i===r?'cur':i<r?'past':''}"><img src="assets/units/hr${i}.png?b=1797015992" alt="" loading="lazy"><figcaption>${L.ranks[i]}</figcaption></figure>`).join('')}</div>
+ <div class="hrranks">${L.ranks.slice(0,10).map((_,i)=>`<figure class="${i===r?'cur':i<r?'past':''}"><img src="assets/units/hr${i}.png?b=1797016143" alt="" loading="lazy"><figcaption>${L.ranks[i]}</figcaption></figure>`).join('')}</div>
  ${CUR_MAX()<HERO.unlock?`<p class="hrlock">${H.locked(HERO.unlock+1)}</p>`:''}
  <section class="hrsec"><h3>${H.stats}</h3><div class="hrstats"><div><b>${st.hp}</b><span>${H.hp}</span></div><div><b>${st.d}</b><span>${L.dmg}</span></div><div><b>${st.spd}%</b><span>${H.spd}</span></div><div><b>${st.resp}s</b><span>${H.resp}</span></div></div></section>
  <section class="hrsec"><h3>${H.gear}</h3><div class="fgtracks">${gear}</div></section>
