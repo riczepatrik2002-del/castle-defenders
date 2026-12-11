@@ -212,7 +212,7 @@ if(typeof end==='function'){const _en=end;end=function(win){const was=typeof S!=
 
 // visszanézés: 📖 gomb a világtérképen
 const gal=document.createElement('div');gal.id='cmg';gal.innerHTML='<div class="cgw"><h2></h2><div class="cgl"></div><button class="primary cgx">OK</button></div>';document.body.appendChild(gal);
-function openGal(){gal.querySelector('h2').innerHTML='<img src="assets/ui/ic_book.webp?b=1797017462" alt="" style="width:30px;height:30px;vertical-align:-8px;margin-right:6px">'+U()[2];const l=gal.querySelector('.cgl');l.innerHTML='';
+function openGal(){gal.querySelector('h2').innerHTML='<img src="assets/ui/ic_book.webp?b=1797017967" alt="" style="width:30px;height:30px;vertical-align:-8px;margin-right:6px">'+U()[2];const l=gal.querySelector('.cgl');l.innerHTML='';
  for(let n=1;n<=12;n++){const b=document.createElement('button');b.className='cgi'+(seen()['cx'+n]?'':' lk');b.innerHTML='<b>'+n+'</b>';if(seen()['cx'+n])b.style.backgroundImage=`url(${src(n,1)})`;else b.title=U()[3];
   b.addEventListener('click',()=>{if(!seen()['cx'+n])return;gal.classList.remove('on');open(n,()=>gal.classList.add('on'))});l.appendChild(b)}
  gal.classList.add('on')}
@@ -220,9 +220,9 @@ gal.addEventListener('click',e=>{if(e.target===gal||e.target.closest('.cgx'))gal
 // egyszeri bemutató: az első jelenet után, amikor a gomb először látszik a térképen
 function intro(){if(seen().cmIntro||typeof screen==='undefined'||screen!=='map'||!mbtn.classList.contains('on'))return;if(window.NEWS&&NEWS.busy())return;if(typeof showCard!=='function')return;
  seen().cmIntro=1;try{persist()}catch(e){}const t=CI[lg()]||CI.en;mbtn.classList.add('hl');setTimeout(()=>mbtn.classList.remove('hl'),9000);
- showCard({icon:'<img src="assets/ui/ic_book.webp?b=1797017462" alt="" style="width:86%;height:86%;object-fit:contain">',col:'#c98f1c',kicker:'',title:t[0],text:t[1]})}
+ showCard({icon:'<img src="assets/ui/ic_book.webp?b=1797017967" alt="" style="width:86%;height:86%;object-fit:contain">',col:'#c98f1c',kicker:'',title:t[0],text:t[1]})}
 // gomb a pályatérképen, a napi küldetés és az üzenetek alatt
-const mbtn=document.createElement('button');mbtn.id='map-cm';mbtn.innerHTML='<img src="assets/ui/ic_book.webp?b=1797017462" alt="">';mbtn.setAttribute('aria-label','Comic');document.body.appendChild(mbtn);
+const mbtn=document.createElement('button');mbtn.id='map-cm';mbtn.innerHTML='<img src="assets/ui/ic_book.webp?b=1797017967" alt="">';mbtn.setAttribute('aria-label','Comic');document.body.appendChild(mbtn);
 mbtn.addEventListener('click',()=>{try{sfx('click')}catch(e){}openGal()});
 function placeBtn(){const on=typeof screen!=='undefined'&&screen==='map';mbtn.classList.toggle('on',on);if(!on)return;
  const m=document.getElementById('map-msg');if(!m||!m.classList.contains('on'))return;const r=m.getBoundingClientRect();
