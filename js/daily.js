@@ -95,10 +95,10 @@ function swap(i){const d=D(),q=d.q[i];if(!q||d.sw||q.c||q.g>=q.n)return;const R=
 const box=document.createElement('div');box.id='dq';box.hidden=true;box.innerHTML='<div class="card dqc"><button class="dqx" aria-label="x">✕</button><h2 id="dq-t"></h2><p class="dqs" id="dq-s"></p><div id="dql"></div><div id="dqa"></div><p class="dqh" id="dq-h"></p></div>';
 document.body.appendChild(box);
 const css=document.createElement('style');css.textContent=`#dq{position:fixed;z-index:38;inset:0;display:grid;place-items:center;background:#000a;padding:16px}#dq[hidden]{display:none}
-#dq .dqc{width:min(420px,100%);max-height:94dvh;overflow:auto;position:relative;text-align:left;padding:9% 7.8% 8% 7.5%;background:url(assets/ui/dqframe.webp) 0 0/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;filter:drop-shadow(0 10px 18px #000b)}
+#dq .dqc{--cw:min(420px,calc(100vw - 32px));width:var(--cw);max-height:94dvh;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;position:relative;text-align:left;padding:calc(var(--cw)*.09) calc(var(--cw)*.078) calc(var(--cw)*.08) calc(var(--cw)*.075);background:url(assets/ui/dqframe.webp) 0 0/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;filter:drop-shadow(0 10px 18px #000b)}
 #dq .dqc::before,#dq .dqc::after{content:none}
 #dq h2{margin:2px 40px 4px;text-align:center;font-size:clamp(19px,5.6vw,26px)}#dq .dqs{margin:0 0 10px;text-align:center;font-size:13px;opacity:.8}
-#dq .dqx{position:absolute;right:7%;top:3.2%;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;font:800 16px system-ui}
+#dq .dqc::-webkit-scrollbar{display:none}#dq .dqx{position:absolute;right:calc(var(--cw)*.085);top:calc(var(--cw)*.075);z-index:2;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;font:800 16px system-ui}
 .dqi{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 12px;margin:0 0 9px;border-radius:12px;background:linear-gradient(#fff8e2aa,#f1dfb2aa);border:2px dashed #b9924f;box-shadow:inset 0 0 0 3px #f6e9c8,inset 0 0 12px #c9a46533,0 2px 4px #6a4a1a33}
 .dqi.ok{border-color:#6aa04a;box-shadow:inset 0 0 0 3px #eef3d2,inset 0 0 12px #6aa04a33,0 2px 4px #6a4a1a33}.dqi.cl{opacity:.8}
 .dqi .tg{font:800 11px system-ui;text-transform:uppercase;letter-spacing:.05em;color:#8a5f10}.dqi.t1 .tg{color:#3f6fb0}.dqi.t2 .tg{color:#a0302a}

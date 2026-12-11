@@ -1,7 +1,8 @@
 // Képregény-jelenetek: vidékek eleje (pálya előtt) és vége (főboss után). Jelenetenként 3 kép, alattuk 14 nyelvű szöveg; koppintásra lapoz.
-// Egyszer jelennek meg (SAVE.seen.cxN); a világtérképen a 📖 gombbal visszanézhetők.
+// Egyszer jelennek meg (SAVE.seen.cxN); a pályatérképen a könyv gombbal visszanézhetők.
 (function(){
 const START={0:1,10:3,20:5,30:7,40:9,50:11},END={9:2,19:4,29:6,39:8,49:10,59:12};
+const CI={hu:['Képregény','A történet képes jeleneteit itt bármikor visszanézheted a könyv gombbal.'],en:['Comic','You can replay the story’s illustrated scenes here anytime with the book button.'],de:['Comic','Mit der Buch-Taste kannst du die Bildszenen der Geschichte jederzeit erneut ansehen.'],es:['Cómic','Con el botón del libro puedes volver a ver cuando quieras las escenas ilustradas de la historia.'],fr:['BD','Avec le bouton livre, tu peux revoir à tout moment les scènes illustrées de l’histoire.'],it:['Fumetto','Con il pulsante del libro puoi rivedere quando vuoi le scene illustrate della storia.'],pt:['Quadrinhos','Com o botão do livro você pode rever a qualquer momento as cenas ilustradas da história.'],nl:['Strip','Met de boekknop kun je de getekende scènes van het verhaal altijd opnieuw bekijken.'],pl:['Komiks','Przyciskiem z książką możesz w każdej chwili obejrzeć ilustrowane sceny z historii.'],tr:['Çizgi roman','Hikâyenin resimli sahnelerini kitap düğmesiyle istediğin zaman yeniden izleyebilirsin.'],ru:['Комикс','Кнопкой с книгой можно в любой момент пересмотреть иллюстрированные сцены истории.'],ja:['コミック','本のボタンで、物語のイラスト場面をいつでも見返せます。'],ko:['만화','책 버튼으로 이야기의 그림 장면을 언제든 다시 볼 수 있습니다.'],zh:['漫画','点击书本按钮，随时重温故事中的插画场景。']};
 const UI={hu:['Koppints a folytatáshoz','Átugrás','Képregény','Még nem láttad'],en:['Tap to continue','Skip','Comic','Not seen yet'],de:['Tippen zum Fortfahren','Überspringen','Comic','Noch nicht gesehen'],es:['Toca para continuar','Saltar','Cómic','Aún no visto'],fr:['Touchez pour continuer','Passer','BD','Pas encore vu'],it:['Tocca per continuare','Salta','Fumetto','Non ancora visto'],pt:['Toque para continuar','Pular','Quadrinhos','Ainda não visto'],nl:['Tik om verder te gaan','Overslaan','Strip','Nog niet gezien'],pl:['Dotknij, aby kontynuować','Pomiń','Komiks','Jeszcze nie widziane'],tr:['Devam etmek için dokun','Geç','Çizgi roman','Henüz görülmedi'],ru:['Нажми, чтобы продолжить','Пропустить','Комикс','Ещё не видели'],ja:['タップで続ける','スキップ','コミック','まだ見ていません'],ko:['탭하여 계속','건너뛰기','만화','아직 보지 않음'],zh:['点击继续','跳过','漫画','尚未观看']};
 const TX={
 hu:[["Évszázadokig béke volt a Három Vidéken. Egy éjjel az északi ég vörösre gyúlt.","„Malgor visszatért” – suttogta Elara. – „És megtalálta a Rúnaszívet.”","A határ menti erdőkből goblinhordák törtek elő. Most minden kardra szükség van."],
@@ -191,7 +192,7 @@ const css=document.createElement('style');css.textContent=`#cmx{position:fixed;i
 #cmg .cgi{position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;border:2px solid #8a6a3a;background:#120c06 center/cover;min-height:0;padding:0}
 #cmg .cgi b{position:absolute;left:4px;top:3px;font:800 13px system-ui;color:#fff;text-shadow:0 1px 3px #000}#cmg .cgi.lk{filter:grayscale(1) brightness(.35)}
 #cmg .cgx{display:block;margin:12px auto 0}
-#wld-cm{position:absolute;left:58px;top:50%;transform:translateY(-50%);width:40px;height:40px;min-height:0;padding:0;border-radius:50%;font-size:20px;line-height:1;background:#3a2614;border:2px solid #d9a52b;box-shadow:0 2px 6px #000a}`;
+#map-cm{position:fixed;z-index:21;width:52px;height:52px;display:none;min-height:0;padding:0;border-radius:50%;background:none;border:0;box-shadow:0 2px 6px #000a}#map-cm.on{display:block}#map-cm.hl{animation:cmhl 1s ease-in-out infinite}@keyframes cmhl{50%{transform:scale(1.15);box-shadow:0 0 0 2px #1c1108,0 0 22px 6px #ffd65a}}#map-cm img{width:100%;height:100%;display:block;pointer-events:none}`;
 document.head.appendChild(css);
 const ov=document.createElement('div');ov.id='cmx';ov.innerHTML='<button class="cskip"></button><div class="cfr"><img alt=""></div><div class="ctx"></div><div class="cdots"><i></i><i></i><i></i></div><div class="ctap"></div>';document.body.appendChild(ov);
 let cur=0,step=0,done=null,wasPaused=null;
@@ -211,13 +212,23 @@ if(typeof end==='function'){const _en=end;end=function(win){const was=typeof S!=
 
 // visszanézés: 📖 gomb a világtérképen
 const gal=document.createElement('div');gal.id='cmg';gal.innerHTML='<div class="cgw"><h2></h2><div class="cgl"></div><button class="primary cgx">OK</button></div>';document.body.appendChild(gal);
-function openGal(){gal.querySelector('h2').textContent='📖 '+U()[2];const l=gal.querySelector('.cgl');l.innerHTML='';
+function openGal(){gal.querySelector('h2').innerHTML='<img src="assets/ui/ic_book.webp" alt="" style="width:30px;height:30px;vertical-align:-8px;margin-right:6px">'+U()[2];const l=gal.querySelector('.cgl');l.innerHTML='';
  for(let n=1;n<=12;n++){const b=document.createElement('button');b.className='cgi'+(seen()['cx'+n]?'':' lk');b.innerHTML='<b>'+n+'</b>';if(seen()['cx'+n])b.style.backgroundImage=`url(${src(n,1)})`;else b.title=U()[3];
   b.addEventListener('click',()=>{if(!seen()['cx'+n])return;gal.classList.remove('on');open(n,()=>gal.classList.add('on'))});l.appendChild(b)}
  gal.classList.add('on')}
 gal.addEventListener('click',e=>{if(e.target===gal||e.target.closest('.cgx'))gal.classList.remove('on')});
-function addBtn(){const bar=document.querySelector('#wld .mapbar');if(!bar||document.getElementById('wld-cm'))return;bar.style.position=bar.style.position||'relative';
- const b=document.createElement('button');b.id='wld-cm';b.textContent='📖';b.setAttribute('aria-label','Comic');b.addEventListener('click',()=>{try{sfx('click')}catch(e){}openGal()});bar.appendChild(b)}
-addBtn();
+// egyszeri bemutató: az első jelenet után, amikor a gomb először látszik a térképen
+function intro(){if(seen().cmIntro||typeof screen==='undefined'||screen!=='map'||!mbtn.classList.contains('on'))return;if(window.NEWS&&NEWS.busy())return;if(typeof showCard!=='function')return;
+ seen().cmIntro=1;try{persist()}catch(e){}const t=CI[lg()]||CI.en;mbtn.classList.add('hl');setTimeout(()=>mbtn.classList.remove('hl'),9000);
+ showCard({icon:'<img src="assets/ui/ic_book.webp" alt="" style="width:86%;height:86%;object-fit:contain">',col:'#c98f1c',kicker:'',title:t[0],text:t[1]})}
+// gomb a pályatérképen, a napi küldetés és az üzenetek alatt
+const mbtn=document.createElement('button');mbtn.id='map-cm';mbtn.innerHTML='<img src="assets/ui/ic_book.webp" alt="">';mbtn.setAttribute('aria-label','Comic');document.body.appendChild(mbtn);
+mbtn.addEventListener('click',()=>{try{sfx('click')}catch(e){}openGal()});
+function placeBtn(){const on=typeof screen!=='undefined'&&screen==='map';mbtn.classList.toggle('on',on);if(!on)return;
+ const m=document.getElementById('map-msg');if(!m||!m.classList.contains('on'))return;const r=m.getBoundingClientRect();
+ mbtn.style.left=r.left+'px';mbtn.style.top=(r.top+66)+'px';mbtn.title=U()[2];
+ if(seen().cx1&&!seen().cmIntro)setTimeout(intro,900);}
+if(typeof show==='function'){const _sh=show;show=function(){const r=_sh.apply(this,arguments);const f=()=>{try{placeBtn()}catch(e){}};f();setTimeout(f,120);setTimeout(f,480);return r}}
+addEventListener('resize',()=>setTimeout(()=>{try{placeBtn()}catch(e){}},30));
 window.COMIC={open,openGal};
 })();
