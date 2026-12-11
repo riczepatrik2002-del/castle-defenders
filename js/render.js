@@ -235,7 +235,7 @@ function drawEnemy(e,g,U,now){g=g||cx;U=U||T;now=now||0;if(e.cv&&g===cx)return;c
 function drawEnemy0(e,g,U,now){const d=ED[e.k],X=e.x*U,Y0=e.y*U,r=d.sz*U,k=e.k;
  // a barlangból előjövet fokozatosan válik láthatóvá
  const fadeIn=g===cx&&e.r?Math.max(0,Math.min(1,((e.d||0)-(d.fly?.1:.85))/(d.fly?.5:.75))):1;if(fadeIn<=0)return;e._fa=fadeIn;g.globalAlpha=fadeIn;
- if(e.under>0&&WUP.ok){const im=ESPR.worm,box=r*(EBOX.worm||3.4),[fw,fh,fg]=WUPD,sc=box*((im&&im.hf)||.9)*1.15/fg;g.drawImage(WUP,0,0,fw,fh,X-fw*sc/2,Y0+r*.9-fh*sc,fw*sc,fh*sc);return}
+ if(e.under>0&&WUP.ok){const WI=(ED[k]&&ED[k].mound&&ED[k].mound.ok)?ED[k].mound:WUP,im=ESPR.worm,box=r*(EBOX.worm||3.4),[fw,fh,fg]=WUPD,sc=box*((im&&im.hf)||.9)*1.15/fg;g.drawImage(WI,0,0,fw,fh,X-fw*sc/2,Y0+r*.9-fh*sc,fw*sc,fh*sc);return}
  if(e.under>0){g.fillStyle='#7a5a32';ell(g,X,Y0+r*.3,r*1.15,r*.45);g.fillStyle='#c49a62';ell(g,X-r*.25,Y0+r*.12,r*.6,r*.22);return}
  g.globalAlpha=d.stealth&&!e.seen?.3:1;
  const bob=d.fly||e.stun>0||e.frz>0||e.block?0:Math.abs(Math.sin((e.d||0)*9))*r*.22,Y=(d.fly?Y0-U*.32+Math.sin(now/160+(e.d||0)*3)*U*.03:Y0)-bob;
