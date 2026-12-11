@@ -19,7 +19,7 @@ st=str(int(time.time()))
 s=re.sub(r'(src|href)="(js/[^"?]+)"',lambda m:f'{m.group(1)}="{m.group(2)}?b={st}"',s)
 s=s.replace('<head>','<head>\n<meta http-equiv="Cache-Control" content="no-cache">',1)
 # önfrissítés: ha a böngésző a régi oldalt tartja gyorsítótárban, a friss verzió betöltése
-s=s.replace('<meta http-equiv="Cache-Control" content="no-cache">','<meta http-equiv="Cache-Control" content="no-cache">\n<script>(function(){try{fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!=="'+st+'"&&sessionStorage.getItem("vv-vr")!==v){sessionStorage.setItem("vv-vr",v);location.replace(location.pathname+"?v="+v)}}).catch(function(){})}catch(e){}})()</script>',1)
+s=s.replace('<meta http-equiv="Cache-Control" content="no-cache">','<meta http-equiv="Cache-Control" content="no-cache">\n<script>(function(){try{fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(v&&v!=="'+st+'"&&sessionStorage.getItem("vv-vr")!==v){sessionStorage.setItem("vv-vr",v);location.replace(location.pathname+"?v="+v+(location.search?"&"+location.search.slice(1).replace(/(^|&)v=[^&]*/g,""):""))}}).catch(function(){})}catch(e){}})()</script>',1)
 open('ver.txt','w').write(st)
 s=s.replace('</body>','''<script>window.BETA_ERR=function(m){var d=document.getElementById('betaerr');if(!d){d=document.createElement('div');d.id='betaerr';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#8a1010ee;color:#fff;font:12px/1.35 monospace;padding:8px 10px;border-radius:8px;white-space:pre-wrap;word-break:break-all';d.onclick=function(){d.remove()};document.body.appendChild(d)}d.textContent='HIBA (fotózd le és küldd el):\\n'+m};
 addEventListener('error',function(e){window.gameErr&&gameErr('js',e.error||e.message)});addEventListener('unhandledrejection',function(e){window.gameErr&&gameErr('promise',e.reason)});</script></body>''',1)
@@ -34,7 +34,10 @@ for jf in _g.glob('js/**/*.js',recursive=True):
 p='js/save.js';s=open(p,encoding='utf-8').read()
 a="const SAVE_KEY='vv-save';"
 assert a in s
-s=s.replace(a,"const SAVE_KEY='vv-save-beta';try{if(!localStorage.getItem(SAVE_KEY)&&localStorage.getItem('vv-save'))localStorage.setItem(SAVE_KEY,localStorage.getItem('vv-save'))}catch(e){}")
+s=s.replace(a,"const SAVE_KEY='vv-save-beta';try{if(!localStorage.getItem(SAVE_KEY)&&localStorage.getItem('vv-save'))localStorage.setItem(SAVE_KEY,localStorage.getItem('vv-save'))}catch(e){}"
+ +"try{const q=location.search,K='vv-save-beta-orig';if(/[?&]unlock\\b/.test(q)){if(!localStorage.getItem(K))localStorage.setItem(K,localStorage.getItem(SAVE_KEY)||'null');window.__BETA_UNLOCK=1}"
+ +"else if(/[?&]restore\\b/.test(q)&&localStorage.getItem(K)!==null){const o=localStorage.getItem(K);if(o&&o!=='null')localStorage.setItem(SAVE_KEY,o);else localStorage.removeItem(SAVE_KEY);localStorage.removeItem(SAVE_KEY+'-bak');localStorage.removeItem(K)}}catch(e){}"
+ +"addEventListener('load',()=>{if(!window.__BETA_UNLOCK)return;try{for(const l of LEVELS){if(l.id==='endless')continue;const s=levelSave(l.id);s.cleared=true;s.stars=3;s.rank=3;s.best=Math.max(s.best||0,(l.waves&&l.waves.length)||0)}SAVE.seen.qs=1;persist();history.replaceState(null,'',location.pathname);typeof renderMenu==='function'&&renderMenu();typeof mtoast==='function'&&mtoast('BETA: minden pálya feloldva (nehéz) ✅')}catch(e){console.error(e)}})")
 open(p,'w',encoding='utf-8').write(s)
 PY
 rm -f js/cloud.js
