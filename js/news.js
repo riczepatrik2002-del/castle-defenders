@@ -2,8 +2,8 @@
 (function(){
 // a legújabb elöl; új frissítésnél ide kerül egy új bejegyzés (új id-vel)
 const NEWS=[
-{id:'u3',ic:['📖','📜','🏆','🦂','❄️','⚔️','👑','🌫️']},
-{id:'ch2',ic:['🗺️','🎵','🌿','⏸️']}];
+{id:'u3',d:'2026-12-11',ic:['📖','📜','🏆','🦂','❄️','⚔️','👑','🌫️']},
+{id:'ch2',d:'2026-12-09',ic:['🗺️','🎵','🌿','⏸️']}];
 const TX={
 hu:{t:'Üzenetek',k:'Frissítés',ok:'Rendben',nw:'Új',role:'Üzenetek',
  u3:['Kocsma, trófeák és skinek',['Képregény: képes jelenetek minden vidék elején és végén – a világtérképen a 📖 gombbal visszanézhetők.','Napi küldetések: minden nap 3 új feladat drágakőért – a térképen vagy a falu Kocsmájában.','Trófeacsarnok: teljesítmények jutalommal.','Sivatagi szörnyek: sakálok, banditák, múmiák, szkarabeuszok és társaik.','Téli szörnyek a havas pályákon: fehér farkasok, jégbogarak, jégskorpiók, fagynekromanta és társaik.','A hős 20 szintig fejlődik, és minden második szinten új külsőt kap.','Hős skinek: 5 különleges kinézet koronákért.','Figyelmeztető kártyák a köd, a sötétség és a kitörés pályáin.']],
@@ -47,55 +47,101 @@ ko:{t:'메시지',k:'업데이트',ok:'확인',nw:'NEW',role:'메시지',
 zh:{t:'消息',k:'更新',ok:'好的',nw:'新',role:'消息',
  u3:['酒馆、奖杯与皮肤',['漫画：每个区域的开始和结束都有插画场景——可在世界地图上点击📖按钮重温。','每日任务：每天3个新任务，奖励宝石——在地图上或村庄酒馆中。','奖杯大厅：带奖励的成就。','沙漠怪物：豺狼、强盗、木乃伊、圣甲虫等。','雪地关卡新增冬季怪物：白狼、冰甲虫、冰蝎、冰霜死灵法师等。','英雄现在可升到20级，每两级换一次外观。','英雄皮肤：用王冠解锁的5种特别外观。','雾、黑暗和喷发关卡新增提示卡。']],
  ch2:['第二章',['新关卡与新波次。','新音乐。','更长的沼泽地图。','战斗中按钮更少：其余按钮在暂停时出现。']]}};
-const T=()=>TX[typeof lang!=='undefined'&&TX[lang]?lang:'en'];
-const LAST=NEWS[0].id;
+// postafiók-szövegek
+const UX={hu:['Vissza','Törlés','Biztosan törlöd ezt az üzenetet?','Törlés','Mégse','Nincs üzeneted.','Mind olvasott','olvasatlan'],
+en:['Back','Delete','Delete this message?','Delete','Cancel','You have no messages.','Mark all read','unread'],
+de:['Zurück','Löschen','Diese Nachricht wirklich löschen?','Löschen','Abbrechen','Du hast keine Nachrichten.','Alle gelesen','ungelesen'],
+es:['Volver','Borrar','¿Seguro que quieres borrar este mensaje?','Borrar','Cancelar','No tienes mensajes.','Marcar todo leído','sin leer'],
+fr:['Retour','Supprimer','Supprimer ce message ?','Supprimer','Annuler','Tu n’as aucun message.','Tout marquer lu','non lu'],
+it:['Indietro','Elimina','Vuoi davvero eliminare questo messaggio?','Elimina','Annulla','Non hai messaggi.','Segna tutti letti','non letto'],
+pt:['Voltar','Excluir','Excluir esta mensagem?','Excluir','Cancelar','Você não tem mensagens.','Marcar tudo lido','não lida'],
+nl:['Terug','Verwijderen','Dit bericht echt verwijderen?','Verwijderen','Annuleren','Je hebt geen berichten.','Alles gelezen','ongelezen'],
+pl:['Wstecz','Usuń','Na pewno usunąć tę wiadomość?','Usuń','Anuluj','Nie masz wiadomości.','Oznacz wszystkie','nieprzeczytane'],
+tr:['Geri','Sil','Bu mesaj silinsin mi?','Sil','Vazgeç','Hiç mesajın yok.','Tümünü okundu say','okunmamış'],
+ru:['Назад','Удалить','Удалить это сообщение?','Удалить','Отмена','У тебя нет сообщений.','Прочитать все','непрочитанные'],
+ja:['戻る','削除','このメッセージを削除しますか？','削除','キャンセル','メッセージはありません。','すべて既読','未読'],
+ko:['뒤로','삭제','이 메시지를 삭제할까요?','삭제','취소','메시지가 없습니다.','모두 읽음','읽지 않음'],
+zh:['返回','删除','确定删除这条消息吗？','删除','取消','你没有消息。','全部已读','未读']};
+const LG=()=>typeof lang!=='undefined'&&TX[lang]?lang:'en';
+const T=()=>TX[LG()];const X=()=>UX[LG()]||UX.en;
 const seen=()=>SAVE.seen||(SAVE.seen={});
-const unread=()=>seen().news!==LAST;
-// visszatérő játékos = van már teljesített pályája; az új játékosnak nem mutatjuk a régi híreket
+const st=()=>{const s=seen();if(!s.nwR){s.nwR={};if(s.news){const i=NEWS.findIndex(n=>n.id===s.news);NEWS.forEach((n,j)=>{if(i>=0&&j>=i)s.nwR[n.id]=1})}}s.nwD=s.nwD||{};return s};
+const live=()=>NEWS.filter(n=>!st().nwD[n.id]);
+const isRead=n=>!!st().nwR[n.id];
+const unreadN=()=>live().filter(n=>!isRead(n)).length;
+const markRead=id=>{st().nwR[id]=1;seen().news=NEWS[0].id;try{persist()}catch(e){}};
+// visszatérő játékos = van már teljesített pályája; az új játékos a régi híreket olvasottnak kapja
 const veteran=()=>{try{return Object.values(SAVE.levels||{}).some(l=>l&&l.cleared)}catch(e){return false}};
+const fmtD=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(LG(),{year:'numeric',month:'short',day:'numeric'})}catch(e){return d}};
 
 const box=document.createElement('div');box.id='news';box.hidden=true;
-box.innerHTML='<div class="nwc"><button class="nwx" aria-label="x">✕</button><p class="nwk" id="nw-k"></p><h2 id="nw-t"></h2><div class="nwl" id="nw-l"></div><button class="primary nwok" id="nw-ok"></button></div>';
+box.innerHTML='<div class="nwc"><button class="nwx" aria-label="x">✕</button><p class="nwk" id="nw-k"></p><h2 id="nw-t"></h2><div class="nwl" id="nw-l"></div><div class="nwbar" id="nw-bar"></div></div><div class="nwq" id="nw-q" hidden><div class="nwqc"><p id="nw-qt"></p><div class="nwqb"><button id="nw-qn"></button><button class="primary" id="nw-qy"></button></div></div></div>';
 document.body.appendChild(box);
 const css=document.createElement('style');css.textContent=`#news{position:fixed;z-index:39;inset:0;display:grid;place-items:center;background:#000a;padding:14px}#news[hidden]{display:none}
 #news .nwc{--cw:min(400px,calc(100vw - 28px));width:var(--cw);aspect-ratio:760/1038;max-height:94dvh;display:flex;flex-direction:column;position:relative;color:#3a2410;padding:calc(var(--cw)*.27) calc(var(--cw)*.13) calc(var(--cw)*.15) calc(var(--cw)*.13);background:url(assets/ui/updframe.webp) 50% 50%/100% 100% no-repeat;filter:drop-shadow(0 10px 18px #000b)}
 @media (max-aspect-ratio:400/560){#news .nwc{aspect-ratio:auto;height:min(94dvh,560px)}}
 #news .nwx{position:absolute;right:6%;top:16%;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;font:800 15px system-ui}
-#news .nwk{margin:0;text-align:center;font:800 12px/1.2 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#9a2a1a}
+#news .nwk{margin:0;text-align:center;font:800 12px/1.2 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#9a2a1a;min-height:14px}
 #news h2{margin:2px 30px 8px;text-align:center;font-size:clamp(17px,5vw,23px);line-height:1.15;color:#3a2410;text-shadow:none}
 #news .nwl{flex:1;overflow:auto;min-height:0;-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000);padding-bottom:14px}
-#news .nwe{margin:0 0 12px}#news .nwe h3{margin:4px 0 6px;font-size:15px;color:#7a3a10;display:flex;gap:6px;align-items:center}
-#news .nwe h3 i{font:800 10px/1 system-ui;font-style:normal;background:#c0392b;color:#fff;border-radius:8px;padding:3px 6px}
-#news .nwe ul{margin:0;padding:0;list-style:none}#news .nwe li{display:flex;gap:8px;margin:0 0 7px;font-size:14px;line-height:1.3}#news .nwe li b{flex:0 0 22px;text-align:center}
-#news .nwok{align-self:center;margin-top:6px;min-width:130px}#news .nwl li b{filter:saturate(1.3)}
+#news .nwe ul{margin:0;padding:0;list-style:none}#news .nwe li{display:flex;gap:8px;margin:0 0 7px;font-size:14px;line-height:1.3}#news .nwe li b{flex:0 0 22px;text-align:center;filter:saturate(1.3)}
+#news .nwr{display:flex;align-items:center;gap:10px;width:100%;min-height:0;margin:0 0 7px;padding:9px 10px;text-align:left;background:#fff6dccc;border:1.5px solid #c9a66b;border-radius:10px;color:#3a2410;box-shadow:none;font:inherit}
+#news .nwr.un{background:#fff2c2;border-color:#d9a52b}#news .nwr .ri{font-size:22px;flex:0 0 26px;text-align:center}
+#news .nwr .rt{flex:1;min-width:0}#news .nwr .rt b{display:block;font-size:14.5px;line-height:1.2}#news .nwr.un .rt b{color:#7a2a10}#news .nwr .rt small{font:600 11.5px system-ui;color:#8a6a40}
+#news .nwr .rd{width:11px;height:11px;border-radius:50%;background:#e0402c;box-shadow:0 0 0 2px #fff3c4;flex:0 0 11px}#news .nwr:not(.un) .rd{visibility:hidden}
+#news .nwmt{margin:-4px 0 10px;text-align:center;font:600 12px system-ui;color:#8a6a40}
+#news .nwempty{text-align:center;margin-top:30px;color:#8a6a40;font-weight:700}
+#news .nwbar{display:flex;gap:8px;justify-content:center;margin-top:6px;flex-wrap:wrap}#news .nwbar button{min-height:0;padding:8px 14px;font-size:14px}
+#news .nwbar .del{background:#7a2418;color:#fff;border-color:#4a140c}
+#news .nwq{position:absolute;inset:0;display:grid;place-items:center;background:#0008}#news .nwq[hidden]{display:none}
+#news .nwqc{width:min(300px,86vw);background:#2a1c10;border:3px solid #d9a52b;border-radius:14px;padding:16px;color:#f6e9c8;text-align:center}
+#news .nwqc p{margin:0 0 14px;font-weight:700;font-size:16px}#news .nwqb{display:flex;gap:10px;justify-content:center}#news .nwqb button{min-height:0;padding:8px 16px}
+#news #nw-qy{background:#a8321f;border-color:#6a1a0e;color:#fff}
 #map-msg{position:fixed;z-index:21;width:52px;height:52px;min-height:0;padding:0;border-radius:50%;display:none;background:none;border:0;box-shadow:0 5px 10px #000a}
 #map-msg.on{display:block}#map-msg img{width:100%;height:100%;display:block;pointer-events:none}
-#map-msg.un::after{content:'1';position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:10px;background:#e0402c;border:2px solid #fff3c4;color:#fff;font:800 11px/16px system-ui;text-align:center}`;
+#map-msg .bd{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:#e0402c;border:2px solid #fff3c4;color:#fff;font:800 11px/16px system-ui;text-align:center;display:none}#map-msg.un .bd{display:block}`;
 document.head.appendChild(css);
 
-function entry(n,isNew){const L2=T(),d=L2[n.id];if(!d)return'';
- return `<div class="nwe"><h3>${d[0]}${isNew?` <i>${L2.nw}</i>`:''}</h3><ul>${d[1].map((x,i)=>`<li><b>${n.ic[i]||'•'}</b><span>${x}</span></li>`).join('')}</ul></div>`}
-let mode='card';
-function open(m){mode=m;const L2=T();$('#nw-k').textContent=L2.k;
- if(m==='card'){const n=NEWS[0];$('#nw-t').textContent=L2[n.id][0];$('#nw-l').innerHTML=entry(n,false).replace(/<h3>.*?<\/h3>/,'')}
- else{$('#nw-t').textContent=L2.t;$('#nw-k').textContent='';$('#nw-l').innerHTML=NEWS.map((n,i)=>entry(n,i===0)).join('')}
- $('#nw-ok').textContent=L2.ok;$('#nw-l').scrollTop=0;box.hidden=false;
- seen().news=LAST;try{persist()}catch(e){}place()}
-function close(){box.hidden=true;try{sfx('click')}catch(e){}place();try{dispatchEvent(new Event('resize'))}catch(e){}}
-box.addEventListener('click',e=>{if(e.target===box||e.target.closest('.nwx')||e.target.closest('#nw-ok'))close()});
+const $n=id=>document.getElementById(id);
+let view='list',curId=null;
+function body(n){const d=T()[n.id];return `<div class="nwe"><ul>${d[1].map((x,i)=>`<li><b>${n.ic[i]||'•'}</b><span>${x}</span></li>`).join('')}</ul></div>`}
+function renderList(){view='list';curId=null;const L2=T(),U=X(),ls=live();
+ $n('nw-k').textContent='';$n('nw-t').textContent=L2.t;
+ const un=unreadN();let h=un?`<p class="nwmt">${un} ${U[7]}</p>`:'';
+ if(!ls.length)h+=`<p class="nwempty">${U[5]}</p>`;
+ for(const n of ls){const d=L2[n.id];if(!d)continue;h+=`<button class="nwr${isRead(n)?'':' un'}" data-id="${n.id}"><span class="ri">${n.ic[0]||'✉'}</span><span class="rt"><b>${d[0]}</b><small>${L2.k} · ${fmtD(n.d)}</small></span><span class="rd"></span></button>`}
+ $n('nw-l').innerHTML=h;$n('nw-l').scrollTop=0;
+ $n('nw-bar').innerHTML=(un?`<button id="nw-all">${U[6]}</button>`:'')+`<button class="primary" id="nw-ok">${L2.ok}</button>`}
+function renderOne(id){const n=NEWS.find(x=>x.id===id);if(!n)return renderList();view='one';curId=id;const L2=T(),U=X();
+ $n('nw-k').textContent=L2.k+' · '+fmtD(n.d);$n('nw-t').textContent=L2[id][0];$n('nw-l').innerHTML=body(n);$n('nw-l').scrollTop=0;
+ $n('nw-bar').innerHTML=`<button id="nw-back">‹ ${U[0]}</button><button class="del" id="nw-del">🗑 ${U[1]}</button>`;
+ markRead(id);place()}
+function open(m,id){box.hidden=false;if(m==='card'||id)renderOne(id||NEWS[0].id);else renderList();place()}
+function close(){box.hidden=true;$n('nw-q').hidden=true;try{sfx('click')}catch(e){}place();try{dispatchEvent(new Event('resize'))}catch(e){}}
+function ask(){const U=X();$n('nw-qt').textContent=U[2];$n('nw-qy').textContent=U[3];$n('nw-qn').textContent=U[4];$n('nw-q').hidden=false}
+box.addEventListener('click',e=>{const t=e.target;try{if(t.closest('button'))sfx('click')}catch(x){}
+ if(t.closest('#nw-q')){if(t.closest('#nw-qy')){st().nwD[curId]=1;st().nwR[curId]=1;try{persist()}catch(x){}$n('nw-q').hidden=true;renderList();place()}
+  else if(t.closest('#nw-qn')||t===$n('nw-q'))$n('nw-q').hidden=true;return}
+ if(t===box||t.closest('.nwx')||t.closest('#nw-ok'))return close();
+ const r=t.closest('.nwr');if(r)return renderOne(r.dataset.id);
+ if(t.closest('#nw-back'))return renderList();
+ if(t.closest('#nw-del'))return ask();
+ if(t.closest('#nw-all')){live().forEach(n=>st().nwR[n.id]=1);try{persist()}catch(x){}renderList();place()}});
 
-const mb=document.createElement('button');mb.id='map-msg';mb.innerHTML='<img src="assets/ui/ic_mail.webp" alt="">';document.body.appendChild(mb);
+const mb=document.createElement('button');mb.id='map-msg';mb.innerHTML='<img src="assets/ui/ic_mail.webp" alt=""><span class="bd"></span>';document.body.appendChild(mb);
 mb.addEventListener('click',()=>{try{sfx('click')}catch(e){}open('list')});
-function place(){const on=typeof screen!=='undefined'&&screen==='map'&&box.hidden!==null;mb.classList.toggle('on',on);if(!on)return;
+function place(){const on=typeof screen!=='undefined'&&screen==='map';mb.classList.toggle('on',on);if(!on)return;
  const sc=document.getElementById('mapscroll');if(!sc)return;const r=sc.getBoundingClientRect();let top=r.top;
  document.querySelectorAll('#map .cmdstrip,#map .mapbar').forEach(e=>{const q=e.getBoundingClientRect();if(q.height&&q.bottom>top&&q.top<r.top+80)top=q.bottom});
  const dq=document.getElementById('map-dq'),dqOn=dq&&dq.classList.contains('on');
  mb.style.left=(r.right-66)+'px';mb.style.top=(top+10+(dqOn?66:0))+'px';
- mb.classList.toggle('un',unread());const L2=T();mb.setAttribute('aria-label',L2.role);mb.title=L2.role}
-function auto(){if(typeof screen==='undefined'||screen!=='map'||!unread()||!box.hidden)return;
- if(!veteran()){seen().news=LAST;try{persist()}catch(e){}place();return}
- open('card')}
+ const n=unreadN();mb.classList.toggle('un',n>0);mb.querySelector('.bd').textContent=n>9?'9+':String(n);const L2=T();mb.setAttribute('aria-label',L2.role);mb.title=L2.role}
+// új frissítés: a legújabb hír egyszer magától megnyílik (csak visszatérő játékosnak)
+const newest=()=>live()[0];
+function auto(){if(typeof screen==='undefined'||screen!=='map'||!box.hidden)return;const n=newest();if(!n||isRead(n))return;
+ if(!veteran()){live().forEach(x=>st().nwR[x.id]=1);try{persist()}catch(e){}place();return}
+ open('card',n.id)}
 if(typeof show==='function'){const _sh=show;show=function(){const r=_sh.apply(this,arguments);const f=()=>{try{place()}catch(e){}};f();setTimeout(f,80);setTimeout(f,420);setTimeout(()=>{try{auto()}catch(e){}},350);return r}}
 addEventListener('resize',()=>{try{place()}catch(e){}});
-window.NEWS={busy:()=>!box.hidden||(typeof screen!=='undefined'&&screen==='map'&&unread()&&veteran()),open,list:NEWS};
+window.NEWS={busy:()=>{if(!box.hidden)return true;if(typeof screen==='undefined'||screen!=='map')return false;const n=newest();return !!(n&&!isRead(n)&&veteran())},open,list:NEWS};
 })();
