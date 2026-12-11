@@ -92,8 +92,8 @@ const box=document.createElement('div');box.id='ach';box.hidden=true;box.innerHT
 const css=document.createElement('style');css.textContent=`#ach{position:fixed;z-index:38;inset:0;display:grid;place-items:center;background:#000a;padding:16px}#ach[hidden]{display:none}
 #ach .achc{--cw:min(420px,calc(100vw - 32px));width:var(--cw);height:min(94dvh,700px);display:flex;flex-direction:column;position:relative;text-align:left;padding:calc(var(--cw)*.09) calc(var(--cw)*.078) calc(var(--cw)*.08) calc(var(--cw)*.075);background:url(assets/ui/dqframe.webp) 0 0/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;filter:drop-shadow(0 10px 18px #000b)}
 #ach .achc::before,#ach .achc::after{content:none}#ach h2{margin:2px 40px 4px;text-align:center;font-size:clamp(15px,4.6vw,21px);letter-spacing:0}#ach .dqs{margin:0 0 8px;text-align:center;font-size:13px;opacity:.85}
-#ach .dqx{position:absolute;right:7%;top:3.2%;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;font:800 16px system-ui}
-#achl{overflow:auto;flex:1;padding:4px 2px 4px 0;-webkit-mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+#achl::-webkit-scrollbar{display:none}#ach .dqx{position:absolute;right:calc(var(--cw)*.085);top:calc(var(--cw)*.075);z-index:2;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;font:800 16px system-ui}
+#achl{overflow:auto;scrollbar-width:none;flex:1;padding:4px 2px 4px 0;-webkit-mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent)}
 .ach{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;padding:9px 10px;margin:0 0 8px;border-radius:12px;background:linear-gradient(#fff8e2aa,#f1dfb2aa);border:2px dashed #b9924f;box-shadow:inset 0 0 0 3px #f6e9c8,0 2px 4px #6a4a1a33}
 .ach.ok{border-color:#6aa04a}.ach.fin{opacity:.75}
 .ach .md{font-size:30px;line-height:1;width:36px;text-align:center}.ach .md.n{filter:grayscale(1);opacity:.45}
