@@ -6,7 +6,7 @@
 const SKINS=[
  {id:'ranger',need:10,img:1,sheet:{fw:208,fh:230,fig:171}},
  {id:'sultan',need:20,img:1,sheet:{fw:160,fh:195,fig:171}},{id:'ice',need:30,img:1,sheet:{fw:202,fh:211,fig:171}},{id:'night',need:45,img:1,sheet:{fw:201,fh:204,fig:171}},{id:'sun',need:60,img:1,sheet:{fw:203,fh:204,fig:171}}];
-for(const s of SKINS)if(s.img)HSHEETS['sk_'+s.id]=Object.assign({src:`assets/units/hs_sk_${s.id}.png?b=1796927892`},s.sheet);
+for(const s of SKINS)if(s.img)HSHEETS['sk_'+s.id]=Object.assign({src:`assets/units/hs_sk_${s.id}.png?b=1796987455`},s.sheet);
 const crowns=()=>LEVELS.filter(l=>(levelSave(l.id).rank||0)>=3).length;
 const owned=s=>crowns()>=s.need;
 window.heroSkin=()=>{const id=SAVE.skin,s=id&&SKINS.find(x=>x.id===id&&x.img);return s&&owned(s)?'sk_'+s.id:''};
@@ -47,9 +47,9 @@ const css=document.createElement('style');css.textContent=`.skrow{display:grid;g
 .skc button{min-height:0;padding:4px 10px;font-size:12px;border-radius:9px}.sktip{font-size:12px;margin:6px 0 0;padding:5px 8px;border-radius:8px;background:#000a;color:#f3e6c8}`;document.head.appendChild(css);
 function section(){const L2=T(),c=crowns(),list=SKINS.filter(s=>s.img);if(!list.length)return'';
  return `<section class="hrsec"><h3>${L2.t}</h3><p class="sktip">👑 ${L2.have(c,LEVELS.length)}</p><div class="skrow">${list.map(s=>{const ok=owned(s),on=SAVE.skin===s.id&&ok;
-  return `<div class="skc${on?' on':''}${ok?'':' lk'}"><img src="assets/units/sk_${s.id}.png?b=1796927892" alt=""><b>${L2.n[s.id]}</b>${ok?(on?`<button data-skin="">${L2.off}</button><small>✔ ${L2.on}</small>`:`<button class="primary" data-skin="${s.id}">${L2.put}</button>`):`<small>🔒 ${s.need} 👑</small>`}</div>`}).join('')}</div><p class="sktip">${L2.tip}</p></section>`}
+  return `<div class="skc${on?' on':''}${ok?'':' lk'}"><img src="assets/units/sk_${s.id}.png?b=1796987455" alt=""><b>${L2.n[s.id]}</b>${ok?(on?`<button data-skin="">${L2.off}</button><small>✔ ${L2.on}</small>`:`<button class="primary" data-skin="${s.id}">${L2.put}</button>`):`<small>🔒 ${s.need} 👑</small>`}</div>`}).join('')}</div><p class="sktip">${L2.tip}</p></section>`}
 const _r=renderHeroScr;renderHeroScr=function(){const r=_r.apply(this,arguments);try{const w=$('#hrwrap'),sk=heroSkin();
- if(sk){const im=w.querySelector('.hrstage>img');if(im)im.src=`assets/units/${sk}.png?b=1796927892`}
+ if(sk){const im=w.querySelector('.hrstage>img');if(im)im.src=`assets/units/${sk}.png?b=1796987455`}
  const first=w.querySelector('.hrsec');if(first)first.insertAdjacentHTML('beforebegin',section())}catch(e){}return r};
 document.addEventListener('click',e=>{const b=e.target.closest('#hrwrap [data-skin]');if(!b)return;SAVE.skin=b.dataset.skin;try{sfx('click')}catch(x){}persist();
  const hk=heroImgName();try{loadU(hk);hsReady(hk)}catch(x){}renderHeroScr();try{typeof renderSpells==='function'&&renderSpells()}catch(x){}});
