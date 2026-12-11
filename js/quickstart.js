@@ -13,6 +13,8 @@
  window.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#m-lex')&&beginner()){e.stopImmediatePropagation();e.preventDefault();try{sfx('click')}catch(x){}typeof mtoast==='function'&&mtoast('🔒 '+lkT());return}const b=e.target.closest&&e.target.closest('#m-play');if(!b||!beginner())return;
   e.stopImmediatePropagation();e.preventDefault();try{sfx('click')}catch(x){}
   if(ing()){const c=document.getElementById('m-cont');if(c)c.click();return}
+  // amíg nem nyert pályát, minden indításkor újra látja a bevezetőt: képregény, történetkártya, tutorial
+  try{delete SAVE.seen.tut;delete SAVE.seen.cx1;delete SAVE.seen['st-'+LEVELS[0].id]}catch(x){}
   try{SAVE.seen.qs=1;SAVE.settings=SAVE.settings||{};if(!SAVE.settings.diff||SAVE.settings.diff==='hard')SAVE.settings.diff='normal';persist()}catch(x){}
   startGame(0)},true);
  if(typeof show==='function'){const _sh=show;show=function(id){const r=_sh.apply(this,arguments);if(id==='menu')try{trim()}catch(e){}return r}}
