@@ -211,13 +211,13 @@ if(typeof end==='function'){const _en=end;end=function(win){const was=typeof S!=
 
 // visszanézés: 📖 gomb a világtérképen
 const gal=document.createElement('div');gal.id='cmg';gal.innerHTML='<div class="cgw"><h2></h2><div class="cgl"></div><button class="primary cgx">OK</button></div>';document.body.appendChild(gal);
-function openGal(){gal.querySelector('h2').innerHTML='<img src="assets/ui/ic_book.webp?b=1797015556" alt="" style="width:30px;height:30px;vertical-align:-8px;margin-right:6px">'+U()[2];const l=gal.querySelector('.cgl');l.innerHTML='';
+function openGal(){gal.querySelector('h2').innerHTML='<img src="assets/ui/ic_book.webp?b=1797015766" alt="" style="width:30px;height:30px;vertical-align:-8px;margin-right:6px">'+U()[2];const l=gal.querySelector('.cgl');l.innerHTML='';
  for(let n=1;n<=12;n++){const b=document.createElement('button');b.className='cgi'+(seen()['cx'+n]?'':' lk');b.innerHTML='<b>'+n+'</b>';if(seen()['cx'+n])b.style.backgroundImage=`url(${src(n,1)})`;else b.title=U()[3];
   b.addEventListener('click',()=>{if(!seen()['cx'+n])return;gal.classList.remove('on');open(n,()=>gal.classList.add('on'))});l.appendChild(b)}
  gal.classList.add('on')}
 gal.addEventListener('click',e=>{if(e.target===gal||e.target.closest('.cgx'))gal.classList.remove('on')});
 function addBtn(){const bar=document.querySelector('#wld .mapbar');if(!bar||document.getElementById('wld-cm'))return;bar.style.position=bar.style.position||'relative';
- const b=document.createElement('button');b.id='wld-cm';b.innerHTML='<img src="assets/ui/ic_book.webp?b=1797015556" alt="">';b.setAttribute('aria-label','Comic');b.addEventListener('click',()=>{try{sfx('click')}catch(e){}openGal()});bar.appendChild(b)}
+ const b=document.createElement('button');b.id='wld-cm';b.innerHTML='<img src="assets/ui/ic_book.webp?b=1797015766" alt="">';b.setAttribute('aria-label','Comic');b.addEventListener('click',()=>{try{sfx('click')}catch(e){}openGal()});bar.appendChild(b)}
 addBtn();
 window.COMIC={open,openGal};
 })();

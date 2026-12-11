@@ -128,7 +128,7 @@ box.addEventListener('click',e=>{const t=e.target;try{if(t.closest('button'))sfx
  if(t.closest('#nw-del'))return ask();
  if(t.closest('#nw-all')){live().forEach(n=>st().nwR[n.id]=1);try{persist()}catch(x){}renderList();place()}});
 
-const mb=document.createElement('button');mb.id='map-msg';mb.innerHTML='<img src="assets/ui/ic_mail.webp?b=1797015556" alt=""><span class="bd"></span>';document.body.appendChild(mb);
+const mb=document.createElement('button');mb.id='map-msg';mb.innerHTML='<img src="assets/ui/ic_mail.webp?b=1797015766" alt=""><span class="bd"></span>';document.body.appendChild(mb);
 mb.addEventListener('click',()=>{try{sfx('click')}catch(e){}open('list')});
 function place(){const on=typeof screen!=='undefined'&&screen==='map';mb.classList.toggle('on',on);if(!on)return;
  const sc=document.getElementById('mapscroll');if(!sc)return;const r=sc.getBoundingClientRect();let top=r.top;
