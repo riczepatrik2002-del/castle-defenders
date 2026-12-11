@@ -1,5 +1,5 @@
 // Képregény-jelenetek: vidékek eleje (pálya előtt) és vége (főboss után). Jelenetenként 3 kép, alattuk 14 nyelvű szöveg; koppintásra lapoz.
-// Egyszer jelennek meg (SAVE.seen.cxN); a világtérképen a 📖 gombbal visszanézhetők.
+// Egyszer jelennek meg (SAVE.seen.cxN); a pályatérképen a 📖 gombbal visszanézhetők.
 (function(){
 const START={0:1,10:3,20:5,30:7,40:9,50:11},END={9:2,19:4,29:6,39:8,49:10,59:12};
 const UI={hu:['Koppints a folytatáshoz','Átugrás','Képregény','Még nem láttad'],en:['Tap to continue','Skip','Comic','Not seen yet'],de:['Tippen zum Fortfahren','Überspringen','Comic','Noch nicht gesehen'],es:['Toca para continuar','Saltar','Cómic','Aún no visto'],fr:['Touchez pour continuer','Passer','BD','Pas encore vu'],it:['Tocca per continuare','Salta','Fumetto','Non ancora visto'],pt:['Toque para continuar','Pular','Quadrinhos','Ainda não visto'],nl:['Tik om verder te gaan','Overslaan','Strip','Nog niet gezien'],pl:['Dotknij, aby kontynuować','Pomiń','Komiks','Jeszcze nie widziane'],tr:['Devam etmek için dokun','Geç','Çizgi roman','Henüz görülmedi'],ru:['Нажми, чтобы продолжить','Пропустить','Комикс','Ещё не видели'],ja:['タップで続ける','スキップ','コミック','まだ見ていません'],ko:['탭하여 계속','건너뛰기','만화','아직 보지 않음'],zh:['点击继续','跳过','漫画','尚未观看']};
@@ -191,7 +191,7 @@ const css=document.createElement('style');css.textContent=`#cmx{position:fixed;i
 #cmg .cgi{position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;border:2px solid #8a6a3a;background:#120c06 center/cover;min-height:0;padding:0}
 #cmg .cgi b{position:absolute;left:4px;top:3px;font:800 13px system-ui;color:#fff;text-shadow:0 1px 3px #000}#cmg .cgi.lk{filter:grayscale(1) brightness(.35)}
 #cmg .cgx{display:block;margin:12px auto 0}
-#wld-cm{position:absolute;left:58px;top:50%;transform:translateY(-50%);width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:none;border:0;box-shadow:0 2px 6px #000a}#wld-cm img{width:100%;height:100%;display:block;pointer-events:none}`;
+#map-cm{position:fixed;z-index:21;width:52px;height:52px;display:none;min-height:0;padding:0;border-radius:50%;background:none;border:0;box-shadow:0 2px 6px #000a}#map-cm.on{display:block}#map-cm img{width:100%;height:100%;display:block;pointer-events:none}`;
 document.head.appendChild(css);
 const ov=document.createElement('div');ov.id='cmx';ov.innerHTML='<button class="cskip"></button><div class="cfr"><img alt=""></div><div class="ctx"></div><div class="cdots"><i></i><i></i><i></i></div><div class="ctap"></div>';document.body.appendChild(ov);
 let cur=0,step=0,done=null,wasPaused=null;
@@ -216,8 +216,13 @@ function openGal(){gal.querySelector('h2').innerHTML='<img src="assets/ui/ic_boo
   b.addEventListener('click',()=>{if(!seen()['cx'+n])return;gal.classList.remove('on');open(n,()=>gal.classList.add('on'))});l.appendChild(b)}
  gal.classList.add('on')}
 gal.addEventListener('click',e=>{if(e.target===gal||e.target.closest('.cgx'))gal.classList.remove('on')});
-function addBtn(){const bar=document.querySelector('#wld .mapbar');if(!bar||document.getElementById('wld-cm'))return;bar.style.position=bar.style.position||'relative';
- const b=document.createElement('button');b.id='wld-cm';b.innerHTML='<img src="assets/ui/ic_book.webp" alt="">';b.setAttribute('aria-label','Comic');b.addEventListener('click',()=>{try{sfx('click')}catch(e){}openGal()});bar.appendChild(b)}
-addBtn();
+// gomb a pályatérképen, a napi küldetés és az üzenetek alatt
+const mbtn=document.createElement('button');mbtn.id='map-cm';mbtn.innerHTML='<img src="assets/ui/ic_book.webp" alt="">';mbtn.setAttribute('aria-label','Comic');document.body.appendChild(mbtn);
+mbtn.addEventListener('click',()=>{try{sfx('click')}catch(e){}openGal()});
+function placeBtn(){const on=typeof screen!=='undefined'&&screen==='map';mbtn.classList.toggle('on',on);if(!on)return;
+ const m=document.getElementById('map-msg');if(!m||!m.classList.contains('on'))return;const r=m.getBoundingClientRect();
+ mbtn.style.left=r.left+'px';mbtn.style.top=(r.top+66)+'px';mbtn.title=U()[2];}
+if(typeof show==='function'){const _sh=show;show=function(){const r=_sh.apply(this,arguments);const f=()=>{try{placeBtn()}catch(e){}};f();setTimeout(f,120);setTimeout(f,480);return r}}
+addEventListener('resize',()=>setTimeout(()=>{try{placeBtn()}catch(e){}},30));
 window.COMIC={open,openGal};
 })();
