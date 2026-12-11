@@ -58,7 +58,7 @@ const box=document.createElement('div');box.id='news';box.hidden=true;
 box.innerHTML='<div class="nwc"><button class="nwx" aria-label="x">✕</button><p class="nwk" id="nw-k"></p><h2 id="nw-t"></h2><div class="nwl" id="nw-l"></div><button class="primary nwok" id="nw-ok"></button></div>';
 document.body.appendChild(box);
 const css=document.createElement('style');css.textContent=`#news{position:fixed;z-index:39;inset:0;display:grid;place-items:center;background:#000a;padding:14px}#news[hidden]{display:none}
-#news .nwc{width:min(400px,100%);aspect-ratio:760/1038;max-height:94dvh;display:flex;flex-direction:column;position:relative;color:#3a2410;padding:27% 13% 15% 13%;background:url(assets/ui/updframe.webp) 50% 50%/100% 100% no-repeat;filter:drop-shadow(0 10px 18px #000b)}
+#news .nwc{--cw:min(400px,calc(100vw - 28px));width:var(--cw);aspect-ratio:760/1038;max-height:94dvh;display:flex;flex-direction:column;position:relative;color:#3a2410;padding:calc(var(--cw)*.27) calc(var(--cw)*.13) calc(var(--cw)*.15) calc(var(--cw)*.13);background:url(assets/ui/updframe.webp) 50% 50%/100% 100% no-repeat;filter:drop-shadow(0 10px 18px #000b)}
 @media (max-aspect-ratio:400/560){#news .nwc{aspect-ratio:auto;height:min(94dvh,560px)}}
 #news .nwx{position:absolute;right:6%;top:16%;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;font:800 15px system-ui}
 #news .nwk{margin:0;text-align:center;font:800 12px/1.2 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#9a2a1a}
@@ -84,7 +84,7 @@ function open(m){mode=m;const L2=T();$('#nw-k').textContent=L2.k;
 function close(){box.hidden=true;try{sfx('click')}catch(e){}place();try{dispatchEvent(new Event('resize'))}catch(e){}}
 box.addEventListener('click',e=>{if(e.target===box||e.target.closest('.nwx')||e.target.closest('#nw-ok'))close()});
 
-const mb=document.createElement('button');mb.id='map-msg';mb.innerHTML='<img src="assets/ui/ic_mail.webp?b=1797014629" alt="">';document.body.appendChild(mb);
+const mb=document.createElement('button');mb.id='map-msg';mb.innerHTML='<img src="assets/ui/ic_mail.webp?b=1797015278" alt="">';document.body.appendChild(mb);
 mb.addEventListener('click',()=>{try{sfx('click')}catch(e){}open('list')});
 function place(){const on=typeof screen!=='undefined'&&screen==='map'&&box.hidden!==null;mb.classList.toggle('on',on);if(!on)return;
  const sc=document.getElementById('mapscroll');if(!sc)return;const r=sc.getBoundingClientRect();let top=r.top;
