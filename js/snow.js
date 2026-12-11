@@ -31,8 +31,7 @@ for(const key of K){const base=BASE[key],img=IMG[key]||key,c=COL[key];
  if(typeof COUNTER_BR!=='undefined'&&COUNTER_BR[base])COUNTER_BR[key]=COUNTER_BR[base];
  for(const lg in I18N){const o=I18N[lg];if(!o)continue;const t=(TX[lg]||TX.en)[K.indexOf(key)];o.en=o.en||{};o.ed=o.ed||{};o.es=o.es||{};o.ew=o.ew||{};o.en[key]=t[0];o.ed[key]=t[1];if(o.es[base])o.es[key]=o.es[base];if(o.ew[base])o.ew[key]=o.ew[base]}}
 for(const k of K)ED[k].vbase=BASE[k];
-ED.frostnecro.summonK='iceskel';
-{const m=new Image();m.onload=()=>{m.ok=1};m.src='assets/enemies/wormup_snow.webp';ED.iceworm.mound=m} // havas kupac a föld alattED.icebeetle.splitK='icebeetlem';
+ED.frostnecro.summonK='iceskel';ED.icebeetle.splitK='icebeetlem';
 // a hullámokban csak a havas I. fejezetes pályákon cserélünk
 const MAP={};for(const k of K)MAP[BASE[k]]=k;
 for(const lv of LEVELS){if(!isSnow(lv))continue;lv.waves=lv.waves.map(w=>parseWave(w).map(g=>{const a=g.slice();if(MAP[a[0]])a[0]=MAP[a[0]];return a}))}

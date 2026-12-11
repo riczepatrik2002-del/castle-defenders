@@ -17,7 +17,7 @@ const LT={hu:{k:'FŐBOSS',entlord:'Az Entpásztor',scorpqueen:'A Skorpiókirály
  zh:{k:'最终首领',entlord:'树人牧者',scorpqueen:'蝎后',frostwyrm:'马尔戈的冰霜巨龙',come:n=>`${n}来了！`}};
 const X=()=>LT[lang]||LT.en;window.LORD_LT=LT;
 const LORDS={entlord:'treant',scorpqueen:'worm',frostwyrm:'icedrake'};
-ED.worm.burrow=0;ED.worm.hp=2300;
+ED.worm.hp=2300;
 ED.entlord={...ED.treant,hp:1450,sp:.3,rw:450,sz:.66,dmg:20,armor:.15,abT:6,lord:1,base:'treant',minion:'wolf'};
 ED.scorpqueen={...ED.worm,burrow:0,hp:1900,sp:.34,rw:500,sz:.7,dmg:20,armor:.15,abT:7,lord:1,base:'worm',minion:'ork',col:'#8a3a22',dk:'#4a1a0e'};
 ED.frostwyrm={...ED.icedrake,hp:3600,sp:.34,rw:550,sz:.72,dmg:20,abT:4.5,lord:1,base:'icedrake',minion:'bat',col:'#5a5ab8',dk:'#2a2a6a'};
