@@ -47,7 +47,7 @@ const ED={
  mini:{hp:30,sp:1,rw:2,sz:.18,col:'#7fe39a',dk:'#2f8a4c',dmg:1,atk:3},
  thief:{hp:45,sp:1.5,rw:10,sz:.24,col:'#3f4257',dk:'#1f2030',dmg:2,atk:6,stealth:1},
  dragon:{abT:6,hp:1350,sp:.45,rw:150,sz:.5,col:'#c4462f',dk:'#6e1f14',dmg:8,atk:0,fly:1,boss:1},
- worm:{abT:11,hp:2100,sp:.5,rw:180,sz:.48,col:'#b58552',dk:'#6b4520',dmg:8,atk:40,burrow:1,boss:1},
+ worm:{abT:11,hp:2100,sp:.5,rw:180,sz:.48,col:'#b58552',dk:'#6b4520',dmg:8,atk:40,boss:1},
  priest:{hp:110,sp:.75,rw:16,sz:.27,col:'#4caf50',dk:'#1f5a24',dmg:1,atk:5,heal:2},
  necro:{hp:160,sp:.6,rw:22,sz:.29,col:'#7e3ff2',dk:'#3a1a6e',dmg:2,atk:8,summon:1,armor:.15},
  imp:{hp:26,sp:1.15,rw:2,sz:.2,col:'#e8dcc0',dk:'#6b5a3a',dmg:1,atk:3},
@@ -135,6 +135,12 @@ const SPELLS={meteor:{unlock:1,cd:60,col:'#d9532b'},freeze:{unlock:3,cd:75,col:'
 // HŐS – a 3. pályától
 // Hős rangok: XP (pályák teljesítéséért), 10 rang, rangonként +6% élet és sebzés
 const HXP=[0,120,300,560,900,1350,1900,2600,3500,4600],HAB={strike:2,aura:5,storm:8};
+// 12-10: 20 hősszint (a felhasználó kérése: a kinézet lassabban változzon, minden második szinten); a 10 kinézet (rang) = floor(szint/2),
+// a kampányban egyenletesen: kb. a 4., 8., 13., 19., 26., 33., 41., 49., 57. pályánál jön új kinézet (HXP csak a régi mentés-átállításhoz kell)
+const HLV=[0,100,196,340,488,740,988,1380,1786,2380,2990,3740,4488,5520,6560,7790,9016,10500,12000,13500];
+const heroLvOf=x=>{let l=0;for(let i=0;i<HLV.length;i++)if(x>=HLV[i])l=i;return l};
+const LVT={hu:(a,b)=>`${a}. szint / ${b}`,en:(a,b)=>`Level ${a} / ${b}`,de:(a,b)=>`Stufe ${a} / ${b}`,es:(a,b)=>`Nivel ${a} / ${b}`,fr:(a,b)=>`Niveau ${a} / ${b}`,it:(a,b)=>`Livello ${a} / ${b}`,pt:(a,b)=>`Nível ${a} / ${b}`,nl:(a,b)=>`Niveau ${a} / ${b}`,pl:(a,b)=>`Poziom ${a} / ${b}`,tr:(a,b)=>`Seviye ${a} / ${b}`,ru:(a,b)=>`Уровень ${a} / ${b}`,ja:(a,b)=>`レベル ${a} / ${b}`,ko:(a,b)=>`레벨 ${a} / ${b}`,zh:(a,b)=>`等级 ${a} / ${b}`};
+const lvTxt=(a,b)=>(LVT[typeof lang!=='undefined'&&LVT[lang]?lang:'en'])(a,b);
 const heroXpFor=(i,win,dk,rep)=>Math.round((40+6*i)*(win?1:.15)*({easy:.7,normal:1,hard:1.5}[dk]||1)*(rep?.5:1));
 const HERO={unlock:2,hp:190,d:15,spd:2.5,col:'#7a2a8a',xp:[60,160,300,500]};
 // NEHÉZSÉG – ellenség életerő és kezdő arany szorzója

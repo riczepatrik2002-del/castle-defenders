@@ -1,7 +1,7 @@
 // Várvédők – mentés: beállítások és haladás.
 // 1) a böngésző tárhelyén (azonnal), 2) biztonsági másolat, 3) felhőben, a Claude-fiókhoz kötve (cloud.js),
 // 4) mentési kód, amit kézzel ki lehet másolni és máshol betölteni.
-const SAVE_KEY='vv-save-beta';try{if(!localStorage.getItem(SAVE_KEY)&&localStorage.getItem('vv-save'))localStorage.setItem(SAVE_KEY,localStorage.getItem('vv-save'))}catch(e){}
+const SAVE_KEY='vv-save-beta';try{if(!localStorage.getItem(SAVE_KEY)&&localStorage.getItem('vv-save'))localStorage.setItem(SAVE_KEY,localStorage.getItem('vv-save'))}catch(e){}try{const q=location.search,K='vv-save-beta-orig';if(/[?&]unlock\b/.test(q)){if(!localStorage.getItem(K))localStorage.setItem(K,localStorage.getItem(SAVE_KEY)||'null');window.__BETA_UNLOCK=1}else if(/[?&]restore\b/.test(q)&&localStorage.getItem(K)!==null){const o=localStorage.getItem(K);if(o&&o!=='null')localStorage.setItem(SAVE_KEY,o);else localStorage.removeItem(SAVE_KEY);localStorage.removeItem(SAVE_KEY+'-bak');localStorage.removeItem(K)}}catch(e){}addEventListener('load',()=>{if(!window.__BETA_UNLOCK)return;try{for(const l of LEVELS){if(l.id==='endless')continue;const s=levelSave(l.id);s.cleared=true;s.stars=3;s.rank=3;s.best=Math.max(s.best||0,(l.waves&&l.waves.length)||0)}SAVE.seen.qs=1;persist();history.replaceState(null,'',location.pathname);typeof renderMenu==='function'&&renderMenu();typeof mtoast==='function'&&mtoast('BETA: minden pálya feloldva (nehéz) ✅')}catch(e){console.error(e)}})
 const SAVE_DEFAULT={v:1,lang:'',settings:{sfx:80,music:60,vib:true,speed:1,diff:'normal',auto:true,autoT:15},levels:{},seen:{},skills:{},gems:0,shop:{},heroXp:0,econ2:1,econ3:1,econ4:1};
 const clone=o=>JSON.parse(JSON.stringify(o));
 

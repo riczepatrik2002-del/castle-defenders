@@ -17,7 +17,7 @@ const LT={hu:{k:'FŐBOSS',entlord:'Az Entpásztor',scorpqueen:'A Skorpiókirály
  zh:{k:'最终首领',entlord:'树人牧者',scorpqueen:'蝎后',frostwyrm:'马尔戈的冰霜巨龙',come:n=>`${n}来了！`}};
 const X=()=>LT[lang]||LT.en;window.LORD_LT=LT;
 const LORDS={entlord:'treant',scorpqueen:'worm',frostwyrm:'icedrake'};
-ED.worm.burrow=0;ED.worm.hp=2300;
+ED.worm.hp=2300;
 ED.entlord={...ED.treant,hp:1450,sp:.3,rw:450,sz:.66,dmg:20,armor:.15,abT:6,lord:1,base:'treant',minion:'wolf'};
 ED.scorpqueen={...ED.worm,burrow:0,hp:1900,sp:.34,rw:500,sz:.7,dmg:20,armor:.15,abT:7,lord:1,base:'worm',minion:'ork',col:'#8a3a22',dk:'#4a1a0e'};
 ED.frostwyrm={...ED.icedrake,hp:3600,sp:.34,rw:550,sz:.72,dmg:20,abT:4.5,lord:1,base:'icedrake',minion:'bat',col:'#5a5ab8',dk:'#2a2a6a'};
@@ -125,4 +125,24 @@ const st=document.createElement('style');st.textContent=`#lordbar{position:fixed
 .lordban{color:#ffd65a}.lordban small{display:block;font-size:.45em;letter-spacing:.2em;color:#ff8a6a}`;document.head.appendChild(st);
 // a nyelvi csomag már a betöltéskor elkészült – frissítjük, hogy a főbossok és a skorpió szövegei benne legyenek
 try{if(typeof _packs!=='undefined')for(const k in _packs)delete _packs[k];applyLang()}catch(e){}
+})();
+// A 10. pálya főellensége az Entpásztor, a 20.-é a Skorpiókirálynő: a pályacímek és a történet ehhez igazítva; féreg nincs a játékban
+(function(){
+const FX={
+hu:['Az Entpásztor ébredése','A Skorpiókirálynő fészke','Az ősi Entpásztor felébredt, és a farkasait ránk uszítja. Ha itt kitartunk, az erdő újra a miénk.','Rúnagólemek ébrednek – a villám nem fog rajtuk. És a dűnék között óriásskorpiók lesnek ránk…'],
+en:['The Ent Shepherd Awakens',"The Scorpion Queen's Nest",'The ancient Ent Shepherd has awoken and sets his wolves upon us. If we hold here, the forest is ours again.','Rune golems awaken – lightning won’t harm them. And giant scorpions lurk among the dunes…'],
+de:['Der Entenhirte erwacht','Das Nest der Skorpionkönigin','Der uralte Entenhirte ist erwacht und hetzt seine Wölfe auf uns. Halten wir hier stand, gehört der Wald wieder uns.','Runengolems erwachen – Blitze können ihnen nichts anhaben. Und zwischen den Dünen lauern Riesenskorpione…'],
+es:['El despertar del Pastor Ent','El nido de la Reina Escorpión','El antiguo Pastor Ent ha despertado y lanza a sus lobos contra nosotros. Si resistimos aquí, el bosque volverá a ser nuestro.','Despiertan los gólems rúnicos: el rayo no les hace daño. Y entre las dunas acechan escorpiones gigantes…'],
+fr:['Le réveil du Berger des Ents','Le nid de la Reine Scorpion','L’antique Berger des Ents s’est réveillé et lâche ses loups sur nous. Si nous tenons ici, la forêt sera de nouveau à nous.','Les golems runiques s’éveillent – la foudre ne les blesse pas. Et des scorpions géants rôdent entre les dunes…'],
+it:['Il risveglio del Pastore degli Ent','Il nido della Regina Scorpione','L’antico Pastore degli Ent si è risvegliato e ci scatena contro i suoi lupi. Se resistiamo qui, la foresta tornerà nostra.','Si risvegliano i golem runici: il fulmine non li ferisce. E tra le dune si aggirano scorpioni giganti…'],
+pt:['O despertar do Pastor Ent','O ninho da Rainha Escorpião','O antigo Pastor Ent despertou e lança seus lobos contra nós. Se resistirmos aqui, a floresta volta a ser nossa.','Golens rúnicos despertam – o raio não os fere. E entre as dunas espreitam escorpiões gigantes…'],
+nl:['De Entherder ontwaakt','Het nest van de Schorpioenkoningin','De oeroude Entherder is ontwaakt en hitst zijn wolven tegen ons op. Houden we hier stand, dan is het bos weer van ons.','Runengolems ontwaken – bliksem deert ze niet. En tussen de duinen loeren reuzenschorpioenen…'],
+pl:['Przebudzenie Pasterza Entów','Gniazdo Królowej Skorpionów','Pradawny Pasterz Entów się przebudził i szczuje na nas swoje wilki. Jeśli tu wytrwamy, las znów będzie nasz.','Budzą się runiczne golemy – piorun ich nie rani. A wśród wydm czają się olbrzymie skorpiony…'],
+tr:['Ent Çobanı Uyanıyor','Akrep Kraliçenin Yuvası','Kadim Ent Çobanı uyandı ve kurtlarını üzerimize salıyor. Burada dayanırsak orman yeniden bizim olur.','Rün golemleri uyanıyor – yıldırım onlara işlemiyor. Ve kum tepelerinin arasında dev akrepler pusuda bekliyor…'],
+ru:['Пробуждение Пастыря энтов','Гнездо Королевы скорпионов','Древний Пастырь энтов пробудился и натравливает на нас своих волков. Если выстоим здесь, лес снова будет нашим.','Пробуждаются рунические големы – молния им не страшна. А среди дюн притаились гигантские скорпионы…'],
+ja:['エントの牧者の目覚め','サソリの女王の巣','古きエントの牧者が目覚め、狼たちをけしかけてくる。ここを守り抜けば、森は再び我らのものだ。','ルーンゴーレムが目覚める――雷は効かない。そして砂丘の間には巨大サソリが潜んでいる…'],
+ko:['엔트 목자의 각성','전갈 여왕의 둥지','고대의 엔트 목자가 깨어나 늑대들을 우리에게 풀었다. 여기서 버티면 숲은 다시 우리 것이다.','룬 골렘이 깨어난다 – 번개는 통하지 않는다. 그리고 모래 언덕 사이에 거대 전갈이 숨어 있다…'],
+zh:['树人牧者苏醒','蝎后之巢','古老的树人牧者苏醒了，正驱使狼群向我们扑来。守住这里，森林就会重归我们。','符文魔像苏醒了——闪电伤不了它们。而沙丘之间潜伏着巨型蝎子……']};
+for(const lg in FX){const t=FX[lg],o=I18N[lg];if(o){o.lv=o.lv||{};o.lv['forest-10']=t[0];o.lv['desert-10']=t[1]}
+ if(typeof STORY!=='undefined'&&STORY[lg]&&STORY[lg].lv){STORY[lg].lv[9]=t[2];STORY[lg].lv[12]=t[3]}}
 })();

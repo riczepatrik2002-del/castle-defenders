@@ -24,6 +24,7 @@ function normalizeSave(d){
   const f=OLD[r+1]?(x-OLD[r])/(OLD[r+1]-OLD[r]):0;d.heroXp=Math.round(HXP[r]+(HXP[r+1]?f*(HXP[r+1]-HXP[r]):0));
   const tot=Object.values(d.levels).reduce((a,l)=>a+((l&&l.stars)||0),0),sp=SKILLS.reduce((a,s)=>a+Math.min(d.skills[s.id]||0,s.max)*s.cost,0);
   if(sp>tot)d.skills={};d.econ2=1}
+ if(!d.hero20){const x=d.heroXp||0;let r=0;for(let i=0;i<HXP.length;i++)if(x>=HXP[i])r=i;d.heroXp=Math.max(x,HLV[2*r]);d.hero20=1}
  if(!d.econ4){const X=[['u1','u2'],['u3','u4'],['u6','u5'],['u7','u8']];for(const [a,b] of X)if(d.skills[a]&&d.skills[b])d.skills[b]=0;
   const tot=Object.values(d.levels).reduce((a,l)=>a+((l&&l.stars)||0),0),sp=SKILLS.reduce((a,s)=>a+Math.min(d.skills[s.id]||0,s.max)*s.cost,0);
   if(sp>0&&!d.skills.r0&&sp<tot)d.skills.r0=1;d.econ4=1}

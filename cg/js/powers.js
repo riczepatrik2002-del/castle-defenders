@@ -32,7 +32,7 @@ dmg:t=>(1+.03*SK('r0'))*(SK('ux')?1.1:1)*(TD[t.k].dt==='phys'?1+.06*SK('t1'):1+.
  cd:()=>1-.05*SK('s3'),
  charges:()=>1+SK('s5'),
  hero:()=>1,
- heroHp:()=>1+.15*SH('h_armor'),heroDmg:()=>1+.15*SH('h_sword'),heroSpd:()=>1+.15*SH('h_boots'),heroResp:()=>12-2*SH('h_boots'),heroRing:()=>1+.15*SH('h_ring'),heroRk:()=>1+.04*heroRank(),
+ heroHp:()=>1+.15*SH('h_armor'),heroDmg:()=>1+.15*SH('h_sword'),heroSpd:()=>1+.15*SH('h_boots'),heroResp:()=>12-2*SH('h_boots'),heroRing:()=>1+.15*SH('h_ring'),heroRk:()=>1+.02*heroLv(),
  loot:n=>n
 };
 const range=t=>stat(t).r*M.rng(t)*(S&&S.storm>0?.7:1);
@@ -248,7 +248,7 @@ function openHero(from){heroFrom=from;renderHeroScr();show('hero');$('#hero .map
 function centerRank(){const rr=$('#hrwrap .hrranks'),cr=rr&&rr.querySelector('.cur');if(cr)rr.scrollLeft=cr.offsetLeft-rr.offsetLeft-rr.clientWidth/2+cr.offsetWidth/2}
 function heroStats(){const m=M.hero()*M.heroRk();return{hp:Math.round(HERO.hp*m*M.heroHp()),d:Math.round(HERO.d*m*M.heroDmg()*(1+.1*SK('t1'))),spd:Math.round(M.heroSpd()*100),resp:M.heroResp()}}
 const CUR_MAX=()=>{let n=0;LEVELS.forEach((l,i)=>{if(levelSave(l.id).cleared)n=i+1});return n};
-function renderHeroScr(){const H=L.hro,x=SAVE.heroXp||0,r=heroRank(),a=HXP[r],b=HXP[r+1],p=b?(x-a)/(b-a):1,st=heroStats();
+function renderHeroScr(){const H=L.hro,x=SAVE.heroXp||0,r=heroRank(),lv=heroLv(),a=HLV[lv],b=HLV[lv+1],p=b?(x-a)/(b-a):1,st=heroStats(),nx=r<9;
  txt('#hr-title',L.hro.title);$('#hr-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;$('#hr-back').setAttribute('aria-label',L.back);
  const gv=(id,lv)=>!lv?'0':id==='h_boots'?`+${lv*15}% · −${lv*2}s`:`+${lv*15}%`;
  const gear=SHOP.filter(i=>i.grp==='hero').map(it=>{const lv=SH(it.id),full=lv>=it.max,c=full?0:shopPrice(it),can=!full&&SAVE.gems>=c;
@@ -257,10 +257,10 @@ function renderHeroScr(){const H=L.hro,x=SAVE.heroXp||0,r=heroRank(),a=HXP[r],b=
   <button class="${can?'primary':''}" data-hg="${it.id}" ${can?'':'disabled'}>${full?L.maxed:c+' '+GEMICON}</button></div>`}).join('');
  const AB=[['spin',0],['strike',HAB.strike],['aura',HAB.aura],['storm',HAB.storm]];
  const ab=`<div class="hrabs">${AB.map(([k,at])=>{const on=r>=at;return `<button class="tn tn-one hab ${on?'st-max':'st-lock'}" data-hab="${k}"><i class="tic">${gsvg(k)}${on?'':'<u class="pad">🔒</u>'}</i><b>${H.ab[k][0]}</b><small>${on?L.activeL||'✔':L.ranks[at]}</small></button>`}).join('')}</div>`;
- $('#hrwrap').innerHTML=`<div class="hrstage"><img src="assets/units/hr${r}.png" alt="">${b?`<div class="hrnext"><img src="assets/units/hr${r+1}.png" alt=""><small>${H.next}<br>${L.ranks[r+1]}</small></div>`:''}</div>
- <div class="hrname"><b>${L.ranks[r]}</b><small>${H.rank(r+1,HXP.length)}</small></div>
+ $('#hrwrap').innerHTML=`<div class="hrstage"><img src="assets/units/hr${r}.png" alt="">${nx?`<div class="hrnext"><img src="assets/units/hr${r+1}.png" alt=""><small>${H.next}<br>${L.ranks[r+1]}</small></div>`:''}</div>
+ <div class="hrname"><b>${L.ranks[r]}</b><small>${lvTxt(lv+1,HLV.length)}</small></div>
  <div class="hrxp"><div class="row"><span>XP</span><span>${b?`${x} / ${b}`:`${x} · ${L.maxed}`}</span></div><i class="xpbar"><u style="width:${Math.round(p*100)}%"></u></i></div>
- <div class="hrranks">${HXP.map((_,i)=>`<figure class="${i===r?'cur':i<r?'past':''}"><img src="assets/units/hr${i}.png" alt="" loading="lazy"><figcaption>${L.ranks[i]}</figcaption></figure>`).join('')}</div>
+ <div class="hrranks">${L.ranks.slice(0,10).map((_,i)=>`<figure class="${i===r?'cur':i<r?'past':''}"><img src="assets/units/hr${i}.png" alt="" loading="lazy"><figcaption>${L.ranks[i]}</figcaption></figure>`).join('')}</div>
  ${CUR_MAX()<HERO.unlock?`<p class="hrlock">${H.locked(HERO.unlock+1)}</p>`:''}
  <section class="hrsec"><h3>${H.stats}</h3><div class="hrstats"><div><b>${st.hp}</b><span>${H.hp}</span></div><div><b>${st.d}</b><span>${L.dmg}</span></div><div><b>${st.spd}%</b><span>${H.spd}</span></div><div><b>${st.resp}s</b><span>${H.resp}</span></div></div></section>
  <section class="hrsec"><h3>${H.gear}</h3><div class="fgtracks">${gear}</div></section>
