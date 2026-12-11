@@ -95,7 +95,7 @@ function swap(i){const d=D(),q=d.q[i];if(!q||d.sw||q.c||q.g>=q.n)return;const R=
 const box=document.createElement('div');box.id='dq';box.hidden=true;box.innerHTML='<div class="card dqc"><button class="dqx" aria-label="x">✕</button><h2 id="dq-t"></h2><p class="dqs" id="dq-s"></p><div id="dql"></div><div id="dqa"></div><p class="dqh" id="dq-h"></p></div>';
 document.body.appendChild(box);
 const css=document.createElement('style');css.textContent=`#dq{position:fixed;z-index:38;inset:0;display:grid;place-items:center;background:#000a;padding:16px}#dq[hidden]{display:none}
-#dq .dqc{width:min(420px,100%);max-height:94dvh;overflow:auto;position:relative;text-align:left;padding:9% 7.8% 8% 7.5%;background:url(assets/ui/dqframe.webp) 0 0/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;filter:drop-shadow(0 10px 18px #000b)}
+#dq .dqc{--cw:min(420px,calc(100vw - 32px));width:var(--cw);max-height:94dvh;overflow:auto;position:relative;text-align:left;padding:calc(var(--cw)*.09) calc(var(--cw)*.078) calc(var(--cw)*.08) calc(var(--cw)*.075);background:url(assets/ui/dqframe.webp) 0 0/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;filter:drop-shadow(0 10px 18px #000b)}
 #dq .dqc::before,#dq .dqc::after{content:none}
 #dq h2{margin:2px 40px 4px;text-align:center;font-size:clamp(19px,5.6vw,26px)}#dq .dqs{margin:0 0 10px;text-align:center;font-size:13px;opacity:.8}
 #dq .dqx{position:absolute;right:7%;top:3.2%;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;font:800 16px system-ui}
