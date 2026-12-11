@@ -199,7 +199,7 @@ function wantE(k){if(!k)return;let q=EIMG_Q[k];if(!q){const a=typeof ESPR!=='und
  if(!q)return;delete EIMG_Q[k];for(const[im,src]of q){im.addEventListener('load',_eLoaded);im.src=src}}
 // egy szörnyfajta és minden, amit idézhet / amivé szétesik
 function wantEAll(k,seen){seen=seen||new Set();if(!k||seen.has(k))return;seen.add(k);wantE(k);const E=typeof ED!=='undefined'&&ED[k];if(!E)return;
- for(const x of[E.minion,E.burstK,E.burst,E.split?'mini':null,E.summon?'imp':null])if(x)wantEAll(x,seen)}
+ for(const x of[E.minion,E.burstK,E.burst,E.split?(E.splitK||'mini'):null,E.summon?(E.summonK||'imp'):null])if(x)wantEAll(x,seen)}
 function wantLevel(lv){if(!lv||!lv.waves)return;const s=new Set();for(const w of lv.waves)for(const g of parseWave(w))wantEAll(g[0],s)}
 const ESPR={},EBOX={bat:4.1,dragon:3.5,worm:3.1,slime:3,mini:3.2,troll:3.1,golem:3.1,colossus:3.1,ork:3.2,icedrake:3.5,icebear:3.2,yeti:3.1,boar:2.2,sled:3.5};
 for(const k of Object.keys(ED)){const im=new Image();im.onload=()=>{const mk=c=>{const cv2=document.createElement('canvas');cv2.width=im.width;cv2.height=im.height;const g=cv2.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,cv2.width,cv2.height);return cv2};
