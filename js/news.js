@@ -86,7 +86,7 @@ const css=document.createElement('style');css.textContent=`#news{position:fixed;
 #news .nwl{flex:1;overflow:auto;min-height:0;-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000);padding-bottom:14px}
 #news .nwe ul{margin:0;padding:0;list-style:none}#news .nwe li{display:flex;gap:8px;margin:0 0 7px;font-size:14px;line-height:1.3}#news .nwe li b{flex:0 0 22px;text-align:center;filter:saturate(1.3)}
 #news .nwr{display:flex;align-items:center;gap:10px;width:100%;min-height:0;margin:0 0 7px;padding:9px 10px;text-align:left;background:#fff6dccc;border:1.5px solid #c9a66b;border-radius:10px;color:#3a2410;box-shadow:none;font:inherit}
-#news .nwr.un{background:#fff2c2;border-color:#d9a52b}#news .nwr .ri{font-size:22px;flex:0 0 26px;text-align:center}
+#news .nwr.un{background:#fff2c2;border-color:#d9a52b}#news .nwr .ri{flex:0 0 40px;height:40px}#news .nwr .ri img{width:40px;height:40px;display:block;filter:drop-shadow(0 2px 3px #0006)}#news .nwr:not(.un) .ri img{filter:drop-shadow(0 2px 3px #0006) saturate(.75)}
 #news .nwr .rt{flex:1;min-width:0}#news .nwr .rt b{display:block;font-size:14.5px;line-height:1.2}#news .nwr.un .rt b{color:#7a2a10}#news .nwr .rt small{font:600 11.5px system-ui;color:#8a6a40}
 #news .nwr .rd{width:11px;height:11px;border-radius:50%;background:#e0402c;box-shadow:0 0 0 2px #fff3c4;flex:0 0 11px}#news .nwr:not(.un) .rd{visibility:hidden}
 #news .nwmt{margin:-4px 0 10px;text-align:center;font:600 12px system-ui;color:#8a6a40}
@@ -102,6 +102,7 @@ const css=document.createElement('style');css.textContent=`#news{position:fixed;
 #map-msg .bd{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:#e0402c;border:2px solid #fff3c4;color:#fff;font:800 11px/16px system-ui;text-align:center;display:none}#map-msg.un .bd{display:block}`;
 document.head.appendChild(css);
 
+let OPENOK=false;{const t=new Image();t.onload=()=>{OPENOK=true};t.src='assets/ui/ic_mail_open.webp'}
 const $n=id=>document.getElementById(id);
 let view='list',curId=null;
 function body(n){const d=T()[n.id];return `<div class="nwe"><ul>${d[1].map((x,i)=>`<li><b>${n.ic[i]||'•'}</b><span>${x}</span></li>`).join('')}</ul></div>`}
@@ -109,7 +110,7 @@ function renderList(){view='list';curId=null;const L2=T(),U=X(),ls=live();
  $n('nw-k').textContent='';$n('nw-t').textContent=L2.t;
  const un=unreadN();let h=un?`<p class="nwmt">${un} ${U[7]}</p>`:'';
  if(!ls.length)h+=`<p class="nwempty">${U[5]}</p>`;
- for(const n of ls){const d=L2[n.id];if(!d)continue;h+=`<button class="nwr${isRead(n)?'':' un'}" data-id="${n.id}"><span class="ri">${n.ic[0]||'✉'}</span><span class="rt"><b>${d[0]}</b><small>${L2.k} · ${fmtD(n.d)}</small></span><span class="rd"></span></button>`}
+ for(const n of ls){const d=L2[n.id];if(!d)continue;h+=`<button class="nwr${isRead(n)?'':' un'}" data-id="${n.id}"><span class="ri"><img src="assets/ui/${isRead(n)&&OPENOK?'ic_mail_open':'ic_mail'}.webp" alt=""></span><span class="rt"><b>${d[0]}</b><small>${L2.k} · ${fmtD(n.d)}</small></span><span class="rd"></span></button>`}
  $n('nw-l').innerHTML=h;$n('nw-l').scrollTop=0;
  $n('nw-bar').innerHTML=(un?`<button id="nw-all">${U[6]}</button>`:'')+`<button class="primary" id="nw-ok">${L2.ok}</button>`}
 function renderOne(id){const n=NEWS.find(x=>x.id===id);if(!n)return renderList();view='one';curId=id;const L2=T(),U=X();
