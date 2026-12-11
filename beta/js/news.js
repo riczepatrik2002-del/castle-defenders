@@ -84,7 +84,7 @@ function open(m){mode=m;const L2=T();$('#nw-k').textContent=L2.k;
 function close(){box.hidden=true;try{sfx('click')}catch(e){}place();try{dispatchEvent(new Event('resize'))}catch(e){}}
 box.addEventListener('click',e=>{if(e.target===box||e.target.closest('.nwx')||e.target.closest('#nw-ok'))close()});
 
-const mb=document.createElement('button');mb.id='map-msg';mb.innerHTML='<img src="assets/ui/ic_mail.webp?b=1797008352" alt="">';document.body.appendChild(mb);
+const mb=document.createElement('button');mb.id='map-msg';mb.innerHTML='<img src="assets/ui/ic_mail.webp?b=1797012274" alt="">';document.body.appendChild(mb);
 mb.addEventListener('click',()=>{try{sfx('click')}catch(e){}open('list')});
 function place(){const on=typeof screen!=='undefined'&&screen==='map'&&box.hidden!==null;mb.classList.toggle('on',on);if(!on)return;
  const sc=document.getElementById('mapscroll');if(!sc)return;const r=sc.getBoundingClientRect();let top=r.top;
