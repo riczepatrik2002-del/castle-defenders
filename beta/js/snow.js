@@ -25,14 +25,13 @@ function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v
 const isSnow=lv=>lv.world==='snow'&&!lv.ch2;
 for(const key of K){const base=BASE[key],img=IMG[key]||key,c=COL[key];
  ED[key]=Object.assign({},ED[base],c?{col:c[0],dk:c[1]}:{});EWALK[key]=WALK[key];
- ESPR[key]=ld(`assets/enemies/${img}.webp?b=1796996030`,0,key);EWI[key]=ld(`assets/enemies/${img}_w.webp?b=1796996030`,1,key);
+ ESPR[key]=ld(`assets/enemies/${img}.webp?b=1797008352`,0,key);EWI[key]=ld(`assets/enemies/${img}_w.webp?b=1797008352`,1,key);
  if(!BOOK_TYPES.includes(key)){const i=BOOK_TYPES.indexOf(base);BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,key)}
  if(typeof EBOX!=='undefined'&&EBOX[base])EBOX[key]=EBOX[base];if(typeof COUNTER!=='undefined'&&COUNTER[base])COUNTER[key]=COUNTER[base];
  if(typeof COUNTER_BR!=='undefined'&&COUNTER_BR[base])COUNTER_BR[key]=COUNTER_BR[base];
  for(const lg in I18N){const o=I18N[lg];if(!o)continue;const t=(TX[lg]||TX.en)[K.indexOf(key)];o.en=o.en||{};o.ed=o.ed||{};o.es=o.es||{};o.ew=o.ew||{};o.en[key]=t[0];o.ed[key]=t[1];if(o.es[base])o.es[key]=o.es[base];if(o.ew[base])o.ew[key]=o.ew[base]}}
 for(const k of K)ED[k].vbase=BASE[k];
-ED.frostnecro.summonK='iceskel';
-{const m=new Image();m.onload=()=>{m.ok=1};m.src='assets/enemies/wormup_snow.webp?b=1796996030';ED.iceworm.mound=m} // havas kupac a föld alattED.icebeetle.splitK='icebeetlem';
+ED.frostnecro.summonK='iceskel';ED.icebeetle.splitK='icebeetlem';
 // a hullámokban csak a havas I. fejezetes pályákon cserélünk
 const MAP={};for(const k of K)MAP[BASE[k]]=k;
 for(const lv of LEVELS){if(!isSnow(lv))continue;lv.waves=lv.waves.map(w=>parseWave(w).map(g=>{const a=g.slice();if(MAP[a[0]])a[0]=MAP[a[0]];return a}))}
