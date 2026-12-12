@@ -25,7 +25,7 @@ function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v
 const isSnow=lv=>lv.world==='snow'&&!lv.ch2;
 for(const key of K){const base=BASE[key],img=IMG[key]||key,c=COL[key];
  ED[key]=Object.assign({},ED[base],c?{col:c[0],dk:c[1]}:{});EWALK[key]=WALK[key];
- ESPR[key]=ld(`assets/enemies/${img}.webp?b=1797067541`,0,key);EWI[key]=ld(`assets/enemies/${img}_w.webp?b=1797067541`,1,key);
+ ESPR[key]=ld(`assets/enemies/${img}.webp?b=1797070757`,0,key);EWI[key]=ld(`assets/enemies/${img}_w.webp?b=1797070757`,1,key);
  if(!BOOK_TYPES.includes(key)){const i=BOOK_TYPES.indexOf(base);BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,key)}
  if(typeof EBOX!=='undefined'&&EBOX[base])EBOX[key]=EBOX[base];if(typeof COUNTER!=='undefined'&&COUNTER[base])COUNTER[key]=COUNTER[base];
  if(typeof COUNTER_BR!=='undefined'&&COUNTER_BR[base])COUNTER_BR[key]=COUNTER_BR[base];

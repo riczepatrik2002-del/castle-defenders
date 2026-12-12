@@ -32,7 +32,7 @@ const css=document.createElement('style');css.textContent=`#adtest{position:fixe
 .adbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:8px;padding:10px 12px;border-radius:12px;background:linear-gradient(#3fae4a,#23762c);border:2px solid #f2d27a;color:#fff;font-weight:800;box-shadow:0 3px 0 #14451a}
 .adbtn img{width:30px;height:30px;flex:0 0 30px}.adbtn .adi{font-size:22px;line-height:1}.adbtn small{display:block;font-weight:600;font-size:11.5px;opacity:.9}
 .adbtn[disabled]{filter:grayscale(1);opacity:.6}`;document.head.appendChild(css);
-let ICON='<span class="adi">▶</span>';{const t=new Image();t.onload=()=>{ICON='<img src="assets/ui/ic_ad.webp?b=1797067541" alt="">'};t.src='assets/ui/ic_ad.webp?b=1797067541'}
+let ICON='<span class="adi">▶</span>';{const t=new Image();t.onload=()=>{ICON='<img src="assets/ui/ic_ad.webp?b=1797070757" alt="">'};t.src='assets/ui/ic_ad.webp?b=1797070757'}
 const btn=(act,label,sub)=>`<button class="adbtn" data-ad="${act}">${ICON}<span>${label}<small>${sub}</small></span></button>`;
 
 // 1) dupla gyémánt a pálya végén (győzelem és vereség után is, ha járt gyémánt), pályánként egyszer
