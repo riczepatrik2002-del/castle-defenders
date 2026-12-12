@@ -52,8 +52,8 @@ window.GEAR_AB=()=>1-bonus('amulet');
 // képek (ha még nincs kép, egyszerű jel)
 const IMG={},EMO={sword:'⚔️',armor:'🛡️',amulet:'📿'};
 function img(path){if(!(path in IMG)){IMG[path]=null;const i=new Image();i.onload=()=>{IMG[path]=path};i.src=path}return IMG[path]}
-['wood','silver','gold'].forEach(k=>{img(`assets/ui/chest_${k}.webp?b=1797071718`);img(`assets/ui/chest_${k}_o.webp?b=1797071718`)});GEAR.forEach(g=>img(`assets/gear/${g.id}.webp?b=1797071718`));
-const icon=(g,sz)=>`<img src="assets/gear/${g.id}.webp?b=1797071718" alt="" style="width:${sz}px;height:${sz}px" onerror="this.outerHTML='<span style=font-size:${Math.round(sz*.6)}px>${EMO[g.slot]}</span>'">`;
+['wood','silver','gold'].forEach(k=>{img(`assets/ui/chest_${k}.webp?b=1797072440`);img(`assets/ui/chest_${k}_o.webp?b=1797072440`)});GEAR.forEach(g=>img(`assets/gear/${g.id}.webp?b=1797072440`));
+const icon=(g,sz)=>`<img src="assets/gear/${g.id}.webp?b=1797072440" alt="" style="width:${sz}px;height:${sz}px" onerror="this.outerHTML='<span style=font-size:${Math.round(sz*.6)}px>${EMO[g.slot]}</span>'">`;
 const chestImg=(k,open)=>`<img src="assets/ui/chest_${k}${open?'_o':''}.webp" alt="" onerror="this.outerHTML='<span class=cemo>${open?'✨':'🧰'}</span>'">`;
 const odds=k=>{const w=CHEST[k],t=w.reduce((a,b)=>a+b,0),u=U();return '<div class="chod">'+w.map((v,i)=>v?`<span style="--rc:${RAR[i].col}">${u[4][i]} <b>${Math.round(v/t*100)}%</b></span>`:'').join('')+'</div>'};
 function roll(kind){let w=CHEST[kind];if(((SAVE.stat||{}).chests||0)<3)w=[w[0]+w[2]+w[3],w[1],0,0];let t=Math.random()*w.reduce((a,b)=>a+b,0),r=0;for(;r<w.length;r++){t-=w[r];if(t<0)break}r=Math.min(r,3);
