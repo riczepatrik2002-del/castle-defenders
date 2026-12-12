@@ -123,7 +123,7 @@ box.addEventListener('click',e=>{if(e.target===box||e.target.closest('.dqx')){bo
  const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i;if(b.dataset.a==='c')claim(i);else if(b.dataset.a==='s')swap(i);else claimAll();
  if(typeof $==='function'&&$('#vil-gems'))$('#vil-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`});
 // gomb a pályatérképen (jól látható helyen), csak ha a kocsma már nyitva van
-const mb=document.createElement('button');mb.id='map-dq';mb.innerHTML='<img src="assets/ui/ic_dq.webp?b=1797070757" alt="">';document.body.appendChild(mb);
+const mb=document.createElement('button');mb.id='map-dq';mb.innerHTML='<img src="assets/ui/ic_dq.webp?b=1797071718" alt="">';document.body.appendChild(mb);
 const mcss=document.createElement('style');mcss.textContent=`#map-dq{position:fixed;z-index:21;width:56px;height:56px;min-height:0;padding:0;border-radius:50%;display:none;place-items:center;background:none;border:0;box-shadow:0 5px 10px #000a}#map-dq img{width:100%;height:100%;display:block;pointer-events:none}
 #map-dq.on{display:grid}#map-dq.nw{animation:dqhl 1.6s ease-in-out infinite}#map-dq.hl{animation:dqhl 1s ease-in-out infinite}@keyframes dqhl{50%{transform:scale(1.15);box-shadow:0 0 0 2px #1c1108,0 0 22px 6px #ffd65a}}#map-dq[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#e0402c;border:2px solid #fff3c4;color:#fff;font:800 12px/18px system-ui;animation:vbp 1.4s ease-in-out infinite}
 #map-dq b{position:absolute;bottom:-17px;right:-2px;white-space:nowrap;font:800 11px/1 system-ui;color:#ffe7a0;text-shadow:0 1px 2px #000,0 0 4px #000}`;document.head.appendChild(mcss);
@@ -144,7 +144,7 @@ const IT={hu:['Új: napi küldetések!','Minden nap 3 új küldetés vár rád d
  zh:['新功能：每日任务！','每天有3个新任务等着你，完成可得宝石，三个全部完成还有额外奖励。在地图右上角点击📜卷轴按钮即可打开，也可以去村庄的酒馆查看。']};
 function intro(){if(window.NEWS&&NEWS.busy())return;if(SAVE.seen.dqIntro||typeof showCard!=='function')return;SAVE.seen.dqIntro=1;try{persist()}catch(e){}const t=IT[typeof lang!=='undefined'&&IT[lang]?lang:'en'];
  mb.classList.add('hl');setTimeout(()=>mb.classList.remove('hl'),9000);
- showCard({icon:'<img src="assets/village/pub1.webp?b=1797070757" alt="" style="width:88%;height:88%;object-fit:contain">',col:'#c98f1c',kicker:T().b,title:t[0],text:t[1]})}
+ showCard({icon:'<img src="assets/village/pub1.webp?b=1797071718" alt="" style="width:88%;height:88%;object-fit:contain">',col:'#c98f1c',kicker:T().b,title:t[0],text:t[1]})}
 function placeBtn(){const on=typeof screen!=='undefined'&&screen==='map'&&unlocked();mb.classList.toggle('on',on);if(!on)return;const sc=document.getElementById('mapscroll');if(!sc)return;const r=sc.getBoundingClientRect();
  let top=r.top;document.querySelectorAll('#map .cmdstrip,#map .mapbar').forEach(e=>{const q=e.getBoundingClientRect();if(q.height&&q.bottom>top&&q.top<r.top+80)top=q.bottom});mb.style.left=(r.right-68)+'px';mb.style.top=(top+10)+'px';const n=claimable(),fresh=isNewDay();mb.dataset.n=n?String(n):fresh?'!':'';mb.classList.toggle('nw',fresh&&!n);mb.setAttribute('aria-label',T().role);mb.title=T().role;if(!SAVE.seen.dqIntro)setTimeout(()=>{if(screen==='map'&&mb.classList.contains('on'))intro()},500)}
 mb.addEventListener('click',()=>{try{sfx('click')}catch(e){}window.DQ.open()});

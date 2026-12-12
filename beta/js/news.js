@@ -102,7 +102,7 @@ const css=document.createElement('style');css.textContent=`#news{position:fixed;
 #map-msg .bd{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:#e0402c;border:2px solid #fff3c4;color:#fff;font:800 11px/16px system-ui;text-align:center;display:none}#map-msg.un .bd{display:block}`;
 document.head.appendChild(css);
 
-let OPENOK=false;{const t=new Image();t.onload=()=>{OPENOK=true};t.src='assets/ui/ic_mail_open.webp?b=1797070757'}
+let OPENOK=false;{const t=new Image();t.onload=()=>{OPENOK=true};t.src='assets/ui/ic_mail_open.webp?b=1797071718'}
 const $n=id=>document.getElementById(id);
 let view='list',curId=null;
 function body(n){const d=T()[n.id];return `<div class="nwe"><ul>${d[1].map((x,i)=>`<li><b>${n.ic[i]||'•'}</b><span>${x}</span></li>`).join('')}</ul></div>`}
@@ -129,7 +129,7 @@ box.addEventListener('click',e=>{const t=e.target;try{if(t.closest('button'))sfx
  if(t.closest('#nw-del'))return ask();
  if(t.closest('#nw-all')){live().forEach(n=>st().nwR[n.id]=1);try{persist()}catch(x){}renderList();place()}});
 
-const mb=document.createElement('button');mb.id='map-msg';mb.innerHTML='<img src="assets/ui/ic_mail.webp?b=1797070757" alt=""><span class="bd"></span>';document.body.appendChild(mb);
+const mb=document.createElement('button');mb.id='map-msg';mb.innerHTML='<img src="assets/ui/ic_mail.webp?b=1797071718" alt=""><span class="bd"></span>';document.body.appendChild(mb);
 mb.addEventListener('click',()=>{try{sfx('click')}catch(e){}open('list')});
 function place(){const on=typeof screen!=='undefined'&&screen==='map';mb.classList.toggle('on',on);if(!on)return;
  const sc=document.getElementById('mapscroll');if(!sc)return;const r=sc.getBoundingClientRect();let top=r.top;

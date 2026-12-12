@@ -8,7 +8,7 @@ const GEAR=[
  {id:'am0',slot:'amulet',r:0},{id:'am1',slot:'amulet',r:1},{id:'am2',slot:'amulet',r:2},{id:'am3',slot:'amulet',r:3}];
 const SLOTS=['sword','armor','amulet'];
 // ládák: ritkaság-esélyek (közönséges, ritka, epikus, legendás)
-const CHEST={wood:[70,25,5,0],silver:[35,42,19,4],gold:[8,40,36,16]};
+const CHEST={wood:[80,18,2,0],silver:[55,35,9,1],gold:[25,45,24,6]};
 const GN={
 hu:{sw0:'Vaskard',sw1:'Ezüstpenge',sw2:'Rúnakard',sw3:'Sárkányölő',ar0:'Bőrvért',ar1:'Láncing',ar2:'Lovagi vért',ar3:'Napvért',am0:'Csontamulett',am1:'Holdkő',am2:'Rúnaamulett',am3:'Főnixszív'},
 en:{sw0:'Iron Sword',sw1:'Silver Blade',sw2:'Rune Sword',sw3:'Dragonslayer',ar0:'Leather Armor',ar1:'Chainmail',ar2:'Knight’s Plate',ar3:'Sun Plate',am0:'Bone Amulet',am1:'Moonstone',am2:'Rune Amulet',am3:'Phoenix Heart'},
@@ -52,10 +52,11 @@ window.GEAR_AB=()=>1-bonus('amulet');
 // képek (ha még nincs kép, egyszerű jel)
 const IMG={},EMO={sword:'⚔️',armor:'🛡️',amulet:'📿'};
 function img(path){if(!(path in IMG)){IMG[path]=null;const i=new Image();i.onload=()=>{IMG[path]=path};i.src=path}return IMG[path]}
-['wood','silver','gold'].forEach(k=>{img(`assets/ui/chest_${k}.webp?b=1797070757`);img(`assets/ui/chest_${k}_o.webp?b=1797070757`)});GEAR.forEach(g=>img(`assets/gear/${g.id}.webp?b=1797070757`));
-const icon=(g,sz)=>{const p=img(`assets/gear/${g.id}.webp?b=1797070757`);return p?`<img src="${p}" alt="" style="width:${sz}px;height:${sz}px">`:`<span style="font-size:${Math.round(sz*.6)}px">${EMO[g.slot]}</span>`};
-const chestImg=(k,open)=>{const p=img(`assets/ui/chest_${k}${open?'_o':''}.webp`);return p?`<img src="${p}" alt="">`:`<span class="cemo">${open?'✨':'🧰'}</span>`};
-function roll(kind){const w=CHEST[kind];let t=Math.random()*w.reduce((a,b)=>a+b,0),r=0;for(;r<w.length;r++){t-=w[r];if(t<0)break}r=Math.min(r,3);
+['wood','silver','gold'].forEach(k=>{img(`assets/ui/chest_${k}.webp?b=1797071718`);img(`assets/ui/chest_${k}_o.webp?b=1797071718`)});GEAR.forEach(g=>img(`assets/gear/${g.id}.webp?b=1797071718`));
+const icon=(g,sz)=>`<img src="assets/gear/${g.id}.webp?b=1797071718" alt="" style="width:${sz}px;height:${sz}px" onerror="this.outerHTML='<span style=font-size:${Math.round(sz*.6)}px>${EMO[g.slot]}</span>'">`;
+const chestImg=(k,open)=>`<img src="assets/ui/chest_${k}${open?'_o':''}.webp" alt="" onerror="this.outerHTML='<span class=cemo>${open?'✨':'🧰'}</span>'">`;
+const odds=k=>{const w=CHEST[k],t=w.reduce((a,b)=>a+b,0),u=U();return '<div class="chod">'+w.map((v,i)=>v?`<span style="--rc:${RAR[i].col}">${u[4][i]} <b>${Math.round(v/t*100)}%</b></span>`:'').join('')+'</div>'};
+function roll(kind){let w=CHEST[kind];if(((SAVE.stat||{}).chests||0)<3)w=[w[0]+w[2]+w[3],w[1],0,0];let t=Math.random()*w.reduce((a,b)=>a+b,0),r=0;for(;r<w.length;r++){t-=w[r];if(t<0)break}r=Math.min(r,3);
  const pool=GEAR.filter(g=>g.r===r);return pool[Math.floor(Math.random()*pool.length)]}
 function grant(kind){const g=roll(kind),S2=G();let dup=false;if(S2.own[g.id]){dup=true;SAVE.gems+=RAR[g.r].dup}else{S2.own[g.id]=1;const cur=S2.eq[g.slot]&&byId(S2.eq[g.slot]);if(!cur||cur.r<g.r)S2.eq[g.slot]=g.id}
  SAVE.stat=SAVE.stat||{};SAVE.stat.chests=(SAVE.stat.chests||0)+1;try{persist()}catch(e){}return{g,dup}}
@@ -67,7 +68,7 @@ const css=document.createElement('style');css.textContent=`#chx{position:fixed;i
 #chx .chit{display:flex;flex-direction:column;align-items:center;gap:6px;animation:chpop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes chpop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 #chx .chit .ib{width:110px;height:110px;border-radius:18px;display:grid;place-items:center;background:#1c120899;border:3px solid var(--rc);box-shadow:0 0 26px var(--rc)}
 #chx .chit b{font-size:20px}#chx .chit i{font-style:normal;font:800 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--rc)}#chx .chit small{font-size:13px;opacity:.9}
-#chx button.ok{margin-top:10px;min-width:150px}
+#chx .chod{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:340px}#chx .chod span{font:700 12px system-ui;padding:4px 8px;border-radius:10px;background:#0006;border:1.5px solid var(--rc);color:#f6e9c8}#chx .chod b{color:var(--rc)}#chx button.ok{margin-top:10px;min-width:150px}
 .gearsec{background:linear-gradient(#173a30ee,#0d2620ee);border:2px solid #3c6b52;border-radius:14px;padding:4px 10px 10px;margin-top:14px}.gearsec h3{margin-top:6px!important}.gearsec .gsl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gearsec .gsc{border-radius:12px;padding:8px 4px;text-align:center;background:#0008;border:2px solid var(--rc,#6a5236)}
 .gearsec .gsc .gi{height:52px;display:grid;place-items:center}.gearsec .gsc b{display:block;font-size:12.5px;line-height:1.15;margin-top:3px}.gearsec .gsc small{display:block;font-size:11px;opacity:.85}
 .gearsec .ginv{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gearsec .gin{width:48px;height:48px;padding:0;min-height:0;border-radius:10px;display:grid;place-items:center;background:#0008;border:2px solid var(--rc);position:relative}
@@ -75,7 +76,7 @@ const css=document.createElement('style');css.textContent=`#chx{position:fixed;i
 .gearsec .gday{margin-top:8px}`;document.head.appendChild(css);
 const ov=document.createElement('div');ov.id='chx';document.body.appendChild(ov);
 let q=[];
-function openChest(kind,done){const u=U();ov.innerHTML=`<div class="cht">${u[6]}</div><div class="chs">${cname(kind)}</div><div class="chi shk">${chestImg(kind,false)}</div><div class="chs">${u[7]}</div>`;ov.classList.add('on');try{sfx('click')}catch(e){}
+function openChest(kind,done){const u=U();ov.innerHTML=`<div class="cht">${u[6]}</div><div class="chs">${cname(kind)}</div><div class="chi shk">${chestImg(kind,false)}</div>${odds(kind)}<div class="chs">${u[7]}</div>`;ov.classList.add('on');try{sfx('click')}catch(e){}
  ov.onclick=()=>{ov.onclick=null;const res=grant(kind),g=res.g,rc=RAR[g.r].col,uu=U();try{sfx(g.r>=2?'rank':'coin')}catch(e){}
   ov.innerHTML=`<div class="chi">${chestImg(kind,true)}</div><div class="chit" style="--rc:${rc}"><div class="ib">${icon(g,84)}</div><i>${uu[4][g.r]}</i><b>${nm(g.id)}</b><small>+${Math.round(RAR[g.r].b*100)}% ${uu[15][SLOTS.indexOf(g.slot)]}</small><small>${res.dup?`${uu[9]}: +${RAR[g.r].dup} ${typeof GEMICON!=='undefined'?GEMICON:'💎'}`:uu[8]}</small></div><button class="primary ok">OK</button>`;
   ov.querySelector('.ok').onclick=e=>{e.stopPropagation();ov.classList.remove('on');try{typeof renderTop==='function'&&renderTop()}catch(x){}done&&done()}}}
