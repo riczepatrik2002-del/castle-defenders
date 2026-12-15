@@ -159,7 +159,7 @@ function update(dt){if(S.bossIn>0)S.bossIn-=dt;for(const t of S.towers)if(t.brT>
    // jeti: földre csap, a körülötte álló összes katonát (és a hőst) eltalálja
    if(E.smash){for(const t of S.towers)if(t.sold)for(const o of t.sold)if(o!==b&&!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<.9)hurtSoldier(o,E.atk*.7,stat(t).arm);
     const H=S.hero;if(H&&H!==b&&!H.dead&&Math.hypot(H.x-e.x,H.y-e.y)<.9)hurtSoldier(H,E.atk*.7,0);S.fx.push({ring:1,col:'#dff6ff',x:e.x,y:e.y,r:.9,t:0,life:.35});shake(.12,.08)}}}
-  else if(e.stun<=0&&!(e.frz>0))e.d+=E.sp*(e.slow>0?1-e.sf:1)*(e.rg?1.6:1)*dt;
+  else if(e.stun<=0&&!(e.frz>0))e.d+=E.sp*(e.spm||1)*(e.slow>0?1-e.sf:1)*(e.rg?1.6:1)*dt;
   if(e.d>=e.r.TOTAL){e.gone=true;S.lives=Math.max(0,S.lives-E.dmg);if(SK('u5')&&!S.lastStand&&S.lives>0&&S.lives<=5){S.lastStand=1;S.lives+=6;S.fx.push({x:LV.castle.x+LV.castle.w/2,y:LV.castle.y-1,txt:'+6 ♥',col:'#7dff9a',t:0,life:1.6,big:1});for(const o of S.enemies)if(!o.gone&&!ED[o.k].boss)o.stun=Math.max(o.stun||0,1.5)}buzz(30);sfx('hurt');shake(.25,.12);puff(LV.castle.x+LV.castle.w/2,LV.castle.y,'#e0503c',8,1.5,.08,.5);S.fx.push({x:LV.castle.x+LV.castle.w/2,y:LV.castle.y-.4,txt:'-'+E.dmg,col:'#ff7a66',t:0,life:1,big:1});continue}
   const p=posAt(e.r,e.d),dx=p.x-e.x,dy=p.y-e.y,l=Math.hypot(dx,dy);if(l>1e-4){e.vx+=(dx/l-e.vx)*.25;e.vy+=(dy/l-e.vy)*.25}e.x=p.x;e.y=p.y}
  for(const t of S.towers){const L=stat(t),X=t.x+.5,Y=t.y+.5;

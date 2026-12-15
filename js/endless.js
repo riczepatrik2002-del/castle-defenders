@@ -21,7 +21,7 @@ const EL=JSON.parse(JSON.stringify(LEVELS[9]));EL.id='endless';EL.gold=260;EL.li
 // hullámgenerátor
 const POOL=[[1,['goblin','wolf','bat','ork']],[6,['knight','shaman','thief','rider','slime']],[11,['troll','priest','golem','necro','frostgob','icebear']],[21,['yeti','icemage','sled','imp']]];
 const BOSSES=['gobchief','treant','dragon','worm','warboar','colossus','icedrake'];
-function genWave(w){let seed=w*9301+49297;const rnd=()=>(seed=(seed*233280+12345)%2147483647)/2147483647;
+function genWave(w){let seed=w*9301+49297+(window.DCH&&DCH.on?DCH.day()*7919:0);const rnd=()=>(seed=(seed*233280+12345)%2147483647)/2147483647;
  const pool=[];for(const[from,ks]of POOL)if(w>=from)pool.push(...ks.filter(k=>ED[k]));
  const np=(EL.paths||[EL.path]).length,total=Math.round(6+w*.9),ng=Math.min(4,2+Math.floor(w/8)),g=[];
  for(let i=0;i<ng;i++){const k=pool[Math.floor(rnd()*pool.length)];let n=Math.max(1,Math.round(total/ng*(ED[k].hp>200?.35:ED[k].fly?.7:1)));g.push([k,n,undefined,i%np])}
@@ -30,12 +30,12 @@ function genWave(w){let seed=w*9301+49297;const rnd=()=>(seed=(seed*233280+12345
 const ensure=n=>{for(let w=EL.waves.length+1;w<=n;w++)EL.waves.push(genWave(w))};ensure(60);
 // belépés / kilépés
 let popOK=true;
-window.startEndless=function(){if(LEVELS.at(-1)!==EL)LEVELS.push(EL);startGame(LEVELS.length-1);MAXW=9999;txt('#ttl',E().name);
+window.startEndless=function(daily){window.DCH&&(DCH.on=!!daily);EL.waves=[];ensure(60);if(LEVELS.at(-1)!==EL)LEVELS.push(EL);startGame(LEVELS.length-1);MAXW=9999;txt('#ttl',window.DCH&&DCH.on?DCH.title():E().name);window.DCH&&DCH.on&&DCH.apply();if(daily)return;
  if(!SAVE.seen.endIntro){SAVE.seen.endIntro=1;persist();showCard({icon:'<span style="font-size:52px;line-height:1">♾️</span>',col:'#7a3fb0',kicker:E().introK,title:E().introT,text:E().introX})}};
 const leave=()=>{if(LEVELS.at(-1)===EL)LEVELS.pop()};
-const _sg=startGame;startGame=function(i){if(LEVELS[i]!==EL)leave();return _sg.apply(this,arguments)};
+const _sg=startGame;startGame=function(i){if(LEVELS[i]!==EL){leave();window.DCH&&(DCH.on=false)}return _sg.apply(this,arguments)};
 const _sh=show;show=function(id){if(id)leave();return _sh.apply(this,arguments)};
-const _rs=reset;reset=function(){for(const id of['ovch','ovchp'])if($('#'+id))$('#'+id).style.display='';const r=_rs.apply(this,arguments);if(isE()){MAXW=9999;S.eb={};txt('#ttl',E().name)}return r};
+const _rs=reset;reset=function(){for(const id of['ovch','ovchp'])if($('#'+id))$('#'+id).style.display='';const r=_rs.apply(this,arguments);if(isE()){MAXW=9999;S.eb={};txt('#ttl',window.DCH&&DCH.on?DCH.title():E().name);window.DCH&&DCH.on&&DCH.apply()}return r};
 const _sw=startWave;startWave=function(){if(isE())ensure(S.wave+3);return _sw.apply(this,arguments)};
 // tartós menet-bónuszok
 // arany: minél későbbi a hullám, annál kevesebbet ér egy ölés – így a tornyok fokozatosan, nem egyből maxolódnak
@@ -58,8 +58,8 @@ function pick(){if(!S||S.over||!isE())return;const keys=['gold','lives','dmg','r
   sfx('coin');buzz(20);$('#rch').hidden=true;S.paused=was;setPauseBtn();renderSpells();renderPanel()}}
 // a menet vége: rekord és jutalom
 const _end=end;end=function(win){if(!isE()||S.over)return _end(win);const w=Math.max(0,S.wave-1),prev=SAVE.endBest||0;
- _end(false);const gems=Math.round(w*1.5+Math.max(0,w-10)*1.5);SAVE.gems+=gems;const rec=w>prev;if(rec)SAVE.endBest=w;persist();
- const T=E();$('#ovt').textContent=rec?T.rec:T.name;$('#ov').className=rec?'win':'lose';$('#ovp').innerHTML=`<b class="endrec${rec?' up':''}">${T.over(w)}</b>${prev&&!rec?`<br>${T.bestL(prev)}`:''}`;
+ _end(false);const daily=window.DCH&&DCH.on;let gems=Math.round(w*1.5+Math.max(0,w-10)*1.5);let rec=w>prev,dx=null;if(daily){dx=DCH.finish(w);gems+=dx.bonus;rec=dx.rec}else if(rec)SAVE.endBest=w;SAVE.gems+=gems;persist();
+ const T=E();$('#ovt').textContent=rec?T.rec:T.name;$('#ov').className=rec?'win':'lose';$('#ovp').innerHTML=daily?dx.html:`<b class="endrec${rec?' up':''}">${T.over(w)}</b>${prev&&!rec?`<br>${T.bestL(prev)}`:''}`;if(daily)$('#ovt').textContent=dx.title;
  for(const id of['ovch','ovchp'])if($('#'+id)){$('#'+id).hidden=true;$('#'+id).style.display='none'}
  const gb=$('#ovg > b'),R0=(S.gemR&&S.gemR.n)||0;if(gb&&gb.nextElementSibling&&gb.nextElementSibling.tagName==='SPAN'){gb.innerHTML=`${GEMICON} +${gems+R0}`;gb.nextElementSibling.textContent=T.gems(gems+R0)}else $('#ovg').insertAdjacentHTML('afterbegin',`<b>${GEMICON} +${gems}</b><span>${T.gems(gems)}</span>`);
  $('#ovs').innerHTML='';if(rec)for(let i=0;i<40;i++)puff(COLS*Math.random(),ROWS*.4*Math.random(),['#ffd65a','#b48aff','#7fd8ff'][i%3],1,2.4,.07,1.4,1)};
