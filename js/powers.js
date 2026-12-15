@@ -13,7 +13,7 @@ const FL=(k,i)=>SH(`f_${k}_${i}`);
 const MAST=k=>FORGE[k]&&[0,1,2].every(i=>FL(k,i)>=5);
 const M={
 dmg:t=>(1+.03*SK('r0'))*(SK('ux')?1.1:1)*(TD[t.k].dt==='phys'?1+.06*SK('t1'):1+.06*SK('t2'))*(t.k==='barracks'?(1+.1*FL('barracks',1))*(1+.05*SK('a2')):1+.08*FL(t.k,0)),
- rng:t=>(SK('ux')?1.05:1)*(1+.06*SK('t3'))*(t&&FORGE[t.k][1].st==='rng'?1+.06*FL(t.k,1):1),
+ rng:t=>(SK('ux')?1.05:1)*(1+.06*SK('t3'))*(t&&(FORGE[t.k]||[{},{},{}])[1].st==='rng'?1+.06*FL(t.k,1):1),
  rate:t=>(SK('ux')?1.05:1)*(t&&heroAuraOn(t)?1+.15*M.heroRing():1)*(1+.05*SK('t4'))*(t&&t.k==='archer'?1+.06*FL('archer',2):1)*(S&&S.boostT>0?1.5:1),
  splash:()=>1+.1*FL('cannon',1),
  crit:()=>.05*FL('cannon',2),
