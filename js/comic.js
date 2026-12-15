@@ -1,7 +1,9 @@
 // Képregény-jelenetek: vidékek eleje (pálya előtt) és vége (főboss után). Jelenetenként 3 kép, alattuk 14 nyelvű szöveg; koppintásra lapoz.
 // Egyszer jelennek meg (SAVE.seen.cxN); a pályatérképen a könyv gombbal visszanézhetők.
 (function(){
-const START={0:1,10:3,20:5,30:7,40:9,50:11},END={9:2,19:4,29:6,39:8,49:10,59:12};
+const START={0:1,10:3,20:5,30:7,40:9,50:11,60:13,70:16,80:19,89:22},END={9:2,19:4,29:6,39:8,49:10,59:12,64:14,69:15,74:17,79:18,84:20,87:21,89:'fin'};
+// III. fejezet: 23 = A befejezés (bíztál Malgorban), 24 = B befejezés, 25 = titkos befejezés (mind a 90 pályán korona)
+const NCX=25,allCrowns=()=>LEVELS.filter(l=>l.id!=='endless').every(l=>(levelSave(l.id).rank||0)>=3);
 const CI={hu:['Képregény','A történet képes jeleneteit itt bármikor visszanézheted a könyv gombbal.'],en:['Comic','You can replay the story’s illustrated scenes here anytime with the book button.'],de:['Comic','Mit der Buch-Taste kannst du die Bildszenen der Geschichte jederzeit erneut ansehen.'],es:['Cómic','Con el botón del libro puedes volver a ver cuando quieras las escenas ilustradas de la historia.'],fr:['BD','Avec le bouton livre, tu peux revoir à tout moment les scènes illustrées de l’histoire.'],it:['Fumetto','Con il pulsante del libro puoi rivedere quando vuoi le scene illustrate della storia.'],pt:['Quadrinhos','Com o botão do livro você pode rever a qualquer momento as cenas ilustradas da história.'],nl:['Strip','Met de boekknop kun je de getekende scènes van het verhaal altijd opnieuw bekijken.'],pl:['Komiks','Przyciskiem z książką możesz w każdej chwili obejrzeć ilustrowane sceny z historii.'],tr:['Çizgi roman','Hikâyenin resimli sahnelerini kitap düğmesiyle istediğin zaman yeniden izleyebilirsin.'],ru:['Комикс','Кнопкой с книгой можно в любой момент пересмотреть иллюстрированные сцены истории.'],ja:['コミック','本のボタンで、物語のイラスト場面をいつでも見返せます。'],ko:['만화','책 버튼으로 이야기의 그림 장면을 언제든 다시 볼 수 있습니다.'],zh:['漫画','点击书本按钮，随时重温故事中的插画场景。']};
 const UI={hu:['Koppints a folytatáshoz','Átugrás','Képregény','Még nem láttad'],en:['Tap to continue','Skip','Comic','Not seen yet'],de:['Tippen zum Fortfahren','Überspringen','Comic','Noch nicht gesehen'],es:['Toca para continuar','Saltar','Cómic','Aún no visto'],fr:['Touchez pour continuer','Passer','BD','Pas encore vu'],it:['Tocca per continuare','Salta','Fumetto','Non ancora visto'],pt:['Toque para continuar','Pular','Quadrinhos','Ainda não visto'],nl:['Tik om verder te gaan','Overslaan','Strip','Nog niet gezien'],pl:['Dotknij, aby kontynuować','Pomiń','Komiks','Jeszcze nie widziane'],tr:['Devam etmek için dokun','Geç','Çizgi roman','Henüz görülmedi'],ru:['Нажми, чтобы продолжить','Пропустить','Комикс','Ещё не видели'],ja:['タップで続ける','スキップ','コミック','まだ見ていません'],ko:['탭하여 계속','건너뛰기','만화','아직 보지 않음'],zh:['点击继续','跳过','漫画','尚未观看']};
 const TX={
@@ -173,6 +175,7 @@ zh:[["数百年来，三境王国一直和平安宁。直到一天夜里，北�
 ["在巢穴旁，水晶蛛后带着成群的幼蛛向我们扑来。","她的水晶碎成了千万片，蛛后倒下了。","但希尔卡带着第二块碎片消失在隧道中。"],
 ["火山隆隆作响，熔岩石从天而降。","火蜥蜴和熔岩元素从裂缝中爬出。在火雨中，我们互相掩护。","希尔卡带着两块碎片爬向火山口。下方的熔岩中，第三块碎片闪着光，一条巨龙的影子开始蠕动。"],
 ["熔岩巨龙跌回了火山口深处。","希尔卡尖叫着，碎片从她手中滑落。艾拉拉接住了其中两块。","女巫带着第三块碎片，穿过一道暗影之门消失了。“那是暗影王国，”艾拉拉低声说。"]]};
+if(window.CX3)for(const l in TX){const x=CX3[l]||CX3.en;if(TX[l].length===12)TX[l].push(...x)}
 const lg=()=>typeof lang!=='undefined'&&TX[lang]?lang:'en';
 const U=()=>UI[lg()]||UI.en;
 const seen=()=>SAVE.seen||(SAVE.seen={});
@@ -196,7 +199,7 @@ const css=document.createElement('style');css.textContent=`#cmx{position:fixed;i
 document.head.appendChild(css);
 const ov=document.createElement('div');ov.id='cmx';ov.innerHTML='<button class="cskip"></button><div class="cfr"><img alt=""></div><div class="ctx"></div><div class="cdots"><i></i><i></i><i></i></div><div class="ctap"></div>';document.body.appendChild(ov);
 let cur=0,step=0,done=null,wasPaused=null;
-function paint(){const t=(TX[lg()]||TX.en)[cur-1];const im=ov.querySelector('img');im.style.animation='none';void im.offsetWidth;im.style.animation='';im.src=src(cur,step+1);
+function paint(){const t=(TX[lg()]||TX.en)[cur-1]||TX.en[cur-1];const im=ov.querySelector('img');im.style.animation='none';void im.offsetWidth;im.style.animation='';im.src=src(cur,step+1);
  const tx=ov.querySelector('.ctx');tx.style.animation='none';void tx.offsetWidth;tx.style.animation='';tx.textContent=t[step];
  ov.querySelectorAll('.cdots i').forEach((d,i)=>d.classList.toggle('a',i===step));ov.querySelector('.ctap').textContent=U()[0];ov.querySelector('.cskip').textContent=U()[1];
  if(step<2){const p=new Image();p.src=src(cur,step+2)}}
@@ -208,12 +211,30 @@ ov.addEventListener('click',e=>{try{sfx('click')}catch(x){}if(e.target.closest('
 
 // mikor jelenik meg
 if(typeof startGame==='function'){const _sg=startGame;startGame=function(i){const r=_sg.apply(this,arguments);const n=START[i];if(n&&!seen()['cx'+n]&&!(window.isEndless&&isEndless()))open(n);return r}}
-if(typeof end==='function'){const _en=end;end=function(win){const was=typeof S!=='undefined'&&S&&S.over;const r=_en.apply(this,arguments);try{const n=END[CUR];if(win&&!was&&n&&!seen()['cx'+n]&&!(window.isEndless&&isEndless()))setTimeout(()=>open(n),1300)}catch(e){}return r}}
+if(typeof end==='function'){const _en=end;end=function(win){const was=typeof S!=='undefined'&&S&&S.over;const r=_en.apply(this,arguments);try{if(!win||was||(window.isEndless&&isEndless()))return r;let n=END[CUR];if(n==='fin')n=SAVE.malgor==='no'?24:23;
+  const after=()=>{if(n===17&&!SAVE.malgor)malgorAsk();else secret()};
+  if(n&&!seen()['cx'+n])setTimeout(()=>open(n,after),1300);else if(n===17&&!SAVE.malgor)setTimeout(malgorAsk,1300);else setTimeout(secret,1300)}catch(e){}return r}}
+// titkos befejezés: ha a 90. pálya kész, és mind a 90 pályán megvan a korona
+function secret(){try{if(!seen().cx25&&levelSave(LEVELS[89].id).cleared&&allCrowns())open(25)}catch(e){}}
+// Malgor-döntés (a 75. pálya utáni képregény után; ha valaki kihagyta, a 76.+ pálya elején)
+function malgorAsk(cb){const q=(window.MALGOR_Q&&(MALGOR_Q[lg()]||MALGOR_Q.en));if(!q||SAVE.malgor){cb&&cb();return}
+ let d=document.getElementById('mlgq');if(!d){d=document.createElement('div');d.id='mlgq';document.body.appendChild(d)}
+ d.innerHTML=`<div class="mq"><small>${q[4]}</small><img src="assets/units/malgor.png" alt=""><h2>${q[0]}</h2><p>${q[1]}</p><div class="mqb"><button class="primary" data-m="yes">${q[2]}</button><button data-m="no">${q[3]}</button></div></div>`;d.classList.add('on');
+ try{if(typeof S!=='undefined'&&S&&!S.over){S.paused=true;typeof setPauseBtn==='function'&&setPauseBtn()}}catch(e){}
+ d.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;SAVE.malgor=b.dataset.m;try{persist();sfx('click')}catch(x){}d.classList.remove('on');
+  try{if(typeof S!=='undefined'&&S&&!S.over){S.paused=false;typeof setPauseBtn==='function'&&setPauseBtn()}}catch(x){}
+  if(SAVE.malgor==='yes'&&typeof S!=='undefined'&&S&&!S.over&&window.SHADOW_INTRO)SHADOW_INTRO();cb&&cb()}}
+{const c=document.createElement('style');c.textContent=`#mlgq{position:fixed;inset:0;z-index:152;display:none;align-items:center;justify-content:center;background:#000c;padding:16px}#mlgq.on{display:flex}
+#mlgq .mq{width:min(420px,100%);background:linear-gradient(#2a1238,#12081c);border:3px solid #9a5cff;border-radius:16px;padding:16px;text-align:center;color:#f3e6ff;box-shadow:0 0 30px #8a4fd066}
+#mlgq small{font:800 13px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#d7b8ff}#mlgq img{width:130px;height:130px;object-fit:cover;border-radius:50%;border:3px solid #b07cff;margin:8px auto;display:block;background:#3a1d5c}
+#mlgq h2{margin:4px 0 8px;color:#ffd65a;font-size:22px}#mlgq p{font:600 15px/1.4 Nunito,system-ui;margin:0 0 14px}#mlgq .mqb{display:grid;gap:8px}`;document.head.appendChild(c)}
+window.malgorAsk=malgorAsk;
+if(typeof startGame==='function'){const _sg2=startGame;startGame=function(i){const r=_sg2.apply(this,arguments);try{const l=LEVELS[i];if(l&&l.ch3&&i>=75&&!SAVE.malgor&&!(window.isEndless&&isEndless()))setTimeout(()=>{if(!document.querySelector('#cmx.on'))malgorAsk()},600)}catch(e){}return r}}
 
 // visszanézés: 📖 gomb a világtérképen
 const gal=document.createElement('div');gal.id='cmg';gal.innerHTML='<div class="cgw"><h2></h2><div class="cgl"></div><button class="primary cgx">OK</button></div>';document.body.appendChild(gal);
 function openGal(){gal.querySelector('h2').innerHTML='<img src="assets/ui/ic_book.webp" alt="" style="width:30px;height:30px;vertical-align:-8px;margin-right:6px">'+U()[2];const l=gal.querySelector('.cgl');l.innerHTML='';
- for(let n=1;n<=12;n++){const b=document.createElement('button');b.className='cgi'+(seen()['cx'+n]?'':' lk');b.innerHTML='<b>'+n+'</b>';if(seen()['cx'+n])b.style.backgroundImage=`url(${src(n,1)})`;else b.title=U()[3];
+ for(let n=1;n<=NCX;n++){const b=document.createElement('button');b.className='cgi'+(seen()['cx'+n]?'':' lk');b.innerHTML='<b>'+n+'</b>';if(seen()['cx'+n])b.style.backgroundImage=`url(${src(n,1)})`;else b.title=U()[3];
   b.addEventListener('click',()=>{if(!seen()['cx'+n])return;gal.classList.remove('on');open(n,()=>gal.classList.add('on'))});l.appendChild(b)}
  gal.classList.add('on')}
 gal.addEventListener('click',e=>{if(e.target===gal||e.target.closest('.cgx'))gal.classList.remove('on')});
