@@ -3,29 +3,29 @@
 // TORNYOK
 //  unlock: ettől a pályától (0 = 1. pálya) érhető el · cost: építési ár · up: fejlesztési árak (1→2, 2→3) · br: az ág (4. szint) ára
 //  dt: sebzés típusa ('phys' fizikai, 'magic' varázs) · air/ground: eléri-e a repülő/földi ellenséget
-//  lv: 1–3. szint · b: a két választható ág (A, B) a 3. szint után
+//  lv: 1–3. szint · b: a választható ágak (A, B) a 3. szint után; b[2] = Árnyék-ág (Malgor ajándéka, a 76. pályától, 3× ár – js/shadow.js)
 //  Szintadatok: d sebzés · r hatótáv (mező) · f lövés/mp · sp robbanás sugara · sl lassítás (0–1) · sd lassítás ideje (mp)
 //    burn égetés sebzés/mp (3 mp) · multi ennyi célpontra lő egyszerre · ch láncvillám ugrásai · stun kábítás (mp)
 //    Barakk: n katonák száma · hp katona életereje · d katona ütése · arm katona páncélja (0–1)
 const TD={
  archer:{unlock:0,cost:50,col:'#3f8f4a',dt:'phys',air:1,ground:1,up:[45,80],br:210,
   lv:[{d:8,r:2.6,f:1.7},{d:14,r:2.9,f:1.9},{d:24,r:3.2,f:2.2}],
-  b:[{d:70,r:4.2,f:.8},{d:16,r:3.2,f:2.4,multi:3}]},
+  b:[{d:70,r:4.2,f:.8},{d:16,r:3.2,f:2.4,multi:3},{d:48,r:4,f:2.4,multi:2}]},
  cannon:{unlock:1,cost:90,col:'#5d6470',dt:'phys',air:0,ground:1,up:[80,130],br:250,
   lv:[{d:20,r:2.2,f:.55,sp:.9},{d:36,r:2.4,f:.6,sp:1.05},{d:60,r:2.6,f:.65,sp:1.2}],
-  b:[{d:130,r:2.8,f:.5,sp:1.45},{d:42,r:2.6,f:1.4,sp:1}]},
+  b:[{d:130,r:2.8,f:.5,sp:1.45},{d:42,r:2.6,f:1.4,sp:1},{d:150,r:2.9,f:.85,sp:1.45}]},
  mage:{unlock:2,cost:75,col:'#7b4fc4',dt:'magic',air:1,ground:1,up:[60,100],br:225,
   lv:[{d:7,r:2.4,f:1.1,sl:.45},{d:12,r:2.6,f:1.3,sl:.55},{d:20,r:2.9,f:1.5,sl:.65}],
-  b:[{d:26,r:3,f:1.6,sl:.8,sd:2.6},{d:38,r:3,f:1.3,burn:24}]},
+  b:[{d:26,r:3,f:1.6,sl:.8,sd:2.6},{d:38,r:3,f:1.3,burn:24},{d:58,r:3.2,f:1.5,burn:40}]},
  lightning:{unlock:5,cost:110,col:'#3a8fd6',dt:'magic',air:1,ground:1,up:[90,140],br:240,
   lv:[{d:12,r:2.4,f:.8,ch:3},{d:21,r:2.6,f:.9,ch:4},{d:33,r:2.8,f:1,ch:5}],
-  b:[{d:38,r:3,f:1,ch:6},{d:110,r:3,f:.85,ch:1,stun:.5}]},
+  b:[{d:38,r:3,f:1,ch:6},{d:110,r:3,f:.85,ch:1,stun:.5},{d:100,r:3.2,f:.9,ch:3,stun:.35}]},
  barracks:{unlock:3,cost:70,col:'#b8322a',dt:'phys',air:0,ground:1,up:[60,100],br:210,
   lv:[{r:2.2,n:2,hp:60,d:6},{r:2.4,n:3,hp:95,d:9},{r:2.6,n:3,hp:135,d:13}],
-  b:[{r:2.6,n:3,hp:230,d:18,arm:.35},{r:2.6,n:4,hp:125,d:25}]},
+  b:[{r:2.6,n:3,hp:230,d:18,arm:.35},{r:2.6,n:4,hp:125,d:25},{r:2.8,n:4,hp:260,d:32,arm:.3}]},
  ballista:{unlock:4,cost:100,col:'#8b6b3e',dt:'phys',air:1,ground:0,up:[80,130],br:240,
   lv:[{d:60,r:3.5,f:.7},{d:100,r:3.8,f:.8},{d:160,r:4.2,f:.9}],
-  b:[{d:440,r:4.6,f:.6},{d:90,r:4.2,f:1.2,ground:1}]}
+  b:[{d:440,r:4.6,f:.6},{d:90,r:4.2,f:1.2,ground:1},{d:520,r:4.8,f:.9,ground:1}]}
 };
 // Lövedékek sebessége (mező/mp)
 const SHOT_SPEED={archer:12,cannon:6,mage:8,ballista:14};

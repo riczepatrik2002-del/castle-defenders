@@ -15,7 +15,7 @@ const SPRITES={archer:'123AB',cannon:'123AB',mage:'123AB',lightning:'123AB',barr
 // betöltéskor megmérjük a kép tényleges szélességét, hogy minden torony pontosan egy mezőnyi széles legyen
 function measure(im){try{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.drawImage(im,0,0,64,64);const d=g.getImageData(0,0,64,64).data;let a=64,b=0;for(let y=0;y<64;y++)for(let x=0;x<64;x++)if(d[(y*64+x)*4+3]>60){if(x<a)a=x;if(x>b)b=x}im.wf=b>a?(b-a+1)/64:.7}catch(e){im.wf=.7}}
 for(const k in SPRITES)for(const c of SPRITES[k]){const im=new Image();im.onload=()=>measure(im);im.src=`assets/towers/${k}_${c}.webp`;SPR[k+c]=im}
-function sprOf(t){const im=SPR[t.k+(t.l<3?t.l+1:t.br?'B':'A')];return im&&im.complete&&im.naturalWidth?im:null}
+function sprOf(t){const im=SPR[t.k+(t.l<3?t.l+1:'ABS'[t.br]||'A')];return im&&im.complete&&im.naturalWidth?im:null}
 function towerImg(k){return SPRITES[k]?`<img class="tspr" src="assets/towers/${k}_1.webp" alt="">`:''}
 // Világonkénti színek és díszek
 const THEMES={
@@ -285,7 +285,7 @@ function draw(now){const zz0=typeof ZM!=='undefined'?ZM:{z:1,x:0,y:0},sk=S&&S.sh
   if(s.t.rally){cx.strokeStyle='#ffd65a';cx.setLineDash([4,4]);cx.beginPath();cx.arc(s.t.rally.x*T,s.t.rally.y*T,T*.45,0,7);cx.stroke();cx.setLineDash([])}}
  if(window.TFX)TFX.ground(now);
  const items=[];
- for(const t of S.towers){items.push({y:t.y+.5,f:()=>drawTower(t,now)});if(t.sold)for(const so of t.sold)if(!so.dead)items.push({y:so.y,f:()=>drawSoldier(so,stat(t).arm,t.l===3?(t.br?'berserker':'knight'):'soldier')})}
+ for(const t of S.towers){items.push({y:t.y+.5,f:()=>drawTower(t,now)});if(t.sold)for(const so of t.sold)if(!so.dead)items.push({y:so.y,f:()=>drawSoldier(so,stat(t).arm,t.l===3?(t.br===2?'shadow':t.br?'berserker':'knight'):'soldier')})}
  if(S.hero&&!S.hero.dead)items.push({y:S.hero.y,f:()=>drawHero(now)});
  for(const e of S.enemies)items.push({y:e.y+(ED[e.k].fly?100:0),f:()=>drawEnemy(e,cx,T,now)});
  drawFlag(now);
