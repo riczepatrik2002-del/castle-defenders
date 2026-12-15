@@ -31,6 +31,7 @@ ko:{t:'일일 도전',s:'오늘의 규칙',best:n=>`오늘 최고: ${n}웨이브
  intro:'오늘은 모두가 같은 규칙으로 같은 웨이브를 맞습니다. 내일은 새 도전이 옵니다!',ms:'목표: 10 / 20 / 30웨이브 → +10 / +20 / +40 💎 (하루 한 번)',over:n=>`오늘 도전에서 ${n}웨이브.`,rec:'오늘의 신기록!',got:n=>`목표 보상: +${n}`,go:'시작'},
 zh:{t:'每日挑战',s:'今日规则',best:n=>`今日最佳：第${n}波`,none:'今天还没挑战',m:{fast:['冲锋步伐','怪物速度+25%。'],armor:['铁甲大军','怪物生命+40%，但每次击杀金币+25%。'],poor:['贫穷开局','初始金币减半，但每次击杀金币+30%。'],sky:['翼影长空','飞行怪物多得多。'],giant:['巨人之日','怪物更少，但生命翻倍。'],mana:['法力风暴','所有法术+2次充能，但怪物生命+20%。']},
  intro:'今天所有人面对同样的波次和同样的规则。明天会有新的挑战！',ms:'里程碑：第10 / 20 / 30波 → +10 / +20 / +40 💎（每天一次）',over:n=>`今日挑战坚持了${n}波。`,rec:'今日新纪录！',got:n=>`里程碑奖励：+${n}`,go:'开始'}};
+const BACK={"hu": "Vissza", "en": "Back", "de": "Zurück", "es": "Volver", "fr": "Retour", "it": "Indietro", "pt": "Voltar", "nl": "Terug", "pl": "Wstecz", "tr": "Geri", "ru": "Назад", "ja": "戻る", "ko": "뒤로", "zh": "返回"};
 const T=()=>TX[typeof lang!=='undefined'&&TX[lang]?lang:'en'];
 const day=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const mod=()=>MODS[day()%MODS.length];
@@ -54,8 +55,9 @@ function btn(){const e=document.getElementById('map-end');if(!e)return;let b=doc
  if(!b){b=document.createElement('button');b.id='map-dch';e.insertAdjacentElement('afterend',b);
   b.addEventListener('click',()=>{try{sfx('click')}catch(x){}if(CUR_MAX()<ENDLESS_AT)return mtoast('🔒 '+(document.querySelector('#map-end small')||{}).textContent);
    const t=T(),m=t.m[mod().id];showCard({icon:'<span style="font-size:50px;line-height:1">📅</span>',col:'#2f9b7c',kicker:t.t,title:m[0],text:m[1]+'\n\n'+t.intro+'\n\n'+t.ms});
-   const ok=document.getElementById('bk-ok');if(ok){ok.textContent=t.go;const go=()=>{setTimeout(()=>startEndless(true),60)};ok.addEventListener('click',go,{once:true});
-    const bk=document.getElementById('bk');const ob=new MutationObserver(()=>{if(bk.hidden){ob.disconnect();setTimeout(()=>ok.removeEventListener('click',go),0)}});ob.observe(bk,{attributes:true,attributeFilter:['hidden']})}})}
+   const ok=document.getElementById('bk-ok');if(ok){ok.textContent=t.go;const go=()=>{setTimeout(()=>startEndless(true),60)};ok.addEventListener('click',go,{once:true});const bb=document.createElement('button');bb.id='bk-dback';bb.textContent=(BACK[typeof lang!=='undefined'&&BACK[lang]?lang:'en']);bb.style.cssText='display:block;margin:10px auto 0;min-height:0;padding:8px 22px;font-weight:700';
+    bb.onclick=e=>{e.stopPropagation();ok.removeEventListener('click',go);ok.click()};ok.after(bb);
+    const bk=document.getElementById('bk');const ob=new MutationObserver(()=>{if(bk.hidden){ob.disconnect();const x=document.getElementById('bk-dback');x&&x.remove();setTimeout(()=>ok.removeEventListener('click',go),0)}});ob.observe(bk,{attributes:true,attributeFilter:['hidden']})}})}
  const ok=CUR_MAX()>=ENDLESS_AT,t=T(),s=st();b.className=ok?'':'lk';
  b.innerHTML=`<span class="eic">${ok?'📅':'🔒'}</span><span class="etx"><b>${t.t}</b><small>${ok?(t.m[mod().id][0]+(s.best?' · '+t.best(s.best):'')):''}</small></span>`}
 const _om=openMap;openMap=function(){const r=_om.apply(this,arguments);setTimeout(()=>{try{btn()}catch(e){console.error(e)}},0);return r};
