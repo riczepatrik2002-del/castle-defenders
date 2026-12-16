@@ -125,7 +125,7 @@ const cdOf=k=>SPELLS[k].cd*M.cd();
 const canCast=k=>S.ch&&S.ch[k]>0;
 function useCharge(k){S.ch[k]--;if(S.cd[k]<=0)S.cd[k]=cdOf(k)}
 const spellOn=k=>k==='hero'?CUR>=HERO.unlock:CUR>=SPELLS[k].unlock;
-function renderSpells(){const list=['meteor','freeze','boost','hero'].filter(spellOn);
+function renderSpells(){const list=['meteor','freeze','boost','shard','shield','hero'].filter(k=>(k!=='shard'&&k!=='shield'||SPELLS[k])&&spellOn(k));
  $('#spells').innerHTML=list.map(k=>`<button class="sp" data-sp="${k}" style="--c:${k==='hero'?HERO.col:SPELLS[k].col}" aria-label="${L.spn[k]}" title="${L.spn[k]}"><img class="spi${k==='hero'?' spih':''}" src="${k==='hero'?`assets/units/${heroImgName()}.png`:`assets/ui/sp_${k}.png`}" alt=""><u class="cdn"></u>${k==='hero'?'<em id="hero-lv">1</em>':''}</button>`).join('');
  $('#spells').hidden=!list.length;spellKey='';fit()}
 let spellKey='';

@@ -35,9 +35,9 @@ p='js/save.js';s=open(p,encoding='utf-8').read()
 a="const SAVE_KEY='vv-save';"
 assert a in s
 s=s.replace(a,"const SAVE_KEY='vv-save-beta';try{if(!localStorage.getItem(SAVE_KEY)&&localStorage.getItem('vv-save'))localStorage.setItem(SAVE_KEY,localStorage.getItem('vv-save'))}catch(e){}"
- +"try{const q=location.search,K='vv-save-beta-orig';if(/[?&]unlock\\b/.test(q)){if(!localStorage.getItem(K))localStorage.setItem(K,localStorage.getItem(SAVE_KEY)||'null');window.__BETA_UNLOCK=1}"
+ +"try{const q=location.search,K='vv-save-beta-orig';if(/[?&]unlock\\b/.test(q)){if(!localStorage.getItem(K))localStorage.setItem(K,localStorage.getItem(SAVE_KEY)||'null');const m=q.match(/[?&]unlock=(\\d+)/);window.__BETA_UNLOCK=m?+m[1]:99}"
  +"else if(/[?&]restore\\b/.test(q)&&localStorage.getItem(K)!==null){const o=localStorage.getItem(K);if(o&&o!=='null')localStorage.setItem(SAVE_KEY,o);else localStorage.removeItem(SAVE_KEY);localStorage.removeItem(SAVE_KEY+'-bak');localStorage.removeItem(K)}}catch(e){}"
- +"addEventListener('load',()=>{if(!window.__BETA_UNLOCK)return;try{for(const l of LEVELS){if(l.id==='endless')continue;const s=levelSave(l.id);s.cleared=true;s.stars=3;s.rank=3;s.best=Math.max(s.best||0,(l.waves&&l.waves.length)||0)}SAVE.seen.qs=1;persist();history.replaceState(null,'',location.pathname);typeof renderMenu==='function'&&renderMenu();typeof mtoast==='function'&&mtoast('BETA: minden pálya feloldva (nehéz) ✅')}catch(e){console.error(e)}})")
+ +"addEventListener('load',()=>{if(!window.__BETA_UNLOCK)return;try{const N=window.__BETA_UNLOCK;if(N<99){for(const [i,l] of LEVELS.entries())if(i>=N*30&&l.id!=='endless'&&SAVE.levels)delete SAVE.levels[l.id];if(N<3){delete SAVE.malgor;for(let c=13;c<=25;c++)delete SAVE.seen['cx'+c];delete SAVE.seen['tower-shadow'];delete SAVE.seen['tower-light']}}for(const [i,l] of LEVELS.entries()){if(l.id==='endless'||i>=N*30)continue;const s=levelSave(l.id);s.cleared=true;s.stars=3;s.rank=3;s.best=Math.max(s.best||0,(l.waves&&l.waves.length)||0)}SAVE.seen.qs=1;persist();history.replaceState(null,'',location.pathname);typeof renderMenu==='function'&&renderMenu();typeof mtoast==='function'&&mtoast(N<99?'BETA: az első '+N+' fejezet feloldva (nehéz) ✅':'BETA: minden pálya feloldva (nehéz) ✅')}catch(e){console.error(e)}})")
 open(p,'w',encoding='utf-8').write(s)
 PY
 rm -f js/cloud.js

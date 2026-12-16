@@ -9,7 +9,7 @@ SHOT_SPEED.light=11;
 TICON.light='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#ffe27a"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="#ffe27a" stroke-width="2" stroke-linecap="round"/></svg>';
 SPRITES.light='123AB';for(const c of'123AB'){const im=new Image();im.onload=()=>measure(im);im.src=`assets/towers/light_${c}.webp`;SPR['light'+c]=im}
 const SHADOW=new Set(['ghost','zombie','ghoul','graveknight','crow','cultist','cryptkeeper','banshee','mirrorphantom','phantomshard','assassin','possarmor','gargoyle','puppeteer','shadowhound','mirrorknight','warden',
- 'voidwraith','stareater','starling','floateye','voiddrake','voidknight','runeleech','voidtitan','szirkaq']);
+ 'voidwraith','stareater','starling','floateye','voiddrake','voidknight','runeleech','voidtitan','szirkaq']);window.SHADOW_K=SHADOW;
 // szent fény: az árnylényeket jobban sebzi; egyébként varázssebzésként számít
 const _h=hit;hit=function(e,amount,type){if(type==='holy'){if(e&&SHADOW.has(e.k))amount*=1.6;type='magic'}return _h(e,amount,type)};
 // a láthatatlan szörnyeket a fénytorony is felfedi (a mágus és a villám mellett)
