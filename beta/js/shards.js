@@ -5,7 +5,7 @@
 //   Ilyenkor az árnylények (light.js SHADOW listája) 25%-kal gyorsabbak és 20%-kal kevesebbet sebződnek – a Fénytorony (holy) kivétel.
 (function(){
 SPELLS.shard={unlock:60,cd:9999,col:'#d8302a'};SPELLS.shield={unlock:65,cd:9999,col:'#e8b830'};
-const img=k=>`<img src="assets/ui/sp_${k}.png?b=1797535327" alt="" style="width:100%;height:100%;object-fit:contain">`;
+const img=k=>`<img src="assets/ui/sp_${k}.png?b=1797536755" alt="" style="width:100%;height:100%;object-fit:contain">`;
 SPICON.shard=img('shard');SPICON.shield=img('shield');
 const ONCE=['shard','shield'];
 // szövegek: [név robbanás, leírás, név pajzs, leírás, napfogyatkozás felcím, cím, szöveg, sáv-felirat]
@@ -49,19 +49,19 @@ const _up=updatePowers;updatePowers=function(dt){_up(dt);
 const eclEvery=i=>i<80?0:i<84?4:i<88?3:i<89?2:1;
 const _sw=startWave;startWave=function(){const r=_sw.apply(this,arguments);try{const n=(window.isEndless&&isEndless())?0:eclEvery(CUR);const on=!!(n&&S.wave%n===0);
  if(on&&!S.ecl){sfx('freeze');S.fx.push({x:COLS/2,y:ROWS*.4,txt:'🌑 '+tx()[7],col:'#d7b8ff',t:0,life:2.2,big:1});shake(.3,.15)}S.ecl=on?1:0;
- if(on&&!SAVE.seen.eclipse){SAVE.seen.eclipse=1;persist();const t=tx();showCard({icon:'<img src="assets/fx/eclipse.webp?b=1797535327" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">',col:'#6a2aa0',kicker:t[4],title:t[5],text:t[6]})}}catch(e){}return r};
+ if(on&&!SAVE.seen.eclipse){SAVE.seen.eclipse=1;persist();const t=tx();showCard({icon:'<img src="assets/fx/eclipse.webp?b=1797536755" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">',col:'#6a2aa0',kicker:t[4],title:t[5],text:t[6]})}}catch(e){}return r};
 const _h=hit;hit=function(e,amount,type){if(S&&S.ecl&&e&&SH.has(e.k)&&type!=='holy')amount*=.8;return _h(e,amount,type)};
 const _u=update;update=function(dt){const l0=S?S.lives:0;_u(dt);if(!S)return;
  S.eclA=Math.max(0,Math.min(1,(S.eclA||0)+(S.ecl?dt:-dt)*.8));
  if(S.ecl&&!S.over)for(const e of S.enemies){if(e.gone||!SH.has(e.k)||e.stun>0||e.frz>0||e.under>0)continue;const E=ED[e.k];if(!E||!E.sp)continue;e.d+=E.sp*(e.spm||1)*(e.slow>0?1-e.sf:1)*.25*dt}};
 // rajz: napfogyatkozás-réteg, aranypajzs, zuhanó szilánk
-const EI=new Image();EI.src='assets/fx/eclipse.webp?b=1797535327';
+const EI=new Image();EI.src='assets/fx/eclipse.webp?b=1797536755';
 // effektlapok (átlátszó hátterű webp, a fényességből számolt alfával): 8 kocka, 272 px széles cellák
-const SB=new Image();SB.src='assets/fx/shardboom.webp?b=1797535327';const DI=new Image();DI.src='assets/fx/shielddome.webp?b=1797535327';
+const SB=new Image();SB.src='assets/fx/shardboom.webp?b=1797536755';const DI=new Image();DI.src='assets/fx/shielddome.webp?b=1797536755';
 const ok=i=>i.complete&&i.naturalWidth>0;
 const frame=(g,im,k,X,Y,w,ax,ay,a)=>{const cw=im.naturalWidth/8,ch=im.naturalHeight,h=w*ch/cw;g.save();g.globalCompositeOperation='source-over';g.globalAlpha=a;g.drawImage(im,k*cw,0,cw,ch,X-w*ax,Y-h*ay,w,h);g.restore()};
 const _dw=drawWeather;drawWeather=function(now){_dw.apply(this,arguments);if(!S)return;const g=cx,W=COLS*T,H=ROWS*T;
- if(S.eclA>0){g.save();g.setTransform(1,0,0,1,0,0);const W=g.canvas.width,H=g.canvas.height;g.globalAlpha=.55*S.eclA;g.globalCompositeOperation='multiply';if(EI.complete&&EI.naturalWidth)g.drawImage(EI,0,0,W,H);else{g.fillStyle='#4a2a6a';g.fillRect(0,0,W,H)}
+ if(S.eclA>0&&!LV.cursed){g.save();g.setTransform(1,0,0,1,0,0);const W=g.canvas.width,H=g.canvas.height;g.globalAlpha=.55*S.eclA;g.globalCompositeOperation='multiply';if(EI.complete&&EI.naturalWidth)g.drawImage(EI,0,0,W,H);else{g.fillStyle='#4a2a6a';g.fillRect(0,0,W,H)}
   g.globalCompositeOperation='source-over';g.globalAlpha=.25*S.eclA;const gr=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.2,W/2,H/2,Math.max(W,H)*.65);gr.addColorStop(0,'#0000');gr.addColorStop(1,'#12001e');g.fillStyle=gr;g.fillRect(0,0,W,H);g.restore()}
  if(S.shieldT>0){const c=LV.castle,X=(c.x+c.w/2)*T,Y=(c.y-.2)*T,a=Math.min(1,S.shieldT/.6)*(.75+.25*Math.sin(now/140));
   if(ok(DI))frame(g,DI,Math.floor(now/95)%8,X,(c.y+1.15)*T,T*4.2,.5,.91,Math.min(1,S.shieldT/.6)*.72);g.save();if(!ok(DI)){

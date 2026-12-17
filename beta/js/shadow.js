@@ -11,7 +11,7 @@ window.shadowOn=()=>typeof CUR!=='undefined'&&onAt(CUR);
 brList=function(t){return shadowOn()&&SK6.includes(t.k)&&TD[t.k].b[2]?[0,1,2]:[0,1]};
 brCost=function(k,b){return TD[k].br*(b===2?3:1)};
 // képek
-for(const k of SK6){if(!SPRITES[k].includes('S'))SPRITES[k]+='S';const im=new Image();im.onload=()=>measure(im);im.src=`assets/towers/${k}_S.webp?b=1797535327`;SPR[k+'S']=im}
+for(const k of SK6){if(!SPRITES[k].includes('S'))SPRITES[k]+='S';const im=new Image();im.onload=()=>measure(im);im.src=`assets/towers/${k}_S.webp?b=1797536755`;SPR[k+'S']=im}
 const isS=t=>t&&t.l===3&&t.br===2;
 // felfedi a láthatatlant + vásárláskor árnyrobbanás
 const _u=update;update=function(dt){_u(dt);if(!S)return;
@@ -72,10 +72,10 @@ const TX={
 for(const lg in I18N){const o=I18N[lg],t=TX[lg]||TX.en;if(!o||!o.bn||!o.bd)continue;for(const k of SK6){if(o.bn[k])o.bn[k][2]=t[0][k];if(o.bd[k])o.bd[k][2]=t[1][k]}}
 // bemutatókártya Malgor portréjával, amikor először elérhető
 const intro=(dl)=>{if(SAVE.seen['tower-shadow'])return;SAVE.seen['tower-shadow']=1;persist();const c=(TX[lang]||TX.en)[2];
-  setTimeout(()=>showCard({icon:`<img src="assets/units/malgor.png?b=1797535327" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`,col:'#7a3fc0',kicker:c[0],title:c[1],text:c[2]}),dl)};
+  setTimeout(()=>showCard({icon:`<img src="assets/units/malgor.png?b=1797536755" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`,col:'#7a3fc0',kicker:c[0],title:c[1],text:c[2]}),dl)};
 window.SHADOW_INTRO=()=>{if(shadowOn())intro(300)};
 const _sg=startGame;startGame=function(i){const r=_sg.apply(this,arguments);if(onAt(i))intro(400);return r};
 // árnyékkatona animációs lapja
-HSHEETS.s_shadow={src:'assets/units/ss_shadow.png?b=1797535327',fw:269,fh:167,fig:148};
+HSHEETS.s_shadow={src:'assets/units/ss_shadow.png?b=1797536755',fw:269,fh:167,fig:148};
 try{if(typeof _packs!=='undefined')for(const k in _packs)delete _packs[k];applyLang()}catch(e){}
 })();
