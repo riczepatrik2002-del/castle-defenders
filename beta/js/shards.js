@@ -5,7 +5,7 @@
 //   Ilyenkor az árnylények (light.js SHADOW listája) 25%-kal gyorsabbak és 20%-kal kevesebbet sebződnek – a Fénytorony (holy) kivétel.
 (function(){
 SPELLS.shard={unlock:60,cd:9999,col:'#d8302a'};SPELLS.shield={unlock:65,cd:9999,col:'#e8b830'};
-const img=k=>`<img src="assets/ui/sp_${k}.png?b=1797542737" alt="" style="width:100%;height:100%;object-fit:contain">`;
+const img=k=>`<img src="assets/ui/sp_${k}.png?b=1797543755" alt="" style="width:100%;height:100%;object-fit:contain">`;
 SPICON.shard=img('shard');SPICON.shield=img('shield');
 const ONCE=['shard','shield'];
 // szövegek: [név robbanás, leírás, név pajzs, leírás, napfogyatkozás felcím, cím, szöveg, sáv-felirat]
@@ -49,15 +49,15 @@ const _up=updatePowers;updatePowers=function(dt){_up(dt);
 const eclEvery=i=>i<80?0:i<84?4:i<88?3:i<89?2:1;
 const _sw=startWave;startWave=function(){const r=_sw.apply(this,arguments);try{const n=(window.isEndless&&isEndless())?0:eclEvery(CUR);const on=!!(n&&S.wave%n===0);
  if(on&&!S.ecl){sfx('freeze');S.fx.push({x:COLS/2,y:ROWS*.4,txt:'🌑 '+tx()[7],col:'#d7b8ff',t:0,life:2.2,big:1});shake(.3,.15)}S.ecl=on?1:0;
- if(on&&!SAVE.seen.eclipse){SAVE.seen.eclipse=1;persist();const t=tx();showCard({icon:'<img src="assets/fx/eclipse.webp?b=1797542737" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">',col:'#6a2aa0',kicker:t[4],title:t[5],text:t[6]})}}catch(e){}return r};
+ if(on&&!SAVE.seen.eclipse){SAVE.seen.eclipse=1;persist();const t=tx();showCard({icon:'<img src="assets/fx/eclipse.webp?b=1797543755" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">',col:'#6a2aa0',kicker:t[4],title:t[5],text:t[6]})}}catch(e){}return r};
 const _h=hit;hit=function(e,amount,type){if(S&&S.ecl&&e&&SH.has(e.k)&&type!=='holy')amount*=.8;return _h(e,amount,type)};
 const _u=update;update=function(dt){const l0=S?S.lives:0;_u(dt);if(!S)return;
  S.eclA=Math.max(0,Math.min(1,(S.eclA||0)+(S.ecl?dt:-dt)*.8));
  if(S.ecl&&!S.over)for(const e of S.enemies){if(e.gone||!SH.has(e.k)||e.stun>0||e.frz>0||e.under>0)continue;const E=ED[e.k];if(!E||!E.sp)continue;e.d+=E.sp*(e.spm||1)*(e.slow>0?1-e.sf:1)*.25*dt}};
 // rajz: napfogyatkozás-réteg, aranypajzs, zuhanó szilánk
-const EI=new Image();EI.src='assets/fx/eclipse.webp?b=1797542737';
+const EI=new Image();EI.src='assets/fx/eclipse.webp?b=1797543755';
 // effektlapok (átlátszó hátterű webp, a fényességből számolt alfával): 8 kocka, 272 px széles cellák
-const SB=new Image();SB.src='assets/fx/shardboom.webp?b=1797542737';const DI=new Image();DI.src='assets/fx/shielddome.webp?b=1797542737';
+const SB=new Image();SB.src='assets/fx/shardboom.webp?b=1797543755';const DI=new Image();DI.src='assets/fx/shielddome.webp?b=1797543755';
 const ok=i=>i.complete&&i.naturalWidth>0;
 const frame=(g,im,k,X,Y,w,ax,ay,a)=>{const cw=im.naturalWidth/8,ch=im.naturalHeight,h=w*ch/cw;g.save();g.globalCompositeOperation='source-over';g.globalAlpha=a;g.drawImage(im,k*cw,0,cw,ch,X-w*ax,Y-h*ay,w,h);g.restore()};
 const _dw=drawWeather;drawWeather=function(now){_dw.apply(this,arguments);if(!S)return;const g=cx,W=COLS*T,H=ROWS*T;
