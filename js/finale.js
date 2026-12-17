@@ -23,15 +23,17 @@ const TX={hu:['Az Árnyékkirálynő haragja!','Malgor melléd áll!','Malgor el
  ru:['Ярость Королевы Теней!','Малгор на твоей стороне!','Малгор предал тебя!','Молния Малгора!'],ja:['影の女王の怒り！','マルゴルが味方についた！','マルゴルが裏切った！','マルゴルの雷！'],
  ko:['그림자 여왕의 분노!','말고르가 당신 편에 섰다!','말고르가 배신했다!','말고르의 번개!'],zh:['暗影女王之怒！','马尔戈站在你这边！','马尔戈背叛了你！','马尔戈之雷！']};
 const tx=()=>TX[lang]||TX.en;
+// effektképek (átlátszó webp): Szirka haragja 8 kocka × 272, Malgor villáma 6 kocka × 362; vörös égbolt (multiply, sodródó csempe)
+const img=s=>{const i=new Image();i.src='assets/fx/'+s;return i},SR=img('szirkarage.webp'),MB=img('malgorbolt.webp'),RS=img('redsky.webp'),ok=i=>i.complete&&i.naturalWidth>0;
 const banner=(s,col)=>{S.fx.push({x:COLS/2,y:ROWS*.38,txt:s,col,t:0,life:2.4,big:1});S.flash=.3;shake(.5,.3);sfx('horn')};
 const towersNear=(x,y,n)=>S.towers.filter(t=>!(t.scream>0)).sort((a,b)=>Math.hypot(a.x+.5-x,a.y+.5-y)-Math.hypot(b.x+.5-x,b.y+.5-y)).slice(0,n);
-function phase2(e){banner('⚡ '+tx()[0],'#ff7ad0');for(let i=0;i<24;i++)puff(e.x,e.y-.3,i%2?'#b040ff':'#ff3a6a',1,2.6,.08,.7,-.4);
+function phase2(e){banner('⚡ '+tx()[0],'#ff7ad0');S.fx.push({rage:1,txt:'',x:e.x,y:e.y,t:0,life:.9});for(let i=0;i<24;i++)puff(e.x,e.y-.3,i%2?'#b040ff':'#ff3a6a',1,2.6,.08,.7,-.4);
  spawnNear('shadowhound',e,4);spawnNear('voidknight',e,2)}
 function phase3(e){const trust=SAVE.malgor!=='no',c=LV.castle,p0=posAt(e.r,0);
  S.mal=trust?{trust,x:c.x+c.w+.4,y:c.y+.75,t:0,cd:1.2,f:0,cast:0}:{trust,x:Math.max(.6,Math.min(COLS-.6,p0.x+.9)),y:Math.max(1,p0.y+1.1),t:0,cd:2,cd2:4,f:0,cast:0};
  for(let i=0;i<30;i++)puff(S.mal.x,S.mal.y-.4,i%3?'#ff3a2a':'#1a0008',1,2.4,.08,.8,-.4);
  if(trust)banner('🔥 '+tx()[1],'#ff9a7a');else{banner('💀 '+tx()[2],'#ff4a4a');e.hp=Math.min(e.max,e.hp+e.max*.15);S.fx.push({ring:1,col:'#ff3a2a',x:e.x,y:e.y,r:1.4,t:0,life:.6})}}
-const bolt=(a,b,col)=>S.fx.push({bolt:[{x:a.x,y:a.y-.9},{x:b.x,y:b.y-.3}],col,t:0,life:.4});
+const bolt=(a,b,col)=>{if(ok(MB))S.fx.push({mbolt:1,txt:'',x0:a.x,y0:a.y-.9,x1:b.x,y1:b.y-.3,t:0,life:.45});else S.fx.push({bolt:[{x:a.x,y:a.y-.9},{x:b.x,y:b.y-.3}],col,t:0,life:.4})};
 const _u=update;update=function(dt){_u(dt);if(!S||S.over||!FIN())return;
  const q=S.enemies.find(e=>!e.gone&&e.k==='szirkaq');
  if(q){const f=q.hp/q.max;if(!q.ph2&&f<=.66){q.ph2=1;phase2(q)}if(!q.ph3&&f<=.33){q.ph3=1;phase3(q)}
@@ -45,16 +47,22 @@ const _u=update;update=function(dt){_u(dt);if(!S||S.over||!FIN())return;
   m.cd2-=dt;if(m.cd2<=0){m.cd2=8;m.cast=.6;spawnNear('voidwraith',q,2);puff(q.x,q.y,'#ff3a2a',10,1.6,.07,.5)}}};
 // rajz: vörös ég, parázs, Malgor alakja
 const _dw=drawWeather;drawWeather=function(now){_dw.apply(this,arguments);if(!S||!FIN())return;const g=cx;
- g.save();g.setTransform(1,0,0,1,0,0);const W=g.canvas.width,H=g.canvas.height;g.globalCompositeOperation='multiply';g.globalAlpha=.55;g.fillStyle='#b8302a';g.fillRect(0,0,W,H);
- g.globalCompositeOperation='source-over';const pulse=.5+.5*Math.sin(now/1400);g.globalAlpha=.32+.06*pulse;const gr=g.createRadialGradient(W/2,H*.45,Math.min(W,H)*.25,W/2,H*.45,Math.max(W,H)*.7);
+ g.save();g.setTransform(1,0,0,1,0,0);const W=g.canvas.width,H=g.canvas.height;g.globalCompositeOperation='multiply';
+ if(ok(RS)){g.globalAlpha=.5;const tl=Math.round(Math.max(W,H)*.9),ox=Math.round((now/90)%tl),oy=Math.round((now/260)%tl);for(let y=-oy;y<H;y+=tl)for(let x=-ox;x<W;x+=tl)g.drawImage(RS,x,y,tl,tl)}
+ else{g.globalAlpha=.55;g.fillStyle='#b8302a';g.fillRect(0,0,W,H)}
+ g.globalCompositeOperation='source-over';const pulse=.5+.5*Math.sin(now/1400);g.globalAlpha=.24+.05*pulse;const gr=g.createRadialGradient(W/2,H*.45,Math.min(W,H)*.25,W/2,H*.45,Math.max(W,H)*.7);
  gr.addColorStop(0,'#0000');gr.addColorStop(1,'#1a0004');g.fillStyle=gr;g.fillRect(0,0,W,H);g.restore();
  // parázs és lila foszlányok
  if(!S.paused&&Math.random()<.35)puff(Math.random()*COLS,ROWS+.2,Math.random()<.7?'#ff6a2a':'#b040ff',1,.6,.04,2.6,-1.1);
+ for(const f of S.fx){
+  if(f.rage&&ok(SR)){const k=Math.min(7,Math.floor(f.t/f.life*8)),cw=SR.naturalWidth/8,ch=SR.naturalHeight,w=T*3.4,h=w*ch/cw;g.drawImage(SR,k*cw,0,cw,ch,f.x*T-w/2,f.y*T-h*.72,w,h)}
+  if(f.mbolt&&ok(MB)){const k=Math.min(5,Math.floor(f.t/f.life*6)),cw=MB.naturalWidth/6,ch=MB.naturalHeight,X0=f.x0*T,Y0=f.y0*T,dx=f.x1*T-X0,dy=f.y1*T-Y0,L=Math.hypot(dx,dy),sx=L/(cw*.86),sy=Math.min(sx,T*1.1/ch*1.6);
+   g.save();g.translate(X0,Y0);g.rotate(Math.atan2(dy,dx));g.drawImage(MB,k*cw,0,cw,ch,-cw*.07*sx,-ch*.51*sy,cw*sx,ch*sy);g.restore()}}
  const m=S.mal;if(m&&!m.gone&&hsReady('malgor')){const X=m.x*T,Y=m.y*T,fr=m.cast>0?(m.cast>.3?8:9):(Math.floor(now/260)%2?0:5),ap=Math.min(1,m.t*2);
   g.save();g.globalAlpha=ap;const rg=g.createRadialGradient(X,Y-T*.4,0,X,Y-T*.4,T*.9);rg.addColorStop(0,m.trust?'#ff6a3a55':'#ff1a1a66');rg.addColorStop(1,'#0000');g.fillStyle=rg;g.fillRect(X-T,Y-T*1.4,T*2,T*2);
   drawHS(g,'malgor',X,Y,T*1.3,m.trust?-1:1,fr,0);g.restore()}};
 // a pályán kívüli háttér (wrap) is vörösesre színezve
-const _fa=fillAround;fillAround=function(){_fa.apply(this,arguments);try{if(FIN())wrap.style.background=wrap.style.background.replace(/linear-gradient\([^)]*\)\s*,\s*linear-gradient\([^)]*\)|linear-gradient\(#00000000,\s*#00000000\)|linear-gradient\(rgba\(0, 0, 0, 0\), rgba\(0, 0, 0, 0\)\)/,'linear-gradient(rgba(110,10,10,.62),rgba(40,0,8,.72))')}catch(e){}};
+const _fa=fillAround;fillAround=function(){_fa.apply(this,arguments);try{if(FIN())wrap.style.background=wrap.style.background.replace(/linear-gradient\([^)]*\)\s*,\s*linear-gradient\([^)]*\)|linear-gradient\(#00000000,\s*#00000000\)|linear-gradient\(rgba\(0, 0, 0, 0\), rgba\(0, 0, 0, 0\)\)/,'linear-gradient(rgba(80,4,4,.8),rgba(28,0,6,.88))')}catch(e){}};
 // a háttér egyszer elsötétítve és kifakítva (elátkozott erdő)
 const FS=(()=>{try{const t=document.createElement('canvas').getContext('2d');t.filter='blur(1px)';return t.filter==='blur(1px)'}catch(e){return false}})();
 const _db=drawBg;drawBg=function(){const b=_db.apply(this,arguments);if(!FIN()||!b)return b;const c=document.createElement('canvas');c.width=b.width;c.height=b.height;const x=c.getContext('2d');
