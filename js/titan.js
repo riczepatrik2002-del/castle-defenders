@@ -13,6 +13,8 @@ const TX={hu:['Az Üresség Titánja a háttérben jár!','Titánököl!','A Tit
  ko:['공허의 거인이 뒤편을 걷고 있다!','거인의 주먹!','거인이 전장에 내려선다!'],zh:['虚空泰坦在后方行走！','泰坦之拳！','泰坦踏入战场！']};
 const tx=()=>TX[lang]||TX.en;
 const SP=.32,EVERY=11,WIND=1.3;
+// képek: assets/units/titan_bg.webp (6 kockás járás, fw 354, fh 402), assets/fx/titanfist.webp (6 kocka × 362, átlátszó; a becsapódás a 3. kockánál)
+const TB=new Image();TB.src='assets/units/titan_bg.webp';const TF=new Image();TF.src='assets/fx/titanfist.webp';const ok=i=>i.complete&&i.naturalWidth>0;
 const _sg=startGame;startGame=function(i){const r=_sg.apply(this,arguments);if(S)S.tit=ON()?{x:-1.5,dir:1,d:0,cd:EVERY*.7,tg:null,wind:0,gone:false,said:false}:null;return r};
 const _sp=spawn;spawn=function(k){const r=_sp.apply(this,arguments);
  if(ON()&&k==='voidtitan'&&S&&S.tit&&!S.tit.gone){const m=S.tit,e=S.enemies[S.enemies.length-1];m.gone=true;m.tg=null;
@@ -24,22 +26,29 @@ const _u=update;update=function(dt){_u(dt);const m=S&&S.tit;if(!m||m.gone||S.ove
  if(!S.running&&S.wave===0)return;
  if(!m.said){m.said=true;S.fx.push({x:COLS/2,y:ROWS*.3,txt:tx()[0],col:'#e0b0ff',t:0,life:2.6,big:1})}
  if(m.tg){m.wind-=dt;if(!S.towers.includes(m.tg)){m.tg=null;return}
+  if(m.wind<=.35&&!m.fx){m.fx=1;S.fx.push({tfist:1,txt:'',x:m.tg.x+.5,y:m.tg.y+.6,t:0,life:.9})}
   if(m.wind<=0){const t=m.tg;m.tg=null;const X=t.x+.5,Y=t.y+.5;shake(.7,.35);sfx('boom');
    for(let i=0;i<18;i++)puff(X,Y,i%3?'#5a4a6a':'#c080ff',1,2,.09,.7,-.3);S.fx.push({ring:1,col:'#c080ff',x:X,y:Y,r:1.1,t:0,life:.5});
    if(S.shieldT>0)S.fx.push({x:X,y:Y-.6,txt:'🛡',col:'#ffe58a',t:0,life:1.2,big:1});
    else{t.scream=Math.max(t.scream||0,4);t.scC='#c080ff';S.fx.push({x:X,y:Y-.6,txt:tx()[1],col:'#e0b0ff',t:0,life:1.4})}}
   return}
  m.cd-=dt;if(m.cd<=0&&S.towers.length){m.cd=EVERY;const ts=S.towers.filter(t=>!(t.scream>0)).sort((a,b)=>Math.abs(a.x+.5-m.x)-Math.abs(b.x+.5-m.x));
-  const t=ts[Math.floor(Math.random()*Math.min(3,ts.length))];if(t){m.tg=t;m.wind=WIND}}};
+  const t=ts[Math.floor(Math.random()*Math.min(3,ts.length))];if(t){m.tg=t;m.wind=WIND;m.fx=0}}};
 // rajz: a csatatér mögött (a tornyok és szörnyek előtt rajzolódik ki), külön vásznon nagyítva, áttetszően
 let off=null;const FS=(()=>{try{const t=document.createElement('canvas').getContext('2d');t.filter='blur(1px)';return t.filter==='blur(1px)'}catch(e){return false}})();
-function drawTitan(now){const m=S&&S.tit;if(!m||m.gone||!ON())return;const U=T*3.2,r=(ED.voidtitan.sz||.5)*U,S2=Math.ceil(r*5); // a kirajzolt alak kb. 3,3·r magas
+function drawTitan(now){const m=S&&S.tit;if(!m||m.gone||!ON())return;
+ if(ok(TB)){const g=cx,fw=TB.naturalWidth/6,fh=TB.naturalHeight,h=T*5.2,w=h*fw/fh,X=m.x*T,Y=4.2*T,k=Math.floor(now/280)%6;g.save();g.globalAlpha=.78;if(FS)g.filter='brightness(.85)';
+  g.translate(X,Y);g.scale(m.dir<0?-1:1,1);g.drawImage(TB,k*fw,0,fw,fh,-w/2,-h,w,h);g.restore();drawMark(now);return}const U=T*3.2,r=(ED.voidtitan.sz||.5)*U,S2=Math.ceil(r*5); // a kirajzolt alak kb. 3,3·r magas
  if(!off)off=document.createElement('canvas');if(off.width!==S2){off.width=S2;off.height=S2}const o=off.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,S2,S2);
  const fake={k:'voidtitan',x:S2/2/U,y:S2*.84/U,hp:1,max:1,d:m.d*3,vx:m.dir,vy:0,slow:0,sf:0,burn:0,stun:0,frz:0,under:0,seen:true,ht:0,at:0};
  try{drawEnemy0(fake,o,U,now)}catch(e){return}
  const g=cx,X=m.x*T,Y=4.2*T;g.save();g.globalAlpha=.72;if(FS)g.filter='brightness(.8) saturate(.9)';g.drawImage(off,X-S2/2,Y-S2*.84);g.restore();
- // célzás jelölése
+ drawMark(now)}
+function drawMark(now){const m=S.tit,g=cx;
  if(m.tg){const t=m.tg,p=1-m.wind/WIND,Xt=(t.x+.5)*T,Yt=(t.y+.6)*T;g.save();g.strokeStyle=`rgba(200,120,255,${.5+.5*Math.sin(now/80)})`;g.lineWidth=3;g.setLineDash([6,5]);
   g.beginPath();g.ellipse(Xt,Yt,T*(.9-.35*p),T*(.6-.24*p),0,0,7);g.stroke();g.setLineDash([]);g.fillStyle=`rgba(120,40,180,${.25*p})`;g.beginPath();g.ellipse(Xt,Yt,T*.55,T*.38,0,0,7);g.fill();g.restore()}}
+// az ököl a tornyok fölé rajzolódik
+const _dw=drawWeather;drawWeather=function(now){_dw.apply(this,arguments);if(!S||!ON()||!ok(TF))return;const g=cx,cw=TF.naturalWidth/6,ch=TF.naturalHeight;
+ for(const f of S.fx)if(f.tfist){const k=Math.min(5,Math.floor(f.t/f.life*6)),w=T*2.1,h=w*ch/cw;g.drawImage(TF,k*cw,0,cw,ch,f.x*T-w/2,f.y*T-h*.725,w,h)}};
 const _df=drawFlag;drawFlag=function(now){try{drawTitan(now)}catch(e){}return _df.apply(this,arguments)};
 })();
