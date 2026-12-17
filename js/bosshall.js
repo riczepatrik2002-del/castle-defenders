@@ -31,8 +31,11 @@ const _sp=spawn;spawn=function(k){const r=_sp.apply(this,arguments);
   for(let i=0;i<26;i++)puff(e.x,e.y-.3,i%2?'#8a3ad0':'#1a0828',1,2.4,.09,.8,-.4);S.fx.push({ring:1,col:'#b060ff',x:e.x,y:e.y,r:1.5,t:0,life:.6})}}
  return r};
 // árnyék-kinézet: lila aura + lilára színezett test (ahol a böngésző tud canvas-szűrőt)
+// árnyékaura: assets/fx/shadeaura.webp (8 kocka × 272, átlátszó webp, ismétlődik); ha nem töltött be, egyszerű lila fény
+const AU=new Image();AU.src='assets/fx/shadeaura.webp';
 const _de=drawEnemy;drawEnemy=function(e,g){if(!e||!e.shade||(g&&g!==cx))return _de.apply(this,arguments);const c=cx,X=e.x*T,Y=e.y*T,R=T*1.1,now=performance.now();
- const gr=c.createRadialGradient(X,Y-T*.3,0,X,Y-T*.3,R);gr.addColorStop(0,'rgba(150,60,230,.5)');gr.addColorStop(1,'rgba(150,60,230,0)');c.fillStyle=gr;c.beginPath();c.arc(X,Y-T*.3,R,0,7);c.fill();
+ if(AU.complete&&AU.naturalWidth){const cw=AU.naturalWidth/8,ch=AU.naturalHeight,w=T*3*Math.max(.8,Math.min(1.3,(ED[e.k].sz||.7)/.7)),h=w*ch/cw,k=Math.floor(now/110+e.x*7)%8;c.drawImage(AU,k*cw,0,cw,ch,X-w/2,Y-h*.667,w,h)}
+ else{const gr=c.createRadialGradient(X,Y-T*.3,0,X,Y-T*.3,R);gr.addColorStop(0,'rgba(150,60,230,.5)');gr.addColorStop(1,'rgba(150,60,230,0)');c.fillStyle=gr;c.beginPath();c.arc(X,Y-T*.3,R,0,7);c.fill();}
  c.save();try{c.filter='grayscale(.4) brightness(.78) sepia(1) hue-rotate(225deg) saturate(2.1)'}catch(x){}const r=_de.apply(this,arguments);c.restore();
  if(Math.random()<.12)puff(e.x+(Math.random()-.5)*.6,e.y-.4,Math.random()<.5?'#b060ff':'#2a0a40',1,.6,.06,.8,-.7);return r};
 // első győzelem: kártya + trófea
