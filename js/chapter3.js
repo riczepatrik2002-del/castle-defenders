@@ -108,7 +108,7 @@ DECOR.grave={t:['grave_tree','grave_stone','grave_tree','grave_crypt'],r:['grave
 for(const n of['grave_tree','grave_stone','grave_crypt','grave_fence']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/decor/${n}.png`;DSPR[n]=im}
 for(const t of['castle','cave']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/scene/${t}_grave.png`;SCN[t+'_grave']=im}
 THEMES.grave={...THEMES.forest,g1:'#2e2a33',g2:'#35303b',tuft:'#26222b',road:'#7d7062',lite:'#9c8f80',flowers:['#b77dff','#7fe8d0']};
-if(typeof MALIAS!=='undefined'&&!MALIAS.grave)MALIAS.grave='crystal';
+// zene: assets/music/grave.mp3 (saját szám)
 // a III. fejezet térképe és állomásai
 window.CH_MAPIMG=window.CH_MAPIMG||['assets/ui/worldmap.jpg','assets/ui/worldmap2.jpg'];CH_MAPIMG[2]='assets/ui/worldmap3.jpg';
 window.CH_H=window.CH_H||[];CH_H[2]=4288;
@@ -218,7 +218,7 @@ DECOR.mirror={t:['mirror_glass','mirror_lamp','mirror_gargoyle'],r:['mirror_rubb
 for(const n of['mirror_glass','mirror_lamp','mirror_rubble','mirror_gargoyle']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/decor/${n}.png`;DSPR[n]=im}
 for(const t of['castle','cave']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/scene/${t}_mirror.png`;SCN[t+'_mirror']=im}
 THEMES.mirror={...THEMES.forest,g1:'#332b3d',g2:'#3a3145',tuft:'#2a2333',road:'#857a70',lite:'#a2978a',flowers:['#c9a2ff','#d87a3a']};
-if(typeof MALIAS!=='undefined'&&!MALIAS.mirror)MALIAS.mirror='crystal';
+// zene: assets/music/mirror.mp3 (saját szám)
 try{if(typeof _packs!=='undefined')for(const k in _packs)delete _packs[k];applyLang()}catch(e){}
 })();
 
@@ -323,6 +323,6 @@ DECOR.void={t:['void_tree','void_crystal','void_pillar'],r:['void_rune','void_cr
 for(const n of['void_crystal','void_pillar','void_tree','void_rune']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/decor/${n}.png`;DSPR[n]=im}
 for(const t of['castle','cave']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/scene/${t}_void.png`;SCN[t+'_void']=im}
 THEMES.void={...THEMES.forest,g1:'#3a2a4a',g2:'#423052',tuft:'#30223d',road:'#8a7a8a',lite:'#aa98aa',flowers:['#c060ff','#ff80e0']};
-if(typeof MALIAS!=='undefined'&&!MALIAS.void)MALIAS.void='crystal';
+// zene: assets/music/void.mp3 (saját szám)
 try{if(typeof _packs!=='undefined')for(const k in _packs)delete _packs[k];applyLang()}catch(e){}
 })();
