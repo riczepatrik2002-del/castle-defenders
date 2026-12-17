@@ -356,6 +356,8 @@ DECOR.void={t:['void_tree','void_crystal','void_pillar'],r:['void_rune','void_cr
 for(const n of['void_crystal','void_pillar','void_tree','void_rune']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/decor/${n}.png`;DSPR[n]=im}
 for(const t of['castle','cave']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/scene/${t}_void.png`;SCN[t+'_void']=im}
 THEMES.void={...THEMES.forest,g1:'#3a2a4a',g2:'#423052',tuft:'#30223d',road:'#8a7a8a',lite:'#aa98aa',flowers:['#c060ff','#ff80e0']};
+// nehézség (bot-mérés 12-17): a III. fejezet könnyebb volt a II. végénél → életerő 61.-től 1.2× → 70.-től 1.5×; bossok csarnoka 1.25×, a finálé marad
+{const c3=LEVELS.filter(l=>l.ch3);c3.forEach((l,i)=>{if(l._hf)return;l._hf=1;const f=l.id==='void-10'?1:l.id==='void-8'?1.25:1.2+.3*Math.min(1,i/9);l.hp=+(l.hp*f).toFixed(2)})}
 // zene: assets/music/void.mp3 (saját szám)
 try{if(typeof _packs!=='undefined')for(const k in _packs)delete _packs[k];applyLang()}catch(e){}
 })();

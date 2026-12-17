@@ -9,7 +9,7 @@ window.BOT={
   const o=['archer','archer','cannon'];if(has('mage'))o.push('mage');o.push('archer');if(has('barracks'))o.push('barracks');
   if(fly&&has('ballista'))o.push('ballista');o.push('cannon');if(has('lightning'))o.push('lightning');if(has('mage'))o.push('mage');if(fly&&has('ballista'))o.push('ballista');
   return o},
- cover(k,x,y){const r=TD[k].lv[0].r*M.rng({k});let n=0;for(const p of ROADPTS)if(Math.hypot(p.x-x-.5,p.y-y-.5)<=r)n++;return n},
+ cover(k,x,y){const r=TD[k].lv[0].r*M.rng({k,x,y});let n=0;for(const p of ROADPTS)if(Math.hypot(p.x-x-.5,p.y-y-.5)<=r)n++;return n},
  bestTile(k){let best=null,bs=0;for(const{x,y}of SPOTS){if(S.towers.some(t=>t.x==x&&t.y==y))continue;
    const c=this.cover(k,x,y);if(c<1)continue;const s=c*(this.skill>=1?1:.3+Math.random()*1.4);if(s>bs){bs=s;best=[x,y]}}return best},
  build(k){const c=M.price(TD[k].cost);if(S.gold<c)return false;const p=this.bestTile(k);if(!p)return false;
@@ -32,6 +32,18 @@ window.BOT={
   if(this.skill<1)return;
   if(spellOn('freeze')&&canCast('freeze')){const[e,n]=this.cluster(1.8);if(e&&n>=6){S.aim='freeze';castAt(e.x,e.y)}}
   if(spellOn('boost')&&canCast('boost')&&(S.enemies.length>=12||S.enemies.some(e=>ED[e.k].boss))){S.boostT=6;useCharge('boost')}},
+ // Valós játékos-előrehaladás a pálya előtt: az előző pályák csillagai (skillfa), drágakövei (kovács) és hős-XP-je
+ progress(i,st=2){for(let j=0;j<i;j++){const ls=levelSave(LEVELS[j].id);ls.cleared=true;ls.stars=st;ls.best=99;
+   SAVE.gems+=Math.round(GEMS.base(j)+st*GEMS.star);SAVE.heroXp=(SAVE.heroXp||0)+heroXpFor(j,true,'normal',false);
+   const nw=(LEVELS[j].waves||[]).length||12;SAVE.glory=(SAVE.glory||0)+Math.round(4*nw+(30+3*j)*(1+.25*st))}SAVE.glv2=1;
+  // skillfa: körbe az ágakon, mindig a legolcsóbb elérhető csomópont
+  for(let g=0;g<200;g++){let best=null,bc=1e9;for(const s of SKILLS){const st2=nodeState(s.id);if(st2!=='avail'&&st2!=='own')continue;
+     if(PAIR_OF[s.id]&&s.id>PAIR_OF[s.id]&&SK(PAIR_OF[s.id])===0&&nodeState(PAIR_OF[s.id])!=='excl')continue;const c=costAt(s,SK(s.id))+SK(s.id)*.01;if(c<bc){bc=c;best=s}}
+   if(!best||freeStars()<Math.floor(bc))break;SAVE.skills[best.id]=SK(best.id)+1}
+  // kovács: legolcsóbb fejlesztés a használt tornyokra és a hősre
+  const use=new Set(Object.keys(TD).filter(k=>TD[k].unlock<=i&&k!=='light'));
+  for(let g=0;g<400;g++){let best=null,bc=1e9;for(const it of SHOP){if(it.tw&&!use.has(it.tw))continue;if(!it.tw&&it.grp!=='hero')continue;const lv=SH(it.id);if(lv>=it.max)continue;const c=it.cost[lv];if(c<bc){bc=c;best=it}}
+   if(!best||SAVE.gems<bc)break;SAVE.gems-=bc;SAVE.shop[best.id]=SH(best.id)+1}},
  // Egy pálya lejátszása gyorsítva; visszaadja az eredményt és a játékidőt (mp, 1× sebességen)
  play(i,dname){SAVE.settings.diff=dname;SAVE.settings.auto=true;SAVE.settings.autoT=15;
   for(const k of Object.keys(TD))SAVE.seen['tower-'+k]=1;for(const k of BOOK_TYPES)SAVE.seen[k]=1;for(const k of['spell-meteor','spell-freeze','spell-boost','hero'])SAVE.seen[k]=1;
