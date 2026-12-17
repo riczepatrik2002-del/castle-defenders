@@ -61,7 +61,7 @@ const SB=new Image();SB.src='assets/fx/shardboom.webp';const DI=new Image();DI.s
 const ok=i=>i.complete&&i.naturalWidth>0;
 const frame=(g,im,k,X,Y,w,ax,ay,a)=>{const cw=im.naturalWidth/8,ch=im.naturalHeight,h=w*ch/cw;g.save();g.globalCompositeOperation='source-over';g.globalAlpha=a;g.drawImage(im,k*cw,0,cw,ch,X-w*ax,Y-h*ay,w,h);g.restore()};
 const _dw=drawWeather;drawWeather=function(now){_dw.apply(this,arguments);if(!S)return;const g=cx,W=COLS*T,H=ROWS*T;
- if(S.eclA>0){g.save();g.setTransform(1,0,0,1,0,0);const W=g.canvas.width,H=g.canvas.height;g.globalAlpha=.55*S.eclA;g.globalCompositeOperation='multiply';if(EI.complete&&EI.naturalWidth)g.drawImage(EI,0,0,W,H);else{g.fillStyle='#4a2a6a';g.fillRect(0,0,W,H)}
+ if(S.eclA>0&&!LV.cursed){g.save();g.setTransform(1,0,0,1,0,0);const W=g.canvas.width,H=g.canvas.height;g.globalAlpha=.55*S.eclA;g.globalCompositeOperation='multiply';if(EI.complete&&EI.naturalWidth)g.drawImage(EI,0,0,W,H);else{g.fillStyle='#4a2a6a';g.fillRect(0,0,W,H)}
   g.globalCompositeOperation='source-over';g.globalAlpha=.25*S.eclA;const gr=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.2,W/2,H/2,Math.max(W,H)*.65);gr.addColorStop(0,'#0000');gr.addColorStop(1,'#12001e');g.fillStyle=gr;g.fillRect(0,0,W,H);g.restore()}
  if(S.shieldT>0){const c=LV.castle,X=(c.x+c.w/2)*T,Y=(c.y-.2)*T,a=Math.min(1,S.shieldT/.6)*(.75+.25*Math.sin(now/140));
   if(ok(DI))frame(g,DI,Math.floor(now/95)%8,X,(c.y+1.15)*T,T*4.2,.5,.91,Math.min(1,S.shieldT/.6)*.72);g.save();if(!ok(DI)){
