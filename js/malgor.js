@@ -5,7 +5,7 @@
 // 10 mp-enként rúnarobbanás a legsűrűbb csoportra (1,3 mező, 6× sebzés + 0,8 mp kábítás). Hátulról varázsol, ezért nem lehet megölni.
 (function(){
 window.MALGOR_ON=()=>typeof CUR!=='undefined'&&typeof LV!=='undefined'&&LV&&LV.ch3&&CUR>=75&&CUR<=88&&SAVE.malgor==='yes'&&!(window.isEndless&&isEndless());
-SPELLS.malgor={unlock:75,cd:1,col:'#c0302a'};
+SPELLS.malgor={unlock:-1,cd:1,col:'#c0302a'}; // unlock:-1 → nincs „Új varázslat” kártya (saját bemutatója van); a megjelenést a MALGOR_ON dönti el
 const R=2.6,RATE=1.1,AB=10,SPD=1.6;
 const TX={hu:['Malgor','Malgor csatlakozik!','Malgor mostantól melletted harcol. Koppints a portréjára a varázslatok között, majd a pályára, és odasétál. Vörös rúnavillámokkal lő, és időnként rúnarobbanást idéz a szörnyek közé.','Rúnarobbanás!'],
  en:['Malgor','Malgor joins you!','Malgor now fights at your side. Tap his portrait among the spells, then the map, and he walks there. He shoots red rune bolts and now and then calls a rune blast among the monsters.','Rune blast!'],
@@ -52,4 +52,5 @@ const _dw=drawWeather;drawWeather=function(now){_dw.apply(this,arguments);const 
  if(S.aim==='malgor'){g.save();g.strokeStyle='#ff8a6a';g.lineWidth=2.5;g.setLineDash([5,4]);g.lineDashOffset=-now/40;g.beginPath();g.ellipse(X,Y,T*.45,T*.28,0,0,7);g.stroke();g.restore()}
  if(hsReady('malgor')){const fr=m.cast>0?(m.cast>.5?8:m.cast>.25?9:7):m.mv?1+Math.floor(now/140)%4:(Math.floor(now/700)%2?0:5);drawHS(g,'malgor',X,Y,T*1.05,m._f||1,fr,0)}
  else{g.fillStyle='#5a0a14';g.beginPath();g.arc(X,Y-T*.35,T*.2,0,7);g.fill()}};
+try{if(typeof _packs!=='undefined')for(const k in _packs)delete _packs[k];applyLang()}catch(e){}
 })();

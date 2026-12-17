@@ -4,14 +4,19 @@
 // Ára a normál ág-ár 3×-a; kb. 1,8–2× olyan erős, mint a jobbik normál ág, és felfedi a láthatatlan szörnyeket a hatótávjában.
 // Statok: TD[k].b[2] a data.js-ben. Képek: assets/towers/<k>_S.webp. A választás végleges (nincs A/B csere).
 (function(){
-const SK6=['archer','cannon','mage','lightning','barracks','ballista'];
+const SK6=['archer','cannon','mage','lightning','barracks','ballista','light'];
+// Fénytorony Árnyék-ága: „Fekete Nap” – árnyfény 2 célpontra, nagy hatótáv (a Holdkútja ~2×-e)
+if(TD.light&&!TD.light.b[2])TD.light.b[2]={d:62,r:3.9,f:1.6,multi:2};
 const VIO='#b46cff',VIO2='#5a2a8a';
 const onAt=i=>{const l=LEVELS[i];return !!(l&&l.ch3&&i>=75&&SAVE.malgor==='yes')};
 window.shadowOn=()=>typeof CUR!=='undefined'&&onAt(CUR);
 brList=function(t){return shadowOn()&&SK6.includes(t.k)&&TD[t.k].b[2]?[0,1,2]:[0,1]};
 brCost=function(k,b){return TD[k].br*(b===2?3:1)};
 // képek
-for(const k of SK6){if(!SPRITES[k].includes('S'))SPRITES[k]+='S';const im=new Image();im.onload=()=>measure(im);im.src=`assets/towers/${k}_S.webp`;SPR[k+'S']=im}
+for(const k of SK6){if(!SPRITES[k]||SPRITES[k].includes('S')&&SPR[k+'S'])continue;SPRITES[k]+='S';const im=new Image();im.onload=()=>measure(im);
+ // ha a képe még nincs meg (light_S.webp), a Napoltár képe lilásfeketére színezve
+ im.onerror=()=>{const a=SPR[k+'A'];const mk=()=>{const c=document.createElement('canvas');c.width=a.naturalWidth;c.height=a.naturalHeight;const x=c.getContext('2d');try{x.filter='grayscale(.6) brightness(.55) sepia(1) hue-rotate(225deg) saturate(2.4)'}catch(e){}x.drawImage(a,0,0);c.complete=true;c.naturalWidth=c.width;c.naturalHeight=c.height;SPR[k+'S']=c;try{measure(c)}catch(e){}};if(a&&a.complete&&a.naturalWidth)mk();else if(a)a.addEventListener('load',mk)};
+ im.src=`assets/towers/${k}_S.webp`;SPR[k+'S']=im}
 const isS=t=>t&&t.l===3&&t.br===2;
 // felfedi a láthatatlant + vásárláskor árnyrobbanás
 const _u=update;update=function(dt){_u(dt);if(!S)return;
@@ -23,7 +28,7 @@ const _ch=canHit;canHit=function(t,e){if(isS(t)&&ED[e.k].stealth&&!e.seen&&Math.
 // fekete-lila láncvillám
 const _cn=chain;chain=function(t){const n=S.fx.length;_cn.apply(this,arguments);if(isS(t))for(let i=n;i<S.fx.length;i++)if(S.fx[i].bolt)S.fx[i].col=VIO};
 // lövedék: lila árnyfény a lövedék körül
-const _ds=drawShot;drawShot=function(o,now){if(o.br===2&&o.k!=='light'){const g=cx,X=o.x*T,Y=o.y*T,r=T*(o.k==='cannon'?.3:.22),gr=g.createRadialGradient(X,Y,0,X,Y,r);
+const _ds=drawShot;drawShot=function(o,now){if(o.br===2){const g=cx,X=o.x*T,Y=o.y*T,r=T*(o.k==='cannon'?.3:.22),gr=g.createRadialGradient(X,Y,0,X,Y,r);
   gr.addColorStop(0,VIO+'cc');gr.addColorStop(.5,VIO2+'88');gr.addColorStop(1,'#0000');g.fillStyle=gr;circ(g,X,Y,r);if(Math.random()<.25)puff(o.x,o.y,VIO,1,.4,.05,.35)}
  return _ds.apply(this,arguments)};
 // torony: lassan szálló árnyfoszlányok
@@ -69,7 +74,11 @@ const TX={
   ['말고르의 선물','그림자 갈래','말고르의 어둠의 지식이 타워에 깃듭니다. 3레벨 이후 세 번째 그림자 갈래를 고를 수 있습니다: 거의 두 배 강하고 보이지 않는 몬스터를 드러내지만, 가격은 세 배입니다. 선택은 되돌릴 수 없습니다.']],
  zh:[N('暗影射手','暗影迫击炮','暗影法师','黑色风暴','暗影军团','夜之鱼叉'),N('暗影箭射2个目标，快速，射程远','巨大暗影爆炸，装填快','暗影之火：强力灼烧','黑色闪电，弹跳3次，眩晕','4名暗影骑士：重甲，重击','对地面和空中造成巨大伤害'),
   ['马尔戈的礼物','暗影分支','马尔戈的黑暗知识流入你的塔中。3级之后可选择第三条“暗影”分支：强度几乎翻倍，并能显现隐形怪物——但价格是三倍。选择不可更改。']]};
-for(const lg in I18N){const o=I18N[lg],t=TX[lg]||TX.en;if(!o||!o.bn||!o.bd)continue;for(const k of SK6){if(o.bn[k])o.bn[k][2]=t[0][k];if(o.bd[k])o.bd[k][2]=t[1][k]}}
+const LN={hu:['Fekete Nap','Árnyfény 2 célpontra, nagy hatótáv'],en:['Black Sun','Shadowlight at 2 targets, long range'],de:['Schwarze Sonne','Schattenlicht auf 2 Ziele, große Reichweite'],es:['Sol Negro','Luz sombría a 2 objetivos, gran alcance'],
+ fr:['Soleil Noir','Lumière d’ombre sur 2 cibles, longue portée'],it:['Sole Nero','Luce d’ombra su 2 bersagli, gittata ampia'],pt:['Sol Negro','Luz sombria em 2 alvos, grande alcance'],nl:['Zwarte Zon','Schaduwlicht op 2 doelen, groot bereik'],
+ pl:['Czarne Słońce','Światło cienia w 2 cele, duży zasięg'],tr:['Kara Güneş','2 hedefe gölge ışığı, geniş menzil'],ru:['Чёрное солнце','Теневой свет по 2 целям, большая дальность'],ja:['黒い太陽','影の光を2体に・射程が長い'],
+ ko:['검은 태양','그림자 빛 2대상, 긴 사거리'],zh:['黑日','暗影之光射2个目标，射程远']};
+for(const lg in I18N){const o=I18N[lg],t=TX[lg]||TX.en;if(!o||!o.bn||!o.bd)continue;for(const k of SK6){const nm=k==='light'?(LN[lg]||LN.en)[0]:t[0][k],ds=k==='light'?(LN[lg]||LN.en)[1]:t[1][k];if(o.bn[k])o.bn[k][2]=nm;if(o.bd[k])o.bd[k][2]=ds}}
 // bemutatókártya Malgor portréjával, amikor először elérhető
 const intro=(dl)=>{if(SAVE.seen['tower-shadow'])return;SAVE.seen['tower-shadow']=1;persist();const c=(TX[lang]||TX.en)[2];
   setTimeout(()=>showCard({icon:`<img src="assets/units/malgor.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`,col:'#7a3fc0',kicker:c[0],title:c[1],text:c[2]}),dl)};
