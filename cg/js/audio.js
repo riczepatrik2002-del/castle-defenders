@@ -90,6 +90,7 @@ function mtone(m,dur,o){tone(mf(m),dur,{...o,dest:MUSG})}
 const MTRK={},MLOAD={},MALIAS={};let mcur=null;
 function mload(n){if(MLOAD[n]||!AC)return;MLOAD[n]=fetch(`assets/music/${n}.mp3`).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=AC.decodeAudioData(b,ok,no);if(p&&p.catch)p.catch(()=>{})})).then(buf=>{MTRK[n]=buf;musicUpdate()}).catch(()=>{MTRK[n]=null})}
 function mwant(){if(typeof screen==='undefined'||!(SAVE.settings.music>0))return null;if(screen!=='game'||typeof LV==='undefined'||!LV)return'menu';
+ if(LV.id==='void-10')return'finale'; // 90. pálya: kórusos finálézene végig, a főellenség alatt is
  return(typeof S!=='undefined'&&S&&!S.over&&S.enemies&&S.enemies.some(e=>!e.gone&&ED[e.k].boss))?'boss':(MALIAS[LV.world]||LV.world)}
 function musicUpdate(){if(!mus.timer)mus.timer=setInterval(musicTick,250);if(!AC||AC.state!=='running')return;const want=mwant();
  if(want&&MTRK[want]===undefined){mload(want);if(want!=='menu')mload('menu')}

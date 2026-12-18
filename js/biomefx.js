@@ -18,10 +18,13 @@ const darkLevel=()=>typeof LV!=='undefined'&&LV&&LV.world==='crystal';
 let lamps=[],lampLV=null,darkCv=null,darkKey='',lastWave=-1,hinted=null;
 const hudCell=(x,y)=>(x===0&&y>=ROWS-5.5)||(x===COLS-1&&y+1>LV.hudY&&y<LV.hudY+4);
 // világító kristályok: a fő út mentén egyenletesen, az úthoz legközelebbi szabad mezőn (nem út, nem építőhely, nem dísz)
+// a kristály nem kerülhet építőhelyre, és lehetőleg közvetlenül egy építőhely fölé vagy alá sem (különben rálóg a toronyra);
+// ha így kevesebb kristály jutna, a lazább szabály (csak fölé nem) dönt
 function placeLamps(){lamps=[];lampLV=LV;if(!darkLevel()||typeof PATHS==='undefined'||!PATHS[0])return;const pa=PATHS[0],n=(LV.paths&&LV.paths.length>1)?4:3;
- for(let i=0;i<n;i++){const p=posAt(pa,pa.TOTAL*(i+.6)/(n+.2));let best=null,bd=9;
-  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){if(B[y][x]||hudCell(x,y)||SPOTS.some(s=>s.x===x&&s.y===y))continue;const d=Math.hypot(x+.5-p.x,y+.5-p.y);if(d>.6&&d<bd){bd=d;best={x:x+.5,y:y+.5}}}
-  if(best&&!lamps.some(l=>Math.hypot(l.x-best.x,l.y-best.y)<2.2))lamps.push(best)}
+ const run=below=>{const L=[];for(let i=0;i<n;i++){const p=posAt(pa,pa.TOTAL*(i+.6)/(n+.2));let best=null,bd=9;
+  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){if(B[y][x]||hudCell(x,y)||SPOTS.some(s=>s.x===x&&(s.y===y||s.y===y+1||(below&&s.y===y-1))))continue;const d=Math.hypot(x+.5-p.x,y+.5-p.y);if(d>.6&&d<bd){bd=d;best={x:x+.5,y:y+.5}}}
+  if(best&&!L.some(l=>Math.hypot(l.x-best.x,l.y-best.y)<2.2))L.push(best)}return L};
+ const a=run(true),b=a.length<n?run(false):a;lamps=b.length>a.length?b:a;
  darkKey=''}
 const lit=t=>lamps.some(l=>Math.hypot(t.x+.5-l.x,t.y+.5-l.y)<=LR);
 // hatótáv: a köd és a sötétség szorzója (a BOT csak {k}-t ad át – annál nincs pozíció, ott nem számít)

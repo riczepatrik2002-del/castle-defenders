@@ -13,7 +13,7 @@ const FL=(k,i)=>SH(`f_${k}_${i}`);
 const MAST=k=>FORGE[k]&&[0,1,2].every(i=>FL(k,i)>=5);
 const M={
 dmg:t=>(1+.03*SK('r0'))*(SK('ux')?1.1:1)*(TD[t.k].dt==='phys'?1+.06*SK('t1'):1+.06*SK('t2'))*(t.k==='barracks'?(1+.1*FL('barracks',1))*(1+.05*SK('a2')):1+.08*FL(t.k,0)),
- rng:t=>(SK('ux')?1.05:1)*(1+.06*SK('t3'))*(t&&FORGE[t.k][1].st==='rng'?1+.06*FL(t.k,1):1),
+ rng:t=>(SK('ux')?1.05:1)*(1+.06*SK('t3'))*(t&&(FORGE[t.k]||[{},{},{}])[1].st==='rng'?1+.06*FL(t.k,1):1),
  rate:t=>(SK('ux')?1.05:1)*(t&&heroAuraOn(t)?1+.15*M.heroRing():1)*(1+.05*SK('t4'))*(t&&t.k==='archer'?1+.06*FL('archer',2):1)*(S&&S.boostT>0?1.5:1),
  splash:()=>1+.1*FL('cannon',1),
  crit:()=>.05*FL('cannon',2),
@@ -125,15 +125,15 @@ const cdOf=k=>SPELLS[k].cd*M.cd();
 const canCast=k=>S.ch&&S.ch[k]>0;
 function useCharge(k){S.ch[k]--;if(S.cd[k]<=0)S.cd[k]=cdOf(k)}
 const spellOn=k=>k==='hero'?CUR>=HERO.unlock:CUR>=SPELLS[k].unlock;
-function renderSpells(){const list=['meteor','freeze','boost','hero'].filter(spellOn);
- $('#spells').innerHTML=list.map(k=>`<button class="sp" data-sp="${k}" style="--c:${k==='hero'?HERO.col:SPELLS[k].col}" aria-label="${L.spn[k]}" title="${L.spn[k]}"><img class="spi${k==='hero'?' spih':''}" src="${k==='hero'?`assets/units/${heroImgName()}.png`:`assets/ui/sp_${k}.png`}" alt=""><u class="cdn"></u>${k==='hero'?'<em id="hero-lv">1</em>':''}</button>`).join('');
+function renderSpells(){const list=['meteor','freeze','boost','shard','shield','hero','malgor'].filter(k=>(k!=='shard'&&k!=='shield'&&k!=='malgor'||SPELLS[k])&&(k!=='malgor'||(window.MALGOR_ON&&MALGOR_ON()))&&spellOn(k));
+ $('#spells').innerHTML=list.map(k=>`<button class="sp" data-sp="${k}" style="--c:${k==='hero'?HERO.col:SPELLS[k].col}" aria-label="${L.spn[k]}" title="${L.spn[k]}"><img class="spi${k==='hero'||k==='malgor'?' spih':''}" src="${k==='hero'?`assets/units/${heroImgName()}.png`:k==='malgor'?'assets/units/malgor.png':`assets/ui/sp_${k}.png`}" alt=""><u class="cdn"></u>${k==='hero'?'<em id="hero-lv">1</em>':''}</button>`).join('');
  $('#spells').hidden=!list.length;spellKey='';fit()}
 let spellKey='';
 function updateSpellBar(){if(!S)return;let k='';
  for(const b of document.querySelectorAll('#spells .sp')){const s=b.dataset.sp;let p=0;
   if(s==='hero'){const h=S.hero;p=h&&h.dead?h.resp/M.heroResp():0;b.classList.toggle('dead',!!(h&&h.dead))}
   else p=S.ch[s]>0?0:S.cd[s]/cdOf(s);
-  p=Math.max(0,Math.min(1,p||0));b.style.setProperty('--p',p.toFixed(3));{const left=s==='hero'?(S.hero&&S.hero.dead?S.hero.resp:0):(S.ch[s]>0?0:S.cd[s]),u=b.querySelector('.cdn'),tx=left>0?String(Math.ceil(left)):'';if(u&&u.textContent!==tx){u.textContent=tx;if(!tx&&b.dataset.was){b.classList.remove('ready');void b.offsetWidth;b.classList.add('ready')}b.dataset.was=tx}}b.classList.toggle('on',S.aim===s);b.disabled=S.over||S.paused||(s!=='hero'&&!canCast(s))||(s==='hero'&&S.hero&&S.hero.dead);k+=p;if(s!=='hero'&&M.charges()>1){let em=b.querySelector('em.chg');if(!em){em=document.createElement('em');em.className='chg';b.appendChild(em)}if(em.textContent!=String(S.ch[s]))em.textContent=S.ch[s]}}
+  p=Math.max(0,Math.min(1,p||0));b.style.setProperty('--p',p.toFixed(3));{const left=s==='hero'?(S.hero&&S.hero.dead?S.hero.resp:0):(S.ch[s]>0?0:S.cd[s]),u=b.querySelector('.cdn'),tx=left>0?String(Math.ceil(left)):'';if(u&&u.textContent!==tx){u.textContent=tx;if(!tx&&b.dataset.was){b.classList.remove('ready');void b.offsetWidth;b.classList.add('ready')}b.dataset.was=tx}}b.classList.toggle('on',S.aim===s);b.disabled=S.over||S.paused||(s!=='hero'&&!canCast(s))||(s==='hero'&&S.hero&&S.hero.dead);k+=p;if(s!=='hero'&&s!=='malgor'&&M.charges()>1){let em=b.querySelector('em.chg');if(!em){em=document.createElement('em');em.className='chg';b.appendChild(em)}if(em.textContent!=String(S.ch[s]))em.textContent=S.ch[s]}}
  if(S.hero){const e=$('#hero-lv');if(e&&e.textContent!=String(S.hero.lvl))e.textContent=S.hero.lvl}}
 $('#spells').addEventListener('click',e=>{const b=e.target.closest('.sp');if(!b||b.disabled||!S||S.over)return;const k=b.dataset.sp;
  if(k==='boost'){if(!canCast('boost'))return;sfx('boost');S.boostT=6+SK('s7');useCharge('boost');S.fx.push({ring:1,col:'#ffd65a',x:COLS/2,y:ROWS/2,r:Math.max(COLS,ROWS)*.6,t:0,life:.6});return}
@@ -166,7 +166,7 @@ function updateHero(dt){if(S.hero.sw>0)S.hero.sw-=dt;if(S.hero.hf>0)S.hero.hf-=d
  if(h.tg&&dist<.4){if(!h.tg.block||h.tg.block.dead||h.tg.block.tg!==h.tg)h.tg.block=h;h.cd-=dt;if(h.cd<=0){h.cd=1;h.sw=.3;meleeFx(h,h.tg);let dm=HERO.d*heroMul(h)*M.heroDmg()*(1+.1*SK('t1'));if(heroRank()>=HAB.strike&&++h.hits%5===0){dm*=3*M.heroRing();S.fx.push({x:h.tg.x,y:h.tg.y-.55,txt:'⚔',col:'#ffe58a',t:0,life:.8,big:1});S.fx.push({ring:1,col:'#ffe58a',x:h.tg.x,y:h.tg.y,r:.5,t:0,life:.3});shake(.15,.08);sfx('crit')}heroHit(h,h.tg,dm)}}
  else if(dist>.03){const st=Math.min(dist,HERO.spd*M.heroSpd()*dt);h.x+=dx/dist*st;h.y+=dy/dist*st}
  if(!h.tg&&h.hp<h.max)h.hp=Math.min(h.max,h.hp+6*dt);
- h.ab-=dt;if(h.ab<=0){const st=heroRank()>=HAB.storm,rr=st?1.8:1.2,list=S.enemies.filter(e=>near(e,rr));if(list.length){h.ab=st?8:10;h.spin=st?.7:.4;h.storm=st;sfx('swing');for(const e of list)heroHit(h,e,(st?75*M.heroRing():40)*heroMul(h)*M.heroDmg());S.fx.push({ring:1,col:st?'#ffe58a':'#e9b6ff',x:h.x,y:h.y,r:rr,t:0,life:st?.6:.4});if(st)S.fx.push({ring:1,col:'#fff3c4',x:h.x,y:h.y,r:rr*.6,t:0,life:.45})}else h.ab=.5}
+ h.ab-=dt;if(h.ab<=0){const st=heroRank()>=HAB.storm,rr=st?1.8:1.2,list=S.enemies.filter(e=>near(e,rr));if(list.length){h.ab=(st?8:10)*(window.GEAR_AB?GEAR_AB():1);h.spin=st?.7:.4;h.storm=st;sfx('swing');for(const e of list)heroHit(h,e,(st?75*M.heroRing():40)*heroMul(h)*M.heroDmg());S.fx.push({ring:1,col:st?'#ffe58a':'#e9b6ff',x:h.x,y:h.y,r:rr,t:0,life:st?.6:.4});if(st)S.fx.push({ring:1,col:'#fff3c4',x:h.x,y:h.y,r:rr*.6,t:0,life:.45})}else h.ab=.5}
  if(h.spin>0)h.spin-=dt}
 // Animált hős mozdulatsorból (sprite sheet): 0-5 séta, 6 harci állás, 7 felhúzás, 8 döfés, 9 visszaállás
 const HSHEETS={hr0:{src:'assets/units/hs0.png',fw:271,fh:176,fig:171},hr1:{src:'assets/units/hs1.png',fw:292,fh:192,fig:171},hr2:{src:'assets/units/hs2.png',fw:334,fh:195,fig:171},hr3:{src:'assets/units/hs3.png',fw:338,fh:197,fig:171},hr4:{src:'assets/units/hs4v.png',fw:310,fh:186,fig:171},hr5:{src:'assets/units/hs3.png',fw:338,fh:197,fig:171},hr6:{src:'assets/units/hs4.png',fw:366,fh:203,fig:171},hr7:{src:'assets/units/hs5.png',fw:368,fh:205,fig:171},hr8:{src:'assets/units/hs6.png',fw:372,fh:208,fig:171},hr9:{src:'assets/units/hs7.png',fw:384,fh:211,fig:171}};

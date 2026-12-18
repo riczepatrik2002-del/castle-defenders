@@ -15,7 +15,7 @@ const SPRITES={archer:'123AB',cannon:'123AB',mage:'123AB',lightning:'123AB',barr
 // betöltéskor megmérjük a kép tényleges szélességét, hogy minden torony pontosan egy mezőnyi széles legyen
 function measure(im){try{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.drawImage(im,0,0,64,64);const d=g.getImageData(0,0,64,64).data;let a=64,b=0;for(let y=0;y<64;y++)for(let x=0;x<64;x++)if(d[(y*64+x)*4+3]>60){if(x<a)a=x;if(x>b)b=x}im.wf=b>a?(b-a+1)/64:.7}catch(e){im.wf=.7}}
 for(const k in SPRITES)for(const c of SPRITES[k]){const im=new Image();im.onload=()=>measure(im);im.src=`assets/towers/${k}_${c}.webp`;SPR[k+c]=im}
-function sprOf(t){const im=SPR[t.k+(t.l<3?t.l+1:t.br?'B':'A')];return im&&im.complete&&im.naturalWidth?im:null}
+function sprOf(t){const im=SPR[t.k+(t.l<3?t.l+1:'ABS'[t.br]||'A')];return im&&im.complete&&im.naturalWidth?im:null}
 function towerImg(k){return SPRITES[k]?`<img class="tspr" src="assets/towers/${k}_1.webp" alt="">`:''}
 // Világonkénti színek és díszek
 const THEMES={
@@ -232,7 +232,7 @@ function drawEnemy(e,g,U,now){g=g||cx;U=U||T;now=now||0;if(e.cv&&g===cx)return;c
 function drawEnemy0(e,g,U,now){const d=ED[e.k],X=e.x*U,Y0=e.y*U,r=d.sz*U,k=e.k;
  // a barlangból előjövet fokozatosan válik láthatóvá
  const fadeIn=g===cx&&e.r?Math.max(0,Math.min(1,((e.d||0)-(d.fly?.1:.85))/(d.fly?.5:.75))):1;if(fadeIn<=0)return;e._fa=fadeIn;g.globalAlpha=fadeIn;
- if(e.under>0){g.fillStyle='#7a5a32';ell(g,X,Y0+r*.3,r*1.15,r*.45);g.fillStyle='#c49a62';ell(g,X-r*.25,Y0+r*.12,r*.6,r*.22);return}
+ if(e.under>0){if(window.BURROW_DRAW&&BURROW_DRAW(g,e,X,Y0,r))return;g.fillStyle='#7a5a32';ell(g,X,Y0+r*.3,r*1.15,r*.45);g.fillStyle='#c49a62';ell(g,X-r*.25,Y0+r*.12,r*.6,r*.22);return}
  g.globalAlpha=d.stealth&&!e.seen?.3:1;
  const bob=d.fly||e.stun>0||e.frz>0||e.block?0:Math.abs(Math.sin((e.d||0)*9))*r*.22,Y=(d.fly?Y0-U*.32+Math.sin(now/160+(e.d||0)*3)*U*.03:Y0)-bob;
  g.fillStyle='#0004';ell(g,X,Y0+r*.85,r*(d.fly?.6:.9),r*(d.fly?.22:.32));
@@ -285,7 +285,7 @@ function draw(now){const zz0=typeof ZM!=='undefined'?ZM:{z:1,x:0,y:0},sk=S&&S.sh
   if(s.t.rally){cx.strokeStyle='#ffd65a';cx.setLineDash([4,4]);cx.beginPath();cx.arc(s.t.rally.x*T,s.t.rally.y*T,T*.45,0,7);cx.stroke();cx.setLineDash([])}}
  if(window.TFX)TFX.ground(now);
  const items=[];
- for(const t of S.towers){items.push({y:t.y+.5,f:()=>drawTower(t,now)});if(t.sold)for(const so of t.sold)if(!so.dead)items.push({y:so.y,f:()=>drawSoldier(so,stat(t).arm,t.l===3?(t.br?'berserker':'knight'):'soldier')})}
+ for(const t of S.towers){items.push({y:t.y+.5,f:()=>drawTower(t,now)});if(t.sold)for(const so of t.sold)if(!so.dead)items.push({y:so.y,f:()=>drawSoldier(so,stat(t).arm,t.l===3?(t.br===2?'shadow':t.br?'berserker':'knight'):'soldier')})}
  if(S.hero&&!S.hero.dead)items.push({y:S.hero.y,f:()=>drawHero(now)});
  for(const e of S.enemies)items.push({y:e.y+(ED[e.k].fly?100:0),f:()=>drawEnemy(e,cx,T,now)});
  drawFlag(now);

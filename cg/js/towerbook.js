@@ -28,7 +28,7 @@ const img=k=>`<img src="assets/towers/${k}_2.webp" alt="" style="width:92%;heigh
 function towerText(k,full){const x=X(),d=TD[k],[desc,good,weak]=x.t[k];
  const tg=[(d.air&&d.ground)?'🎯 '+x.air:d.air?'🦅 '+x.airOnly:'🛡️ '+x.ground,(d.dt==='magic'?'✨ ':'⚔️ ')+(d.dt==='magic'?x.magic:x.phys)].join('\n');
  let s=`${desc}\n\n${tg}\n💪 ${x.good}: ${good}\n⚠️ ${x.weak}: ${weak}`;
- if(full&&L.bn&&L.bn[k])s+=`\n\n${x.lv4}:\n• ${L.bn[k][0]} – ${(L.bd&&L.bd[k]||[])[0]||''}\n• ${L.bn[k][1]} – ${(L.bd&&L.bd[k]||[])[1]||''}`;
+ if(full&&L.bn&&L.bn[k])s+=`\n\n${x.lv4}:\n• ${L.bn[k][0]} – ${(L.bd&&L.bd[k]||[])[0]||''}\n• ${L.bn[k][1]} – ${(L.bd&&L.bd[k]||[])[1]||''}`+(L.bn[k][2]&&SAVE.seen['tower-shadow']?`\n• ${L.bn[k][2]} – ${(L.bd&&L.bd[k]||[])[2]||''}`:'');
  return s}
 window.towerCard=function(k,full,kicker){showCard({icon:img(k),col:TD[k].col,kicker:kicker||X().newT,title:L.tw[k][0],text:towerText(k,full)})};
 // új torony megnyílásakor ez a kártya jön (a régi egymondatos helyett)

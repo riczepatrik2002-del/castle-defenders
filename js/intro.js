@@ -66,7 +66,7 @@ const _dr=draw;draw=function(now){_dr(now);if(screen!=='game'||!S)return;const g
  // barlang izzása, amíg szörny bújik elő
  for(const r of PATHS){if(!r.caveD)continue;if(!S.enemies.some(e=>e.r===r&&e.cv&&!e.gone))continue;const p=posAt(r,r.caveD),a=.35+.25*Math.sin(now/120),gr=g.createRadialGradient(p.x*T,p.y*T,0,p.x*T,p.y*T,T*1.1);gr.addColorStop(0,`rgba(255,120,40,${a})`);gr.addColorStop(1,'rgba(255,80,20,0)');g.fillStyle=gr;g.beginPath();g.arc(p.x*T,p.y*T,T*1.1,0,7);g.fill()}
  // pillangók
- if(LV.world!=='snow')for(const b of BF){const t=now/1000+b.p,x=(b.x*COLS+Math.sin(t*.37)*1.6+COLS)%COLS,y=(b.y*ROWS+Math.cos(t*.29)*1.3+ROWS)%ROWS,f=Math.abs(Math.sin(t*14))*T*.06+T*.015;g.fillStyle=b.c;g.globalAlpha=.85;g.beginPath();g.ellipse(x*T-f*.7,y*T,f,T*.035,0,0,7);g.ellipse(x*T+f*.7,y*T,f,T*.035,0,0,7);g.fill();g.globalAlpha=1}
+ if(LV.world!=='snow'&&!LV.cursed)for(const b of BF){const t=now/1000+b.p,x=(b.x*COLS+Math.sin(t*.37)*1.6+COLS)%COLS,y=(b.y*ROWS+Math.cos(t*.29)*1.3+ROWS)%ROWS,f=Math.abs(Math.sin(t*14))*T*.06+T*.015;g.fillStyle=b.c;g.globalAlpha=.85;g.beginPath();g.ellipse(x*T-f*.7,y*T,f,T*.035,0,0,7);g.ellipse(x*T+f*.7,y*T,f,T*.035,0,0,7);g.fill();g.globalAlpha=1}
  // madarak
  if(S.birds)for(const b of S.birds){const w=Math.sin(b.t*22+b.ph)*T*.06,x=b.x*T,y=b.y*T;g.strokeStyle='rgba(40,30,25,'+Math.max(0,1-b.t/2.5)+')';g.lineWidth=Math.max(1.2,T*.025);g.beginPath();g.moveTo(x-T*.1,y-w);g.lineTo(x,y);g.lineTo(x+T*.1,y-w);g.stroke()}
  g.restore()};
