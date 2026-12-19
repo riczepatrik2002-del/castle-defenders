@@ -17,6 +17,7 @@ PY
 mv index.html game.html
 cp ../wrapper.html index.html
 grep -n "cloud" js/*.js | grep -v "^js/lang\|^js/i18n" | head
+python3 /home/claude/varvedok/tools/cg/shrink.py /home/claude/cg/build
 rm -f /home/claude/cg/castle-defenders-crazygames.zip
 zip -qr /home/claude/cg/castle-defenders-crazygames.zip .
 ls -la /home/claude/cg/*.zip; find . -type f | wc -l
