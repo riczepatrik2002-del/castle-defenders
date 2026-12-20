@@ -11,7 +11,7 @@
  // kémények és kohó az épületképeken (a kép szélességének/magasságának hányadában), fokozatonként
  const SMOKE={forge:{1:[.68,.1],2:[.73,.1]},tavern:{1:[.75,.1],2:[.8,.3]},pub:{1:[.7,.2],2:[.7,.2]}};
  const FORGE={1:[.45,.56],2:[.4,.62]};
- let cv=null,g=null,tint=null,raf=0,last=0,W=0,H=0,bg=null;const OFF={};
+ let cv=null,g=null,cw=null,gw=null,tint=null,raf=0,last=0,W=0,H=0,bg=null;const OFF={};
  let smoke=[],sparks=[],flock=null,flT=4,motes=[],sparkT=0;
  const clouds=[0,1].map(i=>({x:Math.random(),y:.2+i*.4,r:.35+Math.random()*.15}));
  const stars=Array.from({length:40},()=>({x:Math.random(),y:Math.random()*.045,p:Math.random()*6,s:.5+Math.random()}));
@@ -24,12 +24,40 @@
  function ensure(){const host=document.getElementById('vilin');if(!host)return false;
   if(!cv||!host.contains(cv)){cv=document.createElement('canvas');cv.id='vilfx';cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6';g=cv.getContext('2d');
    tint=document.createElement('div');tint.id='viltint';tint.style.cssText='position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply';
-   const bgi=host.querySelector('.vbg');if(bgi)bgi.after(tint);else host.prepend(tint);host.appendChild(cv)}
+   cw=document.createElement('canvas');cw.id='vilwalk';cw.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';gw=cw.getContext('2d');
+   const bgi=host.querySelector('.vbg');if(bgi){bgi.after(tint);tint.after(cw)}else{host.prepend(cw);host.prepend(tint)}host.appendChild(cv)}
   bg=host.querySelector('.vbg');const r=host.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
-  if(Math.round(r.width*dpr)!==cv.width||Math.round(r.height*dpr)!==cv.height){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
-  W=r.width;H=r.height;g.setTransform(dpr,0,0,dpr,0,0);return W>0}
+  if(Math.round(r.width*dpr)!==cv.width||Math.round(r.height*dpr)!==cv.height){cv.width=cw.width=Math.round(r.width*dpr);cv.height=cw.height=Math.round(r.height*dpr)}
+  W=r.width;H=r.height;g.setTransform(dpr,0,0,dpr,0,0);gw.setTransform(dpr,0,0,dpr,0,0);return W>0}
  // egy épület képének téglalapja a #vilin-en belül
  function bldBox(k){const b=document.querySelector(`#vilin .vb[data-k="${k}"] img`);if(!b||!b.complete)return null;const h=document.getElementById('vilin').getBoundingClientRect(),r=b.getBoundingClientRect();return{x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height,st:+((b.src.match(/(\d)\.webp/)||[])[1]||0)}}
+
+ // ---- sétáló falusiak: az utak hálózatán járnak, a csomópontokban irányt választanak, néha megállnak ----
+ const NODES={A:[50,10.6],B:[50,25.5],C:[50,38.2],D:[46.5,60],E:[44,80],F:[50,95.5],L1:[3,26.2],R1:[97,26.2],L2:[17,38.6],R2:[83,38.6]};
+ const EDGES=[['A','B',[[48.5,14],[51.5,20]]],['B','C',[[45.5,28.5],[44.5,33],[46.5,36.8]]],['C','D',[[48,46],[47,53]]],['D','E',[[45,68],[46,74]]],['E','F',[[43,86],[47,91]]],
+  ['B','L1',[[30,25.6],[15,25.8]]],['B','R1',[[70,25.6],[85,25.8]]],['C','L2',[[33,38.4]]],['C','R2',[[67,38.4]]]];
+ const ADJ={};for(const [a,b,via] of EDGES){(ADJ[a]=ADJ[a]||[]).push({to:b,pts:[NODES[a],...via,NODES[b]]});(ADJ[b]=ADJ[b]||[]).push({to:a,pts:[NODES[b],...via.slice().reverse(),NODES[a]]})}
+ // figuratípusok: lap, kockaméret, járókockák, álló kocka, magasság (a falu szélességének hányada), sebesség
+ const KINDS=[{id:'guard',src:'assets/units/ss_soldier.png',fw:228,fh:175,fig:152,walk:[1,2,3,4],idle:0,h:.072,sp:2.2,flip:false}];
+ window.VIL_KINDS=KINDS;
+ const IMG={},TINT={};
+ const sheet=k=>{let im=IMG[k.id];if(!im){im=IMG[k.id]=new Image();im.onload=()=>im.ok=1;im.src=k.src}return im.ok?im:null};
+ const tinted=(k,col)=>{const im=sheet(k);if(!im)return null;const key=k.id;let c=TINT[key];if(!c){c=TINT[key]=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.col=''}
+  if(c.col!==col){const q=c.getContext('2d');q.globalCompositeOperation='source-over';q.clearRect(0,0,c.width,c.height);q.drawImage(im,0,0);q.globalCompositeOperation='multiply';q.fillStyle=col;q.fillRect(0,0,c.width,c.height);q.globalCompositeOperation='destination-in';q.drawImage(im,0,0);c.col=col}return c};
+ let walkers=[];
+ function spawnWalker(){const k=KINDS[walkers.length%KINDS.length],keys=Object.keys(ADJ),n=keys[Math.floor(Math.random()*keys.length)],e=ADJ[n][Math.floor(Math.random()*ADJ[n].length)];
+  walkers.push({k,from:n,e,seg:0,u:Math.random(),wait:Math.random()*2,ph:Math.random()*10})}
+ function stepWalker(w,dt){if(w.wait>0){w.wait-=dt;return}const P0=w.e.pts[w.seg],P1=w.e.pts[w.seg+1],dx=(P1[0]-P0[0])*W/100,dy=(P1[1]-P0[1])*H/100,L=Math.hypot(dx,dy)||1;
+  w.u+=dt*w.k.sp*W*.01/L;w.dir=dx<0?-1:dx>0?1:(w.dir||1);
+  if(w.u>=1){w.u=0;w.seg++;if(w.seg>=w.e.pts.length-1){const at=w.e.to,opts=ADJ[at],back=w.from;let nx=opts.filter(o=>o.to!==back);if(!nx.length)nx=opts;w.from=at;w.e=nx[Math.floor(Math.random()*nx.length)];w.seg=0;if(Math.random()<.35)w.wait=1+Math.random()*3}}}
+ function drawWalkers(t,tcol){walkers.sort((a,b)=>pos(a)[1]-pos(b)[1]);const boxes=[...document.querySelectorAll('#vilin .vb img')].map(im=>{const h=document.getElementById('vilin').getBoundingClientRect(),r=im.getBoundingClientRect();return{x0:r.left-h.left,x1:r.right-h.left,y0:r.top-h.top,y1:r.bottom-h.top}});
+  for(const w of walkers){const c=tinted(w.k,tcol);if(!c)continue;const[x,y]=pos(w),k=w.k,hh=W*k.h,sc=hh/k.fig,fw=k.fw*sc,fh=k.fh*sc,
+   fr=w.wait>0?k.idle:k.walk[Math.floor(t*8+w.ph)%k.walk.length],flip=(w.dir<0)!==k.flip;
+   // ha egy épület mögött jár, az épületek alatti rétegre kerül, különben fölé
+   const behind=boxes.some(b=>x>b.x0+fw*.2&&x<b.x1-fw*.2&&y<b.y1-H*.006&&y>b.y0+fh*.3),q=behind?gw:g;
+   q.fillStyle='rgba(0,0,0,.22)';q.beginPath();q.ellipse(x,y,fw*.18,fw*.06,0,0,7);q.fill();
+   q.save();q.translate(x,y);if(flip)q.scale(-1,1);q.drawImage(c,fr*k.fw,0,k.fw,k.fh,-fw/2,-fh*.96,fw,fh);q.restore()}}
+ function pos(w){const P0=w.e.pts[w.seg],P1=w.e.pts[w.seg+1];return[(P0[0]+(P1[0]-P0[0])*w.u)/100*W,(P0[1]+(P1[1]-P0[1])*w.u)/100*H]}
  function frame(now){raf=0;if(screen!=='vil'||document.hidden){return}raf=requestAnimationFrame(frame);if(!ensure())return;
   const dt=Math.min(.05,(now-(last||now))/1000);last=now;const t=now/1000,D=daylight(),night=1-D.day;
   // napszak színezés (szorzó réteg)
@@ -52,6 +80,8 @@
   // tavacska: csillogás és fodrok
   for(const [a,b,c,d] of POND){const[x0,y0]=P(a,b),[x1,y1]=P(c,d);for(let i=0;i<4;i++){const ph=(t*.35+i*.27+a*.1)%1,x=x0+(x1-x0)*((i*.37+a*.013)%1),y=y0+(y1-y0)*((i*.61)%1),r=W*(.01+ph*.03);g.strokeStyle=`rgba(230,250,255,${.5*(1-ph)})`;g.lineWidth=1;g.beginPath();g.ellipse(x,y,r,r*.45,0,0,7);g.stroke()}
    const p=Math.max(0,Math.sin(t*2.3+a))**10;if(p>.05){g.globalCompositeOperation='lighter';glow(x0+(x1-x0)*.4,y0+(y1-y0)*.5,W*.025*p+1,'255,255,255',p*.7);g.globalCompositeOperation='source-over'}}
+  // falusiak (éjjel kevesebben)
+  gw.clearRect(0,0,W,H);{const want=night>.6?2:5;while(walkers.length<want)spawnWalker();if(walkers.length>want)walkers.length=want;for(const w of walkers)stepWalker(w,dt);drawWalkers(t,tcol)}
   // füst a kéményekből
   for(const k in SMOKE){const b=bldBox(k);if(!b||!b.st||!SMOKE[k][b.st])continue;const[fx,fy]=SMOKE[k][b.st];if(Math.random()<dt*3.5)smoke.push({x:b.x+b.w*fx,y:b.y+b.h*fy,t:0,l:3+Math.random()*1.5,vx:4+Math.random()*4,r:b.w*.03})}
   for(const s of smoke){s.t+=dt;s.x+=s.vx*dt;s.y-=14*dt;const k=s.t/s.l,r=s.r*(1+k*2.5);g.fillStyle=`rgba(225,225,230,${.4*(1-k)})`;g.beginPath();g.arc(s.x,s.y,r,0,7);g.fill()}smoke=smoke.filter(s=>s.t<s.l);
