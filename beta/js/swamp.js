@@ -12,10 +12,10 @@ Object.assign(ED,{
  swampwitch:{hp:110,sp:.75,rw:16,sz:.28,col:'#6a8a3a',dk:'#3a4a1a',dmg:1,atk:5,shield:1},
  crocwar:{abT:6,hp:1400,sp:.5,rw:150,sz:.46,col:'#4a6a2a',dk:'#2a3a14',dmg:8,atk:45,armor:.3,boss:1,rage:1},
  hydra:{abT:6,hp:2600,sp:.32,rw:500,sz:.7,col:'#3a6a2a',dk:'#1a3a10',dmg:20,atk:40,armor:.2,boss:1,lord:1,base:'treant',minion:'frogwar',rage:1}});
-const WK={hydra:[173,154,150],crocwar:[181,154,150],swampwitch:[147,154,150],boggiant:[144,154,150],mosquito:[151,154,150],mushman:[126,154,150],wisp:[136,154,150],frogwar:[342,238,271]};
+const WK={hydra:[236,152,164],crocwar:[214,152,152],swampwitch:[176,155,153],boggiant:[155,153,152],mosquito:[166,152,157],mushman:[176,160,183],wisp:[183,172,194],frogwar:[342,238,271]};
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};lazyE(im,src,k);return im}
-for(const k of MK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1797796778`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1797796778`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
+for(const k of MK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1797798197`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1797798197`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
 BOSS_WARN.push('crocwar','hydra');
 // szövegek: név, leírás, figyelmeztetés
 const T={
