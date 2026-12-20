@@ -3,7 +3,7 @@
 // és a szörny saját állapota szerint mozog: járás → támadás (felhúzás / ütés a sebzés pillanatában / visszahúzódás) → járás, találat, halál.
 // Kikapcsolás: ?anim2off a címben. Csak látvány: a játéklogika nem változik.
 (function(){
- const ON=new Set(/anim2off/.test(location.search)?[]:['ork','wolf','entlord']);
+ const ON=new Set(/anim2off/.test(location.search)?[]:['wolf','entlord']);
  // mozgáscsaládok és szörnyenkénti beállítások
  const FAM={
   hum:{lean:1,sway:1,breath:.03,wind:.13,strike:.24,squash:.07,die:'fall',dieT:1.05},
@@ -34,12 +34,31 @@
   g.save();g.scale(P.sx,P.sy);g.translate(P.dx*w,0);
   strips(g,src,f*fw,fw,fh,w,h,v=>(P.lean*v+P.sway*v*v)*h,v=>1+P.breath*Math.max(0,Math.sin(v*Math.PI)),N);
   g.restore()};
+
+ // ---- rajzolt képsorok (ChatGPT): támadás és halál szörnyenként; a járás a szokásos _w lapon ----
+ // a: támadás (0 készenlét, 1–2 felhúzás, 3 lecsapás = a sebzés pillanata, 4–5 visszahúzódás), d: halál (az utolsó kocka a fekvő test)
+ const SHEETS={ork:{a:{n:6,fw:199,fh:172},d:{n:6,fw:228,fh:149}}};
+ const LD={};
+ function img(k,t){const key=k+t;if(LD[key])return LD[key].ok?LD[key]:null;const im=LD[key]=new Image();
+  im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');im.ok=1};
+  im.src=`assets/enemies/${k}_${t}.webp`;return null}
+ A.has=k=>!!SHEETS[k]&&!/anim2off/.test(location.search);
+ A.sheet=function(e,k){if(!A.has(k))return null;const S0=SHEETS[k];
+  if(S0.d)img(k,'d');
+  if(S0.a&&e.block&&!e.block.dead){const im=img(k,'a');if(!im)return null;let f;
+   if(e.sw>0)f=3+Math.min(2,Math.floor((.3-e.sw)/.1));else f=e.at>.5?0:e.at>.3?1:2;
+   return{im,f,fw:S0.a.fw,fh:S0.a.fh}}
+  return null};
  // ---- halál: a test külön listán dől el / gurul / omlik össze, a játéklogikától függetlenül ----
  const CORPSE=[];
- const _kill=kill;kill=function(e){const an=e._an;if(an&&ON.has(e.k)&&CORPSE.length<14&&!e.gone)CORPSE.push({k:e.k,an,t:0,dir:an.flip,ph:Math.random()*6});return _kill.apply(this,arguments)};
+ const _kill=kill;kill=function(e){const an=e._an;if(an&&(ON.has(e.k)||A.has(e.k))&&CORPSE.length<14&&!e.gone)CORPSE.push({k:e.k,an,t:0,dir:an.flip,ph:Math.random()*6});return _kill.apply(this,arguments)};
  const _sg=startGame;startGame=function(){CORPSE.length=0;return _sg.apply(this,arguments)};
- const _up=update;update=function(dt){const r=_up(dt);if(S&&!S.paused)for(const c of CORPSE)c.t+=dt;for(let i=CORPSE.length-1;i>=0;i--){const c=CORPSE[i];if(c.t>cfg(c.k).dieT)CORPSE.splice(i,1)}return r};
- function drawCorpse(c,now){const g=cx,a=c.an,F=cfg(c.k),T0=F.dieT,t=c.t,src=EWI[c.k];if(!src)return;const fade=t>T0*.6?1-(t-T0*.6)/(T0*.4):1;if(fade<=0)return;
+ const _up=update;update=function(dt){const r=_up(dt);if(S&&!S.paused)for(const c of CORPSE)c.t+=dt;for(let i=CORPSE.length-1;i>=0;i--){const c=CORPSE[i];if(c.t>(SHEETS[c.k]&&SHEETS[c.k].d?1.7:cfg(c.k).dieT))CORPSE.splice(i,1)}return r};
+ function drawCorpse(c,now){const SD=SHEETS[c.k]&&SHEETS[c.k].d,di=SD&&img(c.k,'d');
+  if(di){const a=c.an,t=c.t,f=Math.min(SD.n-1,Math.floor(t/.1)),sc=a.sc*T/a.U,w=SD.fw*sc,h=SD.fh*sc,fade=t>1.15?1-(t-1.15)/.55:1;if(fade<=0)return;
+   const g=cx;g.save();g.globalAlpha=Math.max(0,fade);g.translate(a.bx*T,a.by*T);g.scale(a.flip,1);g.drawImage(di,f*SD.fw,0,SD.fw,SD.fh,-w/2,-h,w,h);
+   if(t<.1){g.globalAlpha=(1-t/.1)*.8;g.drawImage(di.white,f*SD.fw,0,SD.fw,SD.fh,-w/2,-h,w,h)}g.restore();return}
+const g=cx,a=c.an,F=cfg(c.k),T0=F.dieT,t=c.t,src=EWI[c.k];if(!src)return;const fade=t>T0*.6?1-(t-T0*.6)/(T0*.4):1;if(fade<=0)return;
   const X=a.bx*T,Y=a.by*T,w=a.w*T/a.U,h=a.h*T/a.U;g.save();g.globalAlpha=Math.max(0,fade);
   if(F.die==='fall'){// felbukik hátra, földet ér, kicsit visszapattan
    const p=Math.min(1,t/.38),rot=ease(p)*1.45+(t>.38&&t<.5?Math.sin((t-.38)/.12*Math.PI)*-.08:0),kb=eo(Math.min(1,t/.3))*.25;
