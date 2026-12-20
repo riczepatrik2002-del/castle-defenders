@@ -12,7 +12,7 @@ const ID='void-10',FIN=()=>typeof LV!=='undefined'&&LV&&LV.id===ID;
 {const L=LEVELS.find(l=>l.id===ID),F=LEVELS.find(l=>l.id==='forest-1');
  if(L&&F){L.world='forest';L.cursed=1;L.path=JSON.parse(JSON.stringify(F.path));delete L.paths;L.castle={...F.castle};L.trees=JSON.parse(JSON.stringify(F.trees));L.rocks=JSON.parse(JSON.stringify(F.rocks));
   L.waves=L.waves.map(w=>(Array.isArray(w)?w:parseWave(w)).map(g=>[g[0],g[1],g[2]]))}}
-HSHEETS.malgor={src:'assets/units/hs_malgor.png?b=1797768744',fw:405,fh:237,fig:171}; // 10 kocka: 0 áll, 1–4 lép, 5 áll, 6–9 varázsol
+HSHEETS.malgor={src:'assets/units/hs_malgor.png?b=1797770568',fw:405,fh:237,fig:171}; // 10 kocka: 0 áll, 1–4 lép, 5 áll, 6–9 varázsol
 const spawnNear=(k,e,n)=>{for(let i=0;i<n;i++)spawn(k,e.r,Math.max(0,e.d-.35-i*.3),hpScale(k,S.wave))};
 // szövegek: [2. fázis, 3. fázis – melléd áll, 3. fázis – elárul, Malgor villáma]
 const TX={hu:['Az Árnyékkirálynő haragja!','Malgor melléd áll!','Malgor elárult!','Malgor villáma!'],en:['The Shadow Queen’s fury!','Malgor stands with you!','Malgor betrayed you!','Malgor’s bolt!'],

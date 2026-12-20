@@ -41,10 +41,12 @@
  const LD={};
  function img(k,t){const key=k+t;if(LD[key])return LD[key].ok?LD[key]:null;const im=LD[key]=new Image();
   im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');im.ok=1};
-  im.src=`assets/enemies/${k}_${t}.webp?b=1797768744`;return null}
- A.has=k=>!!SHEETS[k]&&!/anim2off/.test(location.search);
- A.sheet=function(e,k){if(!A.has(k))return null;const S0=SHEETS[k];
+  im.src=`assets/enemies/${k}_${t}.webp?b=1797770568`;return null}
+ const ALIAS={warboar:'rider',gobchief:'goblin'};const al=k=>SHEETS[k]?k:ALIAS[k]&&SHEETS[ALIAS[k]]?ALIAS[k]:k;
+ A.has=k=>!!SHEETS[al(k)]&&!/anim2off/.test(location.search);
+ A.sheet=function(e,k){if(!A.has(k))return null;k=al(k);const S0=SHEETS[k];
   if(S0.d)img(k,'d');
+  if(S0.l&&e.land>0){const im=img(k,'l');if(im)return{im,f:Math.min(S0.l.n-1,Math.floor((1-e.land/.45)*S0.l.n)),fw:S0.l.fw,fh:S0.l.fh}}
   if(S0.a&&e.block&&!e.block.dead){const im=img(k,'a');if(!im)return null;let f;
    if(e.sw>0)f=3+Math.min(2,Math.floor((.3-e.sw)/.1));else f=e.at>.5?0:e.at>.3?1:2;
    return{im,f,fw:S0.a.fw,fh:S0.a.fh}}
@@ -53,8 +55,8 @@
  const CORPSE=[];
  const _kill=kill;kill=function(e){const an=e._an;if(an&&(ON.has(e.k)||A.has(e.k))&&CORPSE.length<14&&!e.gone)CORPSE.push({k:e.k,an,t:0,dir:an.flip,ph:Math.random()*6});return _kill.apply(this,arguments)};
  const _sg=startGame;startGame=function(){CORPSE.length=0;return _sg.apply(this,arguments)};
- const _up=update;update=function(dt){const r=_up(dt);if(S&&!S.paused)for(const c of CORPSE)c.t+=dt;for(let i=CORPSE.length-1;i>=0;i--){const c=CORPSE[i];if(c.t>(SHEETS[c.k]&&SHEETS[c.k].d?1.7:cfg(c.k).dieT))CORPSE.splice(i,1)}return r};
- function drawCorpse(c,now){const SD=SHEETS[c.k]&&SHEETS[c.k].d,di=SD&&img(c.k,'d');
+ const _up=update;update=function(dt){const r=_up(dt);if(S&&!S.paused)for(const e of S.enemies){if(e.land>0){e.land-=dt;const p=1-Math.max(0,e.land)/.45;e.jy=Math.sin(Math.PI*p)*.45;if(e.land<=0){e.jy=0;if(window.puff)puff(e.x,e.y+.2,'#c8b48a',6,.9,.05,.4,0)}}}if(S&&!S.paused)for(const c of CORPSE)c.t+=dt;for(let i=CORPSE.length-1;i>=0;i--){const c=CORPSE[i];if(c.t>(SHEETS[al(c.k)]&&SHEETS[al(c.k)].d?1.7:cfg(c.k).dieT))CORPSE.splice(i,1)}return r};
+ function drawCorpse(c,now){const ck=al(c.k),SD=SHEETS[ck]&&SHEETS[ck].d,di=SD&&img(ck,'d');
   if(di){const a=c.an,t=c.t,f=Math.min(SD.n-1,Math.floor(t/.1)),sc=a.sc*T/a.U,w=SD.fw*sc,h=SD.fh*sc,fade=t>1.15?1-(t-1.15)/.55:1;if(fade<=0)return;
    const g=cx;g.save();g.globalAlpha=Math.max(0,fade);g.translate(a.bx*T,a.by*T);g.scale(a.flip,1);g.drawImage(di,f*SD.fw,0,SD.fw,SD.fh,-w/2,-h,w,h);
    if(t<.1){g.globalAlpha=(1-t/.1)*.8;g.drawImage(di.white,f*SD.fw,0,SD.fw,SD.fh,-w/2,-h,w,h)}g.restore();return}

@@ -39,13 +39,13 @@
  const ADJ={};for(const [a,b,via] of EDGES){(ADJ[a]=ADJ[a]||[]).push({to:b,pts:[NODES[a],...via,NODES[b]]});(ADJ[b]=ADJ[b]||[]).push({to:a,pts:[NODES[b],...via.slice().reverse(),NODES[a]]})}
  // figuratípusok: lap, kockaméret, járókockák, álló és különleges kocka, magasság (a falu szélességének hányada), sebesség, animációs tempó
  const KINDS={
-  guard:{src:'assets/units/ss_soldier.png?b=1797768744',fw:228,fh:175,fig:152,walk:[1,2,3,4],idle:0,sp:2.1,fps:7,h:.07},
-  farmer:{src:'assets/village/vl_farmer.webp?b=1797768744',fw:120,fh:132,fig:130,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:1.9,fps:9,h:.066},
-  woman:{src:'assets/village/vl_woman.webp?b=1797768744',fw:97,fh:134,fig:130,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:1.8,fps:9,h:.064},
-  child:{src:'assets/village/vl_child.webp?b=1797768744',fw:137,fh:128,fig:120,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:3.1,fps:13,h:.05},
-  oldman:{src:'assets/village/vl_oldman.webp?b=1797768744',fw:108,fh:133,fig:130,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:1.1,fps:6,h:.064},
-  dog:{src:'assets/village/vl_dog.webp?b=1797768744',fw:131,fh:103,fig:100,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:3,fps:12,h:.036},
-  hen:{src:'assets/village/vl_hen.webp?b=1797768744',fw:108,fh:92,fig:90,walk:[1,2,3,4],idle:0,peck:[5,6,6,5],sp:.7,fps:8,h:.028}};
+  guard:{src:'assets/units/ss_soldier.png?b=1797770568',fw:228,fh:175,fig:152,walk:[1,2,3,4],idle:0,sp:2.1,fps:7,h:.07},
+  farmer:{src:'assets/village/vl_farmer.webp?b=1797770568',fw:120,fh:132,fig:130,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:1.9,fps:9,h:.066},
+  woman:{src:'assets/village/vl_woman.webp?b=1797770568',fw:97,fh:134,fig:130,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:1.8,fps:9,h:.064},
+  child:{src:'assets/village/vl_child.webp?b=1797770568',fw:137,fh:128,fig:120,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:3.1,fps:13,h:.05},
+  oldman:{src:'assets/village/vl_oldman.webp?b=1797770568',fw:108,fh:133,fig:130,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:1.1,fps:6,h:.064},
+  dog:{src:'assets/village/vl_dog.webp?b=1797770568',fw:131,fh:103,fig:100,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:3,fps:12,h:.036},
+  hen:{src:'assets/village/vl_hen.webp?b=1797770568',fw:108,fh:92,fig:90,walk:[1,2,3,4],idle:0,peck:[5,6,6,5],sp:.7,fps:8,h:.028}};
  window.VIL_KINDS=KINDS;
  const IMG={},TINT={};
  // a kutya három színben: a barna szőr képpontjait átszínezzük
