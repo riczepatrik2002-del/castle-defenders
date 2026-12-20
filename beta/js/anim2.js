@@ -3,7 +3,7 @@
 // és a szörny saját állapota szerint mozog: járás → támadás (felhúzás / ütés a sebzés pillanatában / visszahúzódás) → járás, találat, halál.
 // Kikapcsolás: ?anim2off a címben. Csak látvány: a játéklogika nem változik.
 (function(){
- const ON=new Set(/anim2off/.test(location.search)?[]:['wolf','entlord']);
+ const ON=new Set(/anim2off/.test(location.search)?[]:['entlord']);
  // mozgáscsaládok és szörnyenkénti beállítások
  const FAM={
   hum:{lean:1,sway:1,breath:.03,wind:.13,strike:.24,squash:.07,die:'fall',dieT:1.05},
@@ -37,11 +37,11 @@
 
  // ---- rajzolt képsorok (ChatGPT): támadás és halál szörnyenként; a járás a szokásos _w lapon ----
  // a: támadás (0 készenlét, 1–2 felhúzás, 3 lecsapás = a sebzés pillanata, 4–5 visszahúzódás), d: halál (az utolsó kocka a fekvő test)
- const SHEETS={ork:{a:{n:6,fw:199,fh:172},d:{n:6,fw:228,fh:149}}};
+ const SHEETS={ork:{a:{n:6,fw:199,fh:172},d:{n:6,fw:228,fh:149}},wolf:{a: {n: 6, fw: 299, fh: 140}, d: {n: 6, fw: 260, fh: 169}}};
  const LD={};
  function img(k,t){const key=k+t;if(LD[key])return LD[key].ok?LD[key]:null;const im=LD[key]=new Image();
   im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');im.ok=1};
-  im.src=`assets/enemies/${k}_${t}.webp?b=1797767418`;return null}
+  im.src=`assets/enemies/${k}_${t}.webp?b=1797768744`;return null}
  A.has=k=>!!SHEETS[k]&&!/anim2off/.test(location.search);
  A.sheet=function(e,k){if(!A.has(k))return null;const S0=SHEETS[k];
   if(S0.d)img(k,'d');
