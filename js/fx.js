@@ -34,7 +34,7 @@ function drawFlag(now){{const c=SCN['castle_'+LV.world];if(c&&c.ok)return}const 
 // Közelharc: suhintás íve és szikrák a találat helyén
 function meleeFx(a,e){const ang=Math.atan2(e.y-a.y,e.x-a.x);S.fx.push({slash:1,x:(a.x+e.x)/2,y:(a.y+e.y)/2-.12,a:ang,t:0,life:.22});sparkFx(e.x,e.y-.15,'#ffffff');if(typeof sfx==='function')sfx('clash')}
 // Halál: a szörny képe eldől és elhalványul
-function corpseFx(e){if(typeof ESPR==='undefined'||!ESPR[e.k]||!ESPR[e.k].ok)return;S.fx.push({corpse:e.k,x:e.x,y:e.y,fl:e.vx>.2?-1:1,t:0,life:.55})}
+function corpseFx(e){if(typeof ESPR==='undefined'||!ESPR[e.k]||!ESPR[e.k].ok)return;if(window.ANIM2&&ANIM2.has(e.k))return; /* rajzolt halálsor van: a régi eldőlő állókép nem kell */S.fx.push({corpse:e.k,x:e.x,y:e.y,fl:e.vx>.2?-1:1,t:0,life:.55})}
 
 // Közelharci póz: felhúzás (hátradől) -> gyors csapás előre -> lassú visszaállás. off: előrelendülés (mezőben), rot: dőlés, sq: összenyomás
 function atkPose(cd,sw,swMax,engaged){

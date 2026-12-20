@@ -29,6 +29,7 @@ function featherBg(g,W,H){const f=T*.6;g.save();g.globalCompositeOperation='dest
  for(const [x0,y0,x1,y1,x,y,w,h] of [[0,0,0,f,0,0,W,f],[0,H,0,H-f*.6,0,H-f*.6,W,f*.6],[0,0,f,0,0,0,f,H],[W,0,W-f,0,W-f,0,f,H]]){const gr=g.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,'#000');gr.addColorStop(1,'#0000');g.fillStyle=gr;g.fillRect(x,y,w,h)}g.restore()}
 function drawBg(){const Q=DPR*BGQ,b=document.createElement('canvas');b.width=Math.round(COLS*T*Q);b.height=Math.round(ROWS*T*Q);const g=b.getContext('2d');g.scale(Q,Q);
  const th=THEMES[LV.world]||THEMES.forest,W=LV.world;
+ const AM=!!(window.AMB&&AMB.on(LV));if(AM)AMB.T=[];const nearC=(X,Y)=>{const C=LV.castle;return X/T>C.x-.6&&X/T<C.x+C.w+.6&&Y/T>ROWS-2.6};
  let sd=7+LEVELS.indexOf(LV)*131;const R=()=>(sd=sd*16807%2147483647)/2147483647,Wd=COLS*T,Hd=ROWS*T;
  // talaj: alapszín + lágy foltok + fűszálak
  g.fillStyle=th.g1;g.fillRect(0,0,Wd,Hd);
@@ -69,8 +70,8 @@ function drawBg(){const Q=DPR*BGQ,b=document.createElement('canvas');b.width=Mat
   g.fillStyle=W=='snow'?'#7f8c96':W=='desert'?'#9a6f42':'#3d3a36';ell(g,ex,ey,T*w,T*h);g.fillStyle='#1c1a1f';ell(g,ex,ey,T*w*.72,T*h*.72)}
  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const c=B[y][x],X=(x+.5)*T,Y=(y+.5)*T;
   // közvetlenül egy építési hely alatt nagy fa helyett kis bokor, hogy ne olvadjon bele a toronyba
-  if(c=='t'&&spotAt(x,y-1)){const im=decoImg(W,'x',x,y);if(im){const box=T*.62;g.fillStyle='#00000026';ell(g,X+T*.03,Y+T*.32,T*.24,T*.08);g.drawImage(im,X-box/2,Y+T*.42-box,box,box);continue}}
-  if((c=='t'||c=='r')&&decoImg(W,c,x,y)){const im=decoImg(W,c,x,y),big=c=='t',box=T*(big?1.35:1.05);g.fillStyle='#0000002e';ell(g,X+T*.04,Y+T*.36,T*(big?.42:.36),T*.12);g.drawImage(im,X-box/2,Y+T*.46-box,box,box);continue}
+  if(c=='t'&&spotAt(x,y-1)){const im=decoImg(W,'x',x,y);if(im){const box=T*.62;g.fillStyle='#00000026';ell(g,X+T*.03,Y+T*.32,T*.24,T*.08);if(AM&&!nearC(X,Y))AMB.T.push({im,x:X/T,y:(Y+T*.42)/T,b:.62,a:1.4});else g.drawImage(im,X-box/2,Y+T*.42-box,box,box);continue}}
+  if((c=='t'||c=='r')&&decoImg(W,c,x,y)){const im=decoImg(W,c,x,y),big=c=='t',box=T*(big?1.35:1.05);g.fillStyle='#0000002e';ell(g,X+T*.04,Y+T*.36,T*(big?.42:.36),T*.12);if(AM&&big&&!nearC(X,Y))AMB.T.push({im,x:X/T,y:(Y+T*.46)/T,b:1.35,a:1});else g.drawImage(im,X-box/2,Y+T*.46-box,box,box);continue}
   if(c=='t'){g.fillStyle='#0003';ell(g,X,Y+T*.3,T*.36,T*.12);
    if(W=='desert'){g.fillStyle='#3f7a35';const k=(a,b,w,h)=>{g.beginPath();g.roundRect?g.roundRect(X+a*T,Y+b*T,w*T,h*T,w*T/2):g.rect(X+a*T,Y+b*T,w*T,h*T);g.fill()};k(-.09,-.36,.18,.66);k(-.3,-.16,.14,.3);k(.16,-.26,.14,.26);g.fillStyle='#5aa04c';k(-.05,-.32,.06,.5);g.fillStyle='#f28ab0';circ(g,X,Y-T*.37,T*.05)}
    else if(W=='snow'){g.fillStyle='#5b3f26';g.fillRect(X-T*.05,Y+T*.12,T*.1,T*.18);g.fillStyle='#24513f';for(const[s,o]of[[.38,.14],[.3,-.06],[.22,-.24]]){g.beginPath();g.moveTo(X-T*s,Y+T*o);g.lineTo(X,Y+T*(o-.32));g.lineTo(X+T*s,Y+T*o);g.fill()}g.fillStyle='#fff';for(const[s,o]of[[.38,.14],[.3,-.06],[.22,-.24]]){g.beginPath();g.moveTo(X-T*s*.5,Y+T*(o-.16));g.lineTo(X,Y+T*(o-.32));g.lineTo(X+T*s*.5,Y+T*(o-.16));g.fill()}}
@@ -79,12 +80,12 @@ function drawBg(){const Q=DPR*BGQ,b=document.createElement('canvas');b.width=Mat
    g.fillStyle='#0003';ell(g,X,Y+T*.2,T*.3,T*.1);g.fillStyle=rc[0];ell(g,X,Y+T*.05,T*.3,T*.2);g.fillStyle=rc[1];ell(g,X-T*.07,Y-T*.02,T*.14,T*.08)}}
  // szórt kisebb díszletek az üres, úttól távolabbi mezőkön
  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){if(B[y][x]||spotAt(x,y)||((x*31+y*17+LEVELS.indexOf(LV)*5)%9))continue;if(ROADPTS.some(p=>Math.hypot(p.x-x-.5,p.y-y-.5)<.9))continue;
-  const im=decoImg(W,'x',x,y);if(!im)continue;const box=T*.72,X=(x+.5)*T,Y=(y+.5)*T;g.fillStyle='#00000026';ell(g,X+T*.03,Y+T*.3,T*.26,T*.08);g.drawImage(im,X-box/2,Y+T*.38-box,box,box)}
+  const im=decoImg(W,'x',x,y);if(!im)continue;const box=T*.72,X=(x+.5)*T,Y=(y+.5)*T;g.fillStyle='#00000026';ell(g,X+T*.03,Y+T*.3,T*.26,T*.08);if(AM&&!nearC(X,Y))AMB.T.push({im,x:X/T,y:(Y+T*.38)/T,b:.72,a:1.4});else g.drawImage(im,X-box/2,Y+T*.38-box,box,box)}
  // építési helyek: kőkerettel szegélyezett földkör
  for(const o of SPOTS)drawSpot(g,(o.x+.5)*T,(o.y+.58)*T,W);
  // (a régi széli sötétítés kikerült: a keret nélküli tábla a körülötte lévő talajba olvad)
  // vár
- {const cim=SCN['castle_'+W];if(cim&&cim.ok){const C=LV.castle,box=C.w*T*1.15,cxm=(C.x+1.5)*T;g.fillStyle='#0005';ell(g,cxm,ROWS*T,box*.48,T*.3);g.drawImage(cim,cxm-box/2,ROWS*T+T*.12-box,box,box);return b}}
+ {const cim=SCN['castle_'+W];if(cim&&cim.ok){const C=LV.castle,box=C.w*T*1.15,cxm=(C.x+1.5)*T;g.fillStyle='#0005';ell(g,cxm,ROWS*T,box*.48,T*.3);{const fc=AM&&AMB.castle(W);g.drawImage(fc?fc.base:cim,cxm-box/2,ROWS*T+T*.12-box,box,box)}return b}}
  const C=LV.castle,ox=C.x+1.5,cx0=C.x*T,cy0=(C.y+.1)*T,cw=C.w*T;g.fillStyle='#0004';ell(g,cx0+cw/2,ROWS*T,cw*.55,T*.2);
  g.fillStyle='#8c8476';g.fillRect(cx0+T*.25,cy0,cw-T*.5,T*.9);g.fillStyle='#b8b0a2';g.fillRect(cx0+T*.25,cy0,cw-T*.5,T*.14);
  for(const tx of [cx0+T*.05,cx0+cw-T*.65]){g.fillStyle='#9c9486';g.fillRect(tx,cy0-T*.4,T*.6,T*1.3);g.fillStyle='#c6beb0';for(let i=0;i<3;i++)g.fillRect(tx+i*T*.22,cy0-T*.55,T*.16,T*.18);g.fillStyle='#3a2a1a';g.fillRect(tx+T*.24,cy0-T*.1,T*.12,T*.22)}
@@ -205,16 +206,16 @@ const ESPR={},EBOX={bat:4.1,dragon:3.5,worm:3.1,slime:3,mini:3.2,troll:3.1,golem
 for(const k of Object.keys(ED)){const im=new Image();im.onload=()=>{const mk=c=>{const cv2=document.createElement('canvas');cv2.width=im.width;cv2.height=im.height;const g=cv2.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,cv2.width,cv2.height);return cv2};
  im.white=mk('#ffffff');im.ice=mk('#8fdcff');im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){top=Math.floor(i/48);break}im.hf=(48-top)/48;let l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const x=i%48;if(x<l)l=x;if(x>r)r=x}im.wf=(r-l+1)/48}catch(e){}im.ok=1};im.onerror=()=>{if(!im.rt){im.rt=1;setTimeout(()=>{im.src=`assets/enemies/${k}.webp?r=${Date.now()}`},400)}};lazyE(im,`assets/enemies/${k}.webp`,k);ESPR[k]=im}
 // Sétáló szörnyek képsorból (6 kocka, jobbra néznek)
-const EWALK={worm:[169,154,150],wolf:[137,118,115],goblin:[147,135,131],ork:[140,153,147],thief:[137,138,135],golem:[144,157,151],colossus:[147,154,149],treant:[136,153,148],dragon:[153,127,123],mini:[142,110,75],bat:[150,109,106],imp:[142,148,145],necro:[155,151,147],priest:[148,150,146],shaman:[139,150,147],knight:[160,148,144],troll:[137,142,139],slime:[172,93,90],rider:[108,143,135],boar:[150,160,141],frostgob:[108,144,137],sled:[155,118,108],icebear:[120,137,116],yeti:[113,129,115],icemage:[123,136,129],icedrake:[158,140,113]},EWI={};
+const EWALK={entlord:[160,154,147],worm:[171,152,147],wolf:[205,129,160],goblin:[169,133,126],ork:[134,150,147],thief:[202,152,144],golem:[153,152,156],colossus:[167,152,159],treant:[148,150,141],dragon:[203,152,140],mini:[143,91,94],bat:[213,152,156],imp:[168,152,158],necro:[155,151,147],priest:[140,149,136],shaman:[172,152,155],knight:[135,146,138],troll:[146,142,140],slime:[238,152,156],rider:[116,140,141],boar:[150,160,141],frostgob:[134,154,163],sled:[178,152,155],icebear:[179,152,160],yeti:[140,152,146],icemage:[147,152,147],icedrake:[215,152,128]},EWI={};
 
 for(const k in EWALK){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));im.ok=1};im.onerror=()=>{if(!im.rt){im.rt=1;setTimeout(()=>{im.src=`assets/enemies/${k}_w.webp?r=${Date.now()}`},400)}};lazyE(im,`assets/enemies/${k}_w.webp`,k);EWI[k]=im}
 function drawEnemySprite(e,d,g,U,now,X,Y,Y0,r,im){const WI=EWI[e.k],anim=!!(WI&&WI.ok);const k=e.k,box=r*(EBOX[k]||3.4),still=e.stun>0||e.frz>0||e.block;
  const rot=d.fly||still||anim?0:Math.sin((e.d||0)*9)*.07,sy=anim?1:d.fly?1+Math.sin(now/90+(e.d||0)*7)*.07:1+(still?0:Math.abs(Math.sin((e.d||0)*9))*.05-.025),
-  bottom=d.fly?Y+box*.45:Y0+r*.9-(Y0-Y),flip=anim?((e.vx||0)<-.05?-1:1):k==='wolf'||k==='thief'?(e.vx>.2?-1:1):1;
+  bottom=(d.fly?Y+box*.45:Y0+r*.9-(Y0-Y))-(e.jy||0)*U,flip=anim?((e.vx||0)<-.05?-1:1):k==='wolf'||k==='thief'?(e.vx>.2?-1:1):1;
  const lb=e.sw>0&&e.block?Math.sin((1-e.sw/.3)*Math.PI):0,lx=lb?(e.block.x-e.x):0,ly=lb?(e.block.y-e.y):0,lL=Math.hypot(lx,ly)||1;
  const hk=e.hf>0?e.hf/.12:0,rcx=hk&&e.rc?-(e.vx||0)*e.rc*T*hk:0,rcy=hk&&e.rc?-(e.vy||0)*e.rc*T*hk:0;g.save();g.translate(X+lx/lL*lb*T*.13+rcx,bottom+ly/lL*lb*T*.13+rcy);g.rotate(rot+lb*.18*(lx<0?-1:1));g.scale(flip*(1+.1*hk),sy*(1-.08*hk));
- if(anim){const [fw,fh,fg]=EWALK[k],sc=d.fly&&im.wf?box*im.wf/(fw*.92):box*(im.hf||.9)/fg,w=fw*sc,h=fh*sc,f=d.fly?Math.floor(now/90+(e.d||0)*3)%(WI.n||6):still?0:Math.floor((e.d||0)*(d.boss?4:7))%(WI.n||6),dr=src=>g.drawImage(src,f*fw,0,fw,fh,-w/2,-h,w,h);dr(WI);
-  if(e.frz>0){g.globalAlpha*=.55;dr(WI.ice)}if(e.hf>0){g.globalAlpha=Math.min(1,e.hf*7)*.8*(e._fa??1);dr(WI.white)}}
+ if(anim){const [fw,fh,fg]=EWALK[k],sc=d.fly&&im.wf?box*im.wf/(fw*.92):box*(im.hf||.9)/fg,w=fw*sc,h=fh*sc,f=d.fly?Math.floor(now/90+(e.d||0)*3)%(WI.n||6):still?0:Math.floor((e.d||0)*(d.boss?4:7))%(WI.n||6),a2=window.ANIM2&&ANIM2.on(k),st=window.ANIM2&&ANIM2.sheet(e,k),SI=st?st.im:WI,ff=st?st.f:f,FW=st?st.fw:fw,FH=st?st.fh:fh,W2=FW*sc,H2=FH*sc,dr=src=>a2&&!st?ANIM2.draw(g,src,f,fw,fh,w,h,e,d,now):g.drawImage(src,ff*FW,0,FW,FH,-W2/2,-H2,W2,H2);if((a2||window.ANIM2&&ANIM2.has(k))&&U===T)e._an={f,fw,fh,w,h,U,sc,flip,bx:X/U,by:bottom/U};dr(SI);
+  if(e.frz>0){g.globalAlpha*=.55;dr(SI.ice)}if(e.hf>0){g.globalAlpha=Math.min(1,e.hf*7)*.8*(e._fa??1);dr(SI.white)}}
  else{g.drawImage(im,-box/2,-box,box,box);
  if(e.frz>0){g.globalAlpha*=.55;g.drawImage(im.ice,-box/2,-box,box,box)}
  if(e.hf>0){g.globalAlpha=Math.min(1,e.hf*7)*.8*(e._fa??1);g.drawImage(im.white,-box/2,-box,box,box)}}
@@ -229,7 +230,7 @@ function drawEnemySprite(e,d,g,U,now,X,Y,Y0,r,im){const WI=EWI[e.k],anim=!!(WI&&
 
 // Ellenség rajza; g/U megadásával máshova (pl. az ellenségkönyvbe) is rajzolható
 function drawEnemy(e,g,U,now){g=g||cx;U=U||T;now=now||0;if(e.cv&&g===cx)return;const em=e.r&&e.r.caveD&&g===cx?Math.min(1,(e.d-e.r.caveD)/.5):1;if(em<1){g.save();g.globalAlpha*=Math.max(0,em);drawEnemy0(e,g,U,now);g.restore();return}drawEnemy0(e,g,U,now)}
-function drawEnemy0(e,g,U,now){const d=ED[e.k],X=e.x*U,Y0=e.y*U,r=d.sz*U,k=e.k;
+function drawEnemy0(e,g,U,now){if(e.hide>0)return;const d=ED[e.k],X=e.x*U,Y0=e.y*U,r=d.sz*U,k=e.k;
  // a barlangból előjövet fokozatosan válik láthatóvá
  const fadeIn=g===cx&&e.r?Math.max(0,Math.min(1,((e.d||0)-(d.fly?.1:.85))/(d.fly?.5:.75))):1;if(fadeIn<=0)return;e._fa=fadeIn;g.globalAlpha=fadeIn;
  if(e.under>0){if(window.BURROW_DRAW&&BURROW_DRAW(g,e,X,Y0,r))return;g.fillStyle='#7a5a32';ell(g,X,Y0+r*.3,r*1.15,r*.45);g.fillStyle='#c49a62';ell(g,X-r*.25,Y0+r*.12,r*.6,r*.22);return}
@@ -283,6 +284,7 @@ function draw(now){const zz0=typeof ZM!=='undefined'?ZM:{z:1,x:0,y:0},sk=S&&S.sh
  if(s&&!s.t){const X=(s.x+.5)*T,Y=(s.y+.58)*T,p=.5+.5*Math.sin(now/170);cx.fillStyle=`rgba(255,214,90,${.18+.12*p})`;ell(cx,X,Y,T*.46,T*.32);cx.strokeStyle='#ffd65a';cx.lineWidth=2.5+p*1.5;cx.beginPath();cx.ellipse(X,Y,T*.48,T*.34,0,0,7);cx.stroke()}
  if(s&&s.t){cx.fillStyle='#ffffff1c';cx.strokeStyle='#ffffffaa';cx.lineWidth=2;cx.beginPath();cx.arc((s.t.x+.5)*T,(s.t.y+.5)*T,range(s.t)*T,0,7);cx.fill();cx.stroke();
   if(s.t.rally){cx.strokeStyle='#ffd65a';cx.setLineDash([4,4]);cx.beginPath();cx.arc(s.t.rally.x*T,s.t.rally.y*T,T*.45,0,7);cx.stroke();cx.setLineDash([])}}
+ if(window.AMB&&AMB.T&&AMB.on(LV))AMB.ground(now);
  if(window.TFX)TFX.ground(now);
  const items=[];
  for(const t of S.towers){items.push({y:t.y+.5,f:()=>drawTower(t,now)});if(t.sold)for(const so of t.sold)if(!so.dead)items.push({y:so.y,f:()=>drawSoldier(so,stat(t).arm,t.l===3?(t.br===2?'shadow':t.br?'berserker':'knight'):'soldier')})}

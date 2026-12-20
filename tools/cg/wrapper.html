@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Castle Defenders</title>
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#140c1e;user-select:none;-webkit-user-select:none}
+#bg{position:fixed;inset:-40px;background:url(assets/ui/menu_main.jpg) center/cover;filter:blur(24px) brightness(.45)}
+#gf{position:absolute;left:50%;top:0;border:0;transform-origin:50% 0;display:block;background:#000;box-shadow:0 0 40px #000a}
+</style></head><body>
+<div id="bg"></div>
+<iframe id="gf" src="game.html" allow="autoplay; fullscreen" title="Castle Defenders"></iframe>
+<script>
+// Álló (telefonos) játék: tájolt képernyőn telefon-arányú keretben, olvasható méretre skálázva
+const f=document.getElementById('gf');
+function fit(){const w=innerWidth,h=innerHeight;
+ if(w/h<0.72){f.style.width=w+'px';f.style.height=h+'px';f.style.transform='translateX(-50%)';return}
+ const H=Math.max(h,680),W=Math.round(H*9/16),s=h/H;
+ f.style.width=W+'px';f.style.height=H+'px';f.style.transform='translateX(-50%) scale('+s+')'}
+addEventListener('resize',fit);fit();
+f.addEventListener('load',()=>{try{f.contentWindow.focus()}catch(e){}});
+addEventListener('pointerdown',()=>{try{f.contentWindow.focus()}catch(e){}});
+</script></body></html>

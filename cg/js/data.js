@@ -56,7 +56,7 @@ const ED={
  colossus:{abT:7,hp:3400,sp:.4,rw:220,sz:.52,col:'#9fd0e6',dk:'#3f7d99',dmg:10,atk:50,armor:.3,chill:1,boss:1},
  // 2026-12: új szörnyek. drop: halálakor ez marad utána (a vaddisznós goblinból a páncélos vaddisznó; a szánból 3 fagygoblin)
  // rage: fél élet alatt gyorsabb · smash: a körülötte álló összes katonát üti · icebolt: tornyokat lassít · freeze2: két tornyot fagyaszt (a tűzmágust nem)
- rider:{hp:50,sp:.95,rw:7,sz:.3,col:'#8a6a3a',dk:'#4a3420',dmg:1,atk:6,drop:'boar'},
+ rider:{hp:110,sp:1.15,rw:9,sz:.3,col:'#8a6a3a',dk:'#4a3420',dmg:1,atk:7,armor:.3,drop:'goblin'}, // a vaddisznó hal meg, a goblin leugrik és gyalog megy tovább
  boar:{hp:85,sp:1.3,rw:7,sz:.31,col:'#6b4a2a',dk:'#3a2614',dmg:1,atk:7,armor:.4},
  frostgob:{hp:40,sp:1.1,rw:5,sz:.25,col:'#7cb342',dk:'#2f5f8a',dmg:1,atk:5},
  sled:{hp:200,sp:1.5,rw:12,sz:.34,col:'#8a6a3a',dk:'#dfe9f2',dmg:3,atk:8,drop:'frostgob',dropN:3},
