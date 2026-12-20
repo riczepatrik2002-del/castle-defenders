@@ -145,7 +145,7 @@ Object.assign(ED,{
  shadowhound:{hp:80,sp:1.5,rw:7,sz:.32,col:'#3a2a4a',dk:'#140a1e',dmg:1,atk:8},
  mirrorknight:{abT:7,hp:2400,sp:.48,rw:180,sz:.48,col:'#d8d0f0',dk:'#4a3a6a',dmg:8,atk:56,armor:.35,boss:1,rage:1},
  warden:{abT:6,hp:9500,sp:.3,rw:800,sz:.76,col:'#5a3a6a',dk:'#1a0a24',dmg:20,atk:52,armor:.25,boss:1,lord:1,base:'warden',minion:'shadowhound',rage:1}});
-const WK={mirrorphantom:[116,154,150],assassin:[150,154,150],possarmor:[141,154,150],gargoyle:[160,154,150],puppeteer:[128,154,150],shadowhound:[218,154,150],mirrorknight:[132,154,150],warden:[134,154,150]};
+const WK={mirrorphantom:[123,152,152],assassin:[169,153,165],possarmor:[178,153,161],gargoyle:[192,152,167],puppeteer:[140,152,154],shadowhound:[269,162,178],mirrorknight:[146,152,159],warden:[167,153,159]};
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};lazyE(im,src,k);return im}
 for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
