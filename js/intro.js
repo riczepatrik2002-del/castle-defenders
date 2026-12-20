@@ -18,7 +18,7 @@ const X=()=>IT[lang]||IT.en;
 
 /* ---- mini főellenségek: a meglévő goblin és vaddisznós lovas nagyobb, főellenség-változata ---- */
 ED.gobchief={...ED.goblin,hp:300,sp:.7,rw:45,sz:.38,dmg:4,atk:16,boss:1};
-ED.warboar={...ED.rider,hp:560,sp:.8,rw:70,sz:.42,dmg:4,atk:18,armor:.25,boss:1,drop:'boar',dropN:2};
+ED.warboar={...ED.rider,hp:560,sp:.8,rw:70,sz:.42,dmg:4,atk:18,armor:.25,boss:1,drop:'goblin',dropN:1,dropHp:4};
 for(const[k,s]of[['gobchief','goblin'],['warboar','rider']]){if(typeof ESPR!=='undefined')ESPR[k]=ESPR[s];if(typeof EWI!=='undefined')EWI[k]=EWI[s];if(typeof EWALK!=='undefined')EWALK[k]=EWALK[s];if(typeof EBOX!=='undefined'&&EBOX[s])EBOX[k]=EBOX[s]}
 for(const lg in I18N){const o=I18N[lg],t=IT[lg]||IT.en;if(o&&o.en){if(Array.isArray(o.en.goblin)){o.en.gobchief=[t.chief,...o.en.goblin.slice(1)];o.en.warboar=[t.boar,...(o.en.rider||o.en.goblin).slice(1)]}else{o.en.gobchief=t.chief;o.en.warboar=t.boar}}}
 if(typeof L!=='undefined'&&L&&L.en&&!L.en.gobchief){const t=X();L.en.gobchief=Array.isArray(L.en.goblin)?[t.chief,...L.en.goblin.slice(1)]:t.chief;L.en.warboar=Array.isArray(L.en.goblin)?[t.boar,...(L.en.rider||L.en.goblin).slice(1)]:t.boar}
