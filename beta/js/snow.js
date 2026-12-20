@@ -2,7 +2,7 @@
 (function(){
 const K=['snowwolf','furgob','northork','frosttroll','icebat','northknight','snowtreant','snowshaman','icebeetle','icebeetlem','snowbandit','icegolem','northpriest','frostnecro','iceskel','iceworm'];
 const BASE={snowwolf:'wolf',furgob:'goblin',northork:'ork',frosttroll:'troll',icebat:'bat',northknight:'knight',snowtreant:'treant',snowshaman:'shaman',icebeetle:'slime',icebeetlem:'mini',snowbandit:'thief',icegolem:'golem',northpriest:'priest',frostnecro:'necro',iceskel:'imp',iceworm:'worm'};
-const WALK={snowwolf:[185,118,114],furgob:[136,135,131],northork:[151,153,149],frosttroll:[145,142,138],icebat:[109,109,105],northknight:[135,148,144],snowtreant:[133,153,149],snowshaman:[142,150,146],icebeetle:[120,93,89],icebeetlem:[120,93,89],snowbandit:[143,138,134],icegolem:[161,157,153],northpriest:[134,150,146],frostnecro:[144,151,147],iceskel:[124,148,144],iceworm:[154,154,150]};
+const WALK={snowwolf:[281,152,148],furgob:[177,153,151],northork:[172,152,148],frosttroll:[178,152,151],icebat:[174,152,186],northknight:[141,152,151],snowtreant:[133,153,149],snowshaman:[182,152,165],icebeetle:[224,153,168],icebeetlem:[224,153,168],snowbandit:[197,154,155],icegolem:[152,154,149],northpriest:[151,156,163],frostnecro:[156,152,160],iceskel:[124,148,144],iceworm:[154,154,150]};
 const IMG={icebeetlem:'icebeetle'}; // a kis jégbogár a nagy képét használja kicsiben
 const COL={snowwolf:['#e8f0f8','#7a8a9a'],furgob:['#8a6a40','#4a3420'],northork:['#7a9a5a','#4a3a2a'],frosttroll:['#a8c0d8','#4a5a6a'],icebat:['#a8d0f0','#3a5a7a'],northknight:['#8a98a8','#2a3440'],snowtreant:['#8a7a60','#e8f0f8'],snowshaman:['#e8f0f8','#4a7a3a'],icebeetle:['#a8d8f8','#3a5a7a'],icebeetlem:['#c8e8f8','#3a5a7a'],snowbandit:['#a0a0a8','#4a3a2a'],icegolem:['#9ad0f0','#2a5a8a'],northpriest:['#e8f0f8','#5a8ab0'],frostnecro:['#3a4a6a','#9ad0f0'],iceskel:['#d8e4ec','#5a7a9a'],iceworm:['#c8dcec','#3a5a7a']};
 const TX={
@@ -25,7 +25,7 @@ function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v
 const isSnow=lv=>lv.world==='snow'&&!lv.ch2;
 for(const key of K){const base=BASE[key],img=IMG[key]||key,c=COL[key];
  ED[key]=Object.assign({},ED[base],c?{col:c[0],dk:c[1]}:{});EWALK[key]=WALK[key];
- ESPR[key]=ld(`assets/enemies/${img}.webp?b=1797777199`,0,key);EWI[key]=ld(`assets/enemies/${img}_w.webp?b=1797777199`,1,key);
+ ESPR[key]=ld(`assets/enemies/${img}.webp?b=1797780482`,0,key);EWI[key]=ld(`assets/enemies/${img}_w.webp?b=1797780482`,1,key);
  if(!BOOK_TYPES.includes(key)){const i=BOOK_TYPES.indexOf(base);BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,key)}
  if(typeof EBOX!=='undefined'&&EBOX[base])EBOX[key]=EBOX[base];if(typeof COUNTER!=='undefined'&&COUNTER[base])COUNTER[key]=COUNTER[base];
  if(typeof COUNTER_BR!=='undefined'&&COUNTER_BR[base])COUNTER_BR[key]=COUNTER_BR[base];
