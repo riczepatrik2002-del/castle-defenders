@@ -39,13 +39,13 @@
  const ADJ={};for(const [a,b,via] of EDGES){(ADJ[a]=ADJ[a]||[]).push({to:b,pts:[NODES[a],...via,NODES[b]]});(ADJ[b]=ADJ[b]||[]).push({to:a,pts:[NODES[b],...via.slice().reverse(),NODES[a]]})}
  // figuratípusok: lap, kockaméret, járókockák, álló és különleges kocka, magasság (a falu szélességének hányada), sebesség, animációs tempó
  const KINDS={
-  guard:{src:'assets/units/ss_soldier.png?b=1797771743',fw:228,fh:175,fig:152,walk:[1,2,3,4],idle:0,sp:2.1,fps:7,h:.07},
-  farmer:{src:'assets/village/vl_farmer.webp?b=1797771743',fw:120,fh:132,fig:130,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:1.9,fps:9,h:.066},
-  woman:{src:'assets/village/vl_woman.webp?b=1797771743',fw:97,fh:134,fig:130,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:1.8,fps:9,h:.064},
-  child:{src:'assets/village/vl_child.webp?b=1797771743',fw:137,fh:128,fig:120,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:3.1,fps:13,h:.05},
-  oldman:{src:'assets/village/vl_oldman.webp?b=1797771743',fw:108,fh:133,fig:130,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:1.1,fps:6,h:.064},
-  dog:{src:'assets/village/vl_dog.webp?b=1797771743',fw:131,fh:103,fig:100,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:3,fps:12,h:.036},
-  hen:{src:'assets/village/vl_hen.webp?b=1797771743',fw:108,fh:92,fig:90,walk:[1,2,3,4],idle:0,peck:[5,6,6,5],sp:.7,fps:8,h:.028}};
+  guard:{st:1.0,src:'assets/units/ss_soldier.png?b=1797772099',fw:228,fh:175,fig:152,walk:[1,2,3,4],idle:0,sp:6,fps:7,h:.07},
+  farmer:{st:1.1,src:'assets/village/vl_farmer.webp?b=1797772099',fw:120,fh:132,fig:130,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:6,fps:9,h:.066},
+  woman:{st:1.0,src:'assets/village/vl_woman.webp?b=1797772099',fw:97,fh:134,fig:130,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:5.6,fps:9,h:.064},
+  child:{st:1.35,src:'assets/village/vl_child.webp?b=1797772099',fw:137,fh:128,fig:120,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:9,fps:13,h:.05},
+  oldman:{st:0.75,src:'assets/village/vl_oldman.webp?b=1797772099',fw:108,fh:133,fig:130,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:3.5,fps:6,h:.064},
+  dog:{st:1.7,src:'assets/village/vl_dog.webp?b=1797772099',fw:131,fh:103,fig:100,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:10,fps:12,h:.036},
+  hen:{st:0.55,src:'assets/village/vl_hen.webp?b=1797772099',fw:108,fh:92,fig:90,walk:[1,2,3,4],idle:0,peck:[5,6,6,5],sp:1.8,fps:8,h:.028}};
  window.VIL_KINDS=KINDS;
  const IMG={},TINT={};
  // a kutya három színben: a barna szőr képpontjait átszínezzük
@@ -67,9 +67,9 @@
   walkers.push(w)}
  function stepWalker(w,dt){const k=w.k;if(w.wait>0){w.wait-=dt;w.an+=dt*k.fps*.5;return}
   if(w.yard){const dx=(w.tx-w.x)*W/100,dy=(w.ty-w.y)*H/100,L=Math.hypot(dx,dy);if(L<1){w.wait=rnd(1,3.5);w.peck=Math.random()<.7;const y=w.yard;w.tx=Math.max(y[0],Math.min(y[2],w.x+rnd(-6,6)));w.ty=Math.max(y[1],Math.min(y[3],w.y+rnd(-1.5,1.5)));return}
-   const v=k.sp*w.sp*W*.01*dt;w.x+=dx/L*Math.min(v,L)*100/W;w.y+=dy/L*Math.min(v,L)*100/H;w.dir=dx<0?-1:1;w.peck=false;w.an+=dt*k.fps*w.sp;return}
+   const v=k.sp*w.sp*W*.01*dt,m=Math.min(v,L);w.x+=dx/L*m*100/W;w.y+=dy/L*m*100/H;w.dir=dx<0?-1:1;w.peck=false;w.an+=m/(W*k.h*1.2*k.st)*k.walk.length;return}
   const P0=w.e.pts[w.seg],P1=w.e.pts[w.seg+1],dx=(P1[0]-P0[0])*W/100,dy=(P1[1]-P0[1])*H/100,L=Math.hypot(dx,dy)||1;
-  w.u+=dt*k.sp*w.sp*W*.01/L;w.an+=dt*k.fps*w.sp;if(Math.abs(dx)>.5)w.dir=dx<0?-1:1;
+  const mv=dt*k.sp*w.sp*W*.01;w.u+=mv/L;w.an+=mv/(W*k.h*1.2*k.st)*k.walk.length; /* a lépések a megtett utat követik */ if(Math.abs(dx)>.5)w.dir=dx<0?-1:1;
   if(w.u>=1){w.u=0;w.seg++;if(w.seg>=w.e.pts.length-1){const at=w.e.to,opts=ADJ[at],back=w.from;let nx=opts.filter(o=>o.to!==back);if(!nx.length)nx=opts;w.from=at;w.e=nx[Math.floor(Math.random()*nx.length)];w.seg=0;
    if(Math.random()<.35){w.wait=rnd(1,3.5);w.spec=k.spec!==undefined&&Math.random()<.5}}}}
  function frameOf(w,t){const k=w.k;if(w.wait>0){if(w.peck&&k.peck)return k.peck[Math.floor(w.an)%k.peck.length];if(w.spec&&k.spec!==undefined&&w.wait>.5)return k.spec;return k.idle}return k.walk[Math.floor(w.an)%k.walk.length]}
