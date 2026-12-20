@@ -1,0 +1,82 @@
+// Élő falu: vízesés, lobogó várzászlók, füstölgő kémények, kovácsszikra, lámpások és fáklyák, madarak, felhőárnyékok, csillogó tó,
+// napszakok a valódi idő szerint (reggel, nappal, alkonyat, éjszaka: csillagok, szentjánosbogarak, erősebb fények).
+(function(){
+ // helyek a háttérképen (941×2613), a szélesség és a magasság %-ában
+ const TORCH=[[41.6,6.0],[58.3,6.0]];
+ const LAMP=[[7,15.3],[92.5,15.3],[16,24.4],[83,24.4],[15,64.3],[81,63.8],[13,76.3],[86,78.3]];
+ const FLAG=[[36.3,.55,41.8,1.95],[64.3,.55,70.2,1.95]];          // várzászlók (oszloponként hullámzanak)
+ const BANNER=[[28.2,6.2,33.4,9.3],[66.6,6.2,71.8,9.3]];          // oszlopos lobogók (soronként lengenek)
+ const FALL=[81.8,4.7,91.4,8.5];                                   // vízesés
+ const POND=[[19,93.6,49,97.2],[63,90.8,80,93.4]];
+ // kémények és kohó az épületképeken (a kép szélességének/magasságának hányadában), fokozatonként
+ const SMOKE={forge:{1:[.68,.1],2:[.73,.1]},tavern:{1:[.75,.1],2:[.8,.3]},pub:{1:[.7,.2],2:[.7,.2]}};
+ const FORGE={1:[.45,.56],2:[.4,.62]};
+ let cv=null,g=null,tint=null,raf=0,last=0,W=0,H=0,bg=null;const OFF={};
+ let smoke=[],sparks=[],flock=null,flT=4,motes=[],sparkT=0;
+ const clouds=[0,1].map(i=>({x:Math.random(),y:.2+i*.4,r:.35+Math.random()*.15}));
+ const stars=Array.from({length:40},()=>({x:Math.random(),y:Math.random()*.045,p:Math.random()*6,s:.5+Math.random()}));
+ // napszak: 0 éjszaka … 1 nappal, plusz alkonyat/hajnal szín
+ function daylight(){const d=new Date(),h=d.getHours()+d.getMinutes()/60;
+  if(window.VIL_HOUR!==undefined)return dl(window.VIL_HOUR);return dl(h)}
+ function dl(h){if(h>=7&&h<18)return{day:1,dusk:0};if(h>=18&&h<20)return{day:1-(h-18)/2,dusk:Math.sin((h-18)/2*Math.PI)};if(h>=5&&h<7)return{day:(h-5)/2,dusk:Math.sin((h-5)/2*Math.PI)*.8};return{day:0,dusk:0}}
+ const glow=(x,y,r,col,a)=>{const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},0)`);g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)};
+ const P=(px,py)=>[px/100*W,py/100*H];
+ function ensure(){const host=document.getElementById('vilin');if(!host)return false;
+  if(!cv||!host.contains(cv)){cv=document.createElement('canvas');cv.id='vilfx';cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6';g=cv.getContext('2d');
+   tint=document.createElement('div');tint.id='viltint';tint.style.cssText='position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply';
+   const bgi=host.querySelector('.vbg');if(bgi)bgi.after(tint);else host.prepend(tint);host.appendChild(cv)}
+  bg=host.querySelector('.vbg');const r=host.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+  if(Math.round(r.width*dpr)!==cv.width||Math.round(r.height*dpr)!==cv.height){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+  W=r.width;H=r.height;g.setTransform(dpr,0,0,dpr,0,0);return W>0}
+ // egy épület képének téglalapja a #vilin-en belül
+ function bldBox(k){const b=document.querySelector(`#vilin .vb[data-k="${k}"] img`);if(!b||!b.complete)return null;const h=document.getElementById('vilin').getBoundingClientRect(),r=b.getBoundingClientRect();return{x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height,st:+((b.src.match(/(\d)\.webp/)||[])[1]||0)}}
+ function frame(now){raf=0;if(screen!=='vil'||document.hidden){return}raf=requestAnimationFrame(frame);if(!ensure())return;
+  const dt=Math.min(.05,(now-(last||now))/1000);last=now;const t=now/1000,D=daylight(),night=1-D.day;
+  // napszak színezés (szorzó réteg)
+  const nn=night**1.4,tr=Math.round(255-nn*165),tg=Math.round(255-nn*145-D.dusk*45),tb=Math.round(255-nn*65-D.dusk*95),tcol=`rgb(${tr},${tg},${tb})`;
+  if(tint.dataset.c!==tcol){tint.dataset.c=tcol;tint.style.background=tcol;const f=`brightness(${(1-nn*.5).toFixed(3)}) saturate(${(1-nn*.25).toFixed(3)}) sepia(${(D.dusk*.3).toFixed(3)})`;document.querySelectorAll('#vilin .vb img').forEach(i=>i.style.filter=f+' drop-shadow(0 6px 6px #0008)')}
+  g.clearRect(0,0,W,H);
+  // lobogó várzászlók és oszlopos lobogók: a háttérkép kis darabjait rajzoljuk vissza eltolva
+  if(bg&&bg.complete&&bg.naturalWidth){const kx=bg.naturalWidth/W,ky=bg.naturalHeight/H;
+   // a háttér darabját előbb egy kis vászonra másoljuk és a napszak színével szorozzuk, onnan rajzoljuk hullámoztatva
+   const crop=(a,b,c,d,i)=>{const[x0,y0]=P(a,b),[x1,y1]=P(c,d),w=x1-x0,h=y1-y0,sw=Math.max(1,Math.round(w*kx)),sh=Math.max(1,Math.round(h*ky));let o=OFF[i];if(!o||o.width!==sw||o.height!==sh){o=OFF[i]=document.createElement('canvas');o.width=sw;o.height=sh;o.c=''}
+    if(o.c!==tcol){const q=o.getContext('2d');q.globalCompositeOperation='source-over';q.drawImage(bg,x0*kx,y0*ky,sw,sh,0,0,sw,sh);q.globalCompositeOperation='multiply';q.fillStyle=tcol;q.fillRect(0,0,sw,sh);o.c=tcol}return{o,x0,y0,w,h,sw,sh}};
+   FLAG.forEach(([a,b,c,d],i)=>{const{o,x0,y0,w,h,sw,sh}=crop(a,b,c,d,'f'+i);for(let x=0;x<w;x++){const u=x/w,dy=Math.sin(t*6.5-u*5+a)*u*h*.09;g.drawImage(o,x/w*sw,0,Math.max(1,sw/w),sh,x0+x,y0+dy,1.2,h)}});
+   BANNER.forEach(([a,b,c,d],i)=>{const{o,x0,y0,w,h,sw,sh}=crop(a,b,c,d,'b'+i);for(let y=0;y<h;y++){const u=y/h,dx=Math.sin(t*2.2-u*3+a)*u*w*.035;g.drawImage(o,0,y/h*sh,sw,Math.max(1,sh/h),x0+dx,y0+y,w,1.2)}})}
+  // felhőárnyékok (nappal)
+  if(D.day>.3)for(const c of clouds){c.x+=dt*.012;if(c.x-c.r>1.3){c.x=-c.r;c.y=Math.random()}const x=c.x*W,y=c.y*H,r=c.r*W*1.4,gr=g.createRadialGradient(x,y,r*.2,x,y,r);gr.addColorStop(0,`rgba(10,30,20,${.12*D.day})`);gr.addColorStop(1,'rgba(10,30,20,0)');g.fillStyle=gr;g.beginPath();g.ellipse(x,y,r*1.2,r*.7,.3,0,7);g.fill()}
+  // vízesés: lefelé futó fénycsíkok és pára a lábánál
+  {const[x0,y0]=P(FALL[0],FALL[1]),[x1,y1]=P(FALL[2],FALL[3]),w=x1-x0,h=y1-y0;g.save();g.beginPath();g.moveTo(x0+w*.28,y0);g.lineTo(x0+w*.62,y0);g.lineTo(x1,y1);g.lineTo(x0,y1);g.closePath();g.clip();
+   g.strokeStyle='rgba(255,255,255,.55)';g.lineCap='round';for(let i=0;i<16;i++){const u=(i*.618)%1,x=x0+w*(.3+u*.5)+(u-.5)*w*.4*((t*0+1)),ph=((t*1.6+i*.37)%1),y=y0+ph*h*1.2-h*.1;g.lineWidth=1+(i%3)*.6;g.beginPath();g.moveTo(x+(y-y0)/h*w*(u-.5)*.5,y);g.lineTo(x+(y-y0+h*.12)/h*w*(u-.5)*.5,y+h*.12);g.stroke()}g.restore();
+   for(let i=0;i<5;i++){const ph=(t*.5+i*.2)%1,x=x0+w*(.15+i*.18),y=y1+H*.002;glow(x,y-ph*H*.006,W*(.025+ph*.03),'240,250,255',.35*(1-ph))}}
+  // tavacska: csillogás és fodrok
+  for(const [a,b,c,d] of POND){const[x0,y0]=P(a,b),[x1,y1]=P(c,d);for(let i=0;i<4;i++){const ph=(t*.35+i*.27+a*.1)%1,x=x0+(x1-x0)*((i*.37+a*.013)%1),y=y0+(y1-y0)*((i*.61)%1),r=W*(.01+ph*.03);g.strokeStyle=`rgba(230,250,255,${.5*(1-ph)})`;g.lineWidth=1;g.beginPath();g.ellipse(x,y,r,r*.45,0,0,7);g.stroke()}
+   const p=Math.max(0,Math.sin(t*2.3+a))**10;if(p>.05){g.globalCompositeOperation='lighter';glow(x0+(x1-x0)*.4,y0+(y1-y0)*.5,W*.025*p+1,'255,255,255',p*.7);g.globalCompositeOperation='source-over'}}
+  // füst a kéményekből
+  for(const k in SMOKE){const b=bldBox(k);if(!b||!b.st||!SMOKE[k][b.st])continue;const[fx,fy]=SMOKE[k][b.st];if(Math.random()<dt*3.5)smoke.push({x:b.x+b.w*fx,y:b.y+b.h*fy,t:0,l:3+Math.random()*1.5,vx:4+Math.random()*4,r:b.w*.03})}
+  for(const s of smoke){s.t+=dt;s.x+=s.vx*dt;s.y-=14*dt;const k=s.t/s.l,r=s.r*(1+k*2.5);g.fillStyle=`rgba(225,225,230,${.4*(1-k)})`;g.beginPath();g.arc(s.x,s.y,r,0,7);g.fill()}smoke=smoke.filter(s=>s.t<s.l);
+  // kovácsszikra a kohóból
+  {const b=bldBox('forge');if(b&&b.st&&FORGE[b.st]){sparkT-=dt;const[fx,fy]=FORGE[b.st],ox=b.x+b.w*fx,oy=b.y+b.h*fy;glow(ox,oy,b.w*(.16+.03*Math.sin(t*11)),'255,150,50',.25+.1*Math.sin(t*7));
+   if(sparkT<=0){sparkT=.9+Math.random()*1.4;for(let i=0;i<9;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,v=30+Math.random()*50;sparks.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,l:.5+Math.random()*.5})}}}}
+  g.globalCompositeOperation='lighter';for(const s of sparks){s.t+=dt;s.vy+=90*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;const k=s.t/s.l;g.fillStyle=`rgba(255,${200-k*100|0},90,${1-k})`;g.fillRect(s.x-1,s.y-1,2,2)}g.globalCompositeOperation='source-over';sparks=sparks.filter(s=>s.t<s.l);
+  // fáklyák és lámpások (éjjel erősebben, fénytócsával)
+  g.globalCompositeOperation='lighter';
+  for(const [a,b] of TORCH){const[x,y]=P(a,b),fl=.6+.25*Math.sin(t*13+a)+.15*Math.sin(t*29+b);glow(x,y,W*(.05+.04*night)*(.9+.1*fl),'255,170,70',(.35+.35*night)*fl)}
+  for(const [a,b] of LAMP){const[x,y]=P(a,b),fl=.8+.12*Math.sin(t*9+a)+.08*Math.sin(t*23+b);glow(x,y,W*(.035+.05*night),'255,200,110',(.18+.5*night)*fl);if(night>.2)glow(x,y+H*.012,W*.09,'255,190,100',.18*night)}
+  g.globalCompositeOperation='source-over';
+  // csillagok az égen (éjjel)
+  if(night>.3)for(const s of stars){const a=(night-.3)*(.5+.5*Math.sin(t*2+s.p));g.fillStyle=`rgba(255,255,240,${a})`;g.fillRect(s.x*W,s.y*H,s.s*1.4,s.s*1.4)}
+  // szentjánosbogarak (este, éjjel) és pillangók (nappal)
+  const nm=night>.4?22:6;while(motes.length<nm)motes.push({x:Math.random(),y:.1+Math.random()*.88,t:0,l:4+Math.random()*4,p:Math.random()*6,c:['#fff3a0','#ffd0f0','#cfe8ff','#ffffff'][Math.floor(Math.random()*4)]});if(motes.length>nm)motes.length=nm;
+  for(const m of motes){m.t+=dt;const x=(m.x+Math.sin(m.t*.4+m.p)*.03)*W,y=(m.y+Math.cos(m.t*.33+m.p)*.012)*H,k=Math.sin(Math.PI*m.t/m.l);
+   if(night>.4){g.globalCompositeOperation='lighter';glow(x,y,W*.012,'215,255,120',k*(.5+.5*Math.sin(t*3+m.p)));g.globalCompositeOperation='source-over'}
+   else{const f=Math.abs(Math.sin(t*14+m.p))*W*.008+W*.002;g.fillStyle=m.c;g.globalAlpha=k*.9;g.beginPath();g.ellipse(x-f*.6,y,f,W*.004,0,0,7);g.ellipse(x+f*.6,y,f,W*.004,0,0,7);g.fill();g.globalAlpha=1}}
+  motes=motes.filter(m=>m.t<m.l);
+  // madárcsapat a vár fölött (nappal)
+  flT-=dt;if(!flock&&flT<=0&&D.day>.5){flT=14+Math.random()*12;flock={x:-.1,y:.01+Math.random()*.04,n:5+Math.floor(Math.random()*3)}}
+  if(flock){flock.x+=dt*.07;if(flock.x>1.2)flock=null;else for(let i=0;i<flock.n;i++){const o=i===0?0:Math.ceil(i/2)*(i%2?1:-1),x=(flock.x-Math.abs(o)*.025)*W,y=(flock.y+o*.004)*H,w=Math.sin(t*11+i)*W*.008;g.strokeStyle='rgba(40,30,25,.85)';g.lineWidth=1.4;g.beginPath();g.moveTo(x-W*.014,y-w);g.quadraticCurveTo(x-W*.005,y-w*.3,x,y);g.quadraticCurveTo(x+W*.005,y-w*.3,x+W*.014,y-w);g.stroke()}}}
+ function start(){if(!raf){last=0;raf=requestAnimationFrame(frame)}}
+ const _rv=window.renderVillage;window.renderVillage=function(){const r=_rv.apply(this,arguments);cv=null;if(tint)tint.dataset.c='';start();return r};
+ const _ov=window.openVillage;window.openVillage=function(){const r=_ov.apply(this,arguments);start();return r};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&screen==='vil')start()});
+})();

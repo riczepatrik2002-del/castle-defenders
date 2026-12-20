@@ -54,12 +54,12 @@ const css=document.createElement('style');css.textContent='#map-end{max-width:mi
 function btn(){const e=document.getElementById('map-end');if(!e)return;let b=document.getElementById('map-dch');
  if(!b){b=document.createElement('button');b.id='map-dch';e.insertAdjacentElement('afterend',b);
   b.addEventListener('click',()=>{try{sfx('click')}catch(x){}if(CUR_MAX()<ENDLESS_AT)return mtoast('🔒 '+(document.querySelector('#map-end small')||{}).textContent);
-   const t=T(),m=t.m[mod().id];showCard({icon:'<img src="assets/ui/ic_daily.webp?b=1797759945" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">',col:'#2f9b7c',kicker:t.t,title:m[0],text:m[1]+'\n\n'+t.intro+'\n\n'+t.ms});
+   const t=T(),m=t.m[mod().id];showCard({icon:'<img src="assets/ui/ic_daily.webp?b=1797761006" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">',col:'#2f9b7c',kicker:t.t,title:m[0],text:m[1]+'\n\n'+t.intro+'\n\n'+t.ms});
    const ok=document.getElementById('bk-ok');if(ok){ok.textContent=t.go;const go=()=>{setTimeout(()=>startEndless(true),60)};ok.addEventListener('click',go,{once:true});const bb=document.createElement('button');bb.id='bk-dback';bb.textContent=(BACK[typeof lang!=='undefined'&&BACK[lang]?lang:'en']);bb.style.cssText='display:block;margin:10px auto 0;min-height:0;padding:8px 22px;font-weight:700';
     bb.onclick=e=>{e.stopPropagation();ok.removeEventListener('click',go);ok.click()};ok.after(bb);
     const bk=document.getElementById('bk');const ob=new MutationObserver(()=>{if(bk.hidden){ob.disconnect();const x=document.getElementById('bk-dback');x&&x.remove();setTimeout(()=>ok.removeEventListener('click',go),0)}});ob.observe(bk,{attributes:true,attributeFilter:['hidden']})}})}
  const ok=CUR_MAX()>=ENDLESS_AT,t=T(),s=st();b.className=ok?'':'lk';
- {const ei=e.querySelector('.eic');if(ei&&!e.classList.contains('lk'))ei.innerHTML='<img src="assets/ui/ic_endless.webp?b=1797759945" alt="">'}
- b.innerHTML=`<span class="eic">${ok?'<img src="assets/ui/ic_daily.webp?b=1797759945" alt="">':'🔒'}</span><span class="etx"><b>${t.t}</b><small>${ok?(t.m[mod().id][0]+(s.best?' · '+t.best(s.best):'')):''}</small></span>`}
+ {const ei=e.querySelector('.eic');if(ei&&!e.classList.contains('lk'))ei.innerHTML='<img src="assets/ui/ic_endless.webp?b=1797761006" alt="">'}
+ b.innerHTML=`<span class="eic">${ok?'<img src="assets/ui/ic_daily.webp?b=1797761006" alt="">':'🔒'}</span><span class="etx"><b>${t.t}</b><small>${ok?(t.m[mod().id][0]+(s.best?' · '+t.best(s.best):'')):''}</small></span>`}
 const _om=openMap;openMap=function(){const r=_om.apply(this,arguments);setTimeout(()=>{try{btn()}catch(e){console.error(e)}},0);return r};
 })();
