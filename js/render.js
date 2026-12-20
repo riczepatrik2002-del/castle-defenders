@@ -29,6 +29,7 @@ function featherBg(g,W,H){const f=T*.6;g.save();g.globalCompositeOperation='dest
  for(const [x0,y0,x1,y1,x,y,w,h] of [[0,0,0,f,0,0,W,f],[0,H,0,H-f*.6,0,H-f*.6,W,f*.6],[0,0,f,0,0,0,f,H],[W,0,W-f,0,W-f,0,f,H]]){const gr=g.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,'#000');gr.addColorStop(1,'#0000');g.fillStyle=gr;g.fillRect(x,y,w,h)}g.restore()}
 function drawBg(){const Q=DPR*BGQ,b=document.createElement('canvas');b.width=Math.round(COLS*T*Q);b.height=Math.round(ROWS*T*Q);const g=b.getContext('2d');g.scale(Q,Q);
  const th=THEMES[LV.world]||THEMES.forest,W=LV.world;
+ const AM=!!(window.AMB&&AMB.on(LV));if(AM)AMB.T=[];const nearC=(X,Y)=>{const C=LV.castle;return X/T>C.x-.6&&X/T<C.x+C.w+.6&&Y/T>ROWS-2.6};
  let sd=7+LEVELS.indexOf(LV)*131;const R=()=>(sd=sd*16807%2147483647)/2147483647,Wd=COLS*T,Hd=ROWS*T;
  // talaj: alapszín + lágy foltok + fűszálak
  g.fillStyle=th.g1;g.fillRect(0,0,Wd,Hd);
@@ -69,8 +70,8 @@ function drawBg(){const Q=DPR*BGQ,b=document.createElement('canvas');b.width=Mat
   g.fillStyle=W=='snow'?'#7f8c96':W=='desert'?'#9a6f42':'#3d3a36';ell(g,ex,ey,T*w,T*h);g.fillStyle='#1c1a1f';ell(g,ex,ey,T*w*.72,T*h*.72)}
  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const c=B[y][x],X=(x+.5)*T,Y=(y+.5)*T;
   // közvetlenül egy építési hely alatt nagy fa helyett kis bokor, hogy ne olvadjon bele a toronyba
-  if(c=='t'&&spotAt(x,y-1)){const im=decoImg(W,'x',x,y);if(im){const box=T*.62;g.fillStyle='#00000026';ell(g,X+T*.03,Y+T*.32,T*.24,T*.08);g.drawImage(im,X-box/2,Y+T*.42-box,box,box);continue}}
-  if((c=='t'||c=='r')&&decoImg(W,c,x,y)){const im=decoImg(W,c,x,y),big=c=='t',box=T*(big?1.35:1.05);g.fillStyle='#0000002e';ell(g,X+T*.04,Y+T*.36,T*(big?.42:.36),T*.12);g.drawImage(im,X-box/2,Y+T*.46-box,box,box);continue}
+  if(c=='t'&&spotAt(x,y-1)){const im=decoImg(W,'x',x,y);if(im){const box=T*.62;g.fillStyle='#00000026';ell(g,X+T*.03,Y+T*.32,T*.24,T*.08);if(AM&&!nearC(X,Y))AMB.T.push({im,x:X/T,y:(Y+T*.42)/T,b:.62,a:1.4});else g.drawImage(im,X-box/2,Y+T*.42-box,box,box);continue}}
+  if((c=='t'||c=='r')&&decoImg(W,c,x,y)){const im=decoImg(W,c,x,y),big=c=='t',box=T*(big?1.35:1.05);g.fillStyle='#0000002e';ell(g,X+T*.04,Y+T*.36,T*(big?.42:.36),T*.12);if(AM&&big&&!nearC(X,Y))AMB.T.push({im,x:X/T,y:(Y+T*.46)/T,b:1.35,a:1});else g.drawImage(im,X-box/2,Y+T*.46-box,box,box);continue}
   if(c=='t'){g.fillStyle='#0003';ell(g,X,Y+T*.3,T*.36,T*.12);
    if(W=='desert'){g.fillStyle='#3f7a35';const k=(a,b,w,h)=>{g.beginPath();g.roundRect?g.roundRect(X+a*T,Y+b*T,w*T,h*T,w*T/2):g.rect(X+a*T,Y+b*T,w*T,h*T);g.fill()};k(-.09,-.36,.18,.66);k(-.3,-.16,.14,.3);k(.16,-.26,.14,.26);g.fillStyle='#5aa04c';k(-.05,-.32,.06,.5);g.fillStyle='#f28ab0';circ(g,X,Y-T*.37,T*.05)}
    else if(W=='snow'){g.fillStyle='#5b3f26';g.fillRect(X-T*.05,Y+T*.12,T*.1,T*.18);g.fillStyle='#24513f';for(const[s,o]of[[.38,.14],[.3,-.06],[.22,-.24]]){g.beginPath();g.moveTo(X-T*s,Y+T*o);g.lineTo(X,Y+T*(o-.32));g.lineTo(X+T*s,Y+T*o);g.fill()}g.fillStyle='#fff';for(const[s,o]of[[.38,.14],[.3,-.06],[.22,-.24]]){g.beginPath();g.moveTo(X-T*s*.5,Y+T*(o-.16));g.lineTo(X,Y+T*(o-.32));g.lineTo(X+T*s*.5,Y+T*(o-.16));g.fill()}}
@@ -79,12 +80,12 @@ function drawBg(){const Q=DPR*BGQ,b=document.createElement('canvas');b.width=Mat
    g.fillStyle='#0003';ell(g,X,Y+T*.2,T*.3,T*.1);g.fillStyle=rc[0];ell(g,X,Y+T*.05,T*.3,T*.2);g.fillStyle=rc[1];ell(g,X-T*.07,Y-T*.02,T*.14,T*.08)}}
  // szórt kisebb díszletek az üres, úttól távolabbi mezőkön
  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){if(B[y][x]||spotAt(x,y)||((x*31+y*17+LEVELS.indexOf(LV)*5)%9))continue;if(ROADPTS.some(p=>Math.hypot(p.x-x-.5,p.y-y-.5)<.9))continue;
-  const im=decoImg(W,'x',x,y);if(!im)continue;const box=T*.72,X=(x+.5)*T,Y=(y+.5)*T;g.fillStyle='#00000026';ell(g,X+T*.03,Y+T*.3,T*.26,T*.08);g.drawImage(im,X-box/2,Y+T*.38-box,box,box)}
+  const im=decoImg(W,'x',x,y);if(!im)continue;const box=T*.72,X=(x+.5)*T,Y=(y+.5)*T;g.fillStyle='#00000026';ell(g,X+T*.03,Y+T*.3,T*.26,T*.08);if(AM&&!nearC(X,Y))AMB.T.push({im,x:X/T,y:(Y+T*.38)/T,b:.72,a:1.4});else g.drawImage(im,X-box/2,Y+T*.38-box,box,box)}
  // építési helyek: kőkerettel szegélyezett földkör
  for(const o of SPOTS)drawSpot(g,(o.x+.5)*T,(o.y+.58)*T,W);
  // (a régi széli sötétítés kikerült: a keret nélküli tábla a körülötte lévő talajba olvad)
  // vár
- {const cim=SCN['castle_'+W];if(cim&&cim.ok){const C=LV.castle,box=C.w*T*1.15,cxm=(C.x+1.5)*T;g.fillStyle='#0005';ell(g,cxm,ROWS*T,box*.48,T*.3);g.drawImage(cim,cxm-box/2,ROWS*T+T*.12-box,box,box);return b}}
+ {const cim=SCN['castle_'+W];if(cim&&cim.ok){const C=LV.castle,box=C.w*T*1.15,cxm=(C.x+1.5)*T;g.fillStyle='#0005';ell(g,cxm,ROWS*T,box*.48,T*.3);{const fc=AM&&AMB.castle(W);g.drawImage(fc?fc.base:cim,cxm-box/2,ROWS*T+T*.12-box,box,box)}return b}}
  const C=LV.castle,ox=C.x+1.5,cx0=C.x*T,cy0=(C.y+.1)*T,cw=C.w*T;g.fillStyle='#0004';ell(g,cx0+cw/2,ROWS*T,cw*.55,T*.2);
  g.fillStyle='#8c8476';g.fillRect(cx0+T*.25,cy0,cw-T*.5,T*.9);g.fillStyle='#b8b0a2';g.fillRect(cx0+T*.25,cy0,cw-T*.5,T*.14);
  for(const tx of [cx0+T*.05,cx0+cw-T*.65]){g.fillStyle='#9c9486';g.fillRect(tx,cy0-T*.4,T*.6,T*1.3);g.fillStyle='#c6beb0';for(let i=0;i<3;i++)g.fillRect(tx+i*T*.22,cy0-T*.55,T*.16,T*.18);g.fillStyle='#3a2a1a';g.fillRect(tx+T*.24,cy0-T*.1,T*.12,T*.22)}
@@ -283,6 +284,7 @@ function draw(now){const zz0=typeof ZM!=='undefined'?ZM:{z:1,x:0,y:0},sk=S&&S.sh
  if(s&&!s.t){const X=(s.x+.5)*T,Y=(s.y+.58)*T,p=.5+.5*Math.sin(now/170);cx.fillStyle=`rgba(255,214,90,${.18+.12*p})`;ell(cx,X,Y,T*.46,T*.32);cx.strokeStyle='#ffd65a';cx.lineWidth=2.5+p*1.5;cx.beginPath();cx.ellipse(X,Y,T*.48,T*.34,0,0,7);cx.stroke()}
  if(s&&s.t){cx.fillStyle='#ffffff1c';cx.strokeStyle='#ffffffaa';cx.lineWidth=2;cx.beginPath();cx.arc((s.t.x+.5)*T,(s.t.y+.5)*T,range(s.t)*T,0,7);cx.fill();cx.stroke();
   if(s.t.rally){cx.strokeStyle='#ffd65a';cx.setLineDash([4,4]);cx.beginPath();cx.arc(s.t.rally.x*T,s.t.rally.y*T,T*.45,0,7);cx.stroke();cx.setLineDash([])}}
+ if(window.AMB&&AMB.T&&AMB.on(LV))AMB.ground(now);
  if(window.TFX)TFX.ground(now);
  const items=[];
  for(const t of S.towers){items.push({y:t.y+.5,f:()=>drawTower(t,now)});if(t.sold)for(const so of t.sold)if(!so.dead)items.push({y:so.y,f:()=>drawSoldier(so,stat(t).arm,t.l===3?(t.br===2?'shadow':t.br?'berserker':'knight'):'soldier')})}
