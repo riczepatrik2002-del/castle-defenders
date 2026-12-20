@@ -3,7 +3,7 @@
 // és a szörny saját állapota szerint mozog: járás → támadás (felhúzás / ütés a sebzés pillanatában / visszahúzódás) → járás, találat, halál.
 // Kikapcsolás: ?anim2off a címben. Csak látvány: a játéklogika nem változik.
 (function(){
- const ON=new Set(/anim2off/.test(location.search)?[]:['entlord']);
+ const ON=new Set(/anim2off/.test(location.search)?[]:['']);
  // mozgáscsaládok és szörnyenkénti beállítások
  const FAM={
   hum:{lean:1,sway:1,breath:.03,wind:.13,strike:.24,squash:.07,die:'fall',dieT:1.05},
@@ -37,7 +37,7 @@
 
  // ---- rajzolt képsorok (ChatGPT): támadás és halál szörnyenként; a járás a szokásos _w lapon ----
  // a: támadás (0 készenlét, 1–2 felhúzás, 3 lecsapás = a sebzés pillanata, 4–5 visszahúzódás), d: halál (az utolsó kocka a fekvő test)
- const SHEETS={ork:{a:{n:6,fw:199,fh:172},d:{n:6,fw:228,fh:149}},wolf:{a: {n: 6, fw: 299, fh: 140}, d: {n: 6, fw: 260, fh: 169}}};
+ const SHEETS={ork:{a:{n:6,fw:199,fh:172},d:{n:6,fw:228,fh:149}},wolf:{a: {n: 6, fw: 299, fh: 140}, d: {n: 6, fw: 260, fh: 169}},goblin:{a: {n: 6, fw: 254, fh: 143}, d: {n: 6, fw: 207, fh: 149}, l: {n: 4, fw: 187, fh: 144}},knight:{a: {n: 6, fw: 180, fh: 159}, d: {n: 6, fw: 192, fh: 151}},troll:{a: {n: 6, fw: 199, fh: 198}, d: {n: 6, fw: 203, fh: 163}},rider:{a: {n: 6, fw: 188, fh: 153}, d: {n: 6, fw: 153, fh: 161}},priest:{a: {n: 6, fw: 251, fh: 174}, d: {n: 6, fw: 246, fh: 161}},treant:{a: {n: 6, fw: 252, fh: 177}, d: {n: 6, fw: 195, fh: 164}},entlord:{d: {n: 6, fw: 211, fh: 188}}};
  const LD={};
  function img(k,t){const key=k+t;if(LD[key])return LD[key].ok?LD[key]:null;const im=LD[key]=new Image();
   im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');im.ok=1};
@@ -55,7 +55,7 @@
  const CORPSE=[];
  const _kill=kill;kill=function(e){const an=e._an;if(an&&(ON.has(e.k)||A.has(e.k))&&CORPSE.length<14&&!e.gone)CORPSE.push({k:e.k,an,t:0,dir:an.flip,ph:Math.random()*6});return _kill.apply(this,arguments)};
  const _sg=startGame;startGame=function(){CORPSE.length=0;return _sg.apply(this,arguments)};
- const _up=update;update=function(dt){const r=_up(dt);if(S&&!S.paused)for(const e of S.enemies){if(e.land>0){e.land-=dt;const p=1-Math.max(0,e.land)/.45;e.jy=Math.sin(Math.PI*p)*.45;if(e.land<=0){e.jy=0;if(window.puff)puff(e.x,e.y+.2,'#c8b48a',6,.9,.05,.4,0)}}}if(S&&!S.paused)for(const c of CORPSE)c.t+=dt;for(let i=CORPSE.length-1;i>=0;i--){const c=CORPSE[i];if(c.t>(SHEETS[al(c.k)]&&SHEETS[al(c.k)].d?1.7:cfg(c.k).dieT))CORPSE.splice(i,1)}return r};
+ const _up=update;update=function(dt){const r=_up(dt);if(S&&!S.paused)for(const e of S.enemies){if(e.hide>0){e.hide-=dt;continue}if(e.land>0){e.land-=dt;const p=1-Math.max(0,e.land)/.45;e.jy=Math.sin(Math.PI*p)*.45;if(e.land<=0){e.jy=0;if(window.puff)puff(e.x,e.y+.2,'#c8b48a',6,.9,.05,.4,0)}}}if(S&&!S.paused)for(const c of CORPSE)c.t+=dt;for(let i=CORPSE.length-1;i>=0;i--){const c=CORPSE[i];if(c.t>(SHEETS[al(c.k)]&&SHEETS[al(c.k)].d?1.7:cfg(c.k).dieT))CORPSE.splice(i,1)}return r};
  function drawCorpse(c,now){const ck=al(c.k),SD=SHEETS[ck]&&SHEETS[ck].d,di=SD&&img(ck,'d');
   if(di){const a=c.an,t=c.t,f=Math.min(SD.n-1,Math.floor(t/.1)),sc=a.sc*T/a.U,w=SD.fw*sc,h=SD.fh*sc,fade=t>1.15?1-(t-1.15)/.55:1;if(fade<=0)return;
    const g=cx;g.save();g.globalAlpha=Math.max(0,fade);g.translate(a.bx*T,a.by*T);g.scale(a.flip,1);g.drawImage(di,f*SD.fw,0,SD.fw,SD.fh,-w/2,-h,w,h);

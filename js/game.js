@@ -98,7 +98,7 @@ function kill(e){e.gone=true;const d=ED[e.k];let rw=M.loot(d.rw);if(SK('u3')&&Ma
  if(d.boss&&SK('u8'))for(const k of['meteor','freeze','boost'])S.ch[k]=Math.min(M.charges(),S.ch[k]+1);deathFx(e);if(d.boss)bossDeath(e);sfx('pop');sfx('coin');S.gold+=rw;S.fx.push({x:e.x,y:e.y-.2,txt:'+'+rw,col:'#ffd65a',t:0,life:.9});
  if(d.split)for(const off of[-.3,.3])spawn(d.splitK||'mini',e.r,Math.max(0,e.d+off),e.sc);
  // a lovas után a vaddisznó fut tovább; a szánból fagygoblinok szállnak le
- if(d.drop){const n=d.dropN||1;for(let i=0;i<n;i++){spawn(d.drop,e.r,Math.max(0,e.d+.25+(i-(n-1)/2)*.3),e.sc);const o=S.enemies.at(-1);o.vx=e.vx;o.vy=e.vy;o.land=.45;if(d.dropHp)o.hp=o.max=Math.round(o.hp*d.dropHp)}puff(e.x,e.y,'#d8c8a8',8,1.2,.07,.5)}}
+ if(d.drop){const n=d.dropN||1;for(let i=0;i<n;i++){spawn(d.drop,e.r,Math.max(0,e.d+.25+(i-(n-1)/2)*.3),e.sc);const o=S.enemies.at(-1);o.vx=e.vx;o.vy=e.vy;o.land=.45;o.hide=.18;if(d.dropHp)o.hp=o.max=Math.round(o.hp*d.dropHp)}puff(e.x,e.y,'#d8c8a8',8,1.2,.07,.5)}}
 // a főboss mindig a leghosszabb úton jön; a sárkányok (repülő bossok) az úton, csak a denevér vág át a pályán
 function longPath(){let b=0;PATHS.forEach((p,i)=>{if(p.TOTAL>PATHS[b].TOTAL)b=i});return b}
 function spawn(k,route,dist,sc){if(typeof wantE==='function')wantE(k);const E=ED[k],hp=Math.round(E.hp*sc),p=posAt(route,dist);

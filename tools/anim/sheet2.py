@@ -9,6 +9,11 @@ def unbg2(im):
   white=(mn>228)&(mx-mn<22)
   lb,k=nd.label(white);edge=set(np.unique(np.r_[lb[0],lb[-1],lb[:,0],lb[:,-1]]))-{0}
   bgm=np.isin(lb,list(edge))
+  # bezárt tiszta fehér foltok (ágak, karok közötti háttér): ha nagyobbak egy csillanásnál, azok is háttér
+  pure=(mn>244)&(mx-mn<9);lb2,k2=nd.label(pure)
+  if k2:
+    sz=nd.sum(np.ones_like(lb2),lb2,range(1,k2+1));big=[i+1 for i in range(k2) if sz[i]>=45]
+    if big:bgm|=np.isin(lb2,big)
   # puha szél: a háttér melletti 1-2 px sávban a fehérség szerint áttetsző
   near=nd.binary_dilation(bgm,iterations=2)&~bgm
   alpha=np.where(bgm,0,255).astype(np.float32)
