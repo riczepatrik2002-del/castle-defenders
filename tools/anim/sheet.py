@@ -15,7 +15,9 @@ def unbg(im):
       if 0<=ny<h and 0<=nx<w and bgm[ny,nx] and not seen[ny,nx]:seen[ny,nx]=1;q.append((ny,nx))
   # puha szél: a háttér melletti világos pixelek átlátszóbbak
   al=np.where(seen,0,255).astype(float)
-  edge=(~seen)&(rgb.min(2)>200)
+  import scipy.ndimage as _nd
+  near=_nd.binary_dilation(seen,iterations=2)
+  edge=(~seen)&near&(rgb.min(2)>200)
   al[edge]=np.clip((255-rgb.min(2)[edge])*4,60,255)
   a[...,3]=al;return Image.fromarray(a.astype('uint8'))
 def frames(im,n):

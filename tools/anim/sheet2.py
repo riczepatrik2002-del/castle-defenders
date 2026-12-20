@@ -12,7 +12,13 @@ def unbg2(im):
   # bezárt tiszta fehér foltok (ágak, karok közötti háttér): ha nagyobbak egy csillanásnál, azok is háttér
   pure=(mn>244)&(mx-mn<9);lb2,k2=nd.label(pure)
   if k2:
-    sz=nd.sum(np.ones_like(lb2),lb2,range(1,k2+1));big=[i+1 for i in range(k2) if sz[i]>=45]
+    sz=nd.sum(np.ones_like(lb2),lb2,range(1,k2+1));big=[];objs=nd.find_objects(lb2)
+    for i in range(k2):
+      if sz[i]<45:continue
+      # csak akkor háttér, ha sötét körvonal veszi körül (fehér bundánál a folt körül világos szőr van)
+      sl=objs[i];y0,y1=max(0,sl[0].start-4),sl[0].stop+4;x0,x1=max(0,sl[1].start-4),sl[1].stop+4
+      m=lb2[y0:y1,x0:x1]==i+1;ring=nd.binary_dilation(m,iterations=3)&~nd.binary_dilation(m,iterations=1)
+      if ring.any() and np.median(mn[y0:y1,x0:x1][ring])<150:big.append(i+1)
     if big:bgm|=np.isin(lb2,big)
   # puha szél: a háttér melletti 1-2 px sávban a fehérség szerint áttetsző
   near=nd.binary_dilation(bgm,iterations=2)&~bgm
