@@ -4,6 +4,7 @@ cd /home/claude/varvedok
 cp -r index.html js assets /home/claude/cg/build/
 cd /home/claude/cg/build
 rm -f js/cloud.js js/app.js
+find assets -name "*_v1.webp" -delete
 cp ../cg.js js/cg.js
 python3 - <<'PY'
 import re

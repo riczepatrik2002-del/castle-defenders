@@ -18,10 +18,10 @@ def one(p):
     if r.returncode:return
   elif e=='jpg':
     Image.open(p).convert('RGB').save(t,'JPEG',quality=80,progressive=True)
-  elif e=='webp' and os.path.getsize(p)>60000:
+  elif e=='webp' and os.path.getsize(p)>12000:
     im=Image.open(p);n=getattr(im,'n_frames',1)
     if n>1:return
-    im.save(t,'WEBP',quality=72,method=4)
+    im.save(t,'WEBP',quality=72,alpha_quality=60,method=4)
   else:return
   if os.path.getsize(t)<os.path.getsize(p):os.replace(t,p)
   else:os.remove(t)
