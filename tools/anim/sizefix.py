@@ -7,9 +7,9 @@ body=re.search(r'const SHEETS=\{(.*?)\};',a).group(1)
 SH={}
 for k,ent in re.findall(r'([a-z0-9]+):\{((?:[^{}]|\{[^{}]*\})*)\}',body):
   SH[k]={t:tuple(int(x) for x in re.search(r'n: ?(\d+), ?fw: ?(\d+), ?fh: ?(\d+)',v).groups()) for t,v in re.findall(r'([adl]): ?(\{[^}]*\})',ent)}
-SRC={f:open(V+f,encoding='utf-8').read() for f in ['js/render.js','js/desert.js','js/snow.js','js/swamp.js','js/crystal.js','js/lords.js']}
+SRC={f:open(V+f,encoding='utf-8').read() for f in ['js/render.js','js/desert.js','js/snow.js','js/swamp.js','js/crystal.js','js/volcano.js','js/lords.js']}
 def wfw(k):
-  for f in ['js/lords.js','js/swamp.js','js/crystal.js','js/snow.js','js/desert.js','js/render.js']:
+  for f in ['js/lords.js','js/swamp.js','js/crystal.js','js/volcano.js','js/snow.js','js/desert.js','js/render.js']:
     m=re.search(r"(?:\b%s:|'%s',|EWALK\.%s=)\[(\d+),"%(k,k,k),SRC[f])
     if m:return int(m.group(1))
 area=lambda im,fw,i=0:(np.array(im)[...,3][:,i*fw:(i+1)*fw]>40).sum()
