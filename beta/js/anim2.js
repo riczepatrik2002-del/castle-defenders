@@ -1,0 +1,56 @@
+// Animáció 2.0 (próba): központi „deformáló” réteg a meglévő festett képekre, új rajz nélkül.
+// A képkockát vízszintes sávokban rajzolja: a sávok eltolásával hajlik (súlypontváltás, utánlengés), nyúlik/lapul (légzés, felhúzás, ütés),
+// és a szörny saját állapota szerint mozog: járás → támadás (felhúzás / ütés a sebzés pillanatában / visszahúzódás) → járás, találat, halál.
+// Kikapcsolás: ?anim2off a címben. Csak látvány: a játéklogika nem változik.
+(function(){
+ const ON=new Set(/anim2off/.test(location.search)?[]:['ork','wolf','entlord']);
+ // mozgáscsaládok és szörnyenkénti beállítások
+ const FAM={
+  hum:{lean:1,sway:1,breath:.03,wind:.13,strike:.24,squash:.07,die:'fall',dieT:1.05},
+  beast:{lean:.35,sway:.55,breath:.025,wind:.06,strike:.1,squash:.14,pounce:.22,die:'roll',dieT:.95},
+  giant:{lean:.45,sway:1.8,breath:.018,wind:.09,strike:.16,squash:.09,slam:1,die:'crumble',dieT:1.7}};
+ const CH={ork:{f:'hum',tempo:1},wolf:{f:'beast',tempo:1.3},entlord:{f:'giant',tempo:.6}};
+ const cfg=k=>FAM[(CH[k]||{}).f||'hum'];
+ const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),eo=x=>x<0?0:x>1?1:1-(1-x)**3;
+ const A=window.ANIM2={on:k=>ON.has(k)};
+ // sávos rajz: bend(v) a sáv vízszintes eltolása (v=0 talp … 1 fejtető), wid(v) szélesség-szorzó
+ function strips(g,src,sx0,fw,fh,w,h,bend,wid,N){const sh=fh/N,dh=h/N;for(let i=0;i<N;i++){const v=1-(i+.5)/N,bx=bend(v),ww=w*wid(v);g.drawImage(src,sx0,i*sh,fw,sh+.6,-ww/2+bx,-h+i*dh,ww,dh+.6)}}
+ function nStrips(){const n=S&&S.enemies?S.enemies.length:0;return n>40?4:n>22?6:8}
+ // egy szörny pózának kiszámítása (élő)
+ function pose(e,d,now){const c=cfg(e.k),ch=CH[e.k]||{},t=now/1000,tp=ch.tempo||1,P={lean:0,sway:0,sy:1,sx:1,dx:0,breath:0};
+  const walking=!(e.stun>0||e.frz>0||e.block);
+  // járás: súlypontváltás és késleltetett utánlengés (fej, köpeny, lomb)
+  const ph=(e.d||0)*9*tp;if(walking){P.lean+=Math.sin(ph)*.018*c.lean;P.sway+=Math.sin(ph-1.3)*.035*c.sway}
+  // légzés (álláskor erősebb)
+  P.breath=Math.sin(t*2.4*tp+(e.ph||0))*c.breath*(walking?.5:1);
+  // támadás: felhúzás az ütés előtti 0,35 mp-ben, ütés a sebzés pillanatában (e.sw: .3 → 0)
+  if(e.block&&!e.block.dead){const w=e.at<.35?ease(1-e.at/.35):0,sw=e.sw>0?e.sw/.3:0,st=sw>.55?eo((1-sw)/.45):sw>0?1-ease((.55-sw)/.55):0;
+   P.lean+=-c.wind*w+c.strike*st;P.sy*=1-c.squash*w+c.squash*.7*st;P.sx*=1+c.squash*.5*w-c.squash*.3*st;P.sway+=-.05*w*c.sway+.08*st*c.sway;
+   if(c.pounce)P.dx+=c.pounce*st-.06*w;if(c.slam&&sw>0&&sw<.55&&!e._sl){e._sl=1;if(window.puff)puff(e.x+(e.vx||0)*.4,e.y+.2,'#8a7a5a',10,1.2,.06,.5,0);if(S)S.shk=Math.max(S.shk||0,.18)}if(c.slam&&sw===0)e._sl=0}
+  // találat: hátralökés és csillapodó remegés
+  if(e.hf>0){const k=e.hf/.12;P.lean-=.09*k;P.sway+=Math.sin((1-k)*18)*.07*k}
+  return P}
+ A.draw=function(g,src,f,fw,fh,w,h,e,d,now){const c=cfg(e.k),P=pose(e,d,now),N=nStrips();
+  g.save();g.scale(P.sx,P.sy);g.translate(P.dx*w,0);
+  strips(g,src,f*fw,fw,fh,w,h,v=>(P.lean*v+P.sway*v*v)*h,v=>1+P.breath*Math.max(0,Math.sin(v*Math.PI)),N);
+  g.restore()};
+ // ---- halál: a test külön listán dől el / gurul / omlik össze, a játéklogikától függetlenül ----
+ const CORPSE=[];
+ const _kill=kill;kill=function(e){const an=e._an;if(an&&ON.has(e.k)&&CORPSE.length<14&&!e.gone)CORPSE.push({k:e.k,an,t:0,dir:an.flip,ph:Math.random()*6});return _kill.apply(this,arguments)};
+ const _sg=startGame;startGame=function(){CORPSE.length=0;return _sg.apply(this,arguments)};
+ const _up=update;update=function(dt){const r=_up(dt);if(S&&!S.paused)for(const c of CORPSE)c.t+=dt;for(let i=CORPSE.length-1;i>=0;i--){const c=CORPSE[i];if(c.t>cfg(c.k).dieT)CORPSE.splice(i,1)}return r};
+ function drawCorpse(c,now){const g=cx,a=c.an,F=cfg(c.k),T0=F.dieT,t=c.t,src=EWI[c.k];if(!src)return;const fade=t>T0*.6?1-(t-T0*.6)/(T0*.4):1;if(fade<=0)return;
+  const X=a.bx*T,Y=a.by*T,w=a.w*T/a.U,h=a.h*T/a.U;g.save();g.globalAlpha=Math.max(0,fade);
+  if(F.die==='fall'){// felbukik hátra, földet ér, kicsit visszapattan
+   const p=Math.min(1,t/.38),rot=ease(p)*1.45+(t>.38&&t<.5?Math.sin((t-.38)/.12*Math.PI)*-.08:0),kb=eo(Math.min(1,t/.3))*.25;
+   g.translate(X-a.flip*kb*T,Y);g.scale(a.flip,1);g.rotate(-rot);if(t<.08){g.drawImage(src.white||src,a.f*a.fw,0,a.fw,a.fh,-w/2,-h,w,h)}else g.drawImage(src,a.f*a.fw,0,a.fw,a.fh,-w/2,-h,w,h)}
+  else if(F.die==='roll'){// oldalra dől, lapul, elcsúszik
+   const p=eo(Math.min(1,t/.28));g.translate(X+a.flip*p*.18*T,Y);g.scale(a.flip,1-p*.25);g.rotate(p*1.25+Math.sin(t*30)*.03*(1-p));g.drawImage(src,a.f*a.fw,0,a.fw,a.fh,-w/2,-h,w,h)}
+  else{// összeomlik: megremeg, a sávok szétválnak és lezuhannak
+   g.translate(X,Y);g.scale(a.flip,1);const N=8,sh=a.fh/N,dh=h/N,sk=t<.45?Math.sin(t*70)*T*.04*(1-t/.45):0;
+   for(let i=0;i<N;i++){const v=1-(i+.5)/N,del=(1-v)*.15,q=Math.max(0,t-.4-del)/1,fall=q*q*h*1.6*(.4+v),spread=(i%2?1:-1)*q*w*.25*v,rot=(i%2?1:-1)*q*.6*v;
+    g.save();g.translate(sk+spread,-h+i*dh+dh/2+Math.min(fall,h*(1-(i+.5)/N)+dh*.2));g.rotate(rot);g.drawImage(src,a.f*a.fw,i*sh,a.fw,sh+.6,-w/2,-dh/2,w,dh+.6);g.restore()}
+   if(t>.4&&t<.45&&!c.dust){c.dust=1;if(window.puff){puff(a.bx,a.by,'#7a6a4a',22,1.8,.08,.8,0);puff(a.bx,a.by-.6,'#5f8f3a',14,1.4,.06,1,.2)}if(S)S.shk=Math.max(S.shk||0,.3)}}
+  g.restore()}
+ const _df=drawFlag;drawFlag=function(now){const r=_df.apply(this,arguments);for(const c of CORPSE)drawCorpse(c,now);return r};
+})();
