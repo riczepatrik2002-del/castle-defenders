@@ -37,27 +37,49 @@
  const EDGES=[['A','B',[[48.5,14],[51.5,20]]],['B','C',[[45.5,28.5],[44.5,33],[46.5,36.8]]],['C','D',[[48,46],[47,53]]],['D','E',[[45,68],[46,74]]],['E','F',[[43,86],[47,91]]],
   ['B','L1',[[30,25.6],[15,25.8]]],['B','R1',[[70,25.6],[85,25.8]]],['C','L2',[[33,38.4]]],['C','R2',[[67,38.4]]]];
  const ADJ={};for(const [a,b,via] of EDGES){(ADJ[a]=ADJ[a]||[]).push({to:b,pts:[NODES[a],...via,NODES[b]]});(ADJ[b]=ADJ[b]||[]).push({to:a,pts:[NODES[b],...via.slice().reverse(),NODES[a]]})}
- // figuratípusok: lap, kockaméret, járókockák, álló kocka, magasság (a falu szélességének hányada), sebesség
- const KINDS=[{id:'guard',src:'assets/units/ss_soldier.png',fw:228,fh:175,fig:152,walk:[1,2,3,4],idle:0,h:.072,sp:2.2,flip:false}];
+ // figuratípusok: lap, kockaméret, járókockák, álló és különleges kocka, magasság (a falu szélességének hányada), sebesség, animációs tempó
+ const KINDS={
+  guard:{src:'assets/units/ss_soldier.png',fw:228,fh:175,fig:152,walk:[1,2,3,4],idle:0,sp:2.1,fps:7,h:.07},
+  farmer:{src:'assets/village/vl_farmer.webp',fw:120,fh:132,fig:130,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:1.9,fps:9,h:.066},
+  woman:{src:'assets/village/vl_woman.webp',fw:97,fh:134,fig:130,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:1.8,fps:9,h:.064},
+  child:{src:'assets/village/vl_child.webp',fw:137,fh:128,fig:120,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:3.1,fps:13,h:.05},
+  oldman:{src:'assets/village/vl_oldman.webp',fw:108,fh:133,fig:130,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:1.1,fps:6,h:.064},
+  dog:{src:'assets/village/vl_dog.webp',fw:131,fh:103,fig:100,walk:[1,2,3,4,5,6],idle:0,spec:7,sp:3,fps:12,h:.036},
+  hen:{src:'assets/village/vl_hen.webp',fw:108,fh:92,fig:90,walk:[1,2,3,4],idle:0,peck:[5,6,6,5],sp:.7,fps:8,h:.028}};
  window.VIL_KINDS=KINDS;
  const IMG={},TINT={};
- const sheet=k=>{let im=IMG[k.id];if(!im){im=IMG[k.id]=new Image();im.onload=()=>im.ok=1;im.src=k.src}return im.ok?im:null};
- const tinted=(k,col)=>{const im=sheet(k);if(!im)return null;const key=k.id;let c=TINT[key];if(!c){c=TINT[key]=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.col=''}
-  if(c.col!==col){const q=c.getContext('2d');q.globalCompositeOperation='source-over';q.clearRect(0,0,c.width,c.height);q.drawImage(im,0,0);q.globalCompositeOperation='multiply';q.fillStyle=col;q.fillRect(0,0,c.width,c.height);q.globalCompositeOperation='destination-in';q.drawImage(im,0,0);c.col=col}return c};
+ // a kutya három színben: a barna szőr képpontjait átszínezzük
+ function recolor(im,v){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const q=c.getContext('2d');q.drawImage(im,0,0);if(!v)return c;
+  let d;try{d=q.getImageData(0,0,c.width,c.height)}catch(e){return c}const a=d.data;
+  for(let i=0;i<a.length;i+=4){const r=a[i],g=a[i+1],b=a[i+2];if(a[i+3]<10||!(r>g&&g>b&&r-b>45))continue;const l=(r*.3+g*.59+b*.11)/255;
+   if(v===1){a[i]=a[i+1]=Math.min(255,l*95);a[i+2]=Math.min(255,l*105)}else{a[i]=Math.min(255,l*330);a[i+1]=Math.min(255,l*250);a[i+2]=Math.min(255,l*120)}}
+  q.putImageData(d,0,0);return c}
+ const sheet=(k,v)=>{const key=k.src+'|'+(v||0);let e=IMG[key];if(!e){e=IMG[key]={};const im=new Image();im.onload=()=>{e.c=recolor(im,v)};im.src=k.src}return e.c||null};
+ const tinted=(k,v,col)=>{const sh=sheet(k,v);if(!sh)return null;const key=k.src+'|'+(v||0);let c=TINT[key];if(!c){c=TINT[key]=document.createElement('canvas');c.width=sh.width;c.height=sh.height;c.col=''}
+  if(c.col!==col){const q=c.getContext('2d');q.globalCompositeOperation='source-over';q.clearRect(0,0,c.width,c.height);q.drawImage(sh,0,0);q.globalCompositeOperation='multiply';q.fillStyle=col;q.fillRect(0,0,c.width,c.height);q.globalCompositeOperation='destination-in';q.drawImage(sh,0,0);c.col=col}return c};
+ // tyúkudvarok (szabadon kapirgálnak benne)
+ const YARD=[[9,58.6,31,62.4],[64,58.4,88,62]];
  let walkers=[];
- function spawnWalker(){const k=KINDS[walkers.length%KINDS.length],keys=Object.keys(ADJ),n=keys[Math.floor(Math.random()*keys.length)],e=ADJ[n][Math.floor(Math.random()*ADJ[n].length)];
-  walkers.push({k,from:n,e,seg:0,u:Math.random(),wait:Math.random()*2,ph:Math.random()*10})}
- function stepWalker(w,dt){if(w.wait>0){w.wait-=dt;return}const P0=w.e.pts[w.seg],P1=w.e.pts[w.seg+1],dx=(P1[0]-P0[0])*W/100,dy=(P1[1]-P0[1])*H/100,L=Math.hypot(dx,dy)||1;
-  w.u+=dt*w.k.sp*W*.01/L;w.dir=dx<0?-1:dx>0?1:(w.dir||1);
-  if(w.u>=1){w.u=0;w.seg++;if(w.seg>=w.e.pts.length-1){const at=w.e.to,opts=ADJ[at],back=w.from;let nx=opts.filter(o=>o.to!==back);if(!nx.length)nx=opts;w.from=at;w.e=nx[Math.floor(Math.random()*nx.length)];w.seg=0;if(Math.random()<.35)w.wait=1+Math.random()*3}}}
- function drawWalkers(t,tcol){walkers.sort((a,b)=>pos(a)[1]-pos(b)[1]);const boxes=[...document.querySelectorAll('#vilin .vb img')].map(im=>{const h=document.getElementById('vilin').getBoundingClientRect(),r=im.getBoundingClientRect();return{x0:r.left-h.left,x1:r.right-h.left,y0:r.top-h.top,y1:r.bottom-h.top}});
-  for(const w of walkers){const c=tinted(w.k,tcol);if(!c)continue;const[x,y]=pos(w),k=w.k,hh=W*k.h,sc=hh/k.fig,fw=k.fw*sc,fh=k.fh*sc,
-   fr=w.wait>0?k.idle:k.walk[Math.floor(t*8+w.ph)%k.walk.length],flip=(w.dir<0)!==k.flip;
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ function spawn(id){const k=KINDS[id],w={id,k,v:id==='dog'?Math.floor(Math.random()*3):0,sp:rnd(.85,1.15),an:Math.random()*10,wait:rnd(0,2),dir:Math.random()<.5?-1:1};
+  if(id==='hen'){const y=YARD[walkers.filter(o=>o.id==='hen').length%YARD.length];w.yard=y;w.x=rnd(y[0],y[2]);w.y=rnd(y[1],y[3]);w.tx=w.x;w.ty=w.y}
+  else{const keys=Object.keys(ADJ),n=keys[Math.floor(Math.random()*keys.length)];w.from=n;w.e=ADJ[n][Math.floor(Math.random()*ADJ[n].length)];w.seg=0;w.u=Math.random()}
+  walkers.push(w)}
+ function stepWalker(w,dt){const k=w.k;if(w.wait>0){w.wait-=dt;w.an+=dt*k.fps*.5;return}
+  if(w.yard){const dx=(w.tx-w.x)*W/100,dy=(w.ty-w.y)*H/100,L=Math.hypot(dx,dy);if(L<1){w.wait=rnd(1,3.5);w.peck=Math.random()<.7;const y=w.yard;w.tx=Math.max(y[0],Math.min(y[2],w.x+rnd(-6,6)));w.ty=Math.max(y[1],Math.min(y[3],w.y+rnd(-1.5,1.5)));return}
+   const v=k.sp*w.sp*W*.01*dt;w.x+=dx/L*Math.min(v,L)*100/W;w.y+=dy/L*Math.min(v,L)*100/H;w.dir=dx<0?-1:1;w.peck=false;w.an+=dt*k.fps*w.sp;return}
+  const P0=w.e.pts[w.seg],P1=w.e.pts[w.seg+1],dx=(P1[0]-P0[0])*W/100,dy=(P1[1]-P0[1])*H/100,L=Math.hypot(dx,dy)||1;
+  w.u+=dt*k.sp*w.sp*W*.01/L;w.an+=dt*k.fps*w.sp;if(Math.abs(dx)>.5)w.dir=dx<0?-1:1;
+  if(w.u>=1){w.u=0;w.seg++;if(w.seg>=w.e.pts.length-1){const at=w.e.to,opts=ADJ[at],back=w.from;let nx=opts.filter(o=>o.to!==back);if(!nx.length)nx=opts;w.from=at;w.e=nx[Math.floor(Math.random()*nx.length)];w.seg=0;
+   if(Math.random()<.35){w.wait=rnd(1,3.5);w.spec=k.spec!==undefined&&Math.random()<.5}}}}
+ function frameOf(w,t){const k=w.k;if(w.wait>0){if(w.peck&&k.peck)return k.peck[Math.floor(w.an)%k.peck.length];if(w.spec&&k.spec!==undefined&&w.wait>.5)return k.spec;return k.idle}return k.walk[Math.floor(w.an)%k.walk.length]}
+ function drawWalkers(t,tcol){walkers.sort((a,b)=>pos(a)[1]-pos(b)[1]);const hb=document.getElementById('vilin').getBoundingClientRect(),boxes=[...document.querySelectorAll('#vilin .vb img')].map(im=>{const r=im.getBoundingClientRect();return{x0:r.left-hb.left,x1:r.right-hb.left,y0:r.top-hb.top,y1:r.bottom-hb.top}});
+  for(const w of walkers){const k=w.k,c=tinted(k,w.v,tcol);if(!c)continue;const[x,y]=pos(w),hh=W*k.h*1.2,sc=hh/k.fig,fw=k.fw*sc,fh=k.fh*sc,fr=frameOf(w,t),flip=w.dir<0;
    // ha egy épület mögött jár, az épületek alatti rétegre kerül, különben fölé
    const behind=boxes.some(b=>x>b.x0+fw*.2&&x<b.x1-fw*.2&&y<b.y1-H*.006&&y>b.y0+fh*.3),q=behind?gw:g;
-   q.fillStyle='rgba(0,0,0,.22)';q.beginPath();q.ellipse(x,y,fw*.18,fw*.06,0,0,7);q.fill();
-   q.save();q.translate(x,y);if(flip)q.scale(-1,1);q.drawImage(c,fr*k.fw,0,k.fw,k.fh,-fw/2,-fh*.96,fw,fh);q.restore()}}
- function pos(w){const P0=w.e.pts[w.seg],P1=w.e.pts[w.seg+1];return[(P0[0]+(P1[0]-P0[0])*w.u)/100*W,(P0[1]+(P1[1]-P0[1])*w.u)/100*H]}
+   q.fillStyle='rgba(0,0,0,.22)';q.beginPath();q.ellipse(x,y,fw*.2,fw*.06,0,0,7);q.fill();
+   q.save();q.translate(x,y);if(flip)q.scale(-1,1);q.drawImage(c,fr*k.fw,0,k.fw,k.fh,-fw/2,-fh*.97,fw,fh);q.restore()}}
+ function pos(w){if(w.yard)return[w.x/100*W,w.y/100*H];const P0=w.e.pts[w.seg],P1=w.e.pts[w.seg+1];return[(P0[0]+(P1[0]-P0[0])*w.u)/100*W,(P0[1]+(P1[1]-P0[1])*w.u)/100*H]}
  function frame(now){raf=0;if(screen!=='vil'||document.hidden){return}raf=requestAnimationFrame(frame);if(!ensure())return;
   const dt=Math.min(.05,(now-(last||now))/1000);last=now;const t=now/1000,D=daylight(),night=1-D.day;
   // napszak színezés (szorzó réteg)
@@ -81,7 +103,10 @@
   for(const [a,b,c,d] of POND){const[x0,y0]=P(a,b),[x1,y1]=P(c,d);for(let i=0;i<4;i++){const ph=(t*.35+i*.27+a*.1)%1,x=x0+(x1-x0)*((i*.37+a*.013)%1),y=y0+(y1-y0)*((i*.61)%1),r=W*(.01+ph*.03);g.strokeStyle=`rgba(230,250,255,${.5*(1-ph)})`;g.lineWidth=1;g.beginPath();g.ellipse(x,y,r,r*.45,0,0,7);g.stroke()}
    const p=Math.max(0,Math.sin(t*2.3+a))**10;if(p>.05){g.globalCompositeOperation='lighter';glow(x0+(x1-x0)*.4,y0+(y1-y0)*.5,W*.025*p+1,'255,255,255',p*.7);g.globalCompositeOperation='source-over'}}
   // falusiak (éjjel kevesebben)
-  gw.clearRect(0,0,W,H);{const want=night>.6?2:5;while(walkers.length<want)spawnWalker();if(walkers.length>want)walkers.length=want;for(const w of walkers)stepWalker(w,dt);drawWalkers(t,tcol)}
+  gw.clearRect(0,0,W,H);{const want=night>.6?['guard','guard','dog']:['guard','farmer','woman','child','oldman','dog','hen','hen','hen'],key=want.join();
+   if(walkers.key!==key){walkers=walkers.filter(w=>want.includes(w.id));const have={};for(const w of walkers)have[w.id]=(have[w.id]||0)+1;const need={};for(const id of want)need[id]=(need[id]||0)+1;
+    for(const id in need){while((have[id]||0)>need[id]){walkers.splice(walkers.findIndex(w=>w.id===id),1);have[id]--}while((have[id]||0)<need[id]){spawn(id);have[id]=(have[id]||0)+1}}walkers.key=key}
+   for(const w of walkers)stepWalker(w,dt);drawWalkers(t,tcol)}
   // füst a kéményekből
   for(const k in SMOKE){const b=bldBox(k);if(!b||!b.st||!SMOKE[k][b.st])continue;const[fx,fy]=SMOKE[k][b.st];if(Math.random()<dt*3.5)smoke.push({x:b.x+b.w*fx,y:b.y+b.h*fy,t:0,l:3+Math.random()*1.5,vx:4+Math.random()*4,r:b.w*.03})}
   for(const s of smoke){s.t+=dt;s.x+=s.vx*dt;s.y-=14*dt;const k=s.t/s.l,r=s.r*(1+k*2.5);g.fillStyle=`rgba(225,225,230,${.4*(1-k)})`;g.beginPath();g.arc(s.x,s.y,r,0,7);g.fill()}smoke=smoke.filter(s=>s.t<s.l);
