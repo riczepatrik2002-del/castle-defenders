@@ -15,7 +15,7 @@ Object.assign(ED,{
  cryptkeeper:{abT:7,hp:1700,sp:.45,rw:170,sz:.48,col:'#8a9a6a',dk:'#3a4a2a',dmg:8,atk:48,armor:.3,boss:1,rage:1,smash:1},
  banshee:{abT:6,hp:3200,sp:.32,rw:550,sz:.72,col:'#bfe8ff',dk:'#3a3a6a',dmg:20,atk:40,armor:.15,boss:1,lord:1,base:'banshee',minion:'ghost',rage:1}});
 // képkocka-szélességek a járás-sorokhoz: [kocka szélessége, magasság, alap]
-const WK={ghost:[174,154,150],zombie:[143,154,150],ghoul:[242,154,150],graveknight:[148,154,150],crow:[149,154,150],cultist:[149,154,150],cryptkeeper:[142,154,150],banshee:[152,154,150]};
+const WK={ghost:[201,153,164],zombie:[180,154,153],ghoul:[334,152,181],graveknight:[155,152,155],crow:[240,152,249],cultist:[185,153,156],cryptkeeper:[170,152,162],banshee:[129,152,142]};
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};lazyE(im,src,k);return im}
 for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
