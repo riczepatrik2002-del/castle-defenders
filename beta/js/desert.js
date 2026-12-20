@@ -3,10 +3,10 @@
 (function(){
 const MK=['jackal'];
 Object.assign(ED,{jackal:{hp:16,sp:2.4,rw:4,sz:.25,col:'#d9a04a',dk:'#6a4520',dmg:1,atk:3}});
-const WK={jackal:[160,118,114]};
+const WK={jackal:[215,157,150]};
 function ld(src,walk,k){const im=new Image();im.onload=()=>{const mk=c=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);return v};im.white=mk('#fff');im.ice=mk('#8fdcff');
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};lazyE(im,src,k);return im}
-for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1797772099`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1797772099`,1,k);if(!BOOK_TYPES.includes(k)){const i=BOOK_TYPES.indexOf('wolf');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,k)}}
+for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1797776904`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1797776904`,1,k);if(!BOOK_TYPES.includes(k)){const i=BOOK_TYPES.indexOf('wolf');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,k)}}
 if(typeof EBOX!=='undefined'&&EBOX.wolf)EBOX.jackal=EBOX.wolf;
 // hullámok: a sivatagi pályákon a farkas-csapatok felváltva farkas- vagy sakálfalkák (nem vegyesen); útvonaluk nem változik
 for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;let wi=0;
@@ -29,7 +29,7 @@ ko:['자칼','빠르고 날렵한 사막의 포식자. 늑대들과 함께 무�
 zh:['豺狼','敏捷瘦削的沙漠掠食者，与狼群一起成群狩猎。','速度极快，很容易溜过你的防线。','生命值低：弓箭和士兵能迅速将其击倒。']};
 for(const lg in I18N){const o=I18N[lg],t=T[lg]||T.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};o.es=o.es||{};o.ew=o.ew||{};MK.forEach(k=>{o.en[k]=t[0];o.ed[k]=t[1];o.es[k]=t[2];o.ew[k]=t[3]})}
 // a tolvajból sivatagi bandita lett (a sivatagban mutatkozik be, és később is így néz ki); képesség marad: láthatatlan
-if(typeof EWALK!=='undefined')EWALK.thief=[147,138,134];
+if(typeof EWALK!=='undefined')EWALK.thief=[202,152,144];
 const BT={hu:['Sivatagi bandita','Kendővel eltakart arcú sivatagi tolvaj. A homokviharban láthatatlanná válik, és észrevétlenül oson a vár felé.'],
 en:['Desert Bandit','A desert thief with a scarf over his face. He vanishes in the sandstorm and sneaks unseen towards the castle.'],
 de:['Wüstenbandit','Ein Wüstendieb mit verhülltem Gesicht. Im Sandsturm wird er unsichtbar und schleicht ungesehen zur Burg.'],
@@ -47,14 +47,14 @@ zh:['沙漠强盗','蒙着面的沙漠盗贼。在沙暴中隐身，悄无声息
 for(const lg in I18N){const o=I18N[lg],t=BT[lg]||BT.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};o.en.thief=t[0];o.ed.thief=t[1]}
 // múmiapap: a sivatagi pályákon a nekromanta helyett jön (a havas pályákon marad az eredeti nekromanta); szolgákat idéz
 ED.mummypriest=Object.assign({},ED.necro,{col:'#c9a64a',dk:'#5a4520'});
-EWALK.mummypriest=[118,151,147];ESPR.mummypriest=ld('assets/enemies/mummypriest.webp?b=1797772099',0,'mummypriest');EWI.mummypriest=ld('assets/enemies/mummypriest_w.webp?b=1797772099',1,'mummypriest');
+EWALK.mummypriest=[134,152,146];ESPR.mummypriest=ld('assets/enemies/mummypriest.webp?b=1797776904',0,'mummypriest');EWI.mummypriest=ld('assets/enemies/mummypriest_w.webp?b=1797776904',1,'mummypriest');
 if(!BOOK_TYPES.includes('mummypriest')){const i=BOOK_TYPES.indexOf('necro');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,'mummypriest')}
 if(typeof EBOX!=='undefined'&&EBOX.necro)EBOX.mummypriest=EBOX.necro;
 if(typeof COUNTER!=='undefined'&&COUNTER.necro)COUNTER.mummypriest=COUNTER.necro;
 for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;lv.waves=lv.waves.map(w=>parseWave(w).map(g=>{const a=g.slice();if(a[0]==='necro')a[0]='mummypriest';return a}))}
 // múmia: a múmiapap ezt idézi (a nekromanta csontváza helyett); ereje megegyezik a csontvázéval
 ED.mummy=Object.assign({},ED.imp,{col:'#d8bf86',dk:'#6a5428'});ED.mummypriest.summonK='mummy';
-EWALK.mummy=[147,148,144];ESPR.mummy=ld('assets/enemies/mummy.webp?b=1797772099',0,'mummy');EWI.mummy=ld('assets/enemies/mummy_w.webp?b=1797772099',1,'mummy');
+EWALK.mummy=[179,154,151];ESPR.mummy=ld('assets/enemies/mummy.webp?b=1797776904',0,'mummy');EWI.mummy=ld('assets/enemies/mummy_w.webp?b=1797776904',1,'mummy');
 if(!BOOK_TYPES.includes('mummy')){const i=BOOK_TYPES.indexOf('mummypriest');BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,'mummy')}
 if(typeof EBOX!=='undefined'&&EBOX.imp)EBOX.mummy=EBOX.imp;
 if(typeof COUNTER!=='undefined')COUNTER.mummy=['archer','barracks','cannon'];
@@ -92,7 +92,7 @@ ko:['미라 사제','수 세기 동안 사막의 모래에 보존된 고대 사�
 zh:['木乃伊祭司','被沙漠之沙保存了数百年的古代祭司。他的圣甲虫法杖每隔几秒就在身旁召唤两具木乃伊。']};
 for(const lg in I18N){const o=I18N[lg],t=MT[lg]||MT.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};o.en.mummypriest=t[0];o.ed.mummypriest=t[1];o.es=o.es||{};o.ew=o.ew||{};if(o.es.necro)o.es.mummypriest=o.es.necro;if(o.ew.necro)o.ew.mummypriest=o.ew.necro}
 // a nyálkából skarabeusz lett (a kis nyálkából kis skarabeusz), a sámánból homoki sámán; képességük marad
-if(typeof EWALK!=='undefined'){EWALK.slime=[130,93,89];EWALK.mini=[154,110,106];EWALK.shaman=[133,150,146]}
+if(typeof EWALK!=='undefined'){EWALK.slime=[238,152,156];EWALK.mini=[143,91,94];EWALK.shaman=[172,152,155]}
 const ST={hu:[['Skarabeusz','Páncélos óriásbogár arany és kék pajzzsal. Ha legyőzöd, két kisebb bogárra esik szét.'],['Kis skarabeusz','A nagy skarabeuszból kiszabaduló kis bogár. Gyors, de gyenge.'],['Homoki sámán','Tollas turbánt viselő goblin sámán. Homokvarázslattal időnként meggyógyítja a közelében lévő társait. Őt érdemes elsőként leszedni.']],
 en:[['Scarab','A giant armored beetle with a gold and blue shell. When defeated, it splits into two smaller beetles.'],['Small Scarab','A little beetle that breaks free from the big scarab. Fast but weak.'],['Desert Shaman','A goblin shaman in a feathered turban. Now and then his sand magic heals nearby allies. Take him down first.']],
 de:[['Skarabäus','Ein riesiger gepanzerter Käfer mit gold-blauem Panzer. Besiegt zerfällt er in zwei kleinere Käfer.'],['Kleiner Skarabäus','Ein kleiner Käfer, der aus dem großen Skarabäus schlüpft. Schnell, aber schwach.'],['Wüstenschamane','Ein Goblinschamane mit Federturban. Ab und zu heilt seine Sandmagie Verbündete in der Nähe. Schalte ihn zuerst aus.']],
@@ -112,12 +112,12 @@ if(typeof COUNTER!=='undefined')COUNTER.jackal=['archer','barracks','lightning']
 
 // ---- sivatagi változatok: csak a sivatagi pályákon cserélik le az eredetit (erő és képesség ugyanaz)
 function variant(base,key,walk,col,txt){ED[key]=Object.assign({},ED[base],col?{col:col[0],dk:col[1]}:{});EWALK[key]=walk;
- ESPR[key]=ld(`assets/enemies/${key}.webp?b=1797772099`,0,key);EWI[key]=ld(`assets/enemies/${key}_w.webp?b=1797772099`,1,key);
+ ESPR[key]=ld(`assets/enemies/${key}.webp?b=1797776904`,0,key);EWI[key]=ld(`assets/enemies/${key}_w.webp?b=1797776904`,1,key);
  if(!BOOK_TYPES.includes(key)){const i=BOOK_TYPES.indexOf(base);BOOK_TYPES.splice(i>=0?i+1:BOOK_TYPES.length,0,key)}
  if(typeof EBOX!=='undefined'&&EBOX[base])EBOX[key]=EBOX[base];if(typeof COUNTER!=='undefined'&&COUNTER[base])COUNTER[key]=COUNTER[base];
  for(const lv of LEVELS){if(lv.world!=='desert'||lv.ch2)continue;lv.waves=lv.waves.map(w=>parseWave(w).map(g=>{const a=g.slice();if(a[0]===base)a[0]=key;return a}))}
  for(const lg in I18N){const o=I18N[lg],t=txt[lg]||txt.en;if(!o)continue;o.en=o.en||{};o.ed=o.ed||{};o.es=o.es||{};o.ew=o.ew||{};o.en[key]=t[0];o.ed[key]=t[1];if(o.es[base])o.es[key]=o.es[base];if(o.ew[base])o.ew[key]=o.ew[base]}}
-variant('goblin','sandgob',[133,135,131],['#9ab83a','#6a4a20'],{
+variant('goblin','sandgob',[149,154,152],['#9ab83a','#6a4a20'],{
  hu:['Homoki goblin','Turbános sivatagi goblin görbe tőrrel. Nagy csapatokban rohan át a dűnéken.'],
  en:['Desert Goblin','A turbaned desert goblin with a curved dagger. It rushes across the dunes in big packs.'],
  de:['Wüstengoblin','Ein Wüstengoblin mit Turban und Krummdolch. Er stürmt in großen Horden über die Dünen.'],
@@ -132,7 +132,7 @@ variant('goblin','sandgob',[133,135,131],['#9ab83a','#6a4a20'],{
  ja:['砂漠のゴブリン','ターバンを巻き、曲がった短剣を持つ砂漠のゴブリン。大群で砂丘を駆け抜ける。'],
  ko:['사막 고블린','터번을 두르고 굽은 단검을 든 사막 고블린. 큰 무리를 지어 모래언덕을 달린다.'],
  zh:['沙漠哥布林','头戴头巾、手持弯刀的沙漠哥布林。成群结队地冲过沙丘。']});
-variant('ork','nomadork',[137,153,149],['#6a8a3a','#5a3a1a'],{
+variant('ork','nomadork',[133,152,155],['#6a8a3a','#5a3a1a'],{
  hu:['Nomád ork','Fejkendős sivatagi ork széles szablyával és bőrpáncéllal. Lassú, de nagyon szívós.'],
  en:['Nomad Orc','A desert orc with a head wrap, a wide scimitar and leather armor. Slow but very tough.'],
  de:['Nomadenork','Ein Wüstenork mit Kopftuch, breitem Krummsäbel und Lederrüstung. Langsam, aber sehr zäh.'],
@@ -147,7 +147,7 @@ variant('ork','nomadork',[137,153,149],['#6a8a3a','#5a3a1a'],{
  ja:['遊牧のオーク','頭巾を巻き、幅広の曲刀と革鎧を身につけた砂漠のオーク。遅いがとてもタフ。'],
  ko:['유목민 오크','머리 두건을 두르고 넓은 언월도와 가죽 갑옷을 갖춘 사막 오크. 느리지만 매우 질기다.'],
  zh:['游牧兽人','头裹头巾、手持宽弯刀、身穿皮甲的沙漠兽人。行动缓慢但非常耐打。']});
-variant('bat','vulture',[106,109,105],['#6a4a2a','#3a2410'],{
+variant('bat','vulture',[209,152,184],['#6a4a2a','#3a2410'],{
  hu:['Keselyű','A sivatag fölött köröző dögevő madár. Átrepül a falak és a katonák fölött.'],
  en:['Vulture','A scavenger bird circling above the desert. It flies over walls and soldiers.'],
  de:['Geier','Ein Aasvogel, der über der Wüste kreist. Er fliegt über Mauern und Soldaten hinweg.'],
@@ -163,7 +163,7 @@ variant('bat','vulture',[106,109,105],['#6a4a2a','#3a2410'],{
  ko:['독수리','사막 위를 맴도는 청소부 새. 성벽과 병사 위를 날아 넘는다.'],
  zh:['秃鹫','在沙漠上空盘旋的食腐鸟，会从城墙和士兵头顶飞过。']});
 ED.vulture.sz=.27;
-variant('troll','sandtroll',[135,142,138],['#c9a05a','#6a4a20'],{
+variant('troll','sandtroll',[161,152,152],['#c9a05a','#6a4a20'],{
  hu:['Homoktroll','Homokkőbőrű óriás troll, buzogánya egy ledöntött oszlop. Lassú, de rengeteget bír.'],
  en:['Sand Troll','A giant troll with sandstone skin, wielding a toppled pillar as a club. Slow, but it can take a huge beating.'],
  de:['Sandtroll','Ein riesiger Troll mit Sandsteinhaut, der eine umgestürzte Säule als Keule schwingt. Langsam, aber enorm zäh.'],
@@ -178,7 +178,7 @@ variant('troll','sandtroll',[135,142,138],['#c9a05a','#6a4a20'],{
  ja:['砂のトロール','砂岩の肌を持ち、倒れた柱を棍棒にする巨大なトロール。遅いがとてもしぶとい。'],
  ko:['모래 트롤','사암 피부를 지닌 거대한 트롤로, 쓰러진 기둥을 몽둥이로 쓴다. 느리지만 엄청나게 버틴다.'],
  zh:['沙岩巨魔','砂岩皮肤的巨型巨魔，挥舞着一根倒塌的石柱当作大棒。行动缓慢，但极其耐打。']});
-variant('knight','guardian',[128,148,144],['#c9a24a','#6a4a1a'],{
+variant('knight','guardian',[134,152,144],['#c9a24a','#6a4a1a'],{
  hu:['Sivatagi testőr','Aranyozott pikkelypáncélos elitharcos napos pajzzsal és görbe karddal. Páncélja jól véd a nyilak ellen.'],
  en:['Desert Guardian','An elite warrior in gilded scale armor with a sun shield and a curved sword. His armor guards well against arrows.'],
  de:['Wüstenwächter','Ein Elitekrieger in vergoldeter Schuppenrüstung mit Sonnenschild und Krummschwert. Seine Rüstung schützt gut vor Pfeilen.'],
