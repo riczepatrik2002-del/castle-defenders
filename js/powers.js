@@ -263,7 +263,7 @@ function renderHeroScr(){const H=L.hro,x=SAVE.heroXp||0,r=heroRank(),lv=heroLv()
   <button class="${can?'primary':''}" data-hg="${it.id}" ${can?'':'disabled'}>${full?L.maxed:c+' '+GEMICON}</button></div>`}).join('');
  const AB=[['spin',0],['strike',HAB.strike],['aura',HAB.aura],['storm',HAB.storm]];
  const ab=`<div class="hrabs">${AB.map(([k,at])=>{const on=r>=at;return `<button class="tn tn-one hab ${on?'st-max':'st-lock'}" data-hab="${k}"><i class="tic">${gsvg(k)}${on?'':'<u class="pad">🔒</u>'}</i><b>${H.ab[k][0]}</b><small>${on?L.activeL||'✔':L.ranks[at]}</small></button>`}).join('')}</div>`;
- $('#hrwrap').innerHTML=`<div class="hrstage"><img src="assets/units/hr${r}.png" alt="">${nx?`<div class="hrnext"><img src="assets/units/hr${r+1}.png" alt=""><small>${H.next}<br>${L.ranks[r+1]}</small></div>`:''}</div>
+ $('#hrwrap').innerHTML=`<div class="hrstage"><img src="assets/units/hr-menu-${r}.webp" alt="" onerror="this.onerror=null;this.src='assets/units/hr${r}.png'">${nx?`<div class="hrnext"><img src="assets/units/hr${r+1}.png" alt=""><small>${H.next}<br>${L.ranks[r+1]}</small></div>`:''}</div>
  <div class="hrname"><b>${L.ranks[r]}</b><small>${lvTxt(lv+1,HLV.length)}</small></div>
  <div class="hrxp"><div class="row"><span>XP</span><span>${b?`${x} / ${b}`:`${x} · ${L.maxed}`}</span></div><i class="xpbar"><u style="width:${Math.round(p*100)}%"></u></i></div>
  <div class="hrranks">${L.ranks.slice(0,10).map((_,i)=>`<figure class="${i===r?'cur':i<r?'past':''}"><img src="assets/units/hr${i}.png" alt="" loading="lazy"><figcaption>${L.ranks[i]}</figcaption></figure>`).join('')}</div>
