@@ -6,8 +6,8 @@ const GEAR=[
  {id:'sw0',slot:'sword',r:0},{id:'sw1',slot:'sword',r:1},{id:'sw2',slot:'sword',r:2},{id:'sw3',slot:'sword',r:3},
  {id:'ar0',slot:'armor',r:0},{id:'ar1',slot:'armor',r:1},{id:'ar2',slot:'armor',r:2},{id:'ar3',slot:'armor',r:3},
  {id:'am0',slot:'amulet',r:0},{id:'am1',slot:'amulet',r:1},{id:'am2',slot:'amulet',r:2},{id:'am3',slot:'amulet',r:3},
- {id:'sw_battle_axe',slot:'sword',r:0,m:.75,x:'armor'},{id:'sw_spear',slot:'sword',r:0,m:.75,x:'amulet'},{id:'sw_amber_bow',slot:'sword',r:1,m:.75,x:'amulet'},{id:'sw_twin_blades',slot:'sword',r:1,m:.75,x:'amulet'},{id:'sw_chain_flail',slot:'sword',r:1,m:.75,x:'armor'},{id:'sw_war_hammer',slot:'sword',r:2,m:.75,x:'armor'},{id:'sw_frost_staff',slot:'sword',r:2,m:.75,x:'amulet'},{id:'sw_moon_sickle',slot:'sword',r:2,m:.75,x:'amulet'},{id:'sw_runic_gauntlet',slot:'sword',r:3,m:.75,x:'armor'},{id:'sw_giant_slayer',slot:'sword',r:3,m:.75,x:'armor'},{id:'ar_runner',slot:'armor',r:0,m:.75,x:'amulet'},{id:'ar_guard',slot:'armor',r:0,m:.75,x:'sword'},{id:'ar_thornbark',slot:'armor',r:1,m:.75,x:'sword'},{id:'ar_tide',slot:'armor',r:1,m:.75,x:'amulet'},{id:'ar_scarab',slot:'armor',r:1,m:.75,x:'sword'},{id:'ar_bastion',slot:'armor',r:2,m:.75,x:'sword'},{id:'ar_frostwalker',slot:'armor',r:2,m:.75,x:'amulet'},{id:'ar_obsidian',slot:'armor',r:2,m:.75,x:'sword'},{id:'ar_moonweave',slot:'armor',r:3,m:.75,x:'amulet'},{id:'ar_phoenix',slot:'armor',r:3,m:.75,x:'amulet'},{id:'am_oak_seed',slot:'amulet',r:0,m:.75,x:'armor'},{id:'am_tide_shell',slot:'amulet',r:0,m:.75,x:'armor'},{id:'am_amber_beetle',slot:'amulet',r:1,m:.75,x:'sword'},{id:'am_wind_feather',slot:'amulet',r:1,m:.75,x:'sword'},{id:'am_moss_eye',slot:'amulet',r:1,m:.75,x:'armor'},{id:'am_ember_coal',slot:'amulet',r:2,m:.75,x:'sword'},{id:'am_mirror_shard',slot:'amulet',r:2,m:.75,x:'sword'},{id:'am_frost_hourglass',slot:'amulet',r:2,m:.75,x:'armor'},{id:'am_void_compass',slot:'amulet',r:3,m:.75,x:'sword'},{id:'am_star_anchor',slot:'amulet',r:3,m:.75,x:'armor'}];
-const XF=.35,CAP=.36; /* új tárgyak: fő tulajdonság a ritkasági érték 75%-a, második 35%-a egy másik értékre; értékenként legfeljebb 36% */
+ {id:'sw_battle_axe',slot:'sword',r:0,e:{dmg:1,hp:.5,rate:-.4}},{id:'sw_spear',slot:'sword',r:0,e:{dmg:1,spd:.5,hp:-.4}},{id:'sw_amber_bow',slot:'sword',r:1,e:{rate:1,dmg:.5,hp:-.4}},{id:'sw_twin_blades',slot:'sword',r:1,e:{rate:1,spd:.5,dmg:-.4}},{id:'sw_chain_flail',slot:'sword',r:1,e:{dmg:1,hp:.5,spd:-.4}},{id:'sw_war_hammer',slot:'sword',r:2,e:{dmg:1,hp:.5,rate:-.4}},{id:'sw_frost_staff',slot:'sword',r:2,e:{dmg:1,abil:.5,spd:-.4}},{id:'sw_moon_sickle',slot:'sword',r:2,e:{rate:1,abil:.5,hp:-.4}},{id:'sw_runic_gauntlet',slot:'sword',r:3,e:{dmg:1,rate:.5,spd:-.4}},{id:'sw_giant_slayer',slot:'sword',r:3,e:{dmg:1,hp:.5,rate:-.4}},{id:'ar_runner',slot:'armor',r:0,e:{spd:1,rate:.5,hp:-.4}},{id:'ar_guard',slot:'armor',r:0,e:{hp:1,dmg:.5,spd:-.4}},{id:'ar_thornbark',slot:'armor',r:1,e:{hp:1,dmg:.5,rate:-.4}},{id:'ar_tide',slot:'armor',r:1,e:{hp:1,abil:.5,dmg:-.4}},{id:'ar_scarab',slot:'armor',r:1,e:{hp:1,spd:.5,abil:-.4}},{id:'ar_bastion',slot:'armor',r:2,e:{hp:1,dmg:.5,spd:-.4}},{id:'ar_frostwalker',slot:'armor',r:2,e:{hp:1,spd:.5,dmg:-.4}},{id:'ar_obsidian',slot:'armor',r:2,e:{hp:1,dmg:.5,abil:-.4}},{id:'ar_moonweave',slot:'armor',r:3,e:{hp:1,abil:.5,rate:-.4}},{id:'ar_phoenix',slot:'armor',r:3,e:{hp:1,abil:.5,spd:-.4}},{id:'am_oak_seed',slot:'amulet',r:0,e:{abil:1,hp:.5,dmg:-.4}},{id:'am_tide_shell',slot:'amulet',r:0,e:{abil:1,hp:.5,spd:-.4}},{id:'am_amber_beetle',slot:'amulet',r:1,e:{abil:1,rate:.5,hp:-.4}},{id:'am_wind_feather',slot:'amulet',r:1,e:{spd:1,abil:.5,hp:-.4}},{id:'am_moss_eye',slot:'amulet',r:1,e:{abil:1,hp:.5,rate:-.4}},{id:'am_ember_coal',slot:'amulet',r:2,e:{abil:1,dmg:.5,hp:-.4}},{id:'am_mirror_shard',slot:'amulet',r:2,e:{abil:1,rate:.5,hp:-.4}},{id:'am_frost_hourglass',slot:'amulet',r:2,e:{abil:1,hp:.5,spd:-.4}},{id:'am_void_compass',slot:'amulet',r:3,e:{abil:1,dmg:.5,hp:-.4}},{id:'am_star_anchor',slot:'amulet',r:3,e:{abil:1,hp:.5,spd:-.4}}];
+const XF=.35,CAP=.36; /* értékenként legfeljebb +36%, legalább −30% */
 const SLOTS=['sword','armor','amulet'];
 // ládák: ritkaság-esélyek (közönséges, ritka, epikus, legendás)
 const CHEST={wood:[80,18,2,0],silver:[55,35,9,1],gold:[25,45,24,6]};
@@ -46,13 +46,22 @@ const LG=()=>typeof lang!=='undefined'&&UX[lang]?lang:'en';const U=()=>UX[LG()];
 const cname=k=>JSON.parse(U()[14])[k];
 const G=()=>{SAVE.gear=SAVE.gear||{own:{},eq:{}};return SAVE.gear};
 const byId=id=>GEAR.find(g=>g.id===id);
-const gv=(g,slot)=>g.slot===slot?RAR[g.r].b*(g.m||1):(g.x===slot?RAR[g.r].b*XF:0);
-const bonus=slot=>{let v=0;for(const sl of SLOTS){const id=G().eq[sl],g=id&&byId(id);if(g)v+=gv(g,slot)}return Math.min(CAP,v)};
-const fx=g=>{const u=U();let t=`+${Math.round(RAR[g.r].b*(g.m||1)*100)}% ${u[15][SLOTS.indexOf(g.slot)]}`;if(g.x)t+=` · +${Math.round(RAR[g.r].b*XF*100)}% ${u[15][SLOTS.indexOf(g.x)]}`;return t};
+/* tulajdonságok: dmg sebzés · hp életerő · abil képesség és újraéledés · rate támadási sebesség · spd mozgási sebesség.
+   Az alaptárgyak (sw0–am3) csak a saját értéküket adják; a többi szakosodott: erősebb fő érték (×1), második előny (×0,5) és egy hátrány (×−0,4).
+   Így a játékos pályánként dönti el, melyik illik jobban. */
+const ST=['dmg','hp','abil','rate','spd'],SM={sword:'dmg',armor:'hp',amulet:'abil'},FLOOR=-.3;
+const eff=g=>g.e||{[SM[g.slot]]:1};
+const gv=(g,st)=>(eff(g)[st]||0)*RAR[g.r].b;
+const bonus=st=>{let v=0;for(const sl of SLOTS){const id=G().eq[sl],g=id&&byId(id);if(g)v+=gv(g,st)}return Math.max(FLOOR,Math.min(CAP,v))};
+const SL5={hu:['támadási sebesség','mozgási sebesség'],en:['attack speed','move speed'],de:['Angriffstempo','Lauftempo'],es:['velocidad de ataque','velocidad de movimiento'],fr:['vitesse d’attaque','vitesse de déplacement'],it:['velocità d’attacco','velocità di movimento'],pt:['velocidade de ataque','velocidade de movimento'],nl:['aanvalssnelheid','loopsnelheid'],pl:['szybkość ataku','szybkość ruchu'],tr:['saldırı hızı','hareket hızı'],ru:['скорость атаки','скорость передвижения'],ja:['攻撃速度','移動速度'],ko:['공격 속도','이동 속도'],zh:['攻击速度','移动速度']};
+const SLBL=i=>i<3?U()[15][i]:(SL5[LG()]||SL5.en)[i-3];
+const sg=v=>(v<0?'−':'+')+Math.abs(v);
+const fx=g=>{const e=eff(g);return Object.keys(e).sort((a,b)=>e[b]-e[a]).map(k=>{const v=Math.round(e[k]*RAR[g.r].b*100);return `<span class="${v<0?'gneg':''}">${sg(v)}% ${SLBL(ST.indexOf(k))}</span>`}).join(' · ')};
 // hatások a meglévő szorzókra
 if(typeof M!=='undefined'){const hp=M.heroHp,dm=M.heroDmg,rs=M.heroResp;
- M.heroHp=()=>hp()*(1+bonus('armor'));M.heroDmg=()=>dm()*(1+bonus('sword'));M.heroResp=()=>Math.round(rs()*(1-bonus('amulet'))*10)/10}
-window.GEAR_AB=()=>1-bonus('amulet');
+ M.heroHp=()=>hp()*(1+bonus('hp'));M.heroDmg=()=>dm()*(1+bonus('dmg'));M.heroResp=()=>Math.round(rs()*(1-bonus('abil'))*10)/10;
+ const sp=M.heroSpd,ra=M.heroRate||(()=>1);M.heroSpd=()=>sp()*(1+bonus('spd'));M.heroRate=()=>ra()*(1+bonus('rate'))}
+window.GEAR_AB=()=>1-bonus('abil');
 // képek (ha még nincs kép, egyszerű jel)
 const IMG={},EMO={sword:'⚔️',armor:'🛡️',amulet:'📿'};
 function img(path){if(!(path in IMG)){IMG[path]=null;const i=new Image();i.onload=()=>{IMG[path]=path};i.src=path}return IMG[path]}
@@ -119,7 +128,7 @@ const css2=document.createElement('style');css2.textContent=`.gearsec .gsub{disp
 function section(){const u=U(),u2=U2(),S2=G();let h=`<div class="hrsec gearsec"><h3>${u[0]}</h3><div class="gsub">${u2[0]}</div><div class="gsl">`;
  SLOTS.forEach((sl,i)=>{const g=S2.eq[sl]&&byId(S2.eq[sl]);h+=g?`<div class="gsc" style="--rc:${RAR[g.r].col}"><div class="gi">${icon(g,58)}</div><b>${nm(g.id)}</b><small>${fx(g)}</small></div>`:`<div class="gsc empty"><div class="gi">${icon(GEAR.find(x=>x.slot===sl),58)}</div><b>${u[1+i]}</b><small>${u[5]}</small></div>`});
  h+=`</div><div class="gtabs">${SLOTS.map((sl,i)=>`<button class="gtab${gTab===sl?' on':''}" data-gtab="${sl}">${u2[1+i]}<small class="gcnt">${GEAR.filter(x=>x.slot===sl&&S2.own[x.id]).length}/${GEAR.filter(x=>x.slot===sl).length}</small></button>`).join('')}</div><div class="ginv">`;
- for(const g of GEAR.filter(x=>x.slot===gTab).sort((a,b)=>a.r-b.r)){const own=S2.own[g.id],eq=S2.eq[g.slot]===g.id;h+=`<button class="gin${own?'':' lk'}${eq?' eq':''}" style="--rc:${RAR[g.r].col}" data-gdet="${g.id}" title="${nm(g.id)} · ${U()[4][g.r]} · ${fx(g)}">${icon(g,60)}</button>`}
+ for(const g of GEAR.filter(x=>x.slot===gTab).sort((a,b)=>a.r-b.r)){const own=S2.own[g.id],eq=S2.eq[g.slot]===g.id;h+=`<button class="gin${own?'':' lk'}${eq?' eq':''}" style="--rc:${RAR[g.r].col}" data-gdet="${g.id}" title="${nm(g.id)} · ${U()[4][g.r]} · ${fx(g).replace(/<[^>]+>/g,'')}">${icon(g,60)}</button>`}
  h+='</div>';
  if(window.ADS&&ADS.avail()){const done=S2.day===today(),ch='<img class="gch" src="assets/ui/chest_silver.webp" alt="">';
   let b=done?`<button class="adbtn" disabled>${ch}<span>${u[12]}<small>${u[13]}</small></span></button>`:ADS.btn('cb:gday',u[12],(JSON.parse(u[14]).silver));
@@ -135,15 +144,15 @@ const css3=document.createElement('style');css3.textContent=`.gearsec .gtab smal
 #gdet i{font-style:normal;font:800 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--rc)}#gdet h4{margin:2px 0 4px;font:800 20px/1.15 Georgia,serif;color:#ffe9a8}#gdet .gdf{font-size:13.5px;opacity:.92}
 #gdet .gdt{margin:14px 0 6px;font:800 12px system-ui;letter-spacing:.06em;text-transform:uppercase;color:#f0c75e}
 #gdet .gdd{display:grid;gap:5px}#gdet .gdd div{display:flex;justify-content:space-between;background:#0006;border-radius:10px;padding:7px 10px;font-size:14px}
-#gdet .up{color:#7be38a;font-weight:800}#gdet .dn{color:#ff8a7a;font-weight:800}#gdet .eq0{opacity:.7}
+#gdet .up{color:#7be38a;font-weight:800}#gdet .dn{color:#ff8a7a;font-weight:800}.gneg{color:#ff8a7a}#gdet .eq0{opacity:.7}
 #gdet .gdc{display:flex;flex-wrap:wrap;gap:6px}#gdet .gdc span{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:12px;background:#0006;font-size:13px}#gdet .gdc img{width:30px;height:30px;object-fit:contain}#gdet .gdc b{color:var(--rc)}
 #gdet .gdb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}#gdet .gdb button{min-height:46px}`;document.head.appendChild(css3);
 const dov=document.createElement('div');dov.id='gdet';document.body.appendChild(dov);
 const pct=v=>Math.round(v*100);
 function sheet(id){const g=byId(id);if(!g)return;const u=U(),u2=U2(),S2=G(),own=!!S2.own[g.id],isEq=S2.eq[g.slot]===g.id,rc=RAR[g.r].col;
  let h=`<div class="gd" style="--rc:${rc}"><div class="gdh"><div class="gdi${own?'':' lk'}">${icon(g,80)}</div><div><i>${u[4][g.r]}</i><h4>${nm(g.id)}</h4><div class="gdf">${fx(g)}</div>${own?'':`<div class="gdf" style="opacity:.7;margin-top:4px">🔒 ${u2[8]}</div>`}</div></div>`;
- if(own&&!isEq){const before=SLOTS.map(sl=>bonus(sl)),old=S2.eq[g.slot];S2.eq[g.slot]=g.id;const after=SLOTS.map(sl=>bonus(sl));if(old)S2.eq[g.slot]=old;else delete S2.eq[g.slot];
-  h+=`<div class="gdt">${u2[5]}</div><div class="gdd">`+SLOTS.map((sl,i)=>{const d=pct(after[i])-pct(before[i]);return `<div><span>${u[15][i]}</span><span class="${d>0?'up':d<0?'dn':'eq0'}">+${pct(before[i])}% → +${pct(after[i])}%${d?` (${d>0?'+':''}${d})`:''}</span></div>`}).join('')+'</div>'}
+ if(own&&!isEq){const before=ST.map(sl=>bonus(sl)),old=S2.eq[g.slot];S2.eq[g.slot]=g.id;const after=ST.map(sl=>bonus(sl));if(old)S2.eq[g.slot]=old;else delete S2.eq[g.slot];
+  h+=`<div class="gdt">${u2[5]}</div><div class="gdd">`+ST.map((sl,i)=>{const d=pct(after[i])-pct(before[i]);if(!pct(after[i])&&!pct(before[i]))return '';return `<div><span>${SLBL(i)}</span><span class="${d>0?'up':d<0?'dn':'eq0'}">${sg(pct(before[i]))}% → ${sg(pct(after[i]))}%${d?` (${sg(d)})`:''}</span></div>`}).join('')+'</div>'}
  if(!own){const nmC=JSON.parse(u[14]);h+=`<div class="gdt">${u2[4]}</div><div class="gdc">`+Object.keys(CHEST).filter(k=>CHEST[k][g.r]>0).map(k=>{const w=CHEST[k],t=w.reduce((a,b)=>a+b,0),n=GEAR.filter(x=>x.r===g.r).length;return `<span><img src="assets/ui/chest_${k}.webp" alt="">${nmC[k]} <b>${(w[g.r]/t*100/n).toFixed(1).replace('.',typeof lang!=='undefined'&&lang==='en'?'.':',')}%</b></span>`}).join('')+'</div>'}
  h+=`<div class="gdb"><button class="secondary" data-gdx>${u2[7]}</button>${own?`<button class="primary" ${isEq?'disabled':`data-geq="${g.id}"`}>${isEq?u[11]:u[10]}</button>`:''}</div></div>`;
  dov.innerHTML=h;dov.classList.add('on')}
