@@ -56,8 +56,8 @@ window.GEAR_AB=()=>1-bonus('amulet');
 // képek (ha még nincs kép, egyszerű jel)
 const IMG={},EMO={sword:'⚔️',armor:'🛡️',amulet:'📿'};
 function img(path){if(!(path in IMG)){IMG[path]=null;const i=new Image();i.onload=()=>{IMG[path]=path};i.src=path}return IMG[path]}
-['wood','silver','gold'].forEach(k=>{img(`assets/ui/chest_${k}.webp?b=1797873988`);img(`assets/ui/chest_${k}_o.webp?b=1797873988`)});GEAR.forEach(g=>img(`assets/gear/${g.id}.webp?b=1797873988`));
-const icon=(g,sz)=>`<img src="assets/gear/${g.id}.webp?b=1797873988" alt="" style="width:${sz}px;height:${sz}px" onerror="this.outerHTML='<span style=font-size:${Math.round(sz*.6)}px>${EMO[g.slot]}</span>'">`;
+['wood','silver','gold'].forEach(k=>{img(`assets/ui/chest_${k}.webp?b=1797874248`);img(`assets/ui/chest_${k}_o.webp?b=1797874248`)});GEAR.forEach(g=>img(`assets/gear/${g.id}.webp?b=1797874248`));
+const icon=(g,sz)=>`<img src="assets/gear/${g.id}.webp?b=1797874248" alt="" style="width:${sz}px;height:${sz}px" onerror="this.outerHTML='<span style=font-size:${Math.round(sz*.6)}px>${EMO[g.slot]}</span>'">`;
 const chestImg=(k,open)=>`<img src="assets/ui/chest_${k}${open?'_o':''}.webp" alt="" onerror="this.outerHTML='<span class=cemo>${open?'✨':'🧰'}</span>'">`;
 const odds=k=>{const w=CHEST[k],t=w.reduce((a,b)=>a+b,0),u=U();return '<div class="chod">'+w.map((v,i)=>v?`<span style="--rc:${RAR[i].col}">${u[4][i]} <b>${Math.round(v/t*100)}%</b></span>`:'').join('')+'</div>'};
 function roll(kind){let w=CHEST[kind];if(((SAVE.stat||{}).chests||0)<3)w=[w[0]+w[2]+w[3],w[1],0,0];let t=Math.random()*w.reduce((a,b)=>a+b,0),r=0;for(;r<w.length;r++){t-=w[r];if(t<0)break}r=Math.min(r,3);
@@ -118,7 +118,7 @@ function section(){const u=U(),u2=U2(),S2=G();let h=`<div class="hrsec gearsec">
  h+=`</div><div class="gtabs">${SLOTS.map((sl,i)=>`<button class="gtab${gTab===sl?' on':''}" data-gtab="${sl}">${u2[1+i]}<small class="gcnt">${GEAR.filter(x=>x.slot===sl&&S2.own[x.id]).length}/${GEAR.filter(x=>x.slot===sl).length}</small></button>`).join('')}</div><div class="ginv">`;
  for(const g of GEAR.filter(x=>x.slot===gTab).sort((a,b)=>a.r-b.r)){const own=S2.own[g.id],eq=S2.eq[g.slot]===g.id;h+=`<button class="gin${own?'':' lk'}${eq?' eq':''}" style="--rc:${RAR[g.r].col}" data-gdet="${g.id}" title="${nm(g.id)} · ${U()[4][g.r]} · ${fx(g)}">${icon(g,60)}</button>`}
  h+='</div>';
- if(window.ADS&&ADS.avail()){const done=S2.day===today(),ch='<img class="gch" src="assets/ui/chest_silver.webp?b=1797873988" alt="">';
+ if(window.ADS&&ADS.avail()){const done=S2.day===today(),ch='<img class="gch" src="assets/ui/chest_silver.webp?b=1797874248" alt="">';
   let b=done?`<button class="adbtn" disabled>${ch}<span>${u[12]}<small>${u[13]}</small></span></button>`:ADS.btn('cb:gday',u[12],(JSON.parse(u[14]).silver));
   if(!done)b=b.replace(/(<button[^>]*>)[\s\S]*?(<span>)/,`$1${ch}$2`);h+=`<div class="gday">${b}</div>`}
  return h+'</div>'}
@@ -141,7 +141,7 @@ function sheet(id){const g=byId(id);if(!g)return;const u=U(),u2=U2(),S2=G(),own=
  let h=`<div class="gd" style="--rc:${rc}"><div class="gdh"><div class="gdi${own?'':' lk'}">${icon(g,80)}</div><div><i>${u[4][g.r]}</i><h4>${nm(g.id)}</h4><div class="gdf">${fx(g)}</div>${own?'':`<div class="gdf" style="opacity:.7;margin-top:4px">🔒 ${u2[8]}</div>`}</div></div>`;
  if(own&&!isEq){const before=SLOTS.map(sl=>bonus(sl)),old=S2.eq[g.slot];S2.eq[g.slot]=g.id;const after=SLOTS.map(sl=>bonus(sl));if(old)S2.eq[g.slot]=old;else delete S2.eq[g.slot];
   h+=`<div class="gdt">${u2[5]}</div><div class="gdd">`+SLOTS.map((sl,i)=>{const d=pct(after[i])-pct(before[i]);return `<div><span>${u[15][i]}</span><span class="${d>0?'up':d<0?'dn':'eq0'}">+${pct(before[i])}% → +${pct(after[i])}%${d?` (${d>0?'+':''}${d})`:''}</span></div>`}).join('')+'</div>'}
- if(!own){const nmC=JSON.parse(u[14]);h+=`<div class="gdt">${u2[4]}</div><div class="gdc">`+Object.keys(CHEST).filter(k=>CHEST[k][g.r]>0).map(k=>{const w=CHEST[k],t=w.reduce((a,b)=>a+b,0),n=GEAR.filter(x=>x.r===g.r).length;return `<span><img src="assets/ui/chest_${k}.webp?b=1797873988" alt="">${nmC[k]} <b>${(w[g.r]/t*100/n).toFixed(1).replace('.',typeof lang!=='undefined'&&lang==='en'?'.':',')}%</b></span>`}).join('')+'</div>'}
+ if(!own){const nmC=JSON.parse(u[14]);h+=`<div class="gdt">${u2[4]}</div><div class="gdc">`+Object.keys(CHEST).filter(k=>CHEST[k][g.r]>0).map(k=>{const w=CHEST[k],t=w.reduce((a,b)=>a+b,0),n=GEAR.filter(x=>x.r===g.r).length;return `<span><img src="assets/ui/chest_${k}.webp?b=1797874248" alt="">${nmC[k]} <b>${(w[g.r]/t*100/n).toFixed(1).replace('.',typeof lang!=='undefined'&&lang==='en'?'.':',')}%</b></span>`}).join('')+'</div>'}
  h+=`<div class="gdb"><button class="secondary" data-gdx>${u2[7]}</button>${own?`<button class="primary" ${isEq?'disabled':`data-geq="${g.id}"`}>${isEq?u[11]:u[10]}</button>`:''}</div></div>`;
  dov.innerHTML=h;dov.classList.add('on')}
 dov.addEventListener('click',e=>{if(e.target===dov||e.target.closest('[data-gdx]')||e.target.closest('[data-geq]'))dov.classList.remove('on')});
@@ -152,4 +152,7 @@ if(typeof renderHeroScr==='function'){const _r=renderHeroScr;renderHeroScr=funct
  const w=document.createElement('div');w.innerHTML=section();const sk=root.querySelector('.sksec');(sk||sec).after(w.firstChild)}}catch(e){console.error(e)}return r}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-geq]');if(!b)return;const g=byId(b.dataset.geq);if(!g||!G().own[g.id])return;G().eq[g.slot]=g.id;try{persist();sfx('click')}catch(x){}try{renderHeroScr()}catch(x){}});
 window.GEARX={GEAR,RAR,CHEST,grant,bonus,openChest};
+/* újrarajzoláskor maradjon a görgetés helye (fülváltás, felvétel) */
+if(typeof renderHeroScr==='function'){const _rr=renderHeroScr;renderHeroScr=function(){const root=document.getElementById('hero');const els=root?[root,...root.querySelectorAll('*')].filter(e=>e.scrollTop>0):[];const pos=els.map(e=>[e,e.scrollTop]),wy=window.scrollY;
+ const r=_rr.apply(this,arguments);const fix=()=>{for(const[e,t]of pos)e.scrollTop=t;if(wy)window.scrollTo(0,wy)};fix();requestAnimationFrame(fix);setTimeout(fix,80);setTimeout(fix,250);return r}}
 })();
