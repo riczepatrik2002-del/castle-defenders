@@ -220,10 +220,10 @@ function secret(){try{if(!seen().cx25&&levelSave(LEVELS[89].id).cleared&&allCrow
 const MQ2={"hu": ["", "Biztos vagy benne?", "Ez a döntés végleges – Malgor ajánlata többé nem tér vissza.", "Mégis megbízom", "Igen, biztos"], "en": ["", "Are you sure?", "This choice is final – Malgor’s offer won’t come again.", "I’ll trust him after all", "Yes, I’m sure"], "de": ["", "Bist du sicher?", "Diese Entscheidung ist endgültig – Malgors Angebot kommt nicht wieder.", "Ich vertraue ihm doch", "Ja, sicher"], "es": ["", "¿Estás seguro?", "Esta decisión es definitiva: la oferta de Malgor no volverá.", "Confiaré en él", "Sí, seguro"], "fr": ["", "Tu es sûr ?", "Ce choix est définitif : l’offre de Malgor ne reviendra pas.", "Je lui fais confiance", "Oui, sûr"], "it": ["", "Sei sicuro?", "Questa scelta è definitiva: l’offerta di Malgor non tornerà.", "Mi fiderò di lui", "Sì, sicuro"], "pt": ["", "Tem certeza?", "Esta escolha é definitiva: a oferta de Malgor não voltará.", "Vou confiar nele", "Sim, tenho certeza"], "nl": ["", "Weet je het zeker?", "Deze keuze is definitief – Malgors aanbod komt niet terug.", "Toch vertrouwen", "Ja, zeker"], "pl": ["", "Na pewno?", "Ta decyzja jest ostateczna – oferta Malgora już nie wróci.", "Jednak mu zaufam", "Tak, na pewno"], "tr": ["", "Emin misin?", "Bu karar kesin – Malgor’un teklifi bir daha gelmeyecek.", "Ona güveneceğim", "Evet, eminim"], "ru": ["", "Ты уверен?", "Это решение окончательно – предложение Малгора больше не повторится.", "Всё же доверюсь", "Да, уверен"], "ja": ["", "本当にいいの？", "この選択は取り消せません。マルゴールの申し出は二度とありません。", "やっぱり信じる", "はい、決めた"], "ko": ["", "정말인가요?", "이 선택은 되돌릴 수 없습니다. 말고르의 제안은 다시 오지 않습니다.", "그래도 믿겠다", "네, 확실해요"], "zh": ["", "确定吗？", "此选择不可更改——马尔戈的提议不会再出现。", "还是信任他", "是的，确定"]};
 function malgorAsk(cb){const q=(window.MALGOR_Q&&(MALGOR_Q[lg()]||MALGOR_Q.en));if(!q||SAVE.malgor){cb&&cb();return}const r=MQ2[lg()]||MQ2.en;
  let d=document.getElementById('mlgq');if(!d){d=document.createElement('div');d.id='mlgq';document.body.appendChild(d)}
- d.innerHTML=`<div class="mq"><small>${q[4]}</small><img src="assets/units/malgor.png?b=1797871489" alt=""><h2>${q[0]}</h2><p>${q[1]}</p><div class="mqb"><button class="primary mqy" data-m="yes">${q[2]}</button><button data-m="no">${q[3]}</button></div></div>`;d.classList.add('on');
+ d.innerHTML=`<div class="mq"><small>${q[4]}</small><img src="assets/units/malgor.png?b=1797873569" alt=""><h2>${q[0]}</h2><p>${q[1]}</p><div class="mqb"><button class="primary mqy" data-m="yes">${q[2]}</button><button data-m="no">${q[3]}</button></div></div>`;d.classList.add('on');
  try{if(typeof S!=='undefined'&&S&&!S.over){S.paused=true;typeof setPauseBtn==='function'&&setPauseBtn()}}catch(e){}
  d.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;
-  if(b.dataset.m==='no'&&!d.dataset.sure){d.dataset.sure=1;try{sfx('click')}catch(x){}d.querySelector('.mq').innerHTML=`<small>${q[4]}</small><img src="assets/units/malgor.png?b=1797871489" alt=""><h2>${r[1]}</h2><p>${r[2]}</p><div class="mqb"><button class="primary mqy" data-m="yes">${r[3]}</button><button data-m="no">${r[4]}</button></div>`;return}
+  if(b.dataset.m==='no'&&!d.dataset.sure){d.dataset.sure=1;try{sfx('click')}catch(x){}d.querySelector('.mq').innerHTML=`<small>${q[4]}</small><img src="assets/units/malgor.png?b=1797873569" alt=""><h2>${r[1]}</h2><p>${r[2]}</p><div class="mqb"><button class="primary mqy" data-m="yes">${r[3]}</button><button data-m="no">${r[4]}</button></div>`;return}
   delete d.dataset.sure;SAVE.malgor=b.dataset.m;try{persist();sfx('click')}catch(x){}d.classList.remove('on');
   try{if(typeof S!=='undefined'&&S&&!S.over){S.paused=false;typeof setPauseBtn==='function'&&setPauseBtn()}}catch(x){}
   if(SAVE.malgor==='yes'&&typeof S!=='undefined'&&S&&!S.over&&window.SHADOW_INTRO)SHADOW_INTRO();cb&&cb()}}
@@ -236,7 +236,7 @@ if(typeof startGame==='function'){const _sg2=startGame;startGame=function(i){con
 
 // visszanézés: 📖 gomb a világtérképen
 const gal=document.createElement('div');gal.id='cmg';gal.innerHTML='<div class="cgw"><h2></h2><div class="cgl"></div><button class="primary cgx">OK</button></div>';document.body.appendChild(gal);
-function openGal(){gal.querySelector('h2').innerHTML='<img src="assets/ui/ic_book.webp?b=1797871489" alt="" style="width:30px;height:30px;vertical-align:-8px;margin-right:6px">'+U()[2];const l=gal.querySelector('.cgl');l.innerHTML='';
+function openGal(){gal.querySelector('h2').innerHTML='<img src="assets/ui/ic_book.webp?b=1797873569" alt="" style="width:30px;height:30px;vertical-align:-8px;margin-right:6px">'+U()[2];const l=gal.querySelector('.cgl');l.innerHTML='';
  for(let n=1;n<=NCX;n++){const b=document.createElement('button');b.className='cgi'+(seen()['cx'+n]?'':' lk');b.innerHTML='<b>'+n+'</b>';if(seen()['cx'+n])b.style.backgroundImage=`url(${src(n,1)})`;else b.title=U()[3];
   b.addEventListener('click',()=>{if(!seen()['cx'+n])return;gal.classList.remove('on');open(n,()=>gal.classList.add('on'))});l.appendChild(b)}
  gal.classList.add('on')}
@@ -244,9 +244,9 @@ gal.addEventListener('click',e=>{if(e.target===gal||e.target.closest('.cgx'))gal
 // egyszeri bemutató: az első jelenet után, amikor a gomb először látszik a térképen
 function intro(){if(seen().cmIntro||typeof screen==='undefined'||screen!=='map'||!mbtn.classList.contains('on'))return;if(window.NEWS&&NEWS.busy())return;if(typeof showCard!=='function')return;
  seen().cmIntro=1;try{persist()}catch(e){}const t=CI[lg()]||CI.en;mbtn.classList.add('hl');setTimeout(()=>mbtn.classList.remove('hl'),9000);
- showCard({icon:'<img src="assets/ui/ic_book.webp?b=1797871489" alt="" style="width:86%;height:86%;object-fit:contain">',col:'#c98f1c',kicker:'',title:t[0],text:t[1]})}
+ showCard({icon:'<img src="assets/ui/ic_book.webp?b=1797873569" alt="" style="width:86%;height:86%;object-fit:contain">',col:'#c98f1c',kicker:'',title:t[0],text:t[1]})}
 // gomb a pályatérképen, a napi küldetés és az üzenetek alatt
-const mbtn=document.createElement('button');mbtn.id='map-cm';mbtn.innerHTML='<img src="assets/ui/ic_book.webp?b=1797871489" alt="">';mbtn.setAttribute('aria-label','Comic');document.body.appendChild(mbtn);
+const mbtn=document.createElement('button');mbtn.id='map-cm';mbtn.innerHTML='<img src="assets/ui/ic_book.webp?b=1797873569" alt="">';mbtn.setAttribute('aria-label','Comic');document.body.appendChild(mbtn);
 mbtn.addEventListener('click',()=>{try{sfx('click')}catch(e){}openGal()});
 function placeBtn(){const on=typeof screen!=='undefined'&&screen==='map';mbtn.classList.toggle('on',on);if(!on)return;
  const m=document.getElementById('map-msg');if(!m||!m.classList.contains('on'))return;const r=m.getBoundingClientRect();
