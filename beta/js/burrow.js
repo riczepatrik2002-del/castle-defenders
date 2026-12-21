@@ -1,7 +1,7 @@
 // Kobold bányász beásása: ásós animáció (be és ki, visszafelé) + mozgó föld alatti kupac. e.under 1.6-ról fogy 0-ig.
 (function(){
 const ld=s=>{const i=new Image();i.onload=()=>{i.ok=1};i.src=s;return i};
-const DIG=ld('assets/enemies/kdig_w.webp?b=1797873569'),MND=ld('assets/enemies/kmound_w.webp?b=1797873569');
+const DIG=ld('assets/enemies/kdig_w.webp?b=1797873731'),MND=ld('assets/enemies/kmound_w.webp?b=1797873731');
 const DF=[161,140,136],MF=[145,60,56],T=1.6,IN=.5,OUT=.4;
 window.BURROW_DRAW=function(g,e,X,Y0,r){if(!DIG.ok||!MND.ok)return false;const u=e.under,el=T-u;g.save();
  if(e.dir<0||(e.vx!==undefined&&e.vx<0)){g.translate(X,0);g.scale(-1,1);g.translate(-X,0)}
