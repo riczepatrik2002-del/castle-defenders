@@ -146,11 +146,15 @@ function sheet(id){const g=byId(id);if(!g)return;const u=U(),u2=U2(),S2=G(),own=
  dov.innerHTML=h;dov.classList.add('on')}
 dov.addEventListener('click',e=>{if(e.target===dov||e.target.closest('[data-gdx]')||e.target.closest('[data-geq]'))dov.classList.remove('on')});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gdet]');if(!b)return;try{sfx('click')}catch(x){}sheet(b.dataset.gdet)});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gtab]');if(!b)return;gTab=b.dataset.gtab;try{sfx('click')}catch(x){}try{renderHeroScr()}catch(x){}});
+function gearRefresh(){const old=document.querySelector('#hero .gearsec');if(!old){try{renderHeroScr()}catch(e){}return}
+ const t=document.createElement('div');t.innerHTML=section();old.replaceWith(t.firstChild);
+ try{const st=heroStats(),b=document.querySelectorAll('#hero .hrstats b');if(b.length===4){b[0].textContent=st.hp;b[1].textContent=st.d;b[2].textContent=st.spd+'%';b[3].textContent=st.resp+'s'}}catch(e){}}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#hero .gearsec button,#gdet button');if(b)e.preventDefault()},{passive:false});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gtab]');if(!b)return;gTab=b.dataset.gtab;try{sfx('click')}catch(x){}gearRefresh()});
 window.ADS&&(ADS._cb.gday=()=>{const S2=G();if(S2.day===today())return;S2.day=today();try{persist()}catch(e){}openChest('silver',()=>{try{renderHeroScr()}catch(e){}})});
 if(typeof renderHeroScr==='function'){const _r=renderHeroScr;renderHeroScr=function(){const r=_r.apply(this,arguments);try{const root=document.querySelector('#hero');const sec=root&&root.querySelector('.hrsec');if(sec){const old=root.querySelector('.gearsec');old&&old.remove();
  const w=document.createElement('div');w.innerHTML=section();const sk=root.querySelector('.sksec');(sk||sec).after(w.firstChild)}}catch(e){console.error(e)}return r}}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-geq]');if(!b)return;const g=byId(b.dataset.geq);if(!g||!G().own[g.id])return;G().eq[g.slot]=g.id;try{persist();sfx('click')}catch(x){}try{renderHeroScr()}catch(x){}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-geq]');if(!b)return;const g=byId(b.dataset.geq);if(!g||!G().own[g.id])return;G().eq[g.slot]=g.id;try{persist();sfx('click')}catch(x){}gearRefresh()});
 window.GEARX={GEAR,RAR,CHEST,grant,bonus,openChest};
 /* újrarajzoláskor maradjon a görgetés helye (fülváltás, felvétel) */
 if(typeof renderHeroScr==='function'){const _rr=renderHeroScr;renderHeroScr=function(){const root=document.getElementById('hero');const els=root?[root,...root.querySelectorAll('*')].filter(e=>e.scrollTop>0):[];const pos=els.map(e=>[e,e.scrollTop]),wy=window.scrollY;
