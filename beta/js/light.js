@@ -7,11 +7,11 @@ TD.light={unlock:60,cost:95,col:'#e8b830',dt:'holy',air:1,ground:1,up:[75,120],b
  b:[{d:85,r:3.4,f:.75},{d:22,r:3.7,f:1.6,multi:3}]};
 SHOT_SPEED.light=11;
 TICON.light='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#ffe27a"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="#ffe27a" stroke-width="2" stroke-linecap="round"/></svg>';
-SPRITES.light='123AB';for(const c of'123AB'){const im=new Image();im.onload=()=>measure(im);im.src=`assets/towers/light_${c}.webp?b=1797870429`;SPR['light'+c]=im}
+SPRITES.light='123AB';for(const c of'123AB'){const im=new Image();im.onload=()=>measure(im);im.src=`assets/towers/light_${c}.webp?b=1797871489`;SPR['light'+c]=im}
 const SHADOW=new Set(['ghost','zombie','ghoul','graveknight','crow','cultist','cryptkeeper','banshee','mirrorphantom','phantomshard','assassin','possarmor','gargoyle','puppeteer','shadowhound','mirrorknight','warden',
  'voidwraith','stareater','starling','floateye','voiddrake','voidknight','runeleech','voidtitan','szirkaq']);window.SHADOW_K=SHADOW;
 // szent fény: az árnylényeket jobban sebzi; egyébként varázssebzésként számít
-const _h=hit;hit=function(e,amount,type){if(type==='holy'){if(e&&SHADOW.has(e.k))amount*=1.6;type='magic'}return _h(e,amount,type)};
+const _h=hit;hit=function(e,amount,type){if(type==='holy'){if(e&&SHADOW.has(e.k))amount*=1.6*(typeof MAST==='function'&&MAST('light')?1.25:1);type='magic'}return _h(e,amount,type)};
 // a láthatatlan szörnyeket a fénytorony is felfedi (a mágus és a villám mellett)
 const _u=update;update=function(dt){_u(dt);if(!S)return;const L=S.towers.filter(t=>t.k==='light');if(!L.length)return;
  for(const e of S.enemies)if(!e.gone&&ED[e.k].stealth&&!e.seen&&L.some(t=>Math.hypot(e.x-t.x-.5,e.y-t.y-.5)<=range(t)))e.seen=true};
@@ -41,7 +41,15 @@ for(const lg in I18N){const o=I18N[lg],t=TX[lg]||TX.en;if(!o)continue;o.tw=o.tw|
 // bemutatókártya a 61. pálya elején (egyszer)
 const _sg=startGame;startGame=function(i){const r=_sg.apply(this,arguments);
  if(LEVELS[i]&&LEVELS[i].ch3&&!SAVE.seen['tower-light']){SAVE.seen['tower-light']=1;persist();const t=TX[lang]||TX.en;
-  setTimeout(()=>showCard({icon:`<img src="assets/towers/light_2.webp?b=1797870429" alt="" style="width:92%;height:92%;object-fit:contain;margin-top:-6%">`,col:TD.light.col,kicker:L.newT,title:t[0][0],text:t[3]||TX.en[3]}),300)}
+  setTimeout(()=>showCard({icon:`<img src="assets/towers/light_2.webp?b=1797871489" alt="" style="width:92%;height:92%;object-fit:contain;margin-top:-6%">`,col:TD.light.col,kicker:L.newT,title:t[0][0],text:t[3]||TX.en[3]}),300)}
  return r};
 try{if(typeof _packs!=='undefined')for(const k in _packs)delete _packs[k];applyLang()}catch(e){}
+})();
+// Kovácsműhely: a Fénytorony is fejleszthető, miután feloldódott (61. pálya). Sávok: sebzés, hatótáv, tüzelési sebesség; mesterség: +25% az árnylények ellen.
+(function(){
+ FORGE.light=[{st:'dmg',v:.08},{st:'rng',v:.06},{st:'rate',v:.06}];
+ SHOP.push(...FORGE.light.map((f,i)=>({id:`f_light_${i}`,grp:'tow',tw:'light',st:f.st,v:f.v,max:5,cost:[30,60,110,180,260]})));
+ const _r=M.rate;M.rate=t=>_r(t)*(t&&t.k==='light'?1+.06*FL('light',2):1);
+ const MT={hu:['Hajnalhozó','a fény +25%-kal jobban sebzi az árnylényeket'],en:['Dawnbringer','light deals +25% more damage to shadow creatures'],de:['Morgenbringer','Licht verursacht +25 % mehr Schaden an Schattenwesen'],es:['Portador del alba','la luz hace un 25% más de daño a las criaturas de sombra'],fr:['Porteur d\'aube','la lumière inflige +25 % de dégâts aux créatures d\'ombre'],it:['Portatore d\'alba','la luce infligge +25% di danni alle creature d\'ombra'],pt:['Portador da aurora','a luz causa +25% de dano às criaturas das sombras'],nl:['Dageraadbrenger','licht doet +25% meer schade aan schaduwwezens'],pl:['Zwiastun świtu','światło zadaje +25% obrażeń istotom cienia'],tr:['Şafak Getiren','ışık gölge yaratıklarına %25 daha fazla hasar verir'],ru:['Несущий рассвет','свет наносит теням на 25% больше урона'],ja:['夜明けをもたらす者','光が影の魔物に25%多くダメージを与える'],ko:['새벽을 부르는 자','빛이 그림자 생물에게 25% 더 많은 피해를 줍니다'],zh:['黎明使者','光对暗影生物造成的伤害提高25%']};
+ for(const lg in I18N){const o=I18N[lg];if(o&&o.mast)o.mast.light=MT[lg]||MT.en}
 })();

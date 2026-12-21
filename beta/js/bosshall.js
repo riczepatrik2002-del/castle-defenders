@@ -32,7 +32,7 @@ const _sp=spawn;spawn=function(k){const r=_sp.apply(this,arguments);
  return r};
 // árnyék-kinézet: lila aura + lilára színezett test (ahol a böngésző tud canvas-szűrőt)
 // árnyékaura: assets/fx/shadeaura.webp (8 kocka × 272, átlátszó webp, ismétlődik); ha nem töltött be, egyszerű lila fény
-const AU=new Image();AU.src='assets/fx/shadeaura.webp?b=1797870429';
+const AU=new Image();AU.src='assets/fx/shadeaura.webp?b=1797871489';
 const _de=drawEnemy;drawEnemy=function(e,g){if(!e||!e.shade||(g&&g!==cx))return _de.apply(this,arguments);const c=cx,X=e.x*T,Y=e.y*T,R=T*1.1,now=performance.now();
  if(AU.complete&&AU.naturalWidth){const cw=AU.naturalWidth/8,ch=AU.naturalHeight,w=T*3*Math.max(.8,Math.min(1.3,(ED[e.k].sz||.7)/.7)),h=w*ch/cw,k=Math.floor(now/110+e.x*7)%8;c.drawImage(AU,k*cw,0,cw,ch,X-w/2,Y-h*.667,w,h)}
  else{const gr=c.createRadialGradient(X,Y-T*.3,0,X,Y-T*.3,R);gr.addColorStop(0,'rgba(150,60,230,.5)');gr.addColorStop(1,'rgba(150,60,230,0)');c.fillStyle=gr;c.beginPath();c.arc(X,Y-T*.3,R,0,7);c.fill();}
