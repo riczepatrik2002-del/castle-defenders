@@ -213,7 +213,9 @@ ov.addEventListener('click',e=>{try{sfx('click')}catch(x){}if(e.target.closest('
 if(typeof startGame==='function'){const _sg=startGame;startGame=function(i){const r=_sg.apply(this,arguments);const n=START[i];if(n&&!seen()['cx'+n]&&!(window.isEndless&&isEndless()))open(n);return r}}
 if(typeof end==='function'){const _en=end;end=function(win){const was=typeof S!=='undefined'&&S&&S.over;const r=_en.apply(this,arguments);try{if(!win||was||(window.isEndless&&isEndless()))return r;let n=END[CUR];if(n==='fin')n=SAVE.malgor==='no'?24:23;
   const after=()=>{if(n===17&&!SAVE.malgor)malgorAsk();else secret()};
-  if(n&&!seen()['cx'+n])setTimeout(()=>open(n,after),1300);else if(n===17&&!SAVE.malgor)setTimeout(malgorAsk,1300);else setTimeout(secret,1300)}catch(e){}return r}}
+  if(n&&!seen()['cx'+n])setTimeout(()=>afterChest(()=>open(n,after)),1300);else if(n===17&&!SAVE.malgor)setTimeout(malgorAsk,1300);else setTimeout(secret,1300)}catch(e){}return r}}
+// a láda (#chx) előbb jön; a képregény megvárja, amíg bezárják
+function afterChest(fn){let k=0;const iv=setInterval(()=>{const c=document.getElementById('chx');if(++k>400||!c||!c.classList.contains('on')){clearInterval(iv);k>1?setTimeout(fn,350):fn()}},250)}
 // titkos befejezés: ha a 90. pálya kész, és mind a 90 pályán megvan a korona
 function secret(){try{if(!seen().cx25&&levelSave(LEVELS[89].id).cleared&&allCrowns())open(25)}catch(e){}}
 // Malgor-döntés (a 75. pálya utáni képregény után; ha valaki kihagyta, a 76.+ pálya elején)

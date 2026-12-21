@@ -102,7 +102,7 @@ window.GEAR_CHEST=openChest;
 if(typeof end==='function'){const _en=end;end=function(win){const was=typeof S!=='undefined'&&S&&S.over;let pre=0,rk=0;try{const ls=levelSave(LV.id);pre=ls.stars||0;rk=ls.rank||0}catch(e){}
  const r=_en.apply(this,arguments);try{if(win&&!was&&!(window.isEndless&&isEndless())){const D=DIFF[diff()];let kind=null;
   if(CUR%10===9||D.rank===3)kind='gold';else if((S.stars||0)>=3&&pre<3)kind='silver';else if(Math.random()<.4)kind='wood';
-  if(kind)setTimeout(()=>{const go=()=>openChest(kind);(document.getElementById('cmx')||{}).classList&&document.getElementById('cmx').classList.contains('on')?setTimeout(go,1500):go()},900)}}catch(e){console.error(e)}return r}}
+  if(kind)setTimeout(()=>{const go=()=>openChest(kind);(document.getElementById('cmx')||{}).classList&&document.getElementById('cmx').classList.contains('on')?setTimeout(go,1500):go()},1500)}}catch(e){console.error(e)}return r}}
 
 // Hős képernyő: Felszerelés szakasz
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
