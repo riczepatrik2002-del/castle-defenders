@@ -152,4 +152,7 @@ if(typeof renderHeroScr==='function'){const _r=renderHeroScr;renderHeroScr=funct
  const w=document.createElement('div');w.innerHTML=section();const sk=root.querySelector('.sksec');(sk||sec).after(w.firstChild)}}catch(e){console.error(e)}return r}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-geq]');if(!b)return;const g=byId(b.dataset.geq);if(!g||!G().own[g.id])return;G().eq[g.slot]=g.id;try{persist();sfx('click')}catch(x){}try{renderHeroScr()}catch(x){}});
 window.GEARX={GEAR,RAR,CHEST,grant,bonus,openChest};
+/* újrarajzoláskor maradjon a görgetés helye (fülváltás, felvétel) */
+if(typeof renderHeroScr==='function'){const _rr=renderHeroScr;renderHeroScr=function(){const root=document.getElementById('hero');const els=root?[root,...root.querySelectorAll('*')].filter(e=>e.scrollTop>0):[];const pos=els.map(e=>[e,e.scrollTop]),wy=window.scrollY;
+ const r=_rr.apply(this,arguments);const fix=()=>{for(const[e,t]of pos)e.scrollTop=t;if(wy)window.scrollTo(0,wy)};fix();requestAnimationFrame(fix);setTimeout(fix,80);setTimeout(fix,250);return r}}
 })();
