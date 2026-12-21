@@ -18,7 +18,7 @@ Object.assign(ED,{
 const WK={ghost:[201,153,164],zombie:[180,154,153],ghoul:[334,152,181],graveknight:[155,152,155],crow:[240,152,249],cultist:[185,153,156],cryptkeeper:[170,152,162],banshee:[129,152,142]};
 function ld(src,walk,k){const im=new Image();im.onload=()=>{TINT(im);
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};lazyE(im,src,k);return im}
-for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1797889997`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1797889997`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
+for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1797890713`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1797890713`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
 BOSS_WARN.push('cryptkeeper','banshee');
 // szövegek: név, leírás, boss-figyelmeztetés, boss-képesség (sorrend: MK)
 const T={
@@ -114,14 +114,14 @@ const LVN={hu:['A temető kapuja','Feltámadó holtak','Hullarablók ösvénye',
 for(const lg in I18N){const o=I18N[lg],t=LVN[lg]||LVN.en;if(!o)continue;o.lv=o.lv||{};for(let n=1;n<=10;n++)o.lv['grave-'+n]=t[n-1]}
 // megjelenés: talaj, díszek, vár, barlang, színek, zene
 const redraw=()=>{if(typeof LV!=='undefined'&&LV&&LV.ch3&&cv.width)bg=drawBg()};
-GROUND.grave=['grave'];{const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src='assets/ground/grave.jpg?b=1797889997';SCN.grave=im}
+GROUND.grave=['grave'];{const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src='assets/ground/grave.jpg?b=1797890713';SCN.grave=im}
 DECOR.grave={t:['grave_tree','grave_stone','grave_tree','grave_crypt'],r:['grave_stone','grave_fence'],x:['grave_fence','grave_stone','grave_crypt']};
-for(const n of['grave_tree','grave_stone','grave_crypt','grave_fence']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/decor/${n}.png?b=1797889997`;DSPR[n]=im}
-for(const t of['castle','cave']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/scene/${t}_grave.png?b=1797889997`;SCN[t+'_grave']=im}
+for(const n of['grave_tree','grave_stone','grave_crypt','grave_fence']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/decor/${n}.png?b=1797890713`;DSPR[n]=im}
+for(const t of['castle','cave']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/scene/${t}_grave.png?b=1797890713`;SCN[t+'_grave']=im}
 THEMES.grave={...THEMES.forest,g1:'#2e2a33',g2:'#35303b',tuft:'#26222b',road:'#7d7062',lite:'#9c8f80',flowers:['#b77dff','#7fe8d0']};
 // zene: assets/music/grave.mp3 (saját szám)
 // a III. fejezet térképe és állomásai
-window.CH_MAPIMG=window.CH_MAPIMG||['assets/ui/worldmap.jpg?b=1797889997','assets/ui/worldmap2.jpg?b=1797889997'];CH_MAPIMG[2]='assets/ui/worldmap3.jpg?b=1797889997';
+window.CH_MAPIMG=window.CH_MAPIMG||['assets/ui/worldmap.jpg?b=1797890713','assets/ui/worldmap2.jpg?b=1797890713'];CH_MAPIMG[2]='assets/ui/worldmap3.jpg?b=1797890713';
 window.CH_H=window.CH_H||[];CH_H[2]=4288;
 window.CH_NODES=window.CH_NODES||[];CH_NODES[2]=[{"x":529,"y":4234},{"x":472,"y":4056},{"x":461,"y":3897},{"x":523,"y":3728},{"x":399,"y":3586},{"x":554,"y":3450},{"x":446,"y":3307},{"x":451,"y":3154},{"x":592,"y":3014},{"x":504,"y":2847},{"x":413,"y":2701},{"x":493,"y":2529},{"x":292,"y":2422},{"x":447,"y":2293},{"x":438,"y":2167},{"x":514,"y":2006},{"x":504,"y":1868},{"x":573,"y":1714},{"x":436,"y":1570},{"x":502,"y":1419},{"x":466,"y":1270},{"x":530,"y":1149},{"x":426,"y":1033},{"x":522,"y":931},{"x":639,"y":896},{"x":566,"y":758},{"x":452,"y":647},{"x":404,"y":517},{"x":488,"y":386},{"x":674,"y":273}];
 // a térkép annak a fejezetnek a pályáit mutatja, amelyikben utoljára játszottál
@@ -148,7 +148,7 @@ Object.assign(ED,{
 const WK={mirrorphantom:[123,152,152],assassin:[169,153,165],possarmor:[178,153,161],gargoyle:[192,152,167],puppeteer:[140,152,154],shadowhound:[269,162,178],mirrorknight:[146,152,159],warden:[167,153,159]};
 function ld(src,walk,k){const im=new Image();im.onload=()=>{TINT(im);
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};lazyE(im,src,k);return im}
-for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1797889997`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1797889997`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
+for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1797890713`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1797890713`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
 // a tükörszilánk a tükörfantom képét használja, kisebben
 EWALK.phantomshard=EWALK.mirrorphantom;ESPR.phantomshard=ESPR.mirrorphantom;EWI.phantomshard=EWI.mirrorphantom;
 BOSS_WARN.push('mirrorknight','warden');
@@ -235,10 +235,10 @@ const LVN={hu:['Tükörváros kapuja','Árnyékkutyák utcája','Csatornák híd
 for(const lg in I18N){const o=I18N[lg],t=LVN[lg]||LVN.en;if(!o)continue;o.lv=o.lv||{};for(let n=1;n<=10;n++)o.lv['mirror-'+n]=t[n-1]}
 // megjelenés
 const redraw=()=>{if(typeof LV!=='undefined'&&LV&&LV.ch3&&cv.width)bg=drawBg()};
-GROUND.mirror=['mirror'];{const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src='assets/ground/mirror.jpg?b=1797889997';SCN.mirror=im}
+GROUND.mirror=['mirror'];{const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src='assets/ground/mirror.jpg?b=1797890713';SCN.mirror=im}
 DECOR.mirror={t:['mirror_glass','mirror_lamp','mirror_gargoyle'],r:['mirror_rubble','mirror_gargoyle'],x:['mirror_lamp','mirror_rubble','mirror_glass']};
-for(const n of['mirror_glass','mirror_lamp','mirror_rubble','mirror_gargoyle']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/decor/${n}.png?b=1797889997`;DSPR[n]=im}
-for(const t of['castle','cave']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/scene/${t}_mirror.png?b=1797889997`;SCN[t+'_mirror']=im}
+for(const n of['mirror_glass','mirror_lamp','mirror_rubble','mirror_gargoyle']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/decor/${n}.png?b=1797890713`;DSPR[n]=im}
+for(const t of['castle','cave']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/scene/${t}_mirror.png?b=1797890713`;SCN[t+'_mirror']=im}
 THEMES.mirror={...THEMES.forest,g1:'#332b3d',g2:'#3a3145',tuft:'#2a2333',road:'#857a70',lite:'#a2978a',flowers:['#c9a2ff','#d87a3a']};
 // zene: assets/music/mirror.mp3 (saját szám)
 try{if(typeof _packs!=='undefined')for(const k in _packs)delete _packs[k];applyLang()}catch(e){}
@@ -263,7 +263,7 @@ Object.assign(ED,{
 const WK={voidwraith:[232,155,159],stareater:[203,152,147],floateye:[165,152,154],voiddrake:[228,152,170],voidknight:[180,152,152],runeleech:[282,162,156],voidtitan:[166,152,149],szirkaq:[143,153,157]};
 function ld(src,walk,k){const im=new Image();im.onload=()=>{TINT(im);
   if(walk)im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));else{im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48,l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const y=Math.floor(i/48),x=i%48;if(y<top)top=y;if(x<l)l=x;if(x>r)r=x}im.hf=(48-top)/48;im.wf=(r-l+1)/48}catch(e){}}im.ok=1};lazyE(im,src,k);return im}
-for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1797889997`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1797889997`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
+for(const k in WK){EWALK[k]=WK[k];ESPR[k]=ld(`assets/enemies/${k}.webp?b=1797890713`,0,k);EWI[k]=ld(`assets/enemies/${k}_w.webp?b=1797890713`,1,k);if(!BOOK_TYPES.includes(k))BOOK_TYPES.push(k)}
 EWALK.starling=EWALK.stareater;ESPR.starling=ESPR.stareater;EWI.starling=EWI.stareater;
 BOSS_WARN.push('voidtitan','szirkaq');
 const T={
@@ -351,10 +351,10 @@ const LVN={hu:['Az első sziget','Csillagfalók hídja','Lebegő szemek','Krist�
  zh:['第一座岛','噬星者之桥','浮空之眼','水晶瀑布','虚空泰坦','锁链之岛','幼龙巢穴','首领大厅','黑色堡垒之门','暗影女王西尔卡']};
 for(const lg in I18N){const o=I18N[lg],t=LVN[lg]||LVN.en;if(!o)continue;o.lv=o.lv||{};for(let n=1;n<=10;n++)o.lv['void-'+n]=t[n-1]}
 const redraw=()=>{if(typeof LV!=='undefined'&&LV&&LV.ch3&&cv.width)bg=drawBg()};
-GROUND.void=['void'];{const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src='assets/ground/void.jpg?b=1797889997';SCN.void=im}
+GROUND.void=['void'];{const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src='assets/ground/void.jpg?b=1797890713';SCN.void=im}
 DECOR.void={t:['void_tree','void_crystal','void_pillar'],r:['void_rune','void_crystal'],x:['void_pillar','void_rune','void_tree']};
-for(const n of['void_crystal','void_pillar','void_tree','void_rune']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/decor/${n}.png?b=1797889997`;DSPR[n]=im}
-for(const t of['castle','cave']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/scene/${t}_void.png?b=1797889997`;SCN[t+'_void']=im}
+for(const n of['void_crystal','void_pillar','void_tree','void_rune']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/decor/${n}.png?b=1797890713`;DSPR[n]=im}
+for(const t of['castle','cave']){const im=new Image();im.onload=()=>{im.ok=1;redraw()};im.src=`assets/scene/${t}_void.png?b=1797890713`;SCN[t+'_void']=im}
 THEMES.void={...THEMES.forest,g1:'#3a2a4a',g2:'#423052',tuft:'#30223d',road:'#8a7a8a',lite:'#aa98aa',flowers:['#c060ff','#ff80e0']};
 // nehézség (bot-mérés 12-17): a III. fejezet könnyebb volt a II. végénél → életerő 61.-től 1.2× → 70.-től 1.5×; bossok csarnoka 1.25×, a finálé marad
 {const c3=LEVELS.filter(l=>l.ch3);c3.forEach((l,i)=>{if(l._hf)return;l._hf=1;const f=l.id==='void-10'?1:l.id==='void-8'?1.25:1.2+.3*Math.min(1,i/9);l.hp=+(l.hp*f).toFixed(2)})}

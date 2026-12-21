@@ -10,7 +10,7 @@ function currentNode(){for(let i=0;i<LEVELS.length;i++)if(levelUnlocked(i)&&!lev
 function starsFor(lives,max){return lives>=Math.ceil(max*.9)?3:lives>=Math.ceil(max*.5)?2:1}
 
 window.MAP_CH=0;const MOFF=()=>(window.MAP_CH||0)*30;const MN=()=>(window.CH_NODES&&CH_NODES[MAP_CH])||(MAP_CH&&window.CH2_NODES?CH2_NODES:MAP_NODES),MH=()=>(window.CH_H&&CH_H[MAP_CH])||(MAP_CH&&window.CH2_H?CH2_H:MAP_H);
-function mapSVG(){return `<img class="mapimg${MAP_CH?' ch'+MAP_CH:''}" src="${(window.CH_MAPIMG&&CH_MAPIMG[MAP_CH])||'assets/ui/worldmap.jpg?b=1797889997'}" alt="">`}
+function mapSVG(){return `<img class="mapimg${MAP_CH?' ch'+MAP_CH:''}" src="${(window.CH_MAPIMG&&CH_MAPIMG[MAP_CH])||'assets/ui/worldmap.jpg?b=1797890713'}" alt="">`}
 
 function renderMap(){
  const cur=currentNode();

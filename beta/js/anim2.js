@@ -41,7 +41,7 @@
  const LD={};
  function img(k,t){const key=k+t;if(LD[key])return LD[key].ok?LD[key]:null;const im=LD[key]=new Image();
   im.onload=()=>{TINT(im);const go=()=>{im.ok=1};im.decode?im.decode().then(go,go):go()};
-  im.src=`assets/enemies/${k}_${t}.webp?b=1797889997`;return null}
+  im.src=`assets/enemies/${k}_${t}.webp?b=1797890713`;return null}
  const ALIAS={warboar:'rider',gobchief:'goblin',mini:'slime',icebeetlem:'icebeetle',spiderling:'crystalspider',ember:'lavaelem',phantomshard:'mirrorphantom',starling:'stareater'};const al=k=>SHEETS[k]?k:ALIAS[k]&&SHEETS[ALIAS[k]]?ALIAS[k]:k;
  A.has=k=>!!SHEETS[al(k)]&&!/anim2off/.test(location.search);
  A.sheet=function(e,k){if(!A.has(k))return null;k=al(k);const S0=SHEETS[k];
@@ -60,7 +60,14 @@
   try{for(const w of LV.waves)for(const g of parseWave(w))wantEAll(g[0],seen);for(const k0 of seen){const k=al(k0);if(SHEETS[k]&&!ks.includes(k))ks.push(k)}}catch(e){}
   for(const key in LD)if(!ks.includes(key.slice(0,-1)))delete LD[key];
   const q=[];for(const k of ks)for(const t of['d','a','l'])if(SHEETS[k][t])q.push([k,t]);
-  const step=()=>{const x=q.shift();if(!x)return;img(x[0],x[1]);PLT=setTimeout(step,120)};PLT=setTimeout(step,600)}
+  // bemelegítés: a képet és a fehér (találat) másolatát már a csata előtt kirajzoljuk egy pici vászonra, így az első találat vagy halál nem ránt a játékon
+  const w=[],W1=document.createElement('canvas');W1.width=W1.height=8;const wx=W1.getContext('2d',{willReadFrequently:false}),touch=i=>{try{wx.drawImage(i,0,0,8,8)}catch(e){}};
+  for(const k of seen){const wi=typeof EWI!=='undefined'&&EWI[k];if(wi)w.push([()=>wi.ok?wi:null,0])}
+  for(const x of q)w.push([()=>img(x[0],x[1]),0]);
+  const step=()=>{const x=w.shift();if(!x)return;const im=x[0]();
+   if(!im){if(++x[1]<25)w.push(x);PLT=setTimeout(step,60);return}
+   if(!x[2]){x[2]=1;touch(im);w.unshift(x)}else touch(im.white);
+   PLT=setTimeout(step,60)};PLT=setTimeout(step,400)}
  const _sg=startGame;startGame=function(){CORPSE.length=0;const r=_sg.apply(this,arguments);preload();return r};
  const _up=update;update=function(dt){const r=_up(dt);if(S&&!S.paused)for(const e of S.enemies){if(e.hide>0){e.hide-=dt;continue}if(e.land>0){e.land-=dt;const p=1-Math.max(0,e.land)/.45;e.jy=Math.sin(Math.PI*p)*.45;if(e.land<=0){e.jy=0;if(window.puff)puff(e.x,e.y+.2,'#c8b48a',6,.9,.05,.4,0)}}}if(S&&!S.paused)for(const c of CORPSE)c.t+=dt;for(let i=CORPSE.length-1;i>=0;i--){const c=CORPSE[i];if(c.t>(SHEETS[al(c.k)]&&SHEETS[al(c.k)].d?1.7:cfg(c.k).dieT))CORPSE.splice(i,1)}return r};
  function drawCorpse(c,now){const ck=al(c.k),SD=SHEETS[ck]&&SHEETS[ck].d,di=SD&&img(ck,'d');
