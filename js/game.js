@@ -54,7 +54,7 @@ $('#m-set').addEventListener('click',()=>{window.setFrom='';renderSettings();sho
 $('#mnu').addEventListener('click',openMenu);
 
 const canVibrate=typeof navigator.vibrate==='function';
-function renderSettings(){const st=SAVE.settings;
+function renderSettings(){const st=SAVE.settings;{const t=GFX.T[lang]||GFX.T.en;txt('#s-gfx-l',t[0]);txt('#s-gfx-n',t[5]);document.querySelectorAll('#s-gfx button').forEach((b,i)=>{b.textContent=t[i+1];b.setAttribute('aria-pressed',String(b.dataset.v===GFX.mode()))})}
  txt('#s-title',L.set);txt('#s-sfx-l',L.sfx);txt('#s-mus-l',L.music);txt('#s-soon',audioState()==='running'?L.sndOn:L.sndOff);txt('#s-vib-l',L.vib);txt('#s-vibno',L.vibNo);txt('#s-spd-l',L.spdDef);txt('#s-auto-l',L.autoL);txt('#s-autoT-l',L.autoTL);$('#s-auto').setAttribute('aria-checked',String(!!st.auto));$('#s-auto').setAttribute('aria-label',L.autoL);$('#s-autoT-row').hidden=!st.auto;
  document.querySelectorAll('#s-autoT button').forEach(b=>{b.textContent=b.dataset.v+' '+L.secs;b.setAttribute('aria-pressed',String(+b.dataset.v===st.autoT))});txt('#s-lang-l',L.langL);txt('#s-wipe',L.wipe);txt('#s-sv-l',L.svL);txt('#s-cloud',L['cloud_'+cloudState]);txt('#s-exp',L.exp);txt('#s-imp',L.imp);txt('#s-back',L.back);
  $('#s-sfx').value=st.sfx;txt('#s-sfx-o',st.sfx+'%');$('#s-mus').value=st.music;txt('#s-mus-o',st.music+'%');
@@ -68,6 +68,7 @@ $('#s-vib').addEventListener('click',()=>{SAVE.settings.vib=!SAVE.settings.vib;p
 $('#s-auto').addEventListener('click',()=>{SAVE.settings.auto=!SAVE.settings.auto;persist();renderSettings()});
 $('#s-autoT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SAVE.settings.autoT=+b.dataset.v;persist();renderSettings()});
 $('#s-spd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SAVE.settings.speed=+b.dataset.v;persist();renderSettings()});
+$('#s-gfx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;GFX.set(b.dataset.v);renderSettings()});
 $('#s-lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.v)});
 $('#s-wipe').addEventListener('click',()=>ask(L.wipeT,L.wipeP,L.wipeY,()=>{wipeSave();renderSettings();renderMenu()}));
 $('#s-back').addEventListener('click',()=>{if(window.setFrom==='game'){window.setFrom='';show(null);setPauseBtn();return}if(window.setFrom==='vil'){window.setFrom='';return openVillage()}renderMenu();show('menu')});
@@ -373,7 +374,7 @@ $('#rst').addEventListener('click',()=>{if(S.over||(!S.wave&&!S.towers.length))r
 function gameErr(where,e){try{const m=where+': '+(e&&e.message||e)+' @ '+((e&&e.stack||'').split('\n')[1]||'').trim().replace(/^.*\//,'');
  const k='vv-errs',a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(m)){a.push(m);localStorage.setItem(k,JSON.stringify(a.slice(-10)));if(window.BETA_ERR)BETA_ERR(m)}}catch(_){}}
 window.gameErr=gameErr;
-let prev=0;function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/1000||0);prev=now;
+let prev=0;function loop(now){requestAnimationFrame(loop);GFX.tick(now);const dt=Math.min(.05,(now-prev)/1000||0);prev=now;
  try{if(screen==='game'&&!S.paused&&!S.over){let d=dt;if(S.slowmo>0){S.slowmo-=dt;d=dt*.35}for(let i=0;i<S.speed;i++)update(d)}if(S&&S.flash>0)S.flash-=dt}catch(e){gameErr('update',e)}
  try{draw(now)}catch(e){gameErr('draw',e)}
  try{refresh()}catch(e){gameErr('hud',e)}
@@ -391,7 +392,7 @@ function applyZoom(){const w=cv.offsetWidth,h=cv.offsetHeight-OY;ZM.z=Math.max(1
 if(typeof placePop==='function')placePop()}
 function resetZoom(){ZM.z=1;ZM.x=ZM.y=0;applyZoom();sharpen()}
 // a nagyítás végén a hátteret a nagyításnak megfelelő felbontással rajzoljuk újra
-function sharpen(){const q=Math.max(1,Math.min(ZM.z,4/DPR));if(Math.abs(q-BGQ)>.15){BGQ=q;bg=drawBg()}}
+function sharpen(){const q=Math.max(1,Math.min(ZM.z,(GFX.lv()?4:2.5)/DPR));if(Math.abs(q-BGQ)>.15){BGQ=q;bg=drawBg()}}
 cv.style.touchAction='none';
 cv.addEventListener('pointerdown',ev=>{ptrs.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});try{cv.setPointerCapture(ev.pointerId)}catch(e){}
  if(ptrs.size===1){tapOk=true;tapEv={clientX:ev.clientX,clientY:ev.clientY};gest={mode:'pan',sx:ev.clientX,sy:ev.clientY,ox:ZM.x,oy:ZM.y}}
