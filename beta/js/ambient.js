@@ -21,7 +21,12 @@
  const clouds=[0,1,2].map(i=>({x:Math.random()*9,y:i*5+Math.random()*3,r:2.6+Math.random()*1.6}));
  // szél: lassú alaphullám + időnként balról jobbra végigsöprő széllökés
  const wind=(x,now)=>{const t=now/1000;return Math.sin(t*1.3+x*.45)*.55+Math.sin(t*.37)*.35+Math.max(0,Math.sin(t*.21-x*.25))**6*1.6};
- const glow=(g,x,y,r,col,a)=>{const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},0)`);g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)};
+ // előre megrajzolt lágy foltok, sugár és a képernyőre méretezett díszek: képkockánként nem készül színátmenet és nem kell nagy képet kicsinyíteni
+ const SP={},soft=(col,r0)=>{const k=col+r0;if(SP[k])return SP[k];const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,r0*32,32,32,32);gr.addColorStop(0,`rgb(${col})`);gr.addColorStop(1,`rgba(${col},0)`);x.fillStyle=gr;x.fillRect(0,0,64,64);return SP[k]=c};
+ const beam=col=>{const k='b'+col;if(SP[k])return SP[k];const c=document.createElement('canvas');c.width=64;c.height=1;const x=c.getContext('2d'),gr=x.createLinearGradient(0,0,64,0);gr.addColorStop(0,`rgba(${col},0)`);gr.addColorStop(.5,`rgb(${col})`);gr.addColorStop(1,`rgba(${col},0)`);x.fillStyle=gr;x.fillRect(0,0,64,1);return SP[k]=c};
+ const glow=(g,x,y,r,col,a)=>{const o=g.globalAlpha;g.globalAlpha=o*Math.max(0,Math.min(1,a));g.drawImage(soft(col,0),x-r,y-r,r*2,r*2);g.globalAlpha=o};
+ let DC=new Map(),DK='';const scaled=(im,w)=>{const px=Math.max(1,Math.round(w*DPR*Math.min(2,Math.max(1,ZM.z)))),k=T+'|'+DPR+'|'+(ZM.z>1.3);if(k!==DK){DK=k;DC.clear()}
+  if(px>=im.naturalWidth)return im;let m=DC.get(im);if(!m)DC.set(im,m={});const key=w.toFixed(1);if(m[key])return m[key];const c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,px,px);return m[key]=c};
 
  // ---- lobogó zászlók a váron: a zászló képpontjait kivesszük a várképből, és oszloponként hullámoztatva rajzoljuk vissza ----
  const FB={forest:[[38,40,67,57],[153,40,181,57]],desert:[[40,39,70,57],[154,39,184,57]],snow:[[43,45,67,57],[154,45,180,57]],swamp:[[44,17,71,32],[150,17,180,32]],
@@ -45,10 +50,10 @@
   if(C.dust)for(const d of dust){const k=d.t/d.l,r=T*(.12+k*.32);g.fillStyle=`rgba(${C.dust},${.32*(1-k)})`;g.beginPath();g.ellipse(d.x*T,d.y*T,r,r*.6,0,0,7);g.fill()}
   for(const f of fog){const k=f.t/f.l;glow(g,f.x*T,f.y*T,T*(.35+k*.9),C.fog,.2*Math.sin(Math.PI*k))}
   if(tumb){const r=T*.2,hy=Math.abs(Math.sin(tumb.x*3))*T*.25;g.fillStyle='rgba(0,0,0,.15)';g.beginPath();g.ellipse(tumb.x*T,tumb.y*T+r,r,r*.3,0,0,7);g.fill();g.save();g.translate(tumb.x*T,tumb.y*T-hy);g.rotate(tumb.x*4);g.strokeStyle='#8a6a3e';g.lineWidth=Math.max(1,T*.025);for(let i=0;i<6;i++){g.beginPath();g.arc(0,0,r*(.4+i*.1),i,i+3.5);g.stroke()}g.restore()}
-  for(const o of AMB.T){if(!o.im||!o.im.ok||o.hide)continue;const n=o.n||(o.n=nm(o.im)),w=o.b*T,h=w,X=o.x*T,Y=o.y*T,fx=(FLEX[n]||0)*C.sway;
+  for(const o of AMB.T){if(!o.im||!o.im.ok||o.hide)continue;const n=o.n||(o.n=nm(o.im)),w=o.b*T,im=scaled(o.im,w),h=w,X=o.x*T,Y=o.y*T,fx=(FLEX[n]||0)*C.sway;
    if(n==='volcano_pool')glow(g,X,Y-h*.3,w*.7,'255,120,30',.35+.15*Math.sin(t*2+o.x));
-   if(fx){const sk=wind(o.x,now)*.045*fx+Math.sin(t*2.1+o.x*3+o.y*7)*.008*fx;g.save();g.translate(X,Y);g.transform(1,0,-sk,1,0,0);g.drawImage(o.im,-w/2,-h,w,h);g.restore()}
-   else g.drawImage(o.im,X-w/2,Y-h,w,h);
+   if(fx){const sk=wind(o.x,now)*.045*fx+Math.sin(t*2.1+o.x*3+o.y*7)*.008*fx;g.save();g.translate(X,Y);g.transform(1,0,-sk,1,0,0);g.drawImage(im,-w/2,-h,w,h);g.restore()}
+   else g.drawImage(im,X-w/2,Y-h,w,h);
    if(n==='swamp_pond'){const k=(t*.6+o.x*.37)%1;g.strokeStyle=`rgba(230,255,240,${.45*(1-k)})`;g.lineWidth=Math.max(1,T*.02);g.beginPath();g.ellipse(X,Y-h*.32,w*.08+k*w*.22,(w*.08+k*w*.22)*.45,0,0,7);g.stroke()}
    if(n==='volcano_pool'){const ph=t*.9+o.y*.53,k=ph%1;g.fillStyle=`rgba(255,210,120,${.8*(1-k)})`;g.beginPath();g.arc(X+Math.sin(o.x*9+Math.floor(ph))*w*.15,Y-h*.32-k*h*.1,T*.04*(1-k*.5),0,7);g.fill()}
    if(n==='mirror_lamp'){g.globalCompositeOperation='lighter';glow(g,X,Y-h*.72,w*.45,'255,200,110',.3+.12*Math.sin(t*9+o.x)+.08*Math.sin(t*23+o.y));g.globalCompositeOperation='source-over'}
@@ -62,13 +67,13 @@
   // részecskék
   if(C.motes){const M=C.motes;g.globalCompositeOperation=M.glow?'lighter':'source-over';for(const p of motes){const k=p.t/p.l,a=Math.sin(Math.PI*k)*(M.blink?(.5+.5*Math.sin(t*3+p.ph)):1);if(a<=.02)continue;const x=p.x*T,y=p.y*T,r=T*M.sz*p.s;if(M.glow)glow(g,x,y,r*4,M.c,a*.35);g.fillStyle=`rgba(${M.c},${Math.min(1,a)})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()}g.globalCompositeOperation='source-over'}
   // napsugarak
-  if(C.rays&&GFX.lv()>1){g.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const ph=now/9000+i*2.1,x=((Math.sin(ph)*.5+.5)*COLS+i*3)%(COLS+4)-2,a=(.045+.025*Math.sin(now/2300+i*1.7))*C.ra;g.save();g.translate(x*T,0);g.transform(1,0,-.55,1,0,0);const gr=g.createLinearGradient(-T*.9,0,T*.9,0);gr.addColorStop(0,`rgba(${C.rays},0)`);gr.addColorStop(.5,`rgba(${C.rays},${a})`);gr.addColorStop(1,`rgba(${C.rays},0)`);g.fillStyle=gr;g.fillRect(-T*.9,0,T*1.8,ROWS*T);g.restore()}g.globalCompositeOperation='source-over'}
+  if(C.rays&&GFX.lv()>1){g.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const ph=now/9000+i*2.1,x=((Math.sin(ph)*.5+.5)*COLS+i*3)%(COLS+4)-2,a=(.045+.025*Math.sin(now/2300+i*1.7))*C.ra;g.save();g.translate(x*T,0);g.transform(1,0,-.55,1,0,0);g.globalAlpha=Math.max(0,a);g.drawImage(beam(C.rays),-T*.9,0,T*1.8,ROWS*T);g.restore()}g.globalCompositeOperation='source-over'}
   // madárcsapat
   if(flock&&C.birds){const f=flock;for(let i=0;i<f.n;i++){const o=i===0?0:Math.ceil(i/2)*(i%2?1:-1),bx=(f.x-Math.abs(o)*.35*f.dx)*T+o*.3*T*f.dy,by=(f.y-Math.abs(o)*.35*f.dy)*T-o*.3*T*f.dx,w=Math.sin(now/90+i*1.3)*T*.07;
     g.fillStyle='rgba(0,0,0,.13)';g.beginPath();g.ellipse(bx+T*.9,by+T*1.6,T*.09,T*.035,0,0,7);g.fill();
     g.strokeStyle=`rgba(${C.birds},.9)`;g.lineWidth=Math.max(1.3,T*.028);g.lineCap='round';g.beginPath();g.moveTo(bx-T*.13,by-w);g.quadraticCurveTo(bx-T*.05,by-w*.3-T*.02,bx,by);g.quadraticCurveTo(bx+T*.05,by-w*.3-T*.02,bx+T*.13,by-w);g.stroke()}}
   // felhőárnyékok
-  if(C.clouds&&GFX.lv()>1)for(const c of clouds){const x=c.x*T,y=c.y*T,r=c.r*T,gr=g.createRadialGradient(x,y,r*.2,x,y,r);gr.addColorStop(0,`rgba(${C.clouds},${C.ca})`);gr.addColorStop(1,`rgba(${C.clouds},0)`);g.fillStyle=gr;g.beginPath();g.ellipse(x,y,r*1.3,r*.85,.3,0,7);g.fill()}
+  if(C.clouds&&GFX.lv()>1){const o=g.globalAlpha;g.globalAlpha=C.ca;for(const c of clouds){const r=c.r*T;g.drawImage(soft(C.clouds,.2),c.x*T-r*1.15,c.y*T-r*.85,r*2.3,r*1.7)}g.globalAlpha=o}
   // hulló levelek
   if(C.leaves)for(const l of leaves){const k=l.t/l.l;g.save();g.translate(l.x*T,l.y*T);g.rotate(l.rot);g.globalAlpha=Math.min(1,(1-k)*3)*.9;g.fillStyle=l.c;g.beginPath();g.ellipse(0,0,T*.07,T*.035*Math.abs(Math.cos(l.t*4+l.ph))+T*.008,0,0,7);g.fill();g.restore()}
   g.restore()};
