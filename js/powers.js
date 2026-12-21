@@ -230,7 +230,7 @@ function renderShop(){
   return `<div class="fgtr">${miTile(STICONK[it.st])}<div class="fgt"><b>${shopName(it)}</b><span>${val(it,r)}${full?'':` <em>→</em> <strong>${val(it,r+1)}</strong>`}</span></div>
   <i class="fgem">${Array.from({length:it.max},(_,i)=>`<u class="${i<r?'on':i<fc?'':'cap'}"></u>`).join('')}</i>
   <button class="${can?'primary':''}" data-sh="${it.id}" ${can?'':'disabled'}>${full?L.maxed:lock?'🔒 '+L.capAt(nextAt+1):c+' '+GEMICON}</button></div>`};
- $('#shgrid').innerHTML=`<div class="fgtabs">${Object.keys(FORGE).map(t=>`<button class="fgtab${t===k?' on':''}${MAST(t)?' ms':''}" data-tab="${t}"><img src="assets/towers/${t}_3.webp" alt=""><b>${L.tw[t][0]}</b></button>`).join('')}</div>
+ $('#shgrid').innerHTML=`<div class="fgtabs">${Object.keys(FORGE).filter(t=>t!=='light'||CUR_MAX()>=TD.light.unlock).map(t=>`<button class="fgtab${t===k?' on':''}${MAST(t)?' ms':''}" data-tab="${t}"><img src="assets/towers/${t}_3.webp" alt=""><b>${L.tw[t][0]}</b></button>`).join('')}</div>
   <div class="fgstage"><img class="fgtw" src="assets/towers/${k}_3.webp" alt=""><i class="fgsp"></i></div>
   <div class="fgtracks">${SHOP.filter(i=>i.tw===k).map(track).join('')}</div>
   <div class="fgmast${ms?' on':''}"><i class="fgml">${ms?'★':'🔒'}</i><div><h4>${L.mastT}${ms?` <em>${L.mastOn}</em>`:''}</h4><p>${ms?'':`${L.mastReq} → `}<b>${M0[0]}:</b> ${M0[1]}</p></div><img src="assets/towers/${k}_3.webp" alt=""></div>`}
