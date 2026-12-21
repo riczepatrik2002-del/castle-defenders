@@ -54,7 +54,7 @@ $('#m-set').addEventListener('click',()=>{window.setFrom='';renderSettings();sho
 $('#mnu').addEventListener('click',openMenu);
 
 const canVibrate=typeof navigator.vibrate==='function';
-function renderSettings(){const st=SAVE.settings;{const t=GFX.T[lang]||GFX.T.en;txt('#s-gfx-l',t[0]);txt('#s-gfx-n',t[5]);document.querySelectorAll('#s-gfx button').forEach((b,i)=>{b.textContent=t[i+1];b.setAttribute('aria-pressed',String(b.dataset.v===GFX.mode()))})}
+function renderSettings(){const st=SAVE.settings;{const t=GFX.T[lang]||GFX.T.en;txt('#s-gfx-l',t[0]);txt('#s-ver','v'+GFX.ver);txt('#s-gfx-n',t[5]);document.querySelectorAll('#s-gfx button').forEach((b,i)=>{b.textContent=t[i+1];b.setAttribute('aria-pressed',String(b.dataset.v===GFX.mode()))})}
  txt('#s-title',L.set);txt('#s-sfx-l',L.sfx);txt('#s-mus-l',L.music);txt('#s-soon',audioState()==='running'?L.sndOn:L.sndOff);txt('#s-vib-l',L.vib);txt('#s-vibno',L.vibNo);txt('#s-spd-l',L.spdDef);txt('#s-auto-l',L.autoL);txt('#s-autoT-l',L.autoTL);$('#s-auto').setAttribute('aria-checked',String(!!st.auto));$('#s-auto').setAttribute('aria-label',L.autoL);$('#s-autoT-row').hidden=!st.auto;
  document.querySelectorAll('#s-autoT button').forEach(b=>{b.textContent=b.dataset.v+' '+L.secs;b.setAttribute('aria-pressed',String(+b.dataset.v===st.autoT))});txt('#s-lang-l',L.langL);txt('#s-wipe',L.wipe);txt('#s-sv-l',L.svL);txt('#s-cloud',L['cloud_'+cloudState]);txt('#s-exp',L.exp);txt('#s-imp',L.imp);txt('#s-back',L.back);
  $('#s-sfx').value=st.sfx;txt('#s-sfx-o',st.sfx+'%');$('#s-mus').value=st.music;txt('#s-mus-o',st.music+'%');

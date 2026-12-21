@@ -7,6 +7,8 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#140c1e;user-select:none;-webkit-user-select:none}
 #bg{position:fixed;inset:-40px;background:url(assets/ui/menu_main.jpg) center/cover;filter:blur(24px) brightness(.45)}
 #gf{position:absolute;left:50%;top:0;border:0;transform-origin:50% 0;display:block;background:#000;box-shadow:0 0 40px #000a}
+/* telefonon a keret a teljes képernyő: nincs elmosott háttér, árnyék és eltolás (GPU-kímélés) */
+@media (max-aspect-ratio:72/100){#bg{display:none}#gf{left:0;box-shadow:none}}
 </style></head><body>
 <div id="bg"></div>
 <iframe id="gf" src="game.html" allow="autoplay; fullscreen" title="Castle Defenders"></iframe>
@@ -14,7 +16,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#140c1e;user-select:no
 // Álló (telefonos) játék: tájolt képernyőn telefon-arányú keretben, olvasható méretre skálázva
 const f=document.getElementById('gf');
 function fit(){const w=innerWidth,h=innerHeight;
- if(w/h<0.72){f.style.width=w+'px';f.style.height=h+'px';f.style.transform='translateX(-50%)';return}
+ if(w/h<0.72){f.style.width=w+'px';f.style.height=h+'px';f.style.transform='none';return}
  const H=Math.max(h,680),W=Math.round(H*9/16),s=h/H;
  f.style.width=W+'px';f.style.height=H+'px';f.style.transform='translateX(-50%) scale('+s+')'}
 addEventListener('resize',fit);fit();

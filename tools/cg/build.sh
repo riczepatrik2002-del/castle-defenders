@@ -16,7 +16,7 @@ s=re.sub(r"if\('serviceWorker' in navigator.*?\n",'\n',s)
 open(p,'w',encoding='utf-8').write(s)
 PY
 mv index.html game.html
-cp ../wrapper.html index.html
+cp /home/claude/varvedok/tools/cg/wrapper.html index.html
 grep -n "cloud" js/*.js | grep -v "^js/lang\|^js/i18n" | head
 python3 /home/claude/varvedok/tools/cg/shrink.py /home/claude/cg/build
 rm -f /home/claude/cg/castle-defenders-crazygames.zip
