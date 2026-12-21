@@ -4,10 +4,10 @@
 const KEY='vv-gfx',CAPS=[1.5,2,3],WEEK=7*864e5;
 let D={m:'auto'};try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
-// gyenge készülék jele (csak Android/Chrome árulja el): eleve közepesen indul
-const hint=()=>navigator.deviceMemory&&navigator.deviceMemory<=4?1:2;
+// az automatikus mód közepesen indul (12-21: a magas fokozat gyengébb telefonon akadt), nagyon gyenge készüléken alacsonyan
+const hint=()=>navigator.deviceMemory&&navigator.deviceMemory<=2?0:1;
 // az automatikusan levett fokozat egy hétig él, utána újra próbálkozunk
-let al=D.al>=0&&D.al<=2&&Date.now()-(D.at||0)<WEEK?D.al:hint();
+let al=D.al>=0&&D.al<=1&&Date.now()-(D.at||0)<WEEK?D.al:hint();
 const M={low:0,mid:1,high:2};
 const G=window.GFX={
  mode:()=>D.m in M?D.m:'auto',
