@@ -7,7 +7,7 @@ TD.light={unlock:60,cost:95,col:'#e8b830',dt:'holy',air:1,ground:1,up:[75,120],b
  b:[{d:85,r:3.4,f:.75},{d:22,r:3.7,f:1.6,multi:3}]};
 SHOT_SPEED.light=11;
 TICON.light='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#ffe27a"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="#ffe27a" stroke-width="2" stroke-linecap="round"/></svg>';
-SPRITES.light='123AB';for(const c of'123AB'){const im=new Image();im.onload=()=>measure(im);im.src=`assets/towers/light_${c}.webp?b=1797875382`;SPR['light'+c]=im}
+SPRITES.light='123AB';for(const c of'123AB'){const im=new Image();im.onload=()=>measure(im);im.src=`assets/towers/light_${c}.webp?b=1797875737`;SPR['light'+c]=im}
 const SHADOW=new Set(['ghost','zombie','ghoul','graveknight','crow','cultist','cryptkeeper','banshee','mirrorphantom','phantomshard','assassin','possarmor','gargoyle','puppeteer','shadowhound','mirrorknight','warden',
  'voidwraith','stareater','starling','floateye','voiddrake','voidknight','runeleech','voidtitan','szirkaq']);window.SHADOW_K=SHADOW;
 // szent fény: az árnylényeket jobban sebzi; egyébként varázssebzésként számít
@@ -41,7 +41,7 @@ for(const lg in I18N){const o=I18N[lg],t=TX[lg]||TX.en;if(!o)continue;o.tw=o.tw|
 // bemutatókártya a 61. pálya elején (egyszer)
 const _sg=startGame;startGame=function(i){const r=_sg.apply(this,arguments);
  if(LEVELS[i]&&LEVELS[i].ch3&&!SAVE.seen['tower-light']){SAVE.seen['tower-light']=1;persist();const t=TX[lang]||TX.en;
-  setTimeout(()=>showCard({icon:`<img src="assets/towers/light_2.webp?b=1797875382" alt="" style="width:92%;height:92%;object-fit:contain;margin-top:-6%">`,col:TD.light.col,kicker:L.newT,title:t[0][0],text:t[3]||TX.en[3]}),300)}
+  setTimeout(()=>showCard({icon:`<img src="assets/towers/light_2.webp?b=1797875737" alt="" style="width:92%;height:92%;object-fit:contain;margin-top:-6%">`,col:TD.light.col,kicker:L.newT,title:t[0][0],text:t[3]||TX.en[3]}),300)}
  return r};
 try{if(typeof _packs!=='undefined')for(const k in _packs)delete _packs[k];applyLang()}catch(e){}
 })();
