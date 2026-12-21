@@ -16,7 +16,7 @@ brCost=function(k,b){return TD[k].br*(b===2?3:1)};
 for(const k of SK6){if(!SPRITES[k]||SPRITES[k].includes('S')&&SPR[k+'S'])continue;SPRITES[k]+='S';const im=new Image();im.onload=()=>measure(im);
  // ha a képe még nincs meg (light_S.webp), a Napoltár képe lilásfeketére színezve
  im.onerror=()=>{const a=SPR[k+'A'];const mk=()=>{const c=document.createElement('canvas');c.width=a.naturalWidth;c.height=a.naturalHeight;const x=c.getContext('2d');try{x.filter='grayscale(.6) brightness(.55) sepia(1) hue-rotate(225deg) saturate(2.4)'}catch(e){}x.drawImage(a,0,0);c.complete=true;c.naturalWidth=c.width;c.naturalHeight=c.height;SPR[k+'S']=c;try{measure(c)}catch(e){}};if(a&&a.complete&&a.naturalWidth)mk();else if(a)a.addEventListener('load',mk)};
- im.src=`assets/towers/${k}_S.webp?b=1797802497`;SPR[k+'S']=im}
+ im.src=`assets/towers/${k}_S.webp?b=1797870429`;SPR[k+'S']=im}
 const isS=t=>t&&t.l===3&&t.br===2;
 // felfedi a láthatatlant + vásárláskor árnyrobbanás
 const _u=update;update=function(dt){_u(dt);if(!S)return;
@@ -81,10 +81,10 @@ const LN={hu:['Fekete Nap','Árnyfény 2 célpontra, nagy hatótáv'],en:['Black
 for(const lg in I18N){const o=I18N[lg],t=TX[lg]||TX.en;if(!o||!o.bn||!o.bd)continue;for(const k of SK6){const nm=k==='light'?(LN[lg]||LN.en)[0]:t[0][k],ds=k==='light'?(LN[lg]||LN.en)[1]:t[1][k];if(o.bn[k])o.bn[k][2]=nm;if(o.bd[k])o.bd[k][2]=ds}}
 // bemutatókártya Malgor portréjával, amikor először elérhető
 const intro=(dl)=>{if(SAVE.seen['tower-shadow'])return;SAVE.seen['tower-shadow']=1;persist();const c=(TX[lang]||TX.en)[2];
-  setTimeout(()=>showCard({icon:`<img src="assets/units/malgor.png?b=1797802497" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`,col:'#7a3fc0',kicker:c[0],title:c[1],text:c[2]}),dl)};
+  setTimeout(()=>showCard({icon:`<img src="assets/units/malgor.png?b=1797870429" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`,col:'#7a3fc0',kicker:c[0],title:c[1],text:c[2]}),dl)};
 window.SHADOW_INTRO=()=>{if(shadowOn())intro(300)};
 const _sg=startGame;startGame=function(i){const r=_sg.apply(this,arguments);if(onAt(i))intro(400);return r};
 // árnyékkatona animációs lapja
-HSHEETS.s_shadow={src:'assets/units/ss_shadow.png?b=1797802497',fw:269,fh:167,fig:148};
+HSHEETS.s_shadow={src:'assets/units/ss_shadow.png?b=1797870429',fw:269,fh:167,fig:148};
 try{if(typeof _packs!=='undefined')for(const k in _packs)delete _packs[k];applyLang()}catch(e){}
 })();
