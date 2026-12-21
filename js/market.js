@@ -15,12 +15,13 @@ const PACKS={p1:{pr:'1,99 €',ic:'💎'},p2:{pr:'3,99 €',ic:'🧰'},p3:{pr:'8
 let tab='t1';
 const inv=()=>{const I=SAVE.inv||(SAVE.inv={});for(const o of['rfire','rfrost','rstorm'])if(I[o]){I.rune=(I.rune||0)+I[o];delete I[o]}return I};
 function render(){const t=T();txt('#mkt-title',t.title);$('#mkt-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;
- $('#mkttabs').innerHTML=['t1','t2'].map(k=>`<button data-t="${k}" class="${tab===k?'on':''}">${t[k]}</button>`).join('');
+ $('#mkttabs').innerHTML=(window.GEAR_MKT?['t1','t3','t2']:['t1','t2']).map(k=>`<button data-t="${k}" class="${tab===k?'on':''}">${k==='t3'?GEAR_MKT.name():t[k]}</button>`).join('');
  if(tab==='t1')$('#mktl').innerHTML=`<p class="mktx">${t.auto}</p>`+Object.keys(ITEMS).map(k=>{const it=ITEMS[k],n=inv()[k]||0,ic=it.rune?runeImg(it.rune):it.ic,tx=k==='rune'?[RUNE_U()[0],RUNE_U()[2]]:t.i[k];
    return `<div class="mo mki"><i class="moi">${ic}</i><span><b>${tx[0]}</b><small>${tx[1]}</small><small class="own">${t.own(n)}</small></span><button class="mkb" data-k="${k}" ${SAVE.gems<it.c?'disabled':''}>${GEMICON}${it.c}</button></div>`}).join('');
+ else if(tab==='t3'&&window.GEAR_MKT)$('#mktl').innerHTML=GEAR_MKT.html();
  else $('#mktl').innerHTML=`<p class="mktx">${t.shopX}</p>`+Object.keys(PACKS).map(k=>`<div class="mo mki pk"><i class="moi">${PACKS[k].ic}</i><span><b>${t.p[k][0]}</b><small>${t.p[k][1]}</small></span><button class="mkb" disabled>${PACKS[k].pr}<small>${t.soon}</small></button></div>`).join('')}
 let mktFrom='vil';
-window.openMarket=function(from){mktFrom=from||'vil';render();show('mkt')};
+window.MKT_RENDER=()=>render();window.openMarket=function(from){mktFrom=from||'vil';render();show('mkt')};
 $('#mkttabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;tab=b.dataset.t;sfx('click');render()});
 $('#mktl').addEventListener('click',e=>{const b=e.target.closest('.mkb');if(!b||b.disabled)return;const k=b.dataset.k,it=ITEMS[k];if(!it)return;
  if(SAVE.gems<it.c)return mtoast(T().no);SAVE.gems-=it.c;inv()[k]=(inv()[k]||0)+1;persist();sfx('coin');buzz(15);render()});

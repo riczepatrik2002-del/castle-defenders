@@ -29,12 +29,8 @@ if(typeof L!=='undefined'&&L&&L.en&&!L.en.gobchief){const t=X();L.en.gobchief=Ar
 /* ---- nyitó kamera (pályánként egyszer) ---- */
 function banner(t){const b=document.createElement('div');b.className='bigban';b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),2600)}
 function camIntro(){const id=LV.id;if(SAVE.seen['cam-'+id]||!S||S.over)return;SAVE.seen['cam-'+id]=1;persist();
- const r=PATHS[0],p0=posAt(r,(r.caveD||0)+.8),c=LV.castle,p1={x:c.x+c.w/2,y:c.y};const t0=performance.now(),D=2600;
- banner(X().come);sfx('horn');
- const step=()=>{if(screen!=='game'||!S||S.over){resetZoom();return}const k=Math.min(1,(performance.now()-t0)/D),e=k<.35?0:((k-.35)/.65),ee=e*e*(3-2*e);
-  const w=cv.offsetWidth,h=cv.offsetHeight-OY,z=1.75-.75*ee,fx=p0.x+(p1.x-p0.x)*ee*.5+(COLS/2-(p0.x+(p1.x-p0.x)*.5))*ee,fy=p0.y+(ROWS/2-p0.y)*ee;
-  ZM.z=z;ZM.x=w/2-fx*(w/COLS)*z;ZM.y=h/2-fy*(h/ROWS)*z;applyZoom();if(k<1)requestAnimationFrame(step);else resetZoom()};
- requestAnimationFrame(step)}
+  banner(X().come);sfx('horn');
+ /* a ráközelítés kikerült (12-21): csak a felirat és a kürt marad */}
 const waitCam=()=>{let n=0;const iv=setInterval(()=>{n++;if(screen!=='game'||n>60){clearInterval(iv);return}if($('#bk').hidden&&!S.running){clearInterval(iv);camIntro()}},250)};
 const _sg=startGame;startGame=function(i){_sg.apply(this,arguments);if(i<=5)waitCam()};
 

@@ -33,9 +33,9 @@
  function bldBox(k){const b=document.querySelector(`#vilin .vb[data-k="${k}"] img`);if(!b||!b.complete)return null;const h=document.getElementById('vilin').getBoundingClientRect(),r=b.getBoundingClientRect();return{x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height,st:+((b.src.match(/(\d)\.webp/)||[])[1]||0)}}
 
  // ---- sétáló falusiak: az utak hálózatán járnak, a csomópontokban irányt választanak, néha megállnak ----
- const NODES={A:[50,10.6],B:[50,25.5],C:[50,38.2],D:[46.5,60],E:[44,80],F:[50,95.5],L1:[3,26.2],R1:[97,26.2],L2:[17,38.6],R2:[83,38.6]};
- const EDGES=[['A','B',[[48.5,14],[51.5,20]]],['B','C',[[45.5,28.5],[44.5,33],[46.5,36.8]]],['C','D',[[48,46],[47,53]]],['D','E',[[45,68],[46,74]]],['E','F',[[43,86],[47,91]]],
-  ['B','L1',[[30,25.6],[15,25.8]]],['B','R1',[[70,25.6],[85,25.8]]],['C','L2',[[33,38.4]]],['C','R2',[[67,38.4]]]];
+ const NODES={A:[50,10.6],B:[50,25.5],C:[50,38.2],D:[50.5,60],E:[48.8,77],F:[50,95.5],L1:[1,28.4],R1:[99,29],L2:[21.5,38.5],R2:[78.5,38.5]}; /* a végpontok nem a lámpaoszlopokon állnak */
+ const EDGES=[['A','B',[[48.5,14],[51.5,20]]],['B','C',[[45.5,27.2],[40.5,29.8],[38.6,32.4],[39,35],[43.5,37.4]]] /* a kút bal oldalán kerül */,['C','D',[[49,44],[48.5,48],[49.8,54]]],['D','E',[[49.5,64],[47.6,69],[47.5,72.5]]],['E','F',[[48,81.5],[45.2,85.5],[47.5,89.5],[50,92]]],
+  ['B','L1',[[30,25.6],[15,25.9],[8,26.8]]],['B','R1',[[70,25.6],[85,25.9],[90.5,27.4]]],['C','L2',[[33,38.4]]],['C','R2',[[67,38.4]]]];
  const ADJ={};for(const [a,b,via] of EDGES){(ADJ[a]=ADJ[a]||[]).push({to:b,pts:[NODES[a],...via,NODES[b]]});(ADJ[b]=ADJ[b]||[]).push({to:a,pts:[NODES[b],...via.slice().reverse(),NODES[a]]})}
  // figuratípusok: lap, kockaméret, járókockák, álló és különleges kocka, magasság (a falu szélességének hányada), sebesség, animációs tempó
  const KINDS={
