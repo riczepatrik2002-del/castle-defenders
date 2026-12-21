@@ -94,13 +94,35 @@ if(typeof end==='function'){const _en=end;end=function(win){const was=typeof S!=
 
 // Hős képernyő: Felszerelés szakasz
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-function section(){const u=U(),S2=G();let h=`<div class="hrsec gearsec"><h3>${u[0]}</h3><div class="gsl">`;
- SLOTS.forEach((sl,i)=>{const g=S2.eq[sl]&&byId(S2.eq[sl]);h+=g?`<div class="gsc" style="--rc:${RAR[g.r].col}"><div class="gi">${icon(g,48)}</div><b>${nm(g.id)}</b><small>${fx(g)}</small></div>`:`<div class="gsc"><div class="gi" style="opacity:.35;font-size:30px">${EMO[sl]}</div><b>${u[1+i]}</b><small>${u[5]}</small></div>`});
- h+='</div><div class="ginv">';
- for(const g of [...GEAR].sort((a,b)=>SLOTS.indexOf(a.slot)-SLOTS.indexOf(b.slot)||a.r-b.r)){const own=S2.own[g.id],eq=S2.eq[g.slot]===g.id;h+=`<button class="gin${own?'':' lk'}${eq?' eq':''}" style="--rc:${RAR[g.r].col}" ${own?`data-geq="${g.id}"`:'disabled'} title="${nm(g.id)} · ${U()[4][g.r]} · ${fx(g)}">${icon(g,36)}</button>`}
+// fülek és „Felszerelve” feliratok (14 nyelv)
+const UX2={hu:['Felszerelve','Fegyverek','Páncélok','Amulettek'],en:['Equipped','Weapons','Armor','Amulets'],de:['Ausgerüstet','Waffen','Rüstungen','Amulette'],es:['Equipado','Armas','Armaduras','Amuletos'],fr:['Équipé','Armes','Armures','Amulettes'],it:['Equipaggiato','Armi','Armature','Amuleti'],pt:['Equipado','Armas','Armaduras','Amuletos'],nl:['Uitgerust','Wapens','Harnassen','Amuletten'],pl:['Założone','Broń','Zbroje','Amulety'],tr:['Kuşanılan','Silahlar','Zırhlar','Muskalar'],ru:['Надето','Оружие','Доспехи','Амулеты'],ja:['装備中','武器','鎧','お守り'],ko:['장착 중','무기','갑옷','부적'],zh:['已装备','武器','护甲','护符']};
+const U2=()=>UX2[LG()]||UX2.en;let gTab='sword';
+const css2=document.createElement('style');css2.textContent=`.gearsec .gsub{display:flex;align-items:center;gap:10px;margin:2px 4px 8px;color:#f0c75e;font:800 13px/1 Georgia,serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.gearsec .gsub::before,.gearsec .gsub::after{content:'';flex:1;height:1.5px;background:linear-gradient(90deg,transparent,#c9a24a)}.gearsec .gsub::after{background:linear-gradient(90deg,#c9a24a,transparent)}
+.gearsec .gsl{gap:10px}.gearsec .gsc{padding:10px 4px 8px;border-width:3px;border-radius:14px;background:#0a1a14cc;box-shadow:inset 0 0 18px #0008,0 0 10px color-mix(in srgb,var(--rc) 45%,transparent)}
+.gearsec .gsc .gi{height:64px}.gearsec .gsc b{font-size:13.5px}.gearsec .gsc small{font-size:11.5px}
+.gearsec .gsc.empty{border:2.5px dashed #6f8a7c;box-shadow:none;background:#0a1a1466}.gearsec .gsc.empty .gi img{opacity:.22;filter:grayscale(1) brightness(1.6)}
+.gearsec .gtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 10px}
+.gearsec .gtab{min-height:0;padding:8px 4px;border-radius:12px;font:800 14px system-ui;color:#f6e9c8;background:linear-gradient(#1f4a3a,#12301f);border:2px solid #8a7440;box-shadow:0 2px 0 #071a10}
+.gearsec .gtab.on{color:#3a2208;background:linear-gradient(#ffe08a,#e0a83a);border-color:#fff1b8;box-shadow:0 2px 0 #7a5212,0 0 10px #f0c75e88}
+.gearsec .ginv{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:0}
+.gearsec .gin{width:auto;height:auto;aspect-ratio:1;border-radius:12px;border-width:2.5px;background:#0a1a14cc;box-shadow:inset 0 0 14px #0009}
+.gearsec .gin img{width:76%!important;height:76%!important;object-fit:contain}
+.gearsec .gin.lk{opacity:1;filter:none;border-color:#4b5a53}.gearsec .gin.lk img{filter:grayscale(.85) brightness(.45)}
+.gearsec .gin.lk::after{content:'🔒';position:absolute;right:5px;bottom:3px;font-size:15px;filter:grayscale(1) brightness(1.6)}
+.gearsec .gin.eq::after{right:-5px;top:-6px;width:20px;height:20px;line-height:20px}
+.gearsec .gday{margin-top:12px}.gearsec .gday .adbtn{padding:8px 14px;min-height:58px;border-radius:14px;font-size:18px}.gearsec .gday .adbtn .gch{width:62px;height:46px;flex:0 0 62px;object-fit:contain;padding-right:10px;border-right:1.5px solid #ffffff55}
+.gearsec .gday .adbtn small{font-size:13px}`;document.head.appendChild(css2);
+function section(){const u=U(),u2=U2(),S2=G();let h=`<div class="hrsec gearsec"><h3>${u[0]}</h3><div class="gsub">${u2[0]}</div><div class="gsl">`;
+ SLOTS.forEach((sl,i)=>{const g=S2.eq[sl]&&byId(S2.eq[sl]);h+=g?`<div class="gsc" style="--rc:${RAR[g.r].col}"><div class="gi">${icon(g,58)}</div><b>${nm(g.id)}</b><small>${fx(g)}</small></div>`:`<div class="gsc empty"><div class="gi">${icon(GEAR.find(x=>x.slot===sl),58)}</div><b>${u[1+i]}</b><small>${u[5]}</small></div>`});
+ h+=`</div><div class="gtabs">${SLOTS.map((sl,i)=>`<button class="gtab${gTab===sl?' on':''}" data-gtab="${sl}">${u2[1+i]}</button>`).join('')}</div><div class="ginv">`;
+ for(const g of GEAR.filter(x=>x.slot===gTab).sort((a,b)=>a.r-b.r)){const own=S2.own[g.id],eq=S2.eq[g.slot]===g.id;h+=`<button class="gin${own?'':' lk'}${eq?' eq':''}" style="--rc:${RAR[g.r].col}" ${own?`data-geq="${g.id}"`:'disabled'} title="${nm(g.id)} · ${U()[4][g.r]} · ${fx(g)}">${icon(g,60)}</button>`}
  h+='</div>';
- if(window.ADS&&ADS.avail()){const done=S2.day===today();h+=`<div class="gday">${done?`<button class="adbtn" disabled><span>${u[12]}<small>${u[13]}</small></span></button>`:ADS.btn('cb:gday',u[12],(JSON.parse(u[14]).silver))}</div>`}
+ if(window.ADS&&ADS.avail()){const done=S2.day===today(),ch='<img class="gch" src="assets/ui/chest_silver.webp" alt="">';
+  let b=done?`<button class="adbtn" disabled>${ch}<span>${u[12]}<small>${u[13]}</small></span></button>`:ADS.btn('cb:gday',u[12],(JSON.parse(u[14]).silver));
+  if(!done)b=b.replace(/(<button[^>]*>)[\s\S]*?(<span>)/,`$1${ch}$2`);h+=`<div class="gday">${b}</div>`}
  return h+'</div>'}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gtab]');if(!b)return;gTab=b.dataset.gtab;try{sfx('click')}catch(x){}try{renderHeroScr()}catch(x){}});
 window.ADS&&(ADS._cb.gday=()=>{const S2=G();if(S2.day===today())return;S2.day=today();try{persist()}catch(e){}openChest('silver',()=>{try{renderHeroScr()}catch(e){}})});
 if(typeof renderHeroScr==='function'){const _r=renderHeroScr;renderHeroScr=function(){const r=_r.apply(this,arguments);try{const root=document.querySelector('#hero');const sec=root&&root.querySelector('.hrsec');if(sec){const old=root.querySelector('.gearsec');old&&old.remove();
  const w=document.createElement('div');w.innerHTML=section();const sk=root.querySelector('.sksec');(sk||sec).after(w.firstChild)}}catch(e){console.error(e)}return r}}
