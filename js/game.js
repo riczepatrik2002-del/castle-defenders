@@ -350,7 +350,7 @@ function chanceHTML(){if(S.win||S.usedChance)return'';const c=chanceCost(),ok=SA
 // Korai hívás: ha a hullám minden ellensége pályán van, vagy a két hullám közti visszaszámlálás alatt.
 // A bónusz a megspórolt idővel arányos.
 const autoLen=()=>SAVE.settings.autoT||15;
-const canEarly=()=>S.wave>0&&S.wave<MAXW&&!S.over&&((S.running&&!S.q.length)||(!S.running&&S.autoT>0));
+let canEarly=()=>S.wave>0&&S.wave<MAXW&&!S.over&&((S.running&&!S.q.length)||(!S.running&&S.autoT>0));
 const earlyBonus=()=>Math.ceil((S.running?autoLen():S.autoT)*(1+S.wave*.1));
 function startWave(){S.wave++;S.autoT=0;const q=makeWave(S.wave);S.q=S.q.concat(q);if(!S.running)S.qt=0;S.running=true;
  const boss=q.find(i=>BOSS_WARN.includes(i.k));sfx(boss?'boss':'horn');if(boss){shake(.6,.25);}if(boss)S.fx.push({x:COLS/2,y:ROWS/2-1,txt:L.bossW[boss.k]||'',col:'#ff8a6a',t:0,life:3.5,big:1,wrap:1});

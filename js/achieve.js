@@ -4,7 +4,7 @@
 (function(){
 window.ACH_AT=3; // a 3. pálya után nyílik
 const REW=[5,10,25],ONE=15;
-const st=()=>(SAVE.stat=SAVE.stat||{kill:0,boss:0,lords:[],build:0,max:0,leg:[],flaw:0,hard:0,few:0,quests:0,spell:0,gold:0,streak:0});
+const st=()=>{const s=SAVE.stat=SAVE.stat||{};if(!s.lords||!s.leg||s.kill===undefined||s.streak===undefined){const d={kill:0,boss:0,lords:[],build:0,max:0,leg:[],flaw:0,hard:0,few:0,quests:0,spell:0,gold:0,streak:0};for(const k in d)if(s[k]===undefined)s[k]=d[k]}return s}; // más modul (láda, gyakorlótér) hiányosan is létrehozhatta
 const cleared=(a,b)=>LEVELS.slice(a,b).filter(l=>levelSave(l.id).cleared).length;
 const stars=()=>LEVELS.reduce((s,l)=>s+(levelSave(l.id).stars||0),0);
 const crowns=()=>LEVELS.filter(l=>(levelSave(l.id).rank||0)>=3).length;

@@ -181,7 +181,7 @@ const CTN={"hu": "Ládák", "en": "Chests", "de": "Truhen", "es": "Cofres", "fr"
 window.GEAR_MKT={name:()=>CTN[LG()]||CTN.en,html:()=>`<p class="mktx">${CTX[LG()]||CTX.en}</p>`+['wood','silver','gold'].map(chestCard).join('')};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-buychest]');if(!b||b.disabled)return;const kind=b.dataset.buychest||'silver',c=CHEST_COST[kind];if(!c||SAVE.gems<c)return;SAVE.gems-=c;try{persist()}catch(x){}
  openChest(kind,()=>{try{window.MKT_RENDER&&MKT_RENDER()}catch(x){}try{typeof renderTop==='function'&&renderTop()}catch(x){}},true)});
-window.GEARX={GEAR,RAR,CHEST,grant,bonus,openChest};
+window.GEARX={nm,fx,GEAR,RAR,CHEST,grant,bonus,openChest};
 /* újrarajzoláskor maradjon a görgetés helye (fülváltás, felvétel) */
 if(typeof renderHeroScr==='function'){const _rr=renderHeroScr;renderHeroScr=function(){const root=document.getElementById('hero');const els=root?[root,...root.querySelectorAll('*')].filter(e=>e.scrollTop>0):[];const pos=els.map(e=>[e,e.scrollTop]),wy=window.scrollY;
  const r=_rr.apply(this,arguments);const fix=()=>{for(const[e,t]of pos)e.scrollTop=t;if(wy)window.scrollTo(0,wy)};fix();requestAnimationFrame(fix);setTimeout(fix,80);setTimeout(fix,250);return r}}
