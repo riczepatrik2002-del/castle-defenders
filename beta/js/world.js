@@ -17,11 +17,11 @@ const WT={hu:{title:'Világtérkép',ch:['I. fejezet','II. fejezet','III. fejeze
 const W=()=>WT[lang]||WT.en;
 // a fejezetek helye a világtérkép képén (%): x, y; a kép assets/ui/world.jpg (ha van), különben festett tartalék
 const CH=[{x:35,y:68,open:()=>true,levels:30,from:0},{x:63,y:39,open:()=>!!(window.CH2_ON&&LEVELS[29]&&levelSave(LEVELS[29].id).cleared),levels:30,from:30},{x:31,y:18,open:()=>!!(window.CH3_ON&&LEVELS[59]&&LEVELS[60]&&levelSave(LEVELS[59].id).cleared),levels:30,from:60}];
-const IMG=new Image();let hasImg=false;IMG.onload=()=>{hasImg=true;if(screen==='wld')render()};IMG.src='assets/ui/world.jpg?b=1797890713';
+const IMG=new Image();let hasImg=false;IMG.onload=()=>{hasImg=true;if(screen==='wld')render()};IMG.src='assets/ui/world.jpg?b=1797947542';
 function prog(ch){let s=0,c=0;const C=CH[ch||0];for(const l of LEVELS.slice(C.from||0,(C.from||0)+(C.levels||30))){if(l.id==='endless')continue;const v=SAVE.levels&&SAVE.levels[l.id];if(v){s+=v.stars||0;if(v.cleared)c++}}return{s,c}}
 function render(){const T=W();txt('#wld-title',T.title);$('#wld-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;
  $('#wldin').classList.toggle('noimg',!hasImg);
- $('#wldin').innerHTML=(hasImg?`<img class="wbg" src="assets/ui/world.jpg?b=1797890713" alt="">`:`<div class="wbg fake"></div>`)+CH.map((c,i)=>{const o=c.open(),p=prog(i);
+ $('#wldin').innerHTML=(hasImg?`<img class="wbg" src="assets/ui/world.jpg?b=1797947542" alt="">`:`<div class="wbg fake"></div>`)+CH.map((c,i)=>{const o=c.open(),p=prog(i);
   const sub=o?`<span class="wpr">★ ${p.s}/${c.levels*3} · ${p.c}/${c.levels}</span>`:`<span class="wpr">🔒 ${(i===1&&window.CH2_ON||i===2&&window.CH3_ON)?T.lockI:T.soon}</span>`;
   return `<button class="wch${o?'':' lk'}" data-i="${i}" style="left:${c.x}%;top:${c.y}%"><span class="wmed">${['I','II','III'][i]}</span><span class="wcard"><small>${T.ch[i]}</small><b>${T.name[i]}</b><em>${T.land[i]}</em>${sub}</span></button>`}).join('')}
 window.openWorld=function(){render();show('wld');persist()};
@@ -32,4 +32,18 @@ $('#wld-back').addEventListener('click',()=>{renderMenu();show('menu')});
 const mb=$('#map-back'),nb=mb.cloneNode(true);mb.replaceWith(nb);nb.addEventListener('click',()=>{sfx('click');openWorld()});
 // a Játék gomb a világtérképre visz (gyors kezdés változatlan)
 const pb=$('#m-play'),np=pb.cloneNode(true);pb.replaceWith(np);np.addEventListener('click',()=>{if(!inGame()&&!Object.values(SAVE.levels).some(l=>l&&(l.cleared||l.best||l.stars||l.rank))&&!SAVE.seen.qs){SAVE.seen.qs=1;SAVE.settings.diff='normal';persist();startGame(0)}else openWorld()});
+})();
+
+// Kis kijelzőn, hosszú szavaknál (pl. német, orosz) a feliratok kisebb betűvel férnek ki, nem vágódnak le
+(function(){
+const SEL={map:'#mb-vil,#map-end b,#map-dch b',mkt:'#mkttabs button',skills:'.tbr b',shop:'.fgtab b,.fgtab span'};
+const over=e=>{if(e.id==='mb-vil'){const p=e.parentNode;return p.scrollWidth>p.clientWidth+1}return e.scrollWidth>e.clientWidth+1};
+function fitAll(){const q=SEL[screen];if(!q)return;for(const e of document.querySelectorAll(q)){e.style.removeProperty('font-size');let f=parseFloat(getComputedStyle(e).fontSize),n=0;while(over(e)&&f>7.5&&n++<24){f*=.95;e.style.setProperty('font-size',f+'px','important')}}}
+const soon=()=>{requestAnimationFrame(fitAll);setTimeout(fitAll,90)};
+const _sh=show;show=function(){const r=_sh.apply(this,arguments);soon();return r};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mkt,#skills,#shop'))soon()});addEventListener('resize',soon);
+const st=document.createElement('style');st.textContent=`.tbr b{max-width:24.4vw;overflow:hidden;white-space:nowrap;box-sizing:border-box}@media(min-width:680px){.tbr b{max-width:165px}}
+#map-end b{overflow-wrap:normal!important}
+@media(max-width:400px){.mapnav:has(#map-end) #map-vil .vthumb{width:44px!important;height:44px!important;margin:-6px 0 -4px!important}.mapnav:has(#map-end) #map-vil .vchev{display:none}.mapnav:has(#map-end) #map-vil #mb-vil{font-size:19px;letter-spacing:.02em}}
+@media(max-width:400px){#settings .srow.ic{grid-template-columns:26px minmax(0,1.25fr) minmax(64px,1fr) 44px;font-size:15px;overflow-wrap:anywhere;hyphens:auto}#settings .srow.two.ic{grid-template-columns:26px minmax(0,1fr) auto}#settings #s-spd{gap:5px}#settings #s-spd button{min-width:40px;padding-left:6px;padding-right:6px}}`;document.head.appendChild(st);
 })();
