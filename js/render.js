@@ -1,6 +1,6 @@
 // Várvédők – rajzolás (vászon, pálya, tornyok, ellenségek, effektek)
 const $=q=>document.querySelector(q);
-const cv=$('#cv'),cx=cv.getContext('2d'),wrap=$('#wrap');let T=40,DPR=1,bg=null;
+let cv=$("#cv"),cx=cv.getContext("2d");const wrap=$('#wrap');let T=40,DPR=1,bg=null;
 // OY: átlátszó sáv a tábla fölött, hogy a felső sor tornyai (és repülők) ne vágódjanak le
 let OY=0;const cvR=()=>{const r=cv.getBoundingClientRect();return{left:r.left,right:r.right,top:r.top+OY,bottom:r.bottom,width:r.width,height:r.height-OY,x:r.left,y:r.top+OY}};
 function fit(){if(typeof LV==="undefined"||!LV)return;const sp=document.getElementById('spells'),w=wrap.clientWidth,h=wrap.clientHeight;T=Math.max(16,Math.floor(Math.min(w/COLS,h/ROWS)));DPR=Math.min(GFX.dpr(),window.devicePixelRatio||1);OY=Math.round(T*.9);cv.style.width=COLS*T+'px';cv.style.height=(ROWS*T+OY)+'px';cv.style.marginTop=-OY+'px';cv.width=COLS*T*DPR;cv.height=Math.round((ROWS*T+OY)*DPR);bg=drawBg();fillAround();if(typeof placeHud==='function')placeHud();if(typeof placePop==='function')placePop()}
@@ -182,7 +182,7 @@ const heroRank=()=>heroRankOf(SAVE.heroXp||0);
 const heroImgName=()=>(window.heroSkin&&heroSkin())||('hr'+heroRank());
 // Hős, katonák és díszletek képei
 const USPR={},DSPR={};
-USPR.white={};function loadU(k){if(USPR[k])return;const im=new Image();im.onload=()=>{im.ok=1;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#ff6a5a';g.fillRect(0,0,c.width,c.height);USPR.white[k]=c};im.src=`assets/units/${k}.png`;USPR[k]=im}
+USPR.white={};function loadU(k){if(USPR[k])return;const im=new Image();im.onload=()=>{im.ok=1;USPR.white[k]=tintCopy(im,'#ff6a5a')};im.src=`assets/units/${k}.png`;USPR[k]=im}
 for(const k of['soldier','knight','berserker'])loadU(k);loadU(heroImgName());
 {const names=['forest_tree','forest_bush','forest_rock','forest_stump','desert_cactus','desert_palm','desert_rock','desert_skull','snow_pine','snow_rock','snow_crystal','snow_bush'];let left=names.length;
  for(const k of names){const im=new Image();im.onload=im.onerror=()=>{im.ok=im.naturalWidth>0;if(--left===0&&typeof LV!=='undefined'&&LV&&cv.width){bg=drawBg()}};im.src=`assets/decor/${k}.png`;DSPR[k]=im}}
