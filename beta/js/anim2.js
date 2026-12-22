@@ -41,7 +41,7 @@
  const LD={};
  function img(k,t){const key=k+t;if(LD[key])return LD[key].ok?LD[key]:null;const im=LD[key]=new Image();
   im.onload=()=>{TINT(im);const go=()=>{im.ok=1};im.decode?im.decode().then(go,go):go()};
-  im.src=`assets/enemies/${k}_${t}.webp?b=1797947542`;return null}
+  im.src=`assets/enemies/${k}_${t}.webp?b=1797956430`;return null}
  const ALIAS={warboar:'rider',gobchief:'goblin',mini:'slime',icebeetlem:'icebeetle',spiderling:'crystalspider',ember:'lavaelem',phantomshard:'mirrorphantom',starling:'stareater'};const al=k=>SHEETS[k]?k:ALIAS[k]&&SHEETS[ALIAS[k]]?ALIAS[k]:k;
  A.has=k=>!!SHEETS[al(k)]&&!/anim2off/.test(location.search);
  A.sheet=function(e,k){if(!A.has(k))return null;k=al(k);const S0=SHEETS[k];
