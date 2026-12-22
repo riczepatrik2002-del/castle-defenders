@@ -161,11 +161,11 @@ const AURA_R=2.2,heroAuraOn=t=>{const h=S&&S.hero;return !!(h&&!h.dead&&heroRank
 function heroXP(h,amount){if(h.lvl>=5)return;h.xp+=amount;if(h.xp>=HERO.xp[h.lvl-1]){h.lvl++;h.max=HERO.hp*heroMul(h)*M.heroHp();h.hp=h.max;sfx('lvup');S.fx.push({x:h.x,y:h.y-.5,txt:L.lvup,col:'#e9b6ff',t:0,life:1.4,big:1})}}
 function heroHit(h,e,amount){const before=e.gone;hit(e,amount,'phys');if(!before&&e.gone)heroXP(h,ED[e.k].rw)}
 function updateHero(dt){if(S.hero.sw>0)S.hero.sw-=dt;if(S.hero.hf>0)S.hero.hf-=dt;const h=S.hero;
- if(h.dead){h.resp-=dt;if(h.resp<=0){const c=LV.castle;h.dead=false;h.hp=h.max;h.x=c.x+c.w/2;h.y=c.y-.4;h.tg=null}return}
+ if(h.dead){h.resp-=dt;if(h.resp<=0){const c=LV.castle;h.dead=false;h.hp=h.max;h.x=c.x+c.w/2;h.y=c.y-.4;if(LV.heroAt)[h.x,h.y]=LV.heroAt;h.tg=null}return}
  const near=(e,r)=>!e.gone&&!ED[e.k].fly&&e.under<=0&&!(ED[e.k].stealth&&!e.seen)&&Math.hypot(e.x-h.x,e.y-h.y)<=r;
  if(h.tg&&(!near(h.tg,1.1)||Math.hypot(h.tg.x-h.tx,h.tg.y-h.ty)>1.6))h.tg=null;
  if(!h.tg){let best=null,bd=1.1;for(const e of S.enemies){if(!near(e,1.1))continue;const d=Math.hypot(e.x-h.x,e.y-h.y);if(d<bd){bd=d;best=e}}h.tg=best}
- const goal=h.tg||{x:h.tx,y:h.ty},dx=goal.x-h.x,dy=goal.y-h.y,dist=Math.hypot(dx,dy);
+ const goal=rvGoal(h,h.tg||{x:h.tx,y:h.ty}),dx=goal.x-h.x,dy=goal.y-h.y,dist=Math.hypot(dx,dy);
  if(h.tg&&dist<.4){if(!h.tg.block||h.tg.block.dead||h.tg.block.tg!==h.tg)h.tg.block=h;h.cd-=dt;if(h.cd<=0){h.cd=1/(M.heroRate?M.heroRate():1);h.sw=.3;meleeFx(h,h.tg);let dm=HERO.d*heroMul(h)*M.heroDmg()*(1+.1*SK('t1'));if(heroRank()>=HAB.strike&&++h.hits%5===0){dm*=3*M.heroRing();S.fx.push({x:h.tg.x,y:h.tg.y-.55,txt:'⚔',col:'#ffe58a',t:0,life:.8,big:1});S.fx.push({ring:1,col:'#ffe58a',x:h.tg.x,y:h.tg.y,r:.5,t:0,life:.3});shake(.15,.08);sfx('crit')}heroHit(h,h.tg,dm)}}
  else if(dist>.03){const st=Math.min(dist,HERO.spd*M.heroSpd()*dt);h.x+=dx/dist*st;h.y+=dy/dist*st}
  if(!h.tg&&h.hp<h.max)h.hp=Math.min(h.max,h.hp+6*dt);

@@ -49,6 +49,7 @@ function drawBg(){const Q=DPR*BGQ,b=document.createElement('canvas');b.width=Mat
  g.lineJoin='round';
  const roadPath=(gg)=>{for(const pa of PATHS){gg.beginPath();pa.P.forEach((p,i)=>i?gg.lineTo(p.x*T,p.y*T):gg.moveTo(p.x*T,p.y*T));gg.stroke()}};
  featherBg(g,Wd,Hd);
+ if(LV.river)drawRiver(g);
  // út: lágy árnyék-szél, majd textúrázott burkolat
  g.strokeStyle='#0000001a';for(const w of[1.06,.98,.92]){g.lineWidth=T*w;roadPath(g)}
  g.strokeStyle=th.edge;g.lineWidth=T*.86;roadPath(g);
@@ -62,6 +63,7 @@ function drawBg(){const Q=DPR*BGQ,b=document.createElement('canvas');b.width=Mat
  // fűcsomók az út szélén
  if(W=='forest')for(const pa of PATHS)for(const sg of pa.SEG)for(let d=0;d<sg.l;d+=.3){if(R()<.35)continue;const t=d/sg.l,s2=R()<.5?-1:1,o=.4+R()*.06,nx=-(sg.b.y-sg.a.y)/sg.l,ny=(sg.b.x-sg.a.x)/sg.l,x=(sg.a.x+(sg.b.x-sg.a.x)*t+nx*o*s2)*T,y=(sg.a.y+(sg.b.y-sg.a.y)*t+ny*o*s2)*T;
   g.strokeStyle=W=='snow'?'#ffffff':'#4b8a3a';g.lineWidth=Math.max(1,T*.03);for(const a of[-.5,0,.5]){g.beginPath();g.moveTo(x,y);g.lineTo(x+a*T*.08,y-T*(.08+R()*.06));g.stroke()}}
+ if(LV.river)drawBridge(g);
  // barlang minden bejáratnál
  const cave=SCN['cave_'+W];
  if(cave&&cave.ok)for(const pa of PATHS){const s0=pa.P[0],side=s0.x<0||s0.x>COLS,ex=(s0.x<0?0:s0.x>COLS?COLS:s0.x)*T,ey=(s0.y<0?0:s0.y)*T,box=T*(side?1.5:1.7);
@@ -85,6 +87,7 @@ function drawBg(){const Q=DPR*BGQ,b=document.createElement('canvas');b.width=Mat
  for(const o of SPOTS)drawSpot(g,(o.x+.5)*T,(o.y+.58)*T,W);
  // (a régi széli sötétítés kikerült: a keret nélküli tábla a körülötte lévő talajba olvad)
  // vár
+ if(LV.base){const im=SCN['castle_'+LV.base],C=LV.castle,w=T*3.3,h=w*(im&&im.ok?im.naturalHeight/im.naturalWidth:1),X=(C.x+1.5)*T,Y=(C.y+1.25)*T;if(im&&im.ok){g.fillStyle='#0004';ell(g,X,Y-T*.25,w*.5,T*.34);g.drawImage(im,X-w/2,Y-h,w,h)}return b}
  {const cim=SCN['castle_'+W];if(cim&&cim.ok){const C=LV.castle,box=C.w*T*1.15,cxm=(C.x+1.5)*T;g.fillStyle='#0005';ell(g,cxm,ROWS*T,box*.48,T*.3);{const fc=AM&&AMB.castle(W);g.drawImage(fc?fc.base:cim,cxm-box/2,ROWS*T+T*.12-box,box,box)}return b}}
  const C=LV.castle,ox=C.x+1.5,cx0=C.x*T,cy0=(C.y+.1)*T,cw=C.w*T;g.fillStyle='#0004';ell(g,cx0+cw/2,ROWS*T,cw*.55,T*.2);
  g.fillStyle='#8c8476';g.fillRect(cx0+T*.25,cy0,cw-T*.5,T*.9);g.fillStyle='#b8b0a2';g.fillRect(cx0+T*.25,cy0,cw-T*.5,T*.14);
