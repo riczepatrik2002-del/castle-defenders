@@ -32,7 +32,7 @@ window.PTEST=async function(){if(on)return;on=true;persist=function(){};
  const show=(cur)=>{pan.textContent='TESZT v'+GFX.ver+'  '+(cur||'')+'\n'+out.join('\n')};
  const meas=async s=>{let n=0,mx=0,js=0;const t0=performance.now();let l=t0;const u=update,d=draw;let T1=t0;return await new Promise(r=>{const f=t=>{const k=performance.now();n++;mx=Math.max(mx,k-l);l=k;if(k-t0>=s*1000){r([Math.round(1000*n/(k-t0)),Math.round(mx)])}else requestAnimationFrame(f)};requestAnimationFrame(f)})};
  await wait(SEC*1500);
- for(const [n,fn] of V){show('fut: '+n);let un=nop,r;try{un=fn()||nop;await wait(SEC*600);r=await meas(SEC)}catch(e){r=['hiba',String(e).slice(0,40)]}try{un()}catch(e){}out.push(n.padEnd(17)+String(r[0]).padStart(3)+' fps  max '+r[1]);show('')}
+ for(const [n,fn] of V){show('fut: '+n);let un=nop,r;try{un=fn()||nop;await wait(SEC*600);r=await meas(SEC)}catch(e){r=['hiba',String(e).slice(0,40)]}try{un()}catch(e){}out.push(n.padEnd(17)+String(r[0]).padStart(3)+' fps  max '+String(r[1]).padEnd(4)+' '+cv.width);show('')}
  clearInterval(keep);S.over=true;S.running=false;GFX.set(mode);
  let gpu='?';try{const g=document.createElement('canvas').getContext('webgl'),x=g.getExtension('WEBGL_debug_renderer_info');gpu=g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER)}catch(e){}
  const cr=(navigator.userAgent.match(/Chrome\/\d+/)||['?'])[0],wv=/; wv\)/.test(navigator.userAgent)?' APP':'';
