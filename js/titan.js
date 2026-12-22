@@ -15,7 +15,7 @@ const tx=()=>TX[lang]||TX.en;
 const SP=.32,EVERY=11,WIND=1.3;
 // képek: assets/units/titan_bg.webp (6 kockás járás, fw 354, fh 402), assets/fx/titanfist.webp (6 kocka × 362, átlátszó; a becsapódás a 3. kockánál)
 const TB=new Image();TB.src='assets/units/titan_bg.webp';const TF=new Image();TF.src='assets/fx/titanfist.webp';const ok=i=>i.complete&&i.naturalWidth>0;
-const _sg=startGame;startGame=function(i){const r=_sg.apply(this,arguments);if(S)S.tit=ON()?{x:-1.5,dir:1,d:0,cd:EVERY*.7,tg:null,wind:0,gone:false,said:false}:null;return r};
+const _rsT=reset;reset=function(){const r=_rsT.apply(this,arguments);if(S)S.tit=ON()?{x:-1.5,dir:1,d:0,cd:EVERY*.7,tg:null,wind:0,gone:false,said:false}:null;return r};
 const _sp=spawn;spawn=function(k){const r=_sp.apply(this,arguments);
  if(ON()&&k==='voidtitan'&&S&&S.tit&&!S.tit.gone){const m=S.tit,e=S.enemies[S.enemies.length-1];m.gone=true;m.tg=null;
   for(let i=0;i<30;i++)puff(m.x,2.4,i%2?'#6a3a8a':'#c080ff',1,2.6,.1,.9,-.3);if(e)for(let i=0;i<20;i++)puff(e.x,e.y,'#8a7a9a',1,2.2,.12,.8,-.2);

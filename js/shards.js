@@ -27,17 +27,17 @@ zh:['碎片爆裂','点击按钮，再点击地图：符文之心的碎片伴随
 for(const lg in I18N){const o=I18N[lg],t=TX[lg]||TX.en;if(!o)continue;o.spn=o.spn||{};o.spd=o.spd||{};o.spn.shard=t[0];o.spd.shard=t[1];o.spn.shield=t[2];o.spd.shield=t[3]}
 const tx=()=>TX[lang]||TX.en;
 // a gombok: pályánként egy töltet, nem töltődik vissza
-const _sg=startGame;startGame=function(i){const r=_sg.apply(this,arguments);if(S){S.ch=S.ch||{};S.cd=S.cd||{};for(const k of ONCE){S.ch[k]=1;S.cd[k]=0}S.shieldT=0;S.ecl=0;S.eclA=0}renderSpells();return r};
+const _rsS=reset;reset=function(){const r=_rsS.apply(this,arguments);if(S){S.ch=S.ch||{};S.cd=S.cd||{};for(const k of ONCE){S.ch[k]=1;S.cd[k]=0}S.shieldT=0;S.ecl=0;S.eclA=0}renderSpells();return r};
 const SH=window.SHADOW_K||new Set();
 // Szilánkpajzs: azonnal (a többi gombkezelő előtt elkapjuk)
 $('#spells').addEventListener('click',e=>{const b=e.target.closest('.sp');if(!b||b.dataset.sp!=='shield')return;e.stopImmediatePropagation();
- if(b.disabled||!S||S.over||!(S.ch.shield>0))return;S.ch.shield=0;S.shieldT=10;sfx('boost');S.flash=.25;
+ if(b.disabled||!S||S.over||!(S.ch.shield>0))return;S.ch.shield=0;spellUsed();S.shieldT=10;sfx('boost');S.flash=.25;
  const c=LV.castle;S.fx.push({ring:1,col:'#ffd65a',x:c.x+c.w/2,y:c.y-.2,r:2.2,t:0,life:.7});
  for(const t of S.towers){t.scream=0;t.icy=0;S.fx.push({ring:1,col:'#ffe58a',x:t.x+.5,y:t.y+.5,r:.7,t:0,life:.5})}
  S.fx.push({x:COLS/2,y:ROWS*.35,txt:'🛡 '+tx()[2],col:'#ffe58a',t:0,life:1.8,big:1});updateSpellBar()},true);
 // Szilánkrobbanás: célzott
 const _ca=castAt;castAt=function(x,y){if(S.aim!=='shard')return _ca.apply(this,arguments);S.aim=null;
- if(!(S.ch.shard>0))return renderPanel();S.ch.shard=0;sfx('meteor');S.fx.push({shardfall:1,txt:'',x,y,t:0,life:1,dmg:(260+S.wave*50)*M.meteor()});renderPanel()};
+ if(!(S.ch.shard>0))return renderPanel();S.ch.shard=0;spellUsed();sfx('meteor');S.fx.push({shardfall:1,txt:'',x,y,t:0,life:1,dmg:(260+S.wave*50)*M.meteor()});renderPanel()};
 const _up=updatePowers;updatePowers=function(dt){_up(dt);
  for(const f of S.fx)if(f.shardfall&&!f.hit&&f.t>=f.life*.28){f.hit=1;const R=2.4;
   for(const e of S.enemies)if(!e.gone&&!(e.under>0)&&Math.hypot(e.x-f.x,e.y-f.y)<=R){hit(e,f.dmg,'spell');if(!e.gone)e.stun=Math.max(e.stun||0,1.5)}

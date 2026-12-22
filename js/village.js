@@ -129,11 +129,11 @@ $('#mer-x').addEventListener('click',closeMer);
 $('#mer').addEventListener('click',e=>{if(e.target.id==='mer')return closeMer();const b=e.target.closest('.mo');if(!b||b.disabled)return;
  const k=b.dataset.k,m=S.mer,p=price(k),T=V();if(m.got[k]||S.gold<p)return;S.gold-=p;m.got[k]=1;S.mb=S.mb||{};let msg=null;
  if(k==='sharp')S.mb.dmg=S.wave+2;else if(k==='haste')S.mb.rate=S.wave+2;else if(k==='loot')S.mb.loot=S.wave+2;
- else if(k==='mana'){for(const s of['meteor','freeze','boost'])S.ch[s]=Math.min(M.charges(),S.ch[s]+1)}
+ else if(k==='mana'){for(const s of['meteor','freeze','boost'])addCharge(s,1)}
  else if(k==='heal')S.lives=Math.min(S.maxLives,S.lives+3);
  else if(OFF[k].rune)runeGain(OFF[k].rune);
  else if(k==='blood'){S.lives-=3;const g=bloodGold();S.gold+=g;msg=T.res.gold(g)}
- else if(k==='chest'){const r=Math.random();if(r<.55){const g=130+CUR*4;S.gold+=g;msg=T.res.gold(g)}else if(r<.8){S.lives=Math.min(S.maxLives+2,S.lives+2);for(const s of['meteor','freeze','boost'])S.ch[s]=Math.min(M.charges(),S.ch[s]+1);msg=T.res.lives}else msg=T.res.none}
+ else if(k==='chest'){const r=Math.random();if(r<.55){const g=130+CUR*4;S.gold+=g;msg=T.res.gold(g)}else if(r<.8){S.lives=Math.min(S.maxLives+2,S.lives+2);for(const s of['meteor','freeze','boost'])addCharge(s,1);msg=T.res.lives}else msg=T.res.none}
  sfx(k==='blood'?'hit':'coin');buzz(20);if(msg)mtoast(msg);renderMer();refresh&&refresh();
  if(m.offers.every(o=>m.got[o]))setTimeout(()=>{closeMer();if(S&&S.mer===m){S.mer=null;S.fx.push({x:m.x,y:m.y-.6,txt:T.left,col:'#ffe7a0',t:0,life:1.6});merSync()}},700)});
 })();

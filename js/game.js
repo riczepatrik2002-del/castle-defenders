@@ -96,7 +96,7 @@ function canHit(t,e){const d=TD[t.k],L=stat(t),E=ED[e.k];
 function hit(e,amount,type){if(e.gone||e.under>0||e.cv)return;const E=ED[e.k];if(type!=='dot')e.rc=E.boss?.06:.14;e.hf=.12;sfx('hit');
  const a=type==='phys'&&E.armor?amount*(1-E.armor):amount;e.hp-=a;if(type!=='dot')e.dn=(e.dn||0)+a;if(e.hp<=0)kill(e)}
 function kill(e){e.gone=true;const d=ED[e.k];let rw=M.loot(d.rw);if(SK('u3')&&Math.random()<.15){rw*=2;S.fx.push({x:e.x,y:e.y-.55,txt:'×2',col:'#fff27a',t:0,life:.9})}
- if(d.boss&&SK('u8'))for(const k of['meteor','freeze','boost'])S.ch[k]=Math.min(M.charges(),S.ch[k]+1);deathFx(e);if(d.boss)bossDeath(e);sfx('pop');sfx('coin');S.gold+=rw;S.fx.push({x:e.x,y:e.y-.2,txt:'+'+rw,col:'#ffd65a',t:0,life:.9});
+ if(d.boss&&SK('u8'))for(const k of['meteor','freeze','boost'])addCharge(k);deathFx(e);if(d.boss)bossDeath(e);sfx('pop');sfx('coin');S.gold+=rw;S.fx.push({x:e.x,y:e.y-.2,txt:'+'+rw,col:'#ffd65a',t:0,life:.9});
  if(d.split)for(const off of[-.3,.3])spawn(d.splitK||'mini',e.r,Math.max(0,e.d+off),e.sc);
  // a lovas után a vaddisznó fut tovább; a szánból fagygoblinok szállnak le
  if(d.drop){const n=d.dropN||1;for(let i=0;i<n;i++){spawn(d.drop,e.r,Math.max(0,e.d+.25+(i-(n-1)/2)*.3),e.sc);const o=S.enemies.at(-1);o.vx=e.vx;o.vy=e.vy;o.land=.45;o.hide=.18;if(d.dropHp)o.hp=o.max=Math.round(o.hp*d.dropHp)}puff(e.x,e.y,'#d8c8a8',8,1.2,.07,.5)}}
@@ -364,8 +364,8 @@ $('#pause').addEventListener('click',()=>setUserPause(!S.paused));
 $('#cur-go').addEventListener('click',()=>setUserPause(false));
 // Ha az app a háttérbe kerül (hívás, alkalmazásváltás), a játék megáll
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&screen==='game'&&!S.over&&(S.wave>0||S.running)&&!S.paused)setUserPause(true)});
-$('#again').addEventListener('click',reset);
-$('#ovmap').addEventListener('click',openMap);
+$('#again').addEventListener('click',()=>reset()); // a később bővített változatot hívja
+$('#ovmap').addEventListener('click',()=>openMap());
 $('#ovnext').addEventListener('click',()=>startGame(CUR+1));
 $('#rst').addEventListener('click',()=>{if(S.over||(!S.wave&&!S.towers.length))return reset();const was=S.paused;S.paused=true;setPauseBtn();
  ask(L.cfT,L.cfP,L.yes,reset,()=>{S.paused=was;setPauseBtn()})});
@@ -433,7 +433,10 @@ function placeWaves(){merSync();const box=$('#waves');if(!box||!PATHS)return;con
   // a körtől kissé beljebb az út mentén, hogy elérhető legyen
   let x=Math.max(.0,Math.min(COLS,p.x)),y=Math.max(0,Math.min(ROWS,p.y));const dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy)||1;x+=dx/l*.9;y+=dy/l*.9;
   x=Math.max(.75,Math.min(COLS-.75,x));y=Math.max(.75,Math.min(ROWS-.75,y));
-  b.style.left=(r.left-w.left+ZM.x+x*T*ZM.z)+'px';b.style.top=(r.top-w.top+ZM.y+y*T*ZM.z)+'px'})}
+  b.style.left=(r.left-w.left+ZM.x+x*T*ZM.z)+'px';b.style.top=(r.top-w.top+ZM.y+y*T*ZM.z)+'px';
+  // ne takarja a varázslatsávot vagy a jobb oldali gombokat: ilyenkor befelé csúszik
+  for(const [id,side] of[['#spells',1],['#hudR',-1]]){const o=$(id);if(!o||o.hidden)continue;const a=b.getBoundingClientRect(),q=o.getBoundingClientRect();if(!q.width||a.right<=q.left||a.left>=q.right||a.bottom<=q.top||a.top>=q.bottom)continue;
+   b.style.left=(side>0?q.right-w.left+30:q.left-w.left-30)+'px'}})}
 function tickWaves(){const box=$('#waves');if(!box)return;const f=S.running?1:(S.autoT>0?S.autoT/autoLen():1),early=canEarly();
  box.querySelectorAll('.wvc').forEach(b=>{b.querySelector('.rf').style.strokeDashoffset=String(157.1*(1-f));b.classList.toggle('pulse',!S.running&&S.wave===0||early);b.classList.toggle('peek',WV.peek>0)})}
 $('#waves').addEventListener('click',e=>{const b=e.target.closest('.wvc');if(!b||S.paused||S.over)return;
