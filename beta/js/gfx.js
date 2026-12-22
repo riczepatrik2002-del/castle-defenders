@@ -17,7 +17,7 @@ const G=window.GFX={
  T:{hu:['Grafika','Auto','Magas','Közepes','Alacsony','Ha akadozik a játék, válaszd az Alacsonyt.'],en:['Graphics','Auto','High','Medium','Low','If the game stutters, choose Low.'],de:['Grafik','Auto','Hoch','Mittel','Niedrig','Wenn das Spiel ruckelt, wähle Niedrig.'],es:['Gráficos','Auto','Alto','Medio','Bajo','Si el juego va a tirones, elige Bajo.'],fr:['Graphismes','Auto','Élevé','Moyen','Bas','Si le jeu saccade, choisis Bas.'],it:['Grafica','Auto','Alta','Media','Bassa','Se il gioco va a scatti, scegli Bassa.'],pt:['Gráficos','Auto','Alto','Médio','Baixo','Se o jogo travar, escolha Baixo.'],nl:['Beeldkwaliteit','Auto','Hoog','Middel','Laag','Hapert het spel? Kies Laag.'],pl:['Grafika','Auto','Wysoka','Średnia','Niska','Jeśli gra się zacina, wybierz Niską.'],tr:['Grafik','Oto','Yüksek','Orta','Düşük','Oyun takılıyorsa Düşük seç.'],ru:['Графика','Авто','Высокая','Средняя','Низкая','Если игра тормозит, выбери «Низкая».'],ja:['画質','自動','高','中','低','動作が重いときは「低」を選んでください。'],ko:['그래픽','자동','높음','중간','낮음','게임이 끊기면 낮음을 선택하세요.'],zh:['画质','自动','高','中','低','如果游戏卡顿，请选择“低”。']},
  tick};
 // ---- verziószám és rejtett mérő: a Beállításokban a „Grafika” címre 5-ször koppintva jelenik meg ----
-G.ver='12-22e';let mon=null,taps=0,tapT=0;const MS={u:0,d:0,h:0,n:0,w:0,s:0};
+G.ver='12-22f';let mon=null,taps=0,tapT=0;const MS={u:0,d:0,h:0,n:0,w:0,s:0};
 document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#s-gfx-h')))return;const n=performance.now();taps=n-tapT<900?taps+1:1;tapT=n;if(taps>=5){taps=0;meter()}});
 function meter(){if(mon){mon.hidden=!mon.hidden;return}
  mon=document.createElement('pre');mon.id='gfxmon';mon.style.cssText='position:fixed;left:4px;top:92px;z-index:400;margin:0;padding:6px 8px;background:#000c;color:#9f9;font:700 12px/1.35 monospace;pointer-events:none;border-radius:6px;white-space:pre-wrap;max-width:62vw';document.body.appendChild(mon);const tb=document.createElement('button');tb.textContent='TESZT';tb.style.cssText='position:fixed;left:4px;top:58px;z-index:401;width:auto;min-height:0;padding:7px 14px;font-size:13px';tb.onclick=()=>{tb.remove();window.PTEST&&PTEST()};document.body.appendChild(tb);
@@ -43,6 +43,25 @@ function tick(now){const d=now-last;last=now;if(D.m in M||d<=0||d>400||document.
 })();
 // Fehér (találat) és kék (fagyás) változat: csak az első használatkor készül el, és pályaváltáskor felszabadul
 const TINTED=new Set();
-function TINT(im){const c={};const mk=col=>{const v=document.createElement('canvas');v.width=im.width;v.height=im.height;const x=v.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,v.width,v.height);TINTED.add(c);return v};
+// egyszínű másolat fele méretben (_k): felvillanásnál nem látszik, a memóriának viszont negyede; a drawImage lent átszámolja a forráshelyet
+function tintCopy(im,col){const v=document.createElement('canvas'),w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,k=h>90?.5:1;v.width=Math.max(1,Math.round(w*k));v.height=Math.max(1,Math.round(h*k));const x=v.getContext('2d');x.drawImage(im,0,0,v.width,v.height);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,v.width,v.height);v._k=[v.width/w,v.height/h,w,h];return v}
+function TINT(im){const c={};const mk=col=>{TINTED.add(c);return tintCopy(im,col)};
  Object.defineProperty(im,'white',{configurable:true,get:()=>c.w||(c.w=mk('#fff'))});Object.defineProperty(im,'ice',{configurable:true,get:()=>c.i||(c.i=mk('#8fdcff'))})}
-function tintFree(){for(const c of TINTED)for(const k in c){c[k].width=c[k].height=0;delete c[k]}TINTED.clear()}
+// ---- képernyőméretű másolatok ----
+// 12-22, Honor (Mali-G52, 4 GB), CrazyGames app: a nagy képsorok minden képkockában újra kicsomagolódtak és feltöltődtek (6 fps); kicsi, kész másolatokból 38+.
+// A csatavászonra minden <img> egyszer lemásolódik akkorára, amekkorában látszik, és onnantól csak a másolat rajzolódik.
+const SMALL=window.SMALL={off:0,m:new Map(),px:0,
+ clear(){for(const r of this.m.values())if(r.c.close)r.c.close();else r.c.width=r.c.height=0;this.m.clear();this.px=0},
+ make(im,k){const w=im.naturalWidth,h=im.naturalHeight,n=im.n>1?im.n:1;k=Math.min(1,k);let cw=Math.min(w,Math.ceil(w*k/n)*n),ch=Math.min(h,Math.ceil(h*k));const o=this.m.get(im);if(o){this.px-=o.c.width*o.c.height;if(o.c.close)o.c.close();else o.c.width=o.c.height=0;this.m.delete(im)}
+  if(this.px+cw*ch>14e6)this.clear();let c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d');x.imageSmoothingQuality='high';D0.call(x,im,0,0,cw,ch);
+  const r={c,k,fx:cw/w,fy:ch/h};this.m.set(im,r);this.px+=cw*ch;return r},
+ // előre, a pálya betöltésekor: becsült mérettel (ha csatában nagyobb kell, egyszer újrakészül)
+ warm(im){if(this.off||!im.naturalWidth||this.m.has(im))return;this.make(im,im._mk||Math.max(.3,.5*T*DPR/60))}};
+const D0=CanvasRenderingContext2D.prototype.drawImage;
+CanvasRenderingContext2D.prototype.drawImage=function(im,a,b,c,d,e,f,g,h){const n=arguments.length,t=im._k;
+ if(t){if(n===9)return D0.call(this,im,a*t[0],b*t[1],c*t[0],d*t[1],e,f,g,h);if(n===3)return D0.call(this,im,a,b,t[2],t[3]);return D0.call(this,im,a,b,c,d)}
+ if(this!==cx||SMALL.off||!(im instanceof HTMLImageElement)||!im.naturalWidth)return D0.apply(this,arguments);
+ const w=im.naturalWidth,H=im.naturalHeight,q=n===9?Math.max(g/c,h/d):n===5?Math.max(c/w,d/H):1,need=q*DPR*(typeof ZM!=='undefined'?ZM.z:1);let r=SMALL.m.get(im);
+ if(!r||(r.k<1&&need>r.k*1.2)){const M=this.getTransform(),k=Math.max(need,q*Math.max(Math.hypot(M.a,M.b),Math.hypot(M.c,M.d)));im._mk=Math.min(1,Math.max(im._mk||0,r?k*1.5:k*1.08));r=SMALL.make(im,im._mk)}
+ if(n===9)return D0.call(this,r.c,a*r.fx,b*r.fy,c*r.fx,d*r.fy,e,f,g,h);if(n===3)return D0.call(this,r.c,a,b,w,H);return D0.call(this,r.c,a,b,c,d)};
+function tintFree(){for(const c of TINTED)for(const k in c){c[k].width=c[k].height=0;delete c[k]}TINTED.clear();SMALL.clear()}

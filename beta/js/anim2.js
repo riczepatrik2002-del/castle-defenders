@@ -41,7 +41,7 @@
  const LD={};
  function img(k,t){const key=k+t;if(LD[key])return LD[key].ok?LD[key]:null;const im=LD[key]=new Image();
   im.onload=()=>{TINT(im);const go=()=>{im.ok=1};im.decode?im.decode().then(go,go):go()};
-  im.src=`assets/enemies/${k}_${t}.webp?b=1797971264`;return null}
+  im.src=`assets/enemies/${k}_${t}.webp?b=1797972533`;return null}
  const ALIAS={warboar:'rider',gobchief:'goblin',mini:'slime',icebeetlem:'icebeetle',spiderling:'crystalspider',ember:'lavaelem',phantomshard:'mirrorphantom',starling:'stareater'};const al=k=>SHEETS[k]?k:ALIAS[k]&&SHEETS[ALIAS[k]]?ALIAS[k]:k;
  A.has=k=>!!SHEETS[al(k)]&&!/anim2off/.test(location.search);
  A.sheet=function(e,k){if(!A.has(k))return null;k=al(k);const S0=SHEETS[k];
@@ -61,7 +61,7 @@
   for(const key in LD)if(!ks.includes(key.slice(0,-1)))delete LD[key];
   const q=[];for(const k of ks)for(const t of['d','a','l'])if(SHEETS[k][t])q.push([k,t]);
   // bemelegítés: a képet és a fehér (találat) másolatát már a csata előtt kirajzoljuk egy pici vászonra, így az első találat vagy halál nem ránt a játékon
-  const w=[],W1=document.createElement('canvas');W1.width=W1.height=8;const wx=W1.getContext('2d',{willReadFrequently:false}),touch=i=>{try{wx.drawImage(i,0,0,8,8)}catch(e){}};
+  const w=[],W1=document.createElement('canvas');W1.width=W1.height=8;const wx=W1.getContext('2d',{willReadFrequently:false}),touch=i=>{try{if(i.naturalWidth)SMALL.warm(i);else wx.drawImage(i,0,0,8,8)}catch(e){}};
   for(const k of seen){const wi=typeof EWI!=='undefined'&&EWI[k];if(wi)w.push([()=>wi.ok?wi:null,0])}
   for(const x of q)w.push([()=>img(x[0],x[1]),0]);
   const step=()=>{const x=w.shift();if(!x)return;const im=x[0]();
