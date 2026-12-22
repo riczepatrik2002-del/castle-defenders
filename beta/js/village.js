@@ -25,11 +25,11 @@ window.MARKET_AT=8;
 /* ---------- Falu ---------- */
 // telkek a háttérképen (1024×1536): x közép, y talppont (%), szélesség (%)
 // a háttér 12-09 óta hosszabb (941×2613): a régi telkek függőleges helye arányosan átszámolva; a 7. telek a kocsmáé (napi küldetések)
-const PLOT=[[25.3,22.65,30],[73.9,22.65,30],[21.6,34.55,30],[78.9,34.55,30],[22.8,48.89,31],[76.5,48.89,31],[25,74.2,31],[75,74.6,31],[25.3,86,31]]; // a 9. telek a Gyakorlótéré
-const BLD=['council','forge','tavern','market','library','watch','pub','hall','train'];
+const PLOT=[[25.3,22.65,30],[73.9,22.65,30],[21.6,34.55,30],[78.9,34.55,30],[22.8,48.89,31],[76.5,48.89,31],[25,74.2,31],[75,74.6,31],[25.3,86,31],[75,88.2,31]]; // a 9. telek a Gyakorlótéré
+const BLD=['council','forge','tavern','market','library','watch','pub','hall','train','camp'];
 const spentStars=()=>Object.entries(SAVE.skills||{}).reduce((a,[k,n])=>a+n*((SKD(k)||{}).cost||1),0);
 window.VIL_VT=VT;window.renderVillage=()=>renderVillage();
-function stage(k){const m=CUR_MAX();if(k==='train')return m<(window.TRAIN_AT||4)?0:((SAVE.stat&&SAVE.stat.train)||0)>=20?2:1;if(k==='pub')return m<(window.DQ_AT||2)?0:((SAVE.stat&&SAVE.stat.quests)||0)>=20?2:1;if(k==='hall')return m<(window.ACH_AT||3)?0:Object.values(SAVE.achC||{}).reduce((a,b)=>a+(+b||0),0)>=15?2:1;
+function stage(k){const m=CUR_MAX();if(k==='camp')return m<(window.EXP_AT||10)||!window.EXP_N?0:EXP_N()>=2?2:1;if(k==='train')return m<(window.TRAIN_AT||4)?0:((SAVE.stat&&SAVE.stat.train)||0)>=20?2:1;if(k==='pub')return m<(window.DQ_AT||2)?0:((SAVE.stat&&SAVE.stat.quests)||0)>=20?2:1;if(k==='hall')return m<(window.ACH_AT||3)?0:Object.values(SAVE.achC||{}).reduce((a,b)=>a+(+b||0),0)>=15?2:1;
  switch(k){
   case'council':return!menuOpen('sk')?0:spentStars()>=25?2:1;
   case'forge':return!menuOpen('sh')?0:Object.values(SAVE.shop||{}).reduce((a,b)=>a+b,0)>=15?2:1;
@@ -46,9 +46,9 @@ function nextReq(k,s){const m=CUR_MAX();if(s>=2)return null;
  if(s===0){if(k==='library')return{k,n:1,cur:BOOK_TYPES.filter(t=>SAVE.seen[t]).length};if(k==='watch')return{k,n:1,cur:m};return null}
  switch(k){case'council':return{k,n:25,cur:spentStars()};case'forge':return{k,n:15,cur:Object.values(SAVE.shop||{}).reduce((a,b)=>a+b,0)};
   case'tavern':return{k,n:9,cur:heroLv()+1};case'market':return{k,n:20,cur:m};case'library':{const n=Math.ceil(BOOK_TYPES.length*.7);return{k,n,cur:BOOK_TYPES.filter(t=>SAVE.seen[t]).length}}
-  case'watch':return{k,n:15,cur:m};case'pub':return{k,n:20,cur:(SAVE.stat&&SAVE.stat.quests)||0};case'hall':return{k,n:15,cur:achSum()};case'train':return{k,n:20,cur:(SAVE.stat&&SAVE.stat.train)||0}}return null}
+  case'watch':return{k,n:15,cur:m};case'pub':return{k,n:20,cur:(SAVE.stat&&SAVE.stat.quests)||0};case'hall':return{k,n:15,cur:achSum()};case'camp':return{k,n:2,cur:window.EXP_N?EXP_N():0};case'train':return{k,n:20,cur:(SAVE.stat&&SAVE.stat.train)||0}}return null}
 const pips=s=>'◆'.repeat(s+1)+'◇'.repeat(2-s);
-const lockAt=k=>({council:MENU_AT.sk,forge:MENU_AT.sh,tavern:MENU_AT.hr,market:MARKET_AT,pub:window.DQ_AT||2,hall:window.ACH_AT||3,train:window.TRAIN_AT||4}[k]);
+const lockAt=k=>({council:MENU_AT.sk,forge:MENU_AT.sh,tavern:MENU_AT.hr,market:MARKET_AT,pub:window.DQ_AT||2,hall:window.ACH_AT||3,train:window.TRAIN_AT||4,camp:window.EXP_AT||10}[k]);
 const isLocked=k=>lockAt(k)!==undefined&&stage(k)===0;
 let vilFrom='map';
 const isNew=k=>!isLocked(k)&&!SAVE.seen['vb-'+k]&&k!=='watch'&&k!=='library';
@@ -56,22 +56,22 @@ window.vilHasNew=()=>BLD.some(isNew);
 function renderVillage(){const T=V();SAVE.vil=SAVE.vil||{};let grew=null;
  txt('#vil-title',T.title);$('#vil-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;$('#vil-back').setAttribute('aria-label',L.back);
  const fs=freeStars();
- $('#vilin').innerHTML=`<img class="vbg" src="assets/village/bg.jpg?b=1797956430" alt="">`+BLD.map((k,i)=>{const[x,y,w]=PLOT[i],s=stage(k),lk=isLocked(k),old=SAVE.vil[k];
+ $('#vilin').innerHTML=`<img class="vbg" src="assets/village/bg.jpg?b=1797959613" alt="">`+BLD.map((k,i)=>{const[x,y,w]=PLOT[i],s=stage(k),lk=isLocked(k),old=SAVE.vil[k];
   const g=old!==undefined&&s>old;if(g)grew=k;
   const dqn=k==='pub'&&!lk&&window.DQ?(DQ.claimable()||(DQ.isNewDay&&DQ.isNewDay()?'!':0)):k==='hall'&&!lk&&window.ACH?ACH.claimable():0;const nw=isNew(k),badge=nw?'<i class="vbd vnew">!</i>':k==='council'&&!lk&&fs>0?`<i class="vbd">${fs}</i>`:dqn?`<i class="vbd">${dqn}</i>`:'';
-  return `<button class="vb${lk?' lk':''}${g?' grow':''}${nw?' nw':''}" data-k="${k}" style="left:${x}%;top:${y}%;width:${k==='watch'?w*.62:w}%"><img src="assets/village/${k}${s}.webp?b=1797956430" alt="">${badge}<span class="vbn">${lk?'':`<i class="vlv">${pips(s)}${(q=>q?`<u style="width:${Math.min(100,q.cur/q.n*100)}%"></u>`:'')(nextReq(k,s))}</i>`}${lk?'🔒 ':''}${T.b[k]}<small>${lk?T.lock(lockAt(k)):T.role[k]}</small></span></button>`}).join('');
+  return `<button class="vb${lk?' lk':''}${g?' grow':''}${nw?' nw':''}" data-k="${k}" style="left:${x}%;top:${y}%;width:${k==='watch'?w*.62:w}%"><img src="assets/village/${k}${s}.webp?b=1797959613" alt="">${badge}<span class="vbn">${lk?'':`<i class="vlv">${pips(s)}${(q=>q?`<u style="width:${Math.min(100,q.cur/q.n*100)}%"></u>`:'')(nextReq(k,s))}</i>`}${lk?'🔒 ':''}${T.b[k]}<small>${lk?T.lock(lockAt(k)):T.role[k]}</small></span></button>`}).join('');
  for(const k of BLD)SAVE.vil[k]=stage(k);persist();
  requestAnimationFrame(()=>{const R=$('#vil .mapscroll').getBoundingClientRect();document.querySelectorAll('#vilin .vbn').forEach(n=>{n.style.marginLeft='0';const r=n.getBoundingClientRect();let d=0;if(r.right>R.right-4)d=R.right-4-r.right;if(r.left<R.left+4)d=R.left+4-r.left;n.style.marginLeft=d+'px'})});
  if(grew){sfx('rank');setTimeout(()=>mtoast('✨ '+T.up(T.b[grew])),350)}}
 window.openVillage=function(from){if(from)vilFrom=from;renderVillage();show('vil');const sc=$('#vil .mapscroll');sc.scrollTop=0;
- if(!SAVE.seen.vilIntro){SAVE.seen.vilIntro=1;persist();const T=V();setTimeout(()=>showCard({icon:'<img src="assets/village/council2.webp?b=1797956430" alt="" style="width:86%;height:86%;object-fit:contain">',col:'#3f6fb0',kicker:T.title,title:T.welT,text:T.welX}),400)}};
+ if(!SAVE.seen.vilIntro){SAVE.seen.vilIntro=1;persist();const T=V();setTimeout(()=>showCard({icon:'<img src="assets/village/council2.webp?b=1797959613" alt="" style="width:86%;height:86%;object-fit:contain">',col:'#3f6fb0',kicker:T.title,title:T.welT,text:T.welX}),400)}};
 function bldCard(k,then){const T=V(),lk=isLocked(k);const wasOpen=!$('#bk').hidden;
- showCard({icon:`<img src="assets/village/${k}${Math.max(1,stage(k))}.webp?b=1797956430" alt="" style="width:88%;height:88%;object-fit:contain">`,col:lk?'#6b6b6b':'#3f6fb0',kicker:lk?'🔒 '+T.lock(lockAt(k)):T.what,title:T.b[k],text:T.desc[k]});
+ showCard({icon:`<img src="assets/village/${k}${Math.max(1,stage(k))}.webp?b=1797959613" alt="" style="width:88%;height:88%;object-fit:contain">`,col:lk?'#6b6b6b':'#3f6fb0',kicker:lk?'🔒 '+T.lock(lockAt(k)):T.what,title:T.b[k],text:T.desc[k]});
  if(!lk&&$('#bk-t').textContent===T.b[k]){const s=stage(k),q=nextReq(k,s),Lv=VL(),d=document.createElement('div');d.className='vprog';
-  d.innerHTML=`<div class="vpl"><b>${Lv[0]} ${s+1}/3</b><span>${pips(s)}</span></div>`+(q?`<div class="vpn">${Lv[1]}: ${(k==='train'?TRAIN_REQ():Lv[3][k]).replace('{n}',q.n)}</div><div class="vpb"><i style="width:${Math.min(100,q.cur/q.n*100)}%"></i><em>${Math.min(q.cur,q.n)} / ${q.n}</em></div>`:`<div class="vpn vpmax">✨ ${Lv[2]}</div>`);
+  d.innerHTML=`<div class="vpl"><b>${Lv[0]} ${s+1}/3</b><span>${pips(s)}</span></div>`+(q?`<div class="vpn">${Lv[1]}: ${(k==='train'?TRAIN_REQ():k==='camp'?EXP_REQ():Lv[3][k]).replace('{n}',q.n)}</div><div class="vpb"><i style="width:${Math.min(100,q.cur/q.n*100)}%"></i><em>${Math.min(q.cur,q.n)} / ${q.n}</em></div>`:`<div class="vpn vpmax">✨ ${Lv[2]}</div>`);
   $('#bk-p').appendChild(d)}
  if(then&&!wasOpen){const prev=bookClose;bookClose=()=>{prev&&prev();then()}}}
-function marketCard(){const T=V();showCard({icon:'<img src="assets/village/merchant.jpg?b=1797956430" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">',col:'#c98f1c',kicker:T.mkK,title:T.mkT,text:stage('market')?T.mkX:T.mkLock})}
+function marketCard(){const T=V();showCard({icon:'<img src="assets/village/merchant.jpg?b=1797959613" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">',col:'#c98f1c',kicker:T.mkK,title:T.mkT,text:stage('market')?T.mkX:T.mkLock})}
 $('#vilin').addEventListener('click',e=>{const b=e.target.closest('.vb');if(!b)return;const k=b.dataset.k;sfx('click');
  if(e.target.closest('.vlv')&&!isLocked(k))return bldCard(k);
  if(k==='market'){if(isLocked(k))return marketCard();if(!SAVE.seen['vb-market']){SAVE.seen['vb-market']=1;persist();renderVillage();marketCard();const pv=bookClose;bookClose=()=>{pv&&pv();openMarket('vil')};return}return openMarket('vil')}
@@ -83,6 +83,7 @@ function openBld(k){if(k==='council')openSkills('vil');else if(k==='forge')openS
  else if(k==='pub'&&window.DQ)DQ.open();
  else if(k==='hall'&&window.ACH)ACH.open();
  else if(k==='train')startTrain();
+ else if(k==='camp')EXP.open();
  else if(k==='library')openLex('vil');else if(k==='watch'){window.setFrom='vil';renderSettings();show('settings')}}
 $('#vil-back').addEventListener('click',()=>{if(vilFrom==='menu'){renderMenu();show('menu')}else openMap()});
 $('#map-vil').addEventListener('click',()=>openVillage('map'));

@@ -14,9 +14,9 @@ function circ(g,x,y,r){g.beginPath();g.arc(x,y,r,0,7);g.fill()}
 const SPRITES={archer:'123AB',cannon:'123AB',mage:'123AB',lightning:'123AB',barracks:'123AB',ballista:'123AB'},SPR={};
 // betöltéskor megmérjük a kép tényleges szélességét, hogy minden torony pontosan egy mezőnyi széles legyen
 function measure(im){try{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.drawImage(im,0,0,64,64);const d=g.getImageData(0,0,64,64).data;let a=64,b=0;for(let y=0;y<64;y++)for(let x=0;x<64;x++)if(d[(y*64+x)*4+3]>60){if(x<a)a=x;if(x>b)b=x}im.wf=b>a?(b-a+1)/64:.7}catch(e){im.wf=.7}}
-for(const k in SPRITES)for(const c of SPRITES[k]){const im=new Image();im.onload=()=>measure(im);im.src=`assets/towers/${k}_${c}.webp?b=1797956430`;SPR[k+c]=im}
+for(const k in SPRITES)for(const c of SPRITES[k]){const im=new Image();im.onload=()=>measure(im);im.src=`assets/towers/${k}_${c}.webp?b=1797959613`;SPR[k+c]=im}
 function sprOf(t){const im=SPR[t.k+(t.l<3?t.l+1:'ABS'[t.br]||'A')];return im&&im.complete&&im.naturalWidth?im:null}
-function towerImg(k){return SPRITES[k]?`<img class="tspr" src="assets/towers/${k}_1.webp?b=1797956430" alt="">`:''}
+function towerImg(k){return SPRITES[k]?`<img class="tspr" src="assets/towers/${k}_1.webp?b=1797959613" alt="">`:''}
 // Világonkénti színek és díszek
 const THEMES={
  forest:{g1:'#5d9b45',g2:'#64a44b',tuft:'#4b8538',edge:'#7d5f37',road:'#d6b574',lite:'#e5cb92',flowers:['#f6e27e','#f4efe4']},
@@ -49,6 +49,7 @@ function drawBg(){const Q=DPR*BGQ,b=document.createElement('canvas');b.width=Mat
  g.lineJoin='round';
  const roadPath=(gg)=>{for(const pa of PATHS){gg.beginPath();pa.P.forEach((p,i)=>i?gg.lineTo(p.x*T,p.y*T):gg.moveTo(p.x*T,p.y*T));gg.stroke()}};
  featherBg(g,Wd,Hd);
+ if(LV.river)drawRiver(g);
  // út: lágy árnyék-szél, majd textúrázott burkolat
  g.strokeStyle='#0000001a';for(const w of[1.06,.98,.92]){g.lineWidth=T*w;roadPath(g)}
  g.strokeStyle=th.edge;g.lineWidth=T*.86;roadPath(g);
@@ -62,6 +63,7 @@ function drawBg(){const Q=DPR*BGQ,b=document.createElement('canvas');b.width=Mat
  // fűcsomók az út szélén
  if(W=='forest')for(const pa of PATHS)for(const sg of pa.SEG)for(let d=0;d<sg.l;d+=.3){if(R()<.35)continue;const t=d/sg.l,s2=R()<.5?-1:1,o=.4+R()*.06,nx=-(sg.b.y-sg.a.y)/sg.l,ny=(sg.b.x-sg.a.x)/sg.l,x=(sg.a.x+(sg.b.x-sg.a.x)*t+nx*o*s2)*T,y=(sg.a.y+(sg.b.y-sg.a.y)*t+ny*o*s2)*T;
   g.strokeStyle=W=='snow'?'#ffffff':'#4b8a3a';g.lineWidth=Math.max(1,T*.03);for(const a of[-.5,0,.5]){g.beginPath();g.moveTo(x,y);g.lineTo(x+a*T*.08,y-T*(.08+R()*.06));g.stroke()}}
+ if(LV.river)drawBridge(g);
  // barlang minden bejáratnál
  const cave=SCN['cave_'+W];
  if(cave&&cave.ok)for(const pa of PATHS){const s0=pa.P[0],side=s0.x<0||s0.x>COLS,ex=(s0.x<0?0:s0.x>COLS?COLS:s0.x)*T,ey=(s0.y<0?0:s0.y)*T,box=T*(side?1.5:1.7);
@@ -85,6 +87,7 @@ function drawBg(){const Q=DPR*BGQ,b=document.createElement('canvas');b.width=Mat
  for(const o of SPOTS)drawSpot(g,(o.x+.5)*T,(o.y+.58)*T,W);
  // (a régi széli sötétítés kikerült: a keret nélküli tábla a körülötte lévő talajba olvad)
  // vár
+ if(LV.base){const im=SCN['castle_'+LV.base],C=LV.castle,w=T*3.3,h=w*(im&&im.ok?im.naturalHeight/im.naturalWidth:1),X=(C.x+1.5)*T,Y=(C.y+1.25)*T;if(im&&im.ok){g.fillStyle='#0004';ell(g,X,Y-T*.25,w*.5,T*.34);g.drawImage(im,X-w/2,Y-h,w,h)}return b}
  {const cim=SCN['castle_'+W];if(cim&&cim.ok){const C=LV.castle,box=C.w*T*1.15,cxm=(C.x+1.5)*T;g.fillStyle='#0005';ell(g,cxm,ROWS*T,box*.48,T*.3);{const fc=AM&&AMB.castle(W);g.drawImage(fc?fc.base:cim,cxm-box/2,ROWS*T+T*.12-box,box,box)}return b}}
  const C=LV.castle,ox=C.x+1.5,cx0=C.x*T,cy0=(C.y+.1)*T,cw=C.w*T;g.fillStyle='#0004';ell(g,cx0+cw/2,ROWS*T,cw*.55,T*.2);
  g.fillStyle='#8c8476';g.fillRect(cx0+T*.25,cy0,cw-T*.5,T*.9);g.fillStyle='#b8b0a2';g.fillRect(cx0+T*.25,cy0,cw-T*.5,T*.14);
@@ -179,14 +182,14 @@ const heroRank=()=>heroRankOf(SAVE.heroXp||0);
 const heroImgName=()=>(window.heroSkin&&heroSkin())||('hr'+heroRank());
 // Hős, katonák és díszletek képei
 const USPR={},DSPR={};
-USPR.white={};function loadU(k){if(USPR[k])return;const im=new Image();im.onload=()=>{im.ok=1;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#ff6a5a';g.fillRect(0,0,c.width,c.height);USPR.white[k]=c};im.src=`assets/units/${k}.png?b=1797956430`;USPR[k]=im}
+USPR.white={};function loadU(k){if(USPR[k])return;const im=new Image();im.onload=()=>{im.ok=1;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#ff6a5a';g.fillRect(0,0,c.width,c.height);USPR.white[k]=c};im.src=`assets/units/${k}.png?b=1797959613`;USPR[k]=im}
 for(const k of['soldier','knight','berserker'])loadU(k);loadU(heroImgName());
 {const names=['forest_tree','forest_bush','forest_rock','forest_stump','desert_cactus','desert_palm','desert_rock','desert_skull','snow_pine','snow_rock','snow_crystal','snow_bush'];let left=names.length;
- for(const k of names){const im=new Image();im.onload=im.onerror=()=>{im.ok=im.naturalWidth>0;if(--left===0&&typeof LV!=='undefined'&&LV&&cv.width){bg=drawBg()}};im.src=`assets/decor/${k}.png?b=1797956430`;DSPR[k]=im}}
+ for(const k of names){const im=new Image();im.onload=im.onerror=()=>{im.ok=im.naturalWidth>0;if(--left===0&&typeof LV!=='undefined'&&LV&&cv.width){bg=drawBg()}};im.src=`assets/decor/${k}.png?b=1797959613`;DSPR[k]=im}}
 // Talajtextúrák, vár és barlangok
 const SCN={};
-for(const k of['grass','grass2','sand','snow']){const im=new Image();im.onload=()=>{im.ok=1;if(typeof LV!=='undefined'&&LV&&cv.width)bg=drawBg()};im.src=`assets/ground/${k}.jpg?b=1797956430`;SCN[k]=im}
-for(const w of['forest','desert','snow'])for(const t of['castle','cave']){const im=new Image();im.onload=()=>{im.ok=1;if(typeof LV!=='undefined'&&LV&&cv.width)bg=drawBg()};im.src=`assets/scene/${t}_${w}.png?b=1797956430`;SCN[t+'_'+w]=im}
+for(const k of['grass','grass2','sand','snow']){const im=new Image();im.onload=()=>{im.ok=1;if(typeof LV!=='undefined'&&LV&&cv.width)bg=drawBg()};im.src=`assets/ground/${k}.jpg?b=1797959613`;SCN[k]=im}
+for(const w of['forest','desert','snow'])for(const t of['castle','cave']){const im=new Image();im.onload=()=>{im.ok=1;if(typeof LV!=='undefined'&&LV&&cv.width)bg=drawBg()};im.src=`assets/scene/${t}_${w}.png?b=1797959613`;SCN[t+'_'+w]=im}
 const GROUND={forest:['grass','grass2'],desert:['sand'],snow:['snow']};
 const DECOR={forest:{t:['forest_tree','forest_tree','forest_bush','forest_tree'],r:['forest_rock','forest_stump'],x:['forest_bush','forest_rock','forest_stump']},
  desert:{t:['desert_cactus','desert_palm','desert_cactus'],r:['desert_rock','desert_skull'],x:['desert_rock','desert_skull','desert_cactus']},
@@ -203,11 +206,11 @@ function wantEAll(k,seen){seen=seen||new Set();if(!k||seen.has(k))return;seen.ad
  for(const x of[E.minion,E.burstK,E.burst,E.split?(E.splitK||'mini'):null,E.summon?(E.summonK||'imp'):null])if(x)wantEAll(x,seen)}
 function wantLevel(lv){if(!lv||!lv.waves)return;const s=new Set();for(const w of lv.waves)for(const g of parseWave(w))wantEAll(g[0],s)}
 const ESPR={},EBOX={bat:4.1,dragon:3.5,worm:3.1,slime:3,mini:3.2,troll:3.1,golem:3.1,colossus:3.1,ork:3.2,icedrake:3.5,icebear:3.2,yeti:3.1,boar:2.2,sled:3.5};
-for(const k of Object.keys(ED)){const im=new Image();im.onload=()=>{TINT(im);im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){top=Math.floor(i/48);break}im.hf=(48-top)/48;let l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const x=i%48;if(x<l)l=x;if(x>r)r=x}im.wf=(r-l+1)/48}catch(e){}im.ok=1};im.onerror=()=>{if(!im.rt){im.rt=1;setTimeout(()=>{im.src=`assets/enemies/${k}.webp?r=${Date.now()}`},400)}};lazyE(im,`assets/enemies/${k}.webp?b=1797956430`,k);ESPR[k]=im}
+for(const k of Object.keys(ED)){const im=new Image();im.onload=()=>{TINT(im);im.hf=.9;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(im,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let top=48;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){top=Math.floor(i/48);break}im.hf=(48-top)/48;let l=48,r=0;for(let i=0;i<48*48;i++)if(d[i*4+3]>60){const x=i%48;if(x<l)l=x;if(x>r)r=x}im.wf=(r-l+1)/48}catch(e){}im.ok=1};im.onerror=()=>{if(!im.rt){im.rt=1;setTimeout(()=>{im.src=`assets/enemies/${k}.webp?r=${Date.now()}`},400)}};lazyE(im,`assets/enemies/${k}.webp?b=1797959613`,k);ESPR[k]=im}
 // Sétáló szörnyek képsorból (6 kocka, jobbra néznek)
 const EWALK={entlord:[160,154,147],worm:[171,152,147],wolf:[205,129,160],goblin:[169,133,126],ork:[134,150,147],thief:[202,152,144],golem:[153,152,156],colossus:[167,152,159],treant:[148,150,141],dragon:[203,152,140],mini:[143,91,94],bat:[213,152,156],imp:[168,152,158],necro:[155,151,147],priest:[140,149,136],shaman:[172,152,155],knight:[135,146,138],troll:[146,142,140],slime:[238,152,156],rider:[116,140,141],boar:[150,160,141],frostgob:[134,154,163],sled:[178,152,155],icebear:[179,152,160],yeti:[140,152,146],icemage:[147,152,147],icedrake:[215,152,128]},EWI={};
 
-for(const k in EWALK){const im=new Image();im.onload=()=>{TINT(im);im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));im.ok=1};im.onerror=()=>{if(!im.rt){im.rt=1;setTimeout(()=>{im.src=`assets/enemies/${k}_w.webp?r=${Date.now()}`},400)}};lazyE(im,`assets/enemies/${k}_w.webp?b=1797956430`,k);EWI[k]=im}
+for(const k in EWALK){const im=new Image();im.onload=()=>{TINT(im);im.n=Math.max(1,Math.round(im.width/EWALK[k][0]));im.ok=1};im.onerror=()=>{if(!im.rt){im.rt=1;setTimeout(()=>{im.src=`assets/enemies/${k}_w.webp?r=${Date.now()}`},400)}};lazyE(im,`assets/enemies/${k}_w.webp?b=1797959613`,k);EWI[k]=im}
 function drawEnemySprite(e,d,g,U,now,X,Y,Y0,r,im){const WI=EWI[e.k],anim=!!(WI&&WI.ok);const k=e.k,box=r*(EBOX[k]||3.4),still=e.stun>0||e.frz>0||e.block;
  const rot=d.fly||still||anim?0:Math.sin((e.d||0)*9)*.07,sy=anim?1:d.fly?1+Math.sin(now/90+(e.d||0)*7)*.07:1+(still?0:Math.abs(Math.sin((e.d||0)*9))*.05-.025),
   bottom=(d.fly?Y+box*.45:Y0+r*.9-(Y0-Y))-(e.jy||0)*U,flip=anim?((e.vx||0)<-.05?-1:1):k==='wolf'||k==='thief'?(e.vx>.2?-1:1):1;

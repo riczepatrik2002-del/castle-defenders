@@ -25,7 +25,7 @@ function drawWeather(now){if(GFX.lv()<1)return;const W=LV.world,w=COLS*T,h=ROWS*
  else if(W==='desert'){g.strokeStyle='#fff3d45c';g.lineWidth=1.5;g.lineCap='round';for(let i=0;i<14;i++){const sx=((i*131+t*(110+i*9))%(w+120))-60,sy=(i*67.7)%h+Math.sin(t*2+i)*6;g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo(sx+18,sy-3,sx+34+i%4*8,sy+2);g.stroke()}}
  else{for(let i=0;i<9;i++){const sx=((i*113+t*(12+i%4*4)+Math.sin(t*1.3+i)*22)%w+w)%w,sy=((i*71+t*(18+i%3*6))%h+h)%h;g.save();g.translate(sx,sy);g.rotate(t*2+i);g.fillStyle=i%2?'#d9a93acc':'#7fb043cc';ell(g,0,0,T*.07,T*.035);g.restore()}}}
 // A vár zászlaja lobog
-function drawFlag(now){{const c=SCN['castle_'+LV.world];if(c&&c.ok)return}const C=LV.castle,ox=(C.x+1.5)*T,top=(C.y+.1-.75)*T,len=T*.48,hgt=T*.26,t=now/220,g=cx,pts=[];
+function drawFlag(now){if(LV.base)return;{const c=SCN['castle_'+LV.world];if(c&&c.ok)return}const C=LV.castle,ox=(C.x+1.5)*T,top=(C.y+.1-.75)*T,len=T*.48,hgt=T*.26,t=now/220,g=cx,pts=[];
  for(let i=0;i<=8;i++){const f=i/8,wv=Math.sin(t+f*5)*T*.045*f;pts.push([ox+len*f,top+hgt*.5*f*.35+wv])}
  g.fillStyle='#e0503c';g.beginPath();g.moveTo(ox,top);pts.forEach(([x,y])=>g.lineTo(x,y));
  for(let i=8;i>=0;i--){const f=i/8,wv=Math.sin(t+f*5)*T*.045*f;g.lineTo(ox+len*f,top+hgt-hgt*.5*f*.35+wv)}g.closePath();g.fill();
