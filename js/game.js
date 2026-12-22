@@ -30,7 +30,7 @@ function reset(){$('#mer').hidden=true;S={gold:M.gold(),lives:M.lives(),maxLives
 // Képernyők: főmenü, beállítások, játék
 let screen='menu',menuPaused=false,CUR=0;
 const inGame=()=>S&&!S.over&&(S.wave>0||S.towers.length>0);
-function show(id){screen=id||'game';if(id)$('#ov').hidden=true;setTimeout(musicUpdate,0);for(const s of ['menu','settings','map','lex','skills','shop','hero','vil','wld','mkt'])$('#'+s).hidden=id!==s}
+function show(id){screen=id||'game';document.documentElement.classList.toggle('menus',screen!=='game');if(id)$('#ov').hidden=true;setTimeout(musicUpdate,0);for(const s of ['menu','settings','map','lex','skills','shop','hero','vil','wld','mkt'])$('#'+s).hidden=id!==s}
 function openMenu(){if(screen==='game'&&S){menuPaused=S.paused;S.paused=true;setPauseBtn()}renderMenu();show('menu');$('#m-play').focus()}
 function startGame(i){CUR=i;if(typeof ZM!=='undefined'){ZM.z=1;ZM.x=ZM.y=0;BGQ=1}loadLevel(i);mus.name=null;fit();reset();txt('#ttl',L.lvn(i+1,L.lv[LV.id]));show(null);storyStart(i);introTowers();introPowers();tutStart()}
 // Történet: pályánként egyszer, Elara szavaival (régió első pályáján a régió bevezetője is; az 1. pálya előtt a fejezet bevezetője)
@@ -376,7 +376,7 @@ function gameErr(where,e){try{const m=where+': '+(e&&e.message||e)+' @ '+((e&&e.
 window.gameErr=gameErr;
 let prev=0;function loop(now){requestAnimationFrame(loop);GFX.tick(now);const dt=Math.min(.05,(now-prev)/1000||0);prev=now;
  try{if(screen==='game'&&!S.paused&&!S.over){let d=dt;if(S.slowmo>0){S.slowmo-=dt;d=dt*.35}for(let i=0;i<S.speed;i++)update(d)}if(S&&S.flash>0)S.flash-=dt}catch(e){gameErr('update',e)}
- try{draw(now)}catch(e){gameErr('draw',e)}
+ if(screen==='game')try{draw(now)}catch(e){gameErr('draw',e)}
  try{refresh()}catch(e){gameErr('hud',e)}
  try{updateSpellBar();if(screen==='game')tutTick(dt);if(screen==='game')updateUndo(dt)}catch(e){gameErr('ui',e)}}
 loadLevel(0);reset();applyLang();fit();show('menu');{const sp=$('#splash');if(sp){sp.classList.add('out');setTimeout(()=>sp.remove(),450)}}requestAnimationFrame(loop);

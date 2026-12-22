@@ -890,6 +890,15 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x
 .runerow .rleg{flex-basis:100%;font-size:12px;color:#ffe58a;font-weight:700}.runerow .rleg .rimg{width:18px;height:18px}
 .rbtn.rmatch::after{content:'★';position:absolute;top:-7px;right:-5px;font:900 13px system-ui;color:#ffd65a;text-shadow:0 1px 2px #000}.runerow .rleg{cursor:pointer;text-decoration:underline dotted}.rimg.big{width:70px;height:70px}
 </style>
+<style>
+/* menüben a csatatér nem látszik át és nem kerül a GPU-ra */
+html.menus body>header,html.menus #wrap{visibility:hidden}html.menus #wrap *{visibility:hidden!important}
+.screen:not([hidden]){animation:scrin2 .2s ease-out}@keyframes scrin2{from{transform:translateY(6px)}to{transform:none}}
+#vil,#vil .mapscroll,.vilscroll{background:#22331d!important}
+/* alacsony grafika: nincs áttűnés és elmosás */
+html.g0 .screen:not([hidden]),html.g0 .card{animation:none!important}html.g0 *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.g0 :is(.sp,.ctrl,.hudR,.mapbar,.mit,.pick) :is(svg,img){filter:none}html.g0 .node.md::before,html.g0 #merw{filter:none}
+</style>
 </head>
 <body>
 <div id="splash"><div class="spl"><img src="assets/icon-512.png" alt="" width="200" height="200" style="width:min(46vw,220px);height:auto;border-radius:22%;box-shadow:0 10px 40px #0009"><p>Castle Defenders</p><i></i></div></div>
