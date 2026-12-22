@@ -55,8 +55,8 @@ $('#mapin').addEventListener('click',e=>{const b=e.target.closest('.node');if(b)
 $('#lvc-no').addEventListener('click',()=>{$('#lvc').hidden=true});
 $('#lvc-go').addEventListener('click',()=>{const i=lvcIndex;$('#lvc').hidden=true;if(i<0)return;
  if(inGame())ask(L.cfT,L.cfP,L.yes,()=>startGame(i));else startGame(i)});
-const hardOpen=i=>{const lv=LEVELS[i];return !!lv&&(levelSave(lv.id).rank||0)>=2};
-function renderDiff(){const ho=hardOpen(lvcIndex);if(!ho&&diff()==='hard'){SAVE.settings.diff='normal';persist()}txt('#lvc-dl',L.diffL);$('#lvc-dseg').innerHTML=['easy','normal','hard'].map(k=>`<button data-d="${k}" aria-pressed="${diff()===k}" ${k==='hard'&&!ho?'disabled':''}>${k==='hard'&&!ho?'🔒 ':''}${L.diffs[k]}</button>`).join('');$('#lvc-hl').hidden=ho;txt('#lvc-hl',L.hardLock);$('#lvc-rw').innerHTML=GEMICON+' '+L.rewardL(String(DIFF[diff()].rw).replace('.',L.dec))}
+// 12-22: a nehéz fokozat minden pályán azonnal választható (nincs zár); a játék az utoljára választott fokozatot viszi tovább
+function renderDiff(){txt('#lvc-dl',L.diffL);$('#lvc-dseg').innerHTML=['easy','normal','hard'].map(k=>`<button data-d="${k}" aria-pressed="${diff()===k}">${L.diffs[k]}</button>`).join('');$('#lvc-hl').hidden=true;$('#lvc-rw').innerHTML=GEMICON+' '+L.rewardL(String(DIFF[diff()].rw).replace('.',L.dec))}
 $('#lvc-dseg').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;SAVE.settings.diff=b.dataset.d;persist();renderDiff()});
 // Menük zárolása: Fejlesztések a 2., Kovácsműhely az 5. teljesített pálya után; a Hős addig, amíg el nem érhető a pályán
 const MENU_AT={sk:2,sh:5,hr:HERO.unlock};

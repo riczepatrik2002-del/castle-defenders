@@ -4,7 +4,7 @@
 (function(){
 window.ACH_AT=3; // a 3. pálya után nyílik
 const REW=[5,10,25],ONE=15;
-const st=()=>(SAVE.stat=SAVE.stat||{kill:0,boss:0,lords:[],build:0,max:0,leg:[],flaw:0,hard:0,few:0,quests:0,spell:0,gold:0,streak:0});
+const st=()=>{const s=SAVE.stat=SAVE.stat||{};if(!s.lords||!s.leg||s.kill===undefined||s.streak===undefined){const d={kill:0,boss:0,lords:[],build:0,max:0,leg:[],flaw:0,hard:0,few:0,quests:0,spell:0,gold:0,streak:0};for(const k in d)if(s[k]===undefined)s[k]=d[k]}return s}; // más modul (láda, gyakorlótér) hiányosan is létrehozhatta
 const cleared=(a,b)=>LEVELS.slice(a,b).filter(l=>levelSave(l.id).cleared).length;
 const stars=()=>LEVELS.reduce((s,l)=>s+(levelSave(l.id).stars||0),0);
 const crowns=()=>LEVELS.filter(l=>(levelSave(l.id).rank||0)>=3).length;
@@ -82,7 +82,7 @@ function check(silent){if(!unlocked())return;const n=N();let got=null;for(const 
  if(got){try{typeof mtoast==='function'&&mtoast('🏆 '+T().new+' '+T().n[got[0]][0])}catch(e){}try{sfx('rank')}catch(e){}try{persist()}catch(e){}}}
 // ---- számlálók
 const _kill=kill;kill=function(e){const g0=S.gold,was=e.gone;const r=_kill.apply(this,arguments);if(!was){const s=st(),d=ED[e.k]||{};s.kill++;if(d.boss||d.lord)s.boss++;if(d.lord&&!s.lords.includes(e.k))s.lords.push(e.k);if(S.gold>g0)s.gold+=S.gold-g0}return r};
-if(typeof castAt==='function'){const _c=castAt;castAt=function(){const k=S.aim;const r=_c.apply(this,arguments);if(k&&k!=='hero')st().spell++;return r}}
+{const _s=window.spellUsed;window.spellUsed=()=>{_s();st().spell++}}
 let tk=0;
 const _up=update;update=function(dt){const r=_up.apply(this,arguments);if(S&&S.towers){const s=st();S._amx=Math.max(S._amx||0,S.towers.length);
  for(const t of S.towers){if(!t._ab){t._ab=1;s.build++}if((t.l||0)>=3&&!t._am){t._am=1;s.max++}if(t.leg&&!t._al){t._al=1;if(!s.leg.includes(t.k))s.leg.push(t.k)}}

@@ -58,7 +58,7 @@ function finish(){if(st){st.done=1}res()}
 // trófea- és küldetésjelzés itt nincs
 const _mt=mtoast;mtoast=function(){if(on)return;return _mt.apply(this,arguments)};
 // ---- kezelő
-const icon=k=>`<img src="assets/enemies/${k}.webp?b=1797959613" alt="" loading="lazy">`;
+const icon=k=>`<img src="assets/enemies/${k}.webp?b=1797969487" alt="" loading="lazy">`;
 const known=()=>BOOK_TYPES.filter(k=>ED[k]&&SAVE.seen[k]);
 function bar(){let b=$('#trbar');if(!b){b=document.createElement('div');b.id='trbar';$('#wrap').appendChild(b);
   const s=document.createElement('div');s.id='trsh';s.hidden=true;$('#wrap').appendChild(s);
@@ -78,7 +78,7 @@ function draws(){const s=$('#trsh');if(!s)return;const x=X();s.hidden=!sheet||!o
  const top=s.scrollTop,g=s.querySelector('.trg'),gt=g?g.scrollTop:0;
  if(sheet==='mob'){s.innerHTML=`<div class="trh"><b>${x[4]}</b><button data-x="1">✕</button></div><div class="trc">${[0,1,2].map(i=>`<button data-p="${i}" class="${power===i?'on':''}">${x[9+i]}</button>`).join('')}</div><div class="trc">${[1,5,10,20].map(n=>`<button data-n="${n}" class="${count===n?'on':''}">×${n}</button>`).join('')}</div><div class="trg">${known().map(k=>`<button data-k="${k}">${icon(k)}<small>${L.en[k]||k}</small></button>`).join('')}</div>`}
  else{const o=SAVE.gear||{own:{},eq:{}},ST=[M.heroDmg(),M.heroHp(),M.heroRate?M.heroRate():1,M.heroSpd()];
-  s.innerHTML=`<div class="trh"><b>${x[5]}</b><button data-x="1">✕</button></div><p class="trn">${x[18]}</p><div class="trg gr">${['sword','armor','amulet'].map(sl=>GEARX.GEAR.filter(z=>z.slot===sl&&(o.own[z.id]||o.eq[sl]===z.id)).map(z=>`<button data-g="${z.id}" class="r${z.r}${o.eq[sl]===z.id?' on':''}"><img src="assets/gear/${z.id}.webp?b=1797959613" alt=""><span><b>${GEARX.nm(z.id)}</b><small>${GEARX.fx(z)}</small></span></button>`).join('')).join('')||'—'}</div>`}
+  s.innerHTML=`<div class="trh"><b>${x[5]}</b><button data-x="1">✕</button></div><p class="trn">${x[18]}</p><div class="trg gr">${['sword','armor','amulet'].map(sl=>GEARX.GEAR.filter(z=>z.slot===sl&&(o.own[z.id]||o.eq[sl]===z.id)).map(z=>`<button data-g="${z.id}" class="r${z.r}${o.eq[sl]===z.id?' on':''}"><img src="assets/gear/${z.id}.webp?b=1797969487" alt=""><span><b>${GEARX.nm(z.id)}</b><small>${GEARX.fx(z)}</small></span></button>`).join('')).join('')||'—'}</div>`}
  const g2=s.querySelector('.trg');if(g2)g2.scrollTop=gt}
 {const _sl=setLang;setLang=function(){const r=_sl.apply(this,arguments);if(on)bar();return r}}
 const css=document.createElement('style');css.textContent=`#trbar{position:absolute;left:0;right:0;top:0;z-index:6;pointer-events:none;padding:5px 6px;text-align:center}#trbar[hidden],#trsh[hidden]{display:none}

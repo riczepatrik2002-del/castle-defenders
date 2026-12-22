@@ -2,7 +2,7 @@
 // 1) a böngésző tárhelyén (azonnal), 2) biztonsági másolat, 3) felhőben, a Claude-fiókhoz kötve (cloud.js),
 // 4) mentési kód, amit kézzel ki lehet másolni és máshol betölteni.
 const SAVE_KEY='vv-save';
-const SAVE_DEFAULT={v:1,lang:'',settings:{sfx:80,music:60,vib:true,speed:1,diff:'normal',auto:true,autoT:15},levels:{},seen:{},skills:{},gems:0,shop:{},heroXp:0,econ2:1,econ3:1,econ4:1};
+const SAVE_DEFAULT={v:1,lang:'',settings:{sfx:80,music:60,vib:true,speed:1,diff:'normal',auto:true,autoT:15},levels:{},seen:{},skills:{},gems:0,shop:{},heroXp:0,glory:0,econ2:1,econ3:1,econ4:1,forge2:1,hero20:1,glv2:1}; // a jelölők nélkül az új mentést régi mentésként váltaná át a következő indulás
 const clone=o=>JSON.parse(JSON.stringify(o));
 
 // Hiányzó mezők pótlása (régebbi vagy kívülről jött mentésnél)

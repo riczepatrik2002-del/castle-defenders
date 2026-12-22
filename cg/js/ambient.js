@@ -40,7 +40,7 @@
   for(const [x0,y0,x1,y1] of FB[W])for(let y=Math.floor(y0*k);y<=y1*k;y++)for(let x=Math.floor((x0+2)*k);x<=x1*k;x++){const i=(y*n+x)*4;if(a[i+3]<20)continue;const r=a[i]/255,g=a[i+1]/255,bb=a[i+2]/255,mx=Math.max(r,g,bb),mn=Math.min(r,g,bb),sat=(mx-mn)/(mx+1e-6);
    if(sat<.3||(mx>.88&&sat<.5))continue;for(let c=0;c<4;c++){b[i+c]=a[i+c];a[i+c]=0}}
   bg.putImageData(d,0,0);fg.putImageData(fd,0,0);return FC[W]={base,fl,box:FB[W],k}};
- AMB.drawFlags=function(now){const W=LV.world,c=AMB.castle(W);if(!c)return;const C=LV.castle,box=C.w*T*1.15,cxm=(C.x+1.5)*T,X0=cxm-box/2,Y0=ROWS*T+T*.12-box,sc=box/c.fl.width,t=now/1000,g=cx;
+ AMB.drawFlags=function(now){const W=LV.world,c=LV.base?null:AMB.castle(W);if(!c)return;const C=LV.castle,box=C.w*T*1.15,cxm=(C.x+1.5)*T,X0=cxm-box/2,Y0=ROWS*T+T*.12-box,sc=box/c.fl.width,t=now/1000,g=cx;
   for(const [x0,y0,x1,y1] of c.box){const sx0=Math.floor((x0+2)*c.k),sx1=Math.ceil(x1*c.k),sy0=Math.floor((y0-3)*c.k),sh=Math.ceil((y1-y0+6)*c.k),L=sx1-sx0;
    for(let x=sx0;x<=sx1;x++){const u=(x-sx0)/L,dy=Math.sin(t*7-u*5+x0)*u*1.6*c.k+Math.sin(t*3.1+x0)*u*.6*c.k;g.drawImage(c.fl,x,sy0,1,sh,X0+x*sc,Y0+(sy0+dy)*sc,sc+.6,sh*sc)}}};
 
@@ -63,7 +63,7 @@
  const _dr=draw;draw=function(now){_dr(now);if(screen!=='game'||!S||!AMB.on(LV))return;const C=cf(),g=cx,z=ZM.z,t=now/1000;g.save();g.setTransform(DPR*z,0,0,DPR*z,DPR*ZM.x,DPR*(ZM.y+OY));
   g.beginPath();g.rect(0,0,COLS*T,ROWS*T);g.clip();
   // a vár fáklyái (azokon a várakon, ahol a kapu mellett fáklya van)
-  if(LV.world==='forest'||LV.world==='desert'||LV.world==='snow'){const Cs=LV.castle,box=Cs.w*T*1.15,cxm=(Cs.x+1.5)*T,by=ROWS*T+T*.12;g.globalCompositeOperation='lighter';for(const fx of[-.205,.23]){const fl=.55+.25*Math.sin(now/70+fx*9)+.2*Math.sin(now/37+fx*5);glow(g,cxm+fx*box,by-box*.235,T*(.42+.08*fl),'255,170,70',.42*fl)}g.globalCompositeOperation='source-over'}
+  if(!LV.base&&(LV.world==='forest'||LV.world==='desert'||LV.world==='snow')){const Cs=LV.castle,box=Cs.w*T*1.15,cxm=(Cs.x+1.5)*T,by=ROWS*T+T*.12;g.globalCompositeOperation='lighter';for(const fx of[-.205,.23]){const fl=.55+.25*Math.sin(now/70+fx*9)+.2*Math.sin(now/37+fx*5);glow(g,cxm+fx*box,by-box*.235,T*(.42+.08*fl),'255,170,70',.42*fl)}g.globalCompositeOperation='source-over'}
   // részecskék
   if(C.motes){const M=C.motes;g.globalCompositeOperation=M.glow?'lighter':'source-over';for(const p of motes){const k=p.t/p.l,a=Math.sin(Math.PI*k)*(M.blink?(.5+.5*Math.sin(t*3+p.ph)):1);if(a<=.02)continue;const x=p.x*T,y=p.y*T,r=T*M.sz*p.s;if(M.glow)glow(g,x,y,r*4,M.c,a*.35);g.fillStyle=`rgba(${M.c},${Math.min(1,a)})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()}g.globalCompositeOperation='source-over'}
   // napsugarak

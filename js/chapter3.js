@@ -361,3 +361,5 @@ THEMES.void={...THEMES.forest,g1:'#3a2a4a',g2:'#423052',tuft:'#30223d',road:'#8a
 // zene: assets/music/void.mp3 (saját szám)
 try{if(typeof _packs!=='undefined')for(const k in _packs)delete _packs[k];applyLang()}catch(e){}
 })();
+// 12-22: nehézségi kiugrások enyhítése (robotjátékossal mérve). Itt, a legvégén, hogy a III. fejezet innen másolt értékeit ne változtassa.
+{const EASE={'forest-10':.9,'snow-5':.9,'snow-8':.8,'crystal-4':.72};for(const l of LEVELS)if(EASE[l.id]&&!l._ez){l._ez=1;l.hp=+(l.hp*EASE[l.id]).toFixed(3)}}

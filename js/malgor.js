@@ -25,7 +25,7 @@ const tx=()=>TX[lang]||TX.en;
 for(const lg in I18N){const o=I18N[lg],t=TX[lg]||TX.en;if(!o)continue;o.spn=o.spn||{};o.spd=o.spd||{};o.spn.malgor=t[0];o.spd.malgor=t[2]}
 const MB=new Image();MB.src='assets/fx/malgorbolt.webp';const RB=new Image();RB.src='assets/fx/runeblast.webp';const ok=i=>i.complete&&i.naturalWidth>0;
 const dmg=()=>HERO.d*(typeof heroMul==='function'?heroMul(S.hero||{lvl:1}):1)*(M.heroDmg?M.heroDmg():1)*2.2;
-const _sg=startGame;startGame=function(i){const r=_sg.apply(this,arguments);
+const _rsM=reset;reset=function(){const r=_rsM.apply(this,arguments);
  if(S){S.mg=null;S.ch=S.ch||{};S.cd=S.cd||{};S.ch.malgor=1;S.cd.malgor=0;
   if(MALGOR_ON()){const c=LV.castle,x=c.x+c.w+.3,y=c.y-.3;S.mg={x,y,tx:x,ty:y-.4,cd:1,ab:AB*.6,cast:0,_f:-1,tg:null};hsReady('malgor');
    if(!SAVE.seen['hero-malgor']){SAVE.seen['hero-malgor']=1;persist();const t=tx();setTimeout(()=>showCard({icon:'<img src="assets/units/malgor.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">',col:'#c0302a',kicker:t[0],title:t[1],text:t[2]}),500)}}}

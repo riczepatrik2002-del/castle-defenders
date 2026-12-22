@@ -123,7 +123,10 @@ $('#sk-back').addEventListener('click',()=>{if(skFrom==='menu'){renderMenu();sho
 const cdOf=k=>SPELLS[k].cd*M.cd();
 // Töltetek: egy varázslat annyiszor használható, ahány töltete van; a töltetek egyenként töltődnek vissza
 const canCast=k=>S.ch&&S.ch[k]>0;
-function useCharge(k){S.ch[k]--;if(S.cd[k]<=0)S.cd[k]=cdOf(k)}
+// +1 töltés; ha a játékosnak a korlát fölött van (vásárolt), az nem csökkenhet. over: vásárolt töltés eggyel túllépheti a korlátot
+function addCharge(k,over){S.ch[k]=Math.max(S.ch[k]||0,Math.min(M.charges()+(over||0),(S.ch[k]||0)+1))}
+window.spellUsed=()=>{};// a napi küldetés és a trófeák bővítik
+function useCharge(k){spellUsed();S.ch[k]--;if(S.cd[k]<=0)S.cd[k]=cdOf(k)}
 const spellOn=k=>k==='hero'?CUR>=HERO.unlock:CUR>=SPELLS[k].unlock;
 function renderSpells(){const list=['meteor','freeze','boost','shard','shield','hero','malgor'].filter(k=>(k!=='shard'&&k!=='shield'&&k!=='malgor'||SPELLS[k])&&(k!=='malgor'||(window.MALGOR_ON&&MALGOR_ON()))&&spellOn(k));
  $('#spells').innerHTML=list.map(k=>`<button class="sp" data-sp="${k}" style="--c:${k==='hero'?HERO.col:SPELLS[k].col}" aria-label="${L.spn[k]}" title="${L.spn[k]}"><img class="spi${k==='hero'||k==='malgor'?' spih':''}" src="${k==='hero'?`assets/units/${heroImgName()}.png`:k==='malgor'?'assets/units/malgor.png':`assets/ui/sp_${k}.png`}" alt=""><u class="cdn"></u>${k==='hero'?'<em id="hero-lv">1</em>':''}</button>`).join('');
@@ -133,7 +136,7 @@ function updateSpellBar(){if(!S)return;let k='';
  for(const b of document.querySelectorAll('#spells .sp')){const s=b.dataset.sp;let p=0;
   if(s==='hero'){const h=S.hero;p=h&&h.dead?h.resp/M.heroResp():0;b.classList.toggle('dead',!!(h&&h.dead))}
   else p=S.ch[s]>0?0:S.cd[s]/cdOf(s);
-  p=Math.max(0,Math.min(1,p||0));b.style.setProperty('--p',p.toFixed(3));{const left=s==='hero'?(S.hero&&S.hero.dead?S.hero.resp:0):(S.ch[s]>0?0:S.cd[s]),u=b.querySelector('.cdn'),tx=left>0?String(Math.ceil(left)):'';if(u&&u.textContent!==tx){u.textContent=tx;if(!tx&&b.dataset.was){b.classList.remove('ready');void b.offsetWidth;b.classList.add('ready')}b.dataset.was=tx}}b.classList.toggle('on',S.aim===s);b.disabled=S.over||S.paused||(s!=='hero'&&!canCast(s))||(s==='hero'&&S.hero&&S.hero.dead);k+=p;if(s!=='hero'&&s!=='malgor'&&M.charges()>1){let em=b.querySelector('em.chg');if(!em){em=document.createElement('em');em.className='chg';b.appendChild(em)}if(em.textContent!=String(S.ch[s]))em.textContent=S.ch[s]}}
+  p=Math.max(0,Math.min(1,p||0));b.style.setProperty('--p',p.toFixed(3));{const left=s==='hero'?(S.hero&&S.hero.dead?S.hero.resp:0):(S.ch[s]>0?0:S.cd[s]),u=b.querySelector('.cdn'),tx=left>0?String(Math.ceil(left)):'';if(u&&u.textContent!==tx){u.textContent=tx;if(!tx&&b.dataset.was){b.classList.remove('ready');void b.offsetWidth;b.classList.add('ready')}b.dataset.was=tx}}b.classList.toggle('on',S.aim===s);b.disabled=S.over||S.paused||(s!=='hero'&&!canCast(s))||(s==='hero'&&S.hero&&S.hero.dead);k+=p;if(s!=='hero'&&s!=='malgor'&&(M.charges()>1||S.ch[s]>1||b.querySelector('em.chg'))){let em=b.querySelector('em.chg');if(!em){em=document.createElement('em');em.className='chg';b.appendChild(em)}if(em.textContent!=String(S.ch[s]))em.textContent=S.ch[s]}}
  if(S.hero){const e=$('#hero-lv');if(e&&e.textContent!=String(S.hero.lvl))e.textContent=S.hero.lvl}}
 $('#spells').addEventListener('click',e=>{const b=e.target.closest('.sp');if(!b||b.disabled||!S||S.over)return;const k=b.dataset.sp;
  if(k==='boost'){if(!canCast('boost'))return;sfx('boost');S.boostT=6+SK('s7');useCharge('boost');S.fx.push({ring:1,col:'#ffd65a',x:COLS/2,y:ROWS/2,r:Math.max(COLS,ROWS)*.6,t:0,life:.6});return}
@@ -146,7 +149,7 @@ function castAt(x,y){const k=S.aim;S.aim=null;
  renderPanel()}
 function updatePowers(dt){
  if(!S.ch){const n=M.charges();S.ch={meteor:n,freeze:n,boost:n}}
- for(const k in S.cd)if(S.cd[k]>0){S.cd[k]-=dt;if(S.cd[k]<=0){S.cd[k]=0;S.ch[k]=Math.min(M.charges(),S.ch[k]+1);if(S.ch[k]<M.charges())S.cd[k]=cdOf(k)}}
+ for(const k in S.cd)if(S.cd[k]>0){S.cd[k]-=dt;if(S.cd[k]<=0){S.cd[k]=0;addCharge(k);if(S.ch[k]<M.charges())S.cd[k]=cdOf(k)}}
  if(S.boostT>0)S.boostT-=dt;
  for(const f of S.fx)if(f.meteor&&!f.hit&&f.t>=f.life*.85){f.hit=1;for(const e of S.enemies)if(!e.gone&&Math.hypot(e.x-f.x,e.y-f.y)<=1.3){hit(e,f.dmg,'spell');if(SK('u7')&&!e.gone){e.sf=Math.max(e.slow>0?e.sf:0,.45);e.slow=3}}S.fx.push({ring:1,col:'#ff8a2a',x:f.x,y:f.y,r:1.3,t:0,life:.45});shake(.45,.25);blastFx(f.x,f.y,1.3);puff(f.x,f.y,'#5a2f1e',8,2,.1,.6);sfx('boom')}
  if(S.hero)updateHero(dt)}
@@ -158,11 +161,11 @@ const AURA_R=2.2,heroAuraOn=t=>{const h=S&&S.hero;return !!(h&&!h.dead&&heroRank
 function heroXP(h,amount){if(h.lvl>=5)return;h.xp+=amount;if(h.xp>=HERO.xp[h.lvl-1]){h.lvl++;h.max=HERO.hp*heroMul(h)*M.heroHp();h.hp=h.max;sfx('lvup');S.fx.push({x:h.x,y:h.y-.5,txt:L.lvup,col:'#e9b6ff',t:0,life:1.4,big:1})}}
 function heroHit(h,e,amount){const before=e.gone;hit(e,amount,'phys');if(!before&&e.gone)heroXP(h,ED[e.k].rw)}
 function updateHero(dt){if(S.hero.sw>0)S.hero.sw-=dt;if(S.hero.hf>0)S.hero.hf-=dt;const h=S.hero;
- if(h.dead){h.resp-=dt;if(h.resp<=0){const c=LV.castle;h.dead=false;h.hp=h.max;h.x=c.x+c.w/2;h.y=c.y-.4;h.tg=null}return}
+ if(h.dead){h.resp-=dt;if(h.resp<=0){const c=LV.castle;h.dead=false;h.hp=h.max;h.x=c.x+c.w/2;h.y=c.y-.4;if(LV.heroAt)[h.x,h.y]=LV.heroAt;h.tg=null}return}
  const near=(e,r)=>!e.gone&&!ED[e.k].fly&&e.under<=0&&!(ED[e.k].stealth&&!e.seen)&&Math.hypot(e.x-h.x,e.y-h.y)<=r;
  if(h.tg&&(!near(h.tg,1.1)||Math.hypot(h.tg.x-h.tx,h.tg.y-h.ty)>1.6))h.tg=null;
  if(!h.tg){let best=null,bd=1.1;for(const e of S.enemies){if(!near(e,1.1))continue;const d=Math.hypot(e.x-h.x,e.y-h.y);if(d<bd){bd=d;best=e}}h.tg=best}
- const goal=h.tg||{x:h.tx,y:h.ty},dx=goal.x-h.x,dy=goal.y-h.y,dist=Math.hypot(dx,dy);
+ const goal=rvGoal(h,h.tg||{x:h.tx,y:h.ty}),dx=goal.x-h.x,dy=goal.y-h.y,dist=Math.hypot(dx,dy);
  if(h.tg&&dist<.4){if(!h.tg.block||h.tg.block.dead||h.tg.block.tg!==h.tg)h.tg.block=h;h.cd-=dt;if(h.cd<=0){h.cd=1/(M.heroRate?M.heroRate():1);h.sw=.3;meleeFx(h,h.tg);let dm=HERO.d*heroMul(h)*M.heroDmg()*(1+.1*SK('t1'));if(heroRank()>=HAB.strike&&++h.hits%5===0){dm*=3*M.heroRing();S.fx.push({x:h.tg.x,y:h.tg.y-.55,txt:'⚔',col:'#ffe58a',t:0,life:.8,big:1});S.fx.push({ring:1,col:'#ffe58a',x:h.tg.x,y:h.tg.y,r:.5,t:0,life:.3});shake(.15,.08);sfx('crit')}heroHit(h,h.tg,dm)}}
  else if(dist>.03){const st=Math.min(dist,HERO.spd*M.heroSpd()*dt);h.x+=dx/dist*st;h.y+=dy/dist*st}
  if(!h.tg&&h.hp<h.max)h.hp=Math.min(h.max,h.hp+6*dt);

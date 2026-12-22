@@ -25,11 +25,11 @@ window.MARKET_AT=8;
 /* ---------- Falu ---------- */
 // telkek a háttérképen (1024×1536): x közép, y talppont (%), szélesség (%)
 // a háttér 12-09 óta hosszabb (941×2613): a régi telkek függőleges helye arányosan átszámolva; a 7. telek a kocsmáé (napi küldetések)
-const PLOT=[[25.3,22.65,30],[73.9,22.65,30],[21.6,34.55,30],[78.9,34.55,30],[22.8,48.89,31],[76.5,48.89,31],[25,74.2,31],[75,74.6,31]];
-const BLD=['council','forge','tavern','market','library','watch','pub','hall'];
+const PLOT=[[25.3,22.65,30],[73.9,22.65,30],[21.6,34.55,30],[78.9,34.55,30],[22.8,48.89,31],[76.5,48.89,31],[25,74.2,31],[75,74.6,31],[25.3,86,31],[75,88.2,31]]; // a 9. telek a Gyakorlótéré
+const BLD=['council','forge','tavern','market','library','watch','pub','hall','train','camp'];
 const spentStars=()=>Object.entries(SAVE.skills||{}).reduce((a,[k,n])=>a+n*((SKD(k)||{}).cost||1),0);
 window.VIL_VT=VT;window.renderVillage=()=>renderVillage();
-function stage(k){const m=CUR_MAX();if(k==='pub')return m<(window.DQ_AT||2)?0:((SAVE.stat&&SAVE.stat.quests)||0)>=20?2:1;if(k==='hall')return m<(window.ACH_AT||3)?0:Object.values(SAVE.achC||{}).reduce((a,b)=>a+(+b||0),0)>=15?2:1;
+function stage(k){const m=CUR_MAX();if(k==='camp')return m<(window.EXP_AT||10)||!window.EXP_N?0:EXP_N()>=2?2:1;if(k==='train')return m<(window.TRAIN_AT||4)?0:((SAVE.stat&&SAVE.stat.train)||0)>=20?2:1;if(k==='pub')return m<(window.DQ_AT||2)?0:((SAVE.stat&&SAVE.stat.quests)||0)>=20?2:1;if(k==='hall')return m<(window.ACH_AT||3)?0:Object.values(SAVE.achC||{}).reduce((a,b)=>a+(+b||0),0)>=15?2:1;
  switch(k){
   case'council':return!menuOpen('sk')?0:spentStars()>=25?2:1;
   case'forge':return!menuOpen('sh')?0:Object.values(SAVE.shop||{}).reduce((a,b)=>a+b,0)>=15?2:1;
@@ -46,9 +46,9 @@ function nextReq(k,s){const m=CUR_MAX();if(s>=2)return null;
  if(s===0){if(k==='library')return{k,n:1,cur:BOOK_TYPES.filter(t=>SAVE.seen[t]).length};if(k==='watch')return{k,n:1,cur:m};return null}
  switch(k){case'council':return{k,n:25,cur:spentStars()};case'forge':return{k,n:15,cur:Object.values(SAVE.shop||{}).reduce((a,b)=>a+b,0)};
   case'tavern':return{k,n:9,cur:heroLv()+1};case'market':return{k,n:20,cur:m};case'library':{const n=Math.ceil(BOOK_TYPES.length*.7);return{k,n,cur:BOOK_TYPES.filter(t=>SAVE.seen[t]).length}}
-  case'watch':return{k,n:15,cur:m};case'pub':return{k,n:20,cur:(SAVE.stat&&SAVE.stat.quests)||0};case'hall':return{k,n:15,cur:achSum()}}return null}
+  case'watch':return{k,n:15,cur:m};case'pub':return{k,n:20,cur:(SAVE.stat&&SAVE.stat.quests)||0};case'hall':return{k,n:15,cur:achSum()};case'camp':return{k,n:2,cur:window.EXP_N?EXP_N():0};case'train':return{k,n:20,cur:(SAVE.stat&&SAVE.stat.train)||0}}return null}
 const pips=s=>'◆'.repeat(s+1)+'◇'.repeat(2-s);
-const lockAt=k=>({council:MENU_AT.sk,forge:MENU_AT.sh,tavern:MENU_AT.hr,market:MARKET_AT,pub:window.DQ_AT||2,hall:window.ACH_AT||3}[k]);
+const lockAt=k=>({council:MENU_AT.sk,forge:MENU_AT.sh,tavern:MENU_AT.hr,market:MARKET_AT,pub:window.DQ_AT||2,hall:window.ACH_AT||3,train:window.TRAIN_AT||4,camp:window.EXP_AT||10}[k]);
 const isLocked=k=>lockAt(k)!==undefined&&stage(k)===0;
 let vilFrom='map';
 const isNew=k=>!isLocked(k)&&!SAVE.seen['vb-'+k]&&k!=='watch'&&k!=='library';
@@ -68,7 +68,7 @@ window.openVillage=function(from){if(from)vilFrom=from;renderVillage();show('vil
 function bldCard(k,then){const T=V(),lk=isLocked(k);const wasOpen=!$('#bk').hidden;
  showCard({icon:`<img src="assets/village/${k}${Math.max(1,stage(k))}.webp" alt="" style="width:88%;height:88%;object-fit:contain">`,col:lk?'#6b6b6b':'#3f6fb0',kicker:lk?'🔒 '+T.lock(lockAt(k)):T.what,title:T.b[k],text:T.desc[k]});
  if(!lk&&$('#bk-t').textContent===T.b[k]){const s=stage(k),q=nextReq(k,s),Lv=VL(),d=document.createElement('div');d.className='vprog';
-  d.innerHTML=`<div class="vpl"><b>${Lv[0]} ${s+1}/3</b><span>${pips(s)}</span></div>`+(q?`<div class="vpn">${Lv[1]}: ${Lv[3][k].replace('{n}',q.n)}</div><div class="vpb"><i style="width:${Math.min(100,q.cur/q.n*100)}%"></i><em>${Math.min(q.cur,q.n)} / ${q.n}</em></div>`:`<div class="vpn vpmax">✨ ${Lv[2]}</div>`);
+  d.innerHTML=`<div class="vpl"><b>${Lv[0]} ${s+1}/3</b><span>${pips(s)}</span></div>`+(q?`<div class="vpn">${Lv[1]}: ${(k==='train'?TRAIN_REQ():k==='camp'?EXP_REQ():Lv[3][k]).replace('{n}',q.n)}</div><div class="vpb"><i style="width:${Math.min(100,q.cur/q.n*100)}%"></i><em>${Math.min(q.cur,q.n)} / ${q.n}</em></div>`:`<div class="vpn vpmax">✨ ${Lv[2]}</div>`);
   $('#bk-p').appendChild(d)}
  if(then&&!wasOpen){const prev=bookClose;bookClose=()=>{prev&&prev();then()}}}
 function marketCard(){const T=V();showCard({icon:'<img src="assets/village/merchant.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">',col:'#c98f1c',kicker:T.mkK,title:T.mkT,text:stage('market')?T.mkX:T.mkLock})}
@@ -82,6 +82,8 @@ $('#vilin').addEventListener('click',e=>{const b=e.target.closest('.vb');if(!b)r
 function openBld(k){if(k==='council')openSkills('vil');else if(k==='forge')openShop('vil');else if(k==='tavern')openHero('vil');
  else if(k==='pub'&&window.DQ)DQ.open();
  else if(k==='hall'&&window.ACH)ACH.open();
+ else if(k==='train')startTrain();
+ else if(k==='camp')EXP.open();
  else if(k==='library')openLex('vil');else if(k==='watch'){window.setFrom='vil';renderSettings();show('settings')}}
 $('#vil-back').addEventListener('click',()=>{if(vilFrom==='menu'){renderMenu();show('menu')}else openMap()});
 $('#map-vil').addEventListener('click',()=>openVillage('map'));
@@ -129,11 +131,11 @@ $('#mer-x').addEventListener('click',closeMer);
 $('#mer').addEventListener('click',e=>{if(e.target.id==='mer')return closeMer();const b=e.target.closest('.mo');if(!b||b.disabled)return;
  const k=b.dataset.k,m=S.mer,p=price(k),T=V();if(m.got[k]||S.gold<p)return;S.gold-=p;m.got[k]=1;S.mb=S.mb||{};let msg=null;
  if(k==='sharp')S.mb.dmg=S.wave+2;else if(k==='haste')S.mb.rate=S.wave+2;else if(k==='loot')S.mb.loot=S.wave+2;
- else if(k==='mana'){for(const s of['meteor','freeze','boost'])S.ch[s]=Math.min(M.charges(),S.ch[s]+1)}
+ else if(k==='mana'){for(const s of['meteor','freeze','boost'])addCharge(s,1)}
  else if(k==='heal')S.lives=Math.min(S.maxLives,S.lives+3);
  else if(OFF[k].rune)runeGain(OFF[k].rune);
  else if(k==='blood'){S.lives-=3;const g=bloodGold();S.gold+=g;msg=T.res.gold(g)}
- else if(k==='chest'){const r=Math.random();if(r<.55){const g=130+CUR*4;S.gold+=g;msg=T.res.gold(g)}else if(r<.8){S.lives=Math.min(S.maxLives+2,S.lives+2);for(const s of['meteor','freeze','boost'])S.ch[s]=Math.min(M.charges(),S.ch[s]+1);msg=T.res.lives}else msg=T.res.none}
+ else if(k==='chest'){const r=Math.random();if(r<.55){const g=130+CUR*4;S.gold+=g;msg=T.res.gold(g)}else if(r<.8){S.lives=Math.min(S.maxLives+2,S.lives+2);for(const s of['meteor','freeze','boost'])addCharge(s,1);msg=T.res.lives}else msg=T.res.none}
  sfx(k==='blood'?'hit':'coin');buzz(20);if(msg)mtoast(msg);renderMer();refresh&&refresh();
  if(m.offers.every(o=>m.got[o]))setTimeout(()=>{closeMer();if(S&&S.mer===m){S.mer=null;S.fx.push({x:m.x,y:m.y-.6,txt:T.left,col:'#ffe7a0',t:0,life:1.6});merSync()}},700)});
 })();

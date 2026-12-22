@@ -76,7 +76,7 @@ const isE=()=>typeof LV!=='undefined'&&LV&&LV.id==='endless';
 // ölés, arany, főellenség, repülő
 const _kill=kill;kill=function(e){const g0=S.gold,was=e.gone;const r=_kill.apply(this,arguments);if(!was){const d=ED[e.k]||{};add('kill',1);if(d.boss||d.lord)add('boss',1);if(d.fly)add('fly',1);if(S.gold>g0)add('gold',S.gold-g0)}return r};
 // varázslat
-if(typeof castAt==='function'){const _c=castAt;castAt=function(){const k=S.aim;const r=_c.apply(this,arguments);if(k&&k!=='hero')add('spell',1);return r}}
+{const _s=window.spellUsed;window.spellUsed=()=>{_s();add('spell',1)}}
 // építés és fejlesztés: a tornyokat képkockánként figyeljük
 const _up=update;update=function(){const r=_up.apply(this,arguments);if(S&&S.towers){S._dqMax=Math.max(S._dqMax||0,S.towers.length);
  for(const t of S.towers){if(t._dq===undefined){t._dq=t.l||0;add('build',1)}else if((t.l||0)>t._dq){add('up',t.l-t._dq);t._dq=t.l}}

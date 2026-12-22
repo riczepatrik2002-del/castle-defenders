@@ -79,7 +79,7 @@ window.drawBridge=function(g){const x0=3.9,x1=5.1,y0=7.66,y1=9.36,W=(x1-x0)*T,ln
   for(const y of[y0+.02,RY-.05,y1-.08]){g.fillStyle='#3a2210';g.beginPath();g.roundRect(x*T-T*.09,y*T-T*.25,T*.18,T*.3,T*.04);g.fill();g.fillStyle='#a86f36';g.beginPath();g.roundRect(x*T-T*.062,y*T-T*.222,T*.124,T*.245,T*.03);g.fill();g.fillStyle='#e0ac68';ell(g,x*T,y*T-T*.2,T*.055,T*.03)}}
  g.restore()};
 if(window.AMB&&AMB.ground){const f=AMB.ground;AMB.ground=function(now){f.apply(this,arguments);if(!LV.river)return;const g=cx,t=now/1000;g.save();g.lineCap='round';for(let i=0;i<16;i++){const v=.16+.05*(i%4),x=((i*1.37+t*v)%(COLS+1))-.5,y=RY-.3+((i*.61)%1)*.66;if(x>3.6&&x<5.2)continue;const a=.55*Math.min(1,Math.max(0,Math.min(x-.1,COLS-.1-x)*2))*(.6+.4*Math.sin(t*2+i));if(a<=0)continue;g.strokeStyle=`rgba(225,248,255,${a})`;g.lineWidth=Math.max(1,T*.028);g.beginPath();g.moveTo(x*T,y*T);g.quadraticCurveTo((x+.14)*T,(y-.05)*T,(x+.28)*T,y*T);g.stroke()}g.restore()}}
-{const im=new Image();im.onload=()=>{im.ok=1;if(LV&&LV.base&&screen==='game')fit()};im.src='assets/scene/castle_favago.webp?b=1797959613';SCN.castle_favago=im}
+{const im=new Image();im.onload=()=>{im.ok=1;if(LV&&LV.base&&screen==='game')fit()};im.src='assets/scene/castle_favago.webp?b=1797969487';SCN.castle_favago=im}
 // ---- a tábor ablaka
 const box=document.createElement('div');box.id='exq';box.hidden=true;box.innerHTML='<div class="card dqc"><button class="dqx" aria-label="x">✕</button><h2 id="exq-t"></h2><p class="dqs" id="exq-s"></p><div id="exq-d" class="seg"></div><div id="exq-l"></div></div>';document.body.appendChild(box);
 function render(){const x=X();txt('#exq-t',x[0]);txt('#exq-s',`${x[12]}: ${EXP_N()} / ${LS.length}`);const D=diff();

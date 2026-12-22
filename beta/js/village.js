@@ -56,22 +56,22 @@ window.vilHasNew=()=>BLD.some(isNew);
 function renderVillage(){const T=V();SAVE.vil=SAVE.vil||{};let grew=null;
  txt('#vil-title',T.title);$('#vil-gems').innerHTML=GEMICON+`<span>${SAVE.gems}</span>`;$('#vil-back').setAttribute('aria-label',L.back);
  const fs=freeStars();
- $('#vilin').innerHTML=`<img class="vbg" src="assets/village/bg.jpg?b=1797959613" alt="">`+BLD.map((k,i)=>{const[x,y,w]=PLOT[i],s=stage(k),lk=isLocked(k),old=SAVE.vil[k];
+ $('#vilin').innerHTML=`<img class="vbg" src="assets/village/bg.jpg?b=1797969487" alt="">`+BLD.map((k,i)=>{const[x,y,w]=PLOT[i],s=stage(k),lk=isLocked(k),old=SAVE.vil[k];
   const g=old!==undefined&&s>old;if(g)grew=k;
   const dqn=k==='pub'&&!lk&&window.DQ?(DQ.claimable()||(DQ.isNewDay&&DQ.isNewDay()?'!':0)):k==='hall'&&!lk&&window.ACH?ACH.claimable():0;const nw=isNew(k),badge=nw?'<i class="vbd vnew">!</i>':k==='council'&&!lk&&fs>0?`<i class="vbd">${fs}</i>`:dqn?`<i class="vbd">${dqn}</i>`:'';
-  return `<button class="vb${lk?' lk':''}${g?' grow':''}${nw?' nw':''}" data-k="${k}" style="left:${x}%;top:${y}%;width:${k==='watch'?w*.62:w}%"><img src="assets/village/${k}${s}.webp?b=1797959613" alt="">${badge}<span class="vbn">${lk?'':`<i class="vlv">${pips(s)}${(q=>q?`<u style="width:${Math.min(100,q.cur/q.n*100)}%"></u>`:'')(nextReq(k,s))}</i>`}${lk?'🔒 ':''}${T.b[k]}<small>${lk?T.lock(lockAt(k)):T.role[k]}</small></span></button>`}).join('');
+  return `<button class="vb${lk?' lk':''}${g?' grow':''}${nw?' nw':''}" data-k="${k}" style="left:${x}%;top:${y}%;width:${k==='watch'?w*.62:w}%"><img src="assets/village/${k}${s}.webp?b=1797969487" alt="">${badge}<span class="vbn">${lk?'':`<i class="vlv">${pips(s)}${(q=>q?`<u style="width:${Math.min(100,q.cur/q.n*100)}%"></u>`:'')(nextReq(k,s))}</i>`}${lk?'🔒 ':''}${T.b[k]}<small>${lk?T.lock(lockAt(k)):T.role[k]}</small></span></button>`}).join('');
  for(const k of BLD)SAVE.vil[k]=stage(k);persist();
  requestAnimationFrame(()=>{const R=$('#vil .mapscroll').getBoundingClientRect();document.querySelectorAll('#vilin .vbn').forEach(n=>{n.style.marginLeft='0';const r=n.getBoundingClientRect();let d=0;if(r.right>R.right-4)d=R.right-4-r.right;if(r.left<R.left+4)d=R.left+4-r.left;n.style.marginLeft=d+'px'})});
  if(grew){sfx('rank');setTimeout(()=>mtoast('✨ '+T.up(T.b[grew])),350)}}
 window.openVillage=function(from){if(from)vilFrom=from;renderVillage();show('vil');const sc=$('#vil .mapscroll');sc.scrollTop=0;
- if(!SAVE.seen.vilIntro){SAVE.seen.vilIntro=1;persist();const T=V();setTimeout(()=>showCard({icon:'<img src="assets/village/council2.webp?b=1797959613" alt="" style="width:86%;height:86%;object-fit:contain">',col:'#3f6fb0',kicker:T.title,title:T.welT,text:T.welX}),400)}};
+ if(!SAVE.seen.vilIntro){SAVE.seen.vilIntro=1;persist();const T=V();setTimeout(()=>showCard({icon:'<img src="assets/village/council2.webp?b=1797969487" alt="" style="width:86%;height:86%;object-fit:contain">',col:'#3f6fb0',kicker:T.title,title:T.welT,text:T.welX}),400)}};
 function bldCard(k,then){const T=V(),lk=isLocked(k);const wasOpen=!$('#bk').hidden;
- showCard({icon:`<img src="assets/village/${k}${Math.max(1,stage(k))}.webp?b=1797959613" alt="" style="width:88%;height:88%;object-fit:contain">`,col:lk?'#6b6b6b':'#3f6fb0',kicker:lk?'🔒 '+T.lock(lockAt(k)):T.what,title:T.b[k],text:T.desc[k]});
+ showCard({icon:`<img src="assets/village/${k}${Math.max(1,stage(k))}.webp?b=1797969487" alt="" style="width:88%;height:88%;object-fit:contain">`,col:lk?'#6b6b6b':'#3f6fb0',kicker:lk?'🔒 '+T.lock(lockAt(k)):T.what,title:T.b[k],text:T.desc[k]});
  if(!lk&&$('#bk-t').textContent===T.b[k]){const s=stage(k),q=nextReq(k,s),Lv=VL(),d=document.createElement('div');d.className='vprog';
   d.innerHTML=`<div class="vpl"><b>${Lv[0]} ${s+1}/3</b><span>${pips(s)}</span></div>`+(q?`<div class="vpn">${Lv[1]}: ${(k==='train'?TRAIN_REQ():k==='camp'?EXP_REQ():Lv[3][k]).replace('{n}',q.n)}</div><div class="vpb"><i style="width:${Math.min(100,q.cur/q.n*100)}%"></i><em>${Math.min(q.cur,q.n)} / ${q.n}</em></div>`:`<div class="vpn vpmax">✨ ${Lv[2]}</div>`);
   $('#bk-p').appendChild(d)}
  if(then&&!wasOpen){const prev=bookClose;bookClose=()=>{prev&&prev();then()}}}
-function marketCard(){const T=V();showCard({icon:'<img src="assets/village/merchant.jpg?b=1797959613" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">',col:'#c98f1c',kicker:T.mkK,title:T.mkT,text:stage('market')?T.mkX:T.mkLock})}
+function marketCard(){const T=V();showCard({icon:'<img src="assets/village/merchant.jpg?b=1797969487" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">',col:'#c98f1c',kicker:T.mkK,title:T.mkT,text:stage('market')?T.mkX:T.mkLock})}
 $('#vilin').addEventListener('click',e=>{const b=e.target.closest('.vb');if(!b)return;const k=b.dataset.k;sfx('click');
  if(e.target.closest('.vlv')&&!isLocked(k))return bldCard(k);
  if(k==='market'){if(isLocked(k))return marketCard();if(!SAVE.seen['vb-market']){SAVE.seen['vb-market']=1;persist();renderVillage();marketCard();const pv=bookClose;bookClose=()=>{pv&&pv();openMarket('vil')};return}return openMarket('vil')}
