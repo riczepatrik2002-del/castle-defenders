@@ -182,7 +182,7 @@ const heroRank=()=>heroRankOf(SAVE.heroXp||0);
 const heroImgName=()=>(window.heroSkin&&heroSkin())||('hr'+heroRank());
 // Hős, katonák és díszletek képei
 const USPR={},DSPR={};
-USPR.white={};function loadU(k){if(USPR[k])return;const im=new Image();im.onload=()=>{im.ok=1;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#ff6a5a';g.fillRect(0,0,c.width,c.height);USPR.white[k]=c};im.src=`assets/units/${k}.png`;USPR[k]=im}
+USPR.white={};function loadU(k){if(USPR[k])return;const im=new Image();im.onload=()=>{im.ok=1;USPR.white[k]=tintCopy(im,'#ff6a5a')};im.src=`assets/units/${k}.png`;USPR[k]=im}
 for(const k of['soldier','knight','berserker'])loadU(k);loadU(heroImgName());
 {const names=['forest_tree','forest_bush','forest_rock','forest_stump','desert_cactus','desert_palm','desert_rock','desert_skull','snow_pine','snow_rock','snow_crystal','snow_bush'];let left=names.length;
  for(const k of names){const im=new Image();im.onload=im.onerror=()=>{im.ok=im.naturalWidth>0;if(--left===0&&typeof LV!=='undefined'&&LV&&cv.width){bg=drawBg()}};im.src=`assets/decor/${k}.png`;DSPR[k]=im}}
